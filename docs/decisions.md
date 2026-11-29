@@ -24,6 +24,6 @@ The lead had copied MOR's licences into the repository's ground without asking. 
 
 ## 29 November 2026: who merges
 
-The lead explained that a public repository can be read by anyone but changed only by those he invites, and offered branch protection on `main`, so that every change would need his approval. He: "No. The leads to the merging"
-- *Arrived at (to check):* no branch protection; the leads merge, the Dubsar Suite lead in this repository, with green CI where CI exists. No Dub and no session merges.
+The lead explained that a public repository can be read by anyone but changed only by those he invites, and offered branch protection on `main`, so that every change would need his approval. He: "No. The leads to the merging" The lead read it as the leads merging on their own and wrote that into the instructions. He: "Well, we always agree it’s time to merge. But I do not merge, Claude does"
+- *Arrived at (to check):* no branch protection. A merge happens when he and the Dubsar Suite lead agree it is time; the lead does the merging, with green CI where CI exists. No Dub and no session merges.
 

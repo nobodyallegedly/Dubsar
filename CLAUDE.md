@@ -16,4 +16,4 @@ Start with `PINS.md` (which MOR commits this repository reads), then `docs/decis
 
 **What never enters this repository:** a private key, signing words or a key file; real money (test identities only, regtest or signet only); a server address, onion address or port of a running service; anything from the hosts' folders or the round's research copy on his machine, wholesale or in part, beyond counts and act ids already public. Before every push, check the diff for all of these and for his personal name.
 
-**Merging.** Work goes on a branch, as a draft pull request. The leads merge: in his words, "The leads to the merging" (29 November 2026). The Dubsar Suite lead merges here, with green CI where CI exists; no Dub and no session merges.
+**Merging.** Work goes on a branch, as a draft pull request. A merge happens when he and the Dubsar Suite lead agree it is time; the lead does the merging, with green CI where CI exists. His words (29 November 2026): "The leads to the merging", then "Well, we always agree it’s time to merge. But I do not merge, Claude does". No Dub and no session merges.
