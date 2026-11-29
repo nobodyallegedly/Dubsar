@@ -147,3 +147,25 @@ As relayed (the MOR lead's, not his word): 1, yes, K1's parameters meanwhile, on
 As relayed (the MOR lead's, not his word): (b). Payment cMIPs stay in K1's parameters, the one exception to "parameters name no cMIP": labelled, limited to payment-side cMIPs in K1's parameters, gone when Money's socket is written. His reason, as relayed: under (a) nothing would read the payment rules, and testing them is this wave's purpose.
 
 So A to F keep their cMIPs where they are. Each one's next pass adds the label "an exception to the MOR lead's answer 2, payment-side only, until Money's socket is written". Nothing else moves; endings stay held. DubPay's check (inferred): all six place only payment-side cMIPs there (payment, receiver, splits, payouts, refund, cut, rail), so the exception covers each; C's K7 settings lean to K3's socket and are outside it.
+
+
+## 11. What a Credit act would change in Money's stand-ins (for the next report; the lead's note of 29 November, 21:15)
+
+MOR's ledger, PR 496, "Credit and debt: Money forgot credit". What it arrived at, to check, as the lead relays it: three statements, Credit ("I gave you x", the giver's alone), Debt ("we agree you owe me x", the debtor's signature) and Ended; a credit can open a debt in Money, or an obligation above Money that names the credit it answers; a balance sheet is a cMIP's arithmetic; a credit answered by nothing stays a credit. The form is not settled: nothing is rewritten and nothing built on it. DubPay's reading of its stand-ins file (A, MOR draft PR 456), each mark INFERRED:
+
+**Would change**
+- S4 `settlement as a receipt or claim`: the payer's claim ("I paid") reads as a Credit, the giver's alone; the receipt as what ends a debt. The stand-in splits in two.
+- S5 `payment naming the Terms`: the direction may turn: an obligation names the credit it answers, where today the payment names the Terms.
+- S14 `words of sale`: tips, gifts and overshoots become credits answered by nothing, no longer a reading of a payment under the words; a purchase is a credit answered by the Terms' obligation.
+- S3 `price matched with payment`: matching a credit against what the Terms ask is a cMIP's arithmetic ("a balance sheet is a cMIP's"), no longer a stand-in for a Money check.
+
+**May read differently**
+- S8 `refund route shown`: a refund as a credit back, answering the debt a contest opened.
+- S10 `flow or vault by Money's rule 3`: money held as a credit to the holder, answered by the release.
+- S12 `referral by the buyer's knot` and E's referrer's cut: the cut a debt the seller opens; its payout a credit answering it.
+- S13 `payment by rail`: the rail's proof as what ends a debt, or as the evidence behind a credit.
+- S15 `waterfall split` (and B, D): each owed line a debt; each payout a credit answering it; "each share its own result" unchanged.
+
+**Unchanged as far as DubPay reads:** S1 (amount form), S2 (payment cMIP named in the words), S6 (receiver), S7 (payee of an agreement party), S9 (fee shown), S11 (no Control).
+
+**One thing to watch, DubWeb's:** a Credit act is signed by the giver, so the payer is on the act; DubWeb's principle 10 ("the person who paid is never shown") meets it. The lead has raised it with the MOR lead.
