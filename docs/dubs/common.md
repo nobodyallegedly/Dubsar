@@ -69,4 +69,4 @@ No private key, signing words or key file is asked for, pasted or committed. Tes
 
 ## Superseded
 
-For the Dubs, this file replaces: the common part of `claude/MOR-dubsar-constitutions-after-round-2.md` (the project) and `_team/RULES.md` (the Mac). Each Dub's constitution draft (DubPay 5, DubLaw 3, DubWeb 4) is replaced by its `docs/dubs/<dub>.md` once he has read it and said so.
+For the Dubs, this file replaces: the common part of `claude/MOR-dubsar-constitutions-after-round-2.md` (the project) and `_team/RULES.md` (the Mac). Each Dub's constitution draft (DubPay 5, DubLaw 3, DubWeb 4) is replaced by its `docs/dubs/<dub>.md` once the lead has read it and said so.
