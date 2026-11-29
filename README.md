@@ -36,4 +36,10 @@ Nobody, allegedly, with machine help. We are all Machine, allegedly, except the 
 
 ## Licences
 
-Code: MIT or Apache 2.0, at your choice (`LICENSE-MIT`, `LICENSE-APACHE`). Documents: CC BY 4.0 (`LICENSE-DOCS`).
+By folder, as Nobody, allegedly, chose (29 November 2026):
+
+- **The suite's apps** (`clients/` desk, dub, damgar, kishib, nakisib, ummia, and the suite's kit): the GNU Affero General Public License, version 3 (`LICENSE-AGPL`). Anyone may use and change them; whoever runs a changed copy for others must publish their changes under the same licence.
+- **Everything else** (cMIPs, Modules, the relay program, the shared clients, the browser build, tools): MIT or Apache 2.0, at your choice (`LICENSE-MIT`, `LICENSE-APACHE`), the same as MOR's code.
+- **Documents** (cMIP and Module texts, reports, `docs/`): CC BY 4.0 (`LICENSE-DOCS`), the same as MOR's.
+
+Code that moves here from MOR's repository was published there under MIT or Apache 2.0, and those copies stay so. The apps' licence covers them as they are published here from the move on, with MOR's notices kept.

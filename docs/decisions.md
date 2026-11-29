@@ -16,3 +16,8 @@ With the Dubsar Suite lead, the same evening:
 - He gave the link to this repository, then, to the lead's question whether to lay its ground before the form pass: "Ok, more room and a clean slate to organize yourself"
 - To the lead's account of the ground laid, which had called the repository private (the lead's word, from its earlier lean): "The repo is public, we build in the open"
 - *Arrived at (to check):* Dubsar has its own repository, public: Dubsar builds in the open; the relay program moves to it; its ground (this file, `README.md`, `CLAUDE.md`, `PINS.md`, the licences) is laid now, with no code; everything else moves after the form pass on Agreements, in the leads' five steps. Whether a release repository is a cleaned copy is for later.
+
+## 29 November 2026: the licences
+
+The lead had copied MOR's licences into the repository's ground without asking. He: "I did not set the license yet, did not know what to chose" The lead set out three choices (MOR's, permissive; copyleft; mixed), with its lean, MOR's. He: "Because of the apps I’d say copyleft" The lead asked whether copyleft covers the whole repository or the apps only, leaning apps only. He: "Apps only. The cMIPs and modules can have the same license as MOR"
+- *Arrived at (to check):* the suite's apps under the AGPL, version 3 (the lead's choice of copyleft licence, for apps that run in browsers and on servers); cMIPs and Modules under MOR's licences (MIT or Apache 2.0; CC BY 4.0 for texts). The relay program, the shared clients and the tools were not named in his answer; the lead files them with the cMIPs and Modules, as the "apps only" choice reads, for him to overrule.
