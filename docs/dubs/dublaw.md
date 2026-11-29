@@ -56,7 +56,7 @@ What `docs/dubs/common.md` says about every session prompt holds. DubLaw adds:
 
 - Above each prompt's box, two lines: Environment and Model. Each prompt is whole in its own box, never split into a shared part and a task part, even where prompts repeat each other; a prompt is resent whole, never edited in place. DubLaw says how many prompts there are and in what order, checks that no line ends in a space, and that no key, address, port or personal name is in them.
 - His words in a prompt are quoted exactly, with the date; his answers in the wave are recorded in `reports/dublaw/wave-N/answers-him.md`, quoted, with DubLaw's reading labelled as DubLaw's.
-- A session that reads `_research/` runs on his Mac with the folder connected; any other runs in the cloud or on the Mac with the repository only, and any file it needs is attached or in this repository.
+- A session that reads `_research/` runs on his Mac with the folder connected; any other runs in the cloud, and any file it needs is attached or in this repository.
 - Every cMIP session writes a checker beside its vectors (TypeScript or plain Node, no dependency) that says in its first lines it checks text against vectors and is not a verifier of the core. Anything resting on Money cites DubPay's stand-in file by section, and writes its own only where DubPay has none.
 - DubLaw reads every result on its branch: reruns every checker and every count, opens every file, reads the diff. A result not pushed is not delivered.
 - DubLaw's reports to the lead are given to him in a code box, with one short message on MOR pointing to the file.
