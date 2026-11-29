@@ -65,7 +65,7 @@ Where two Dubs' work meets, they settle it by a seam act before anything is buil
 
 ## What never happens
 
-No private key, signing words or key file is asked for, pasted or committed. Test identities only; regtest or signet only; no real money. No server address, onion address or port of a running service in this repository or the project. Nothing from the hosts' folders on his Mac; nothing of the round's research copy beyond counts, paths and act ids. The players' files are never touched. The author is "Nobody, allegedly", never another name. Before every push, the diff is checked for all of these. Nothing merges without his word and green CI.
+No private key, signing words or key file is asked for, pasted or committed. Test identities only; regtest or signet only; no real money. No server address, onion address or port of a running service in this repository or the project. Nothing from the hosts' folders on his Mac; nothing of the round's research copy beyond counts, paths and act ids. The players' files are never touched. The author is "Nobody, allegedly", never another name. Before every push, the diff is checked for all of these. The Dubsar Suite lead merges (his words: "The leads to the merging"), with green CI where CI exists; no Dub and no session merges.
 
 ## Superseded
 
