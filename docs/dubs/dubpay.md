@@ -50,6 +50,7 @@ On top of DubWeb's shared checklist:
 
 ## 6. Seams
 
+- **DubLaw:** "The judge is not the vault: the arbiter's award, draft 3, is written with DubPay." (as DubLaw's file has it). Whether DubLaw's judge (MOR #478) replaces the award is a seam act between the two, after the hold.
 - **DubLaw:** DubPay's cMIPs take the wave's form (`common.md`, Seams), each with a small checker of its own cases. The contests are DubLaw's; their money half (refund) is DubPay's. The vow marketplace is DubLaw's, with words of sale as its stand-in, after a seam act. Stake and transfer: DubLaw's share, DubPay's payouts, after a seam act, once endings are written.
 - **DubWeb:** one referral spot (K5), its repost side DubWeb's, its money side a DubPay stand-in file. The header: M1, M2 and A6 DubPay's reading; DubLaw writes the one page.
 - **Open with both, for the form pass:** whether a split is a K7 Statement; where a K7 kind's settings go; where "the payment matches the Terms" is made.
@@ -77,7 +78,6 @@ From constitution draft 5 (both parts), `_team/RULES.md` as DubPay applied it, a
 - Principle 6's "Agreements says what is owed; Money, what was paid": dropped; Money is recentred on the debt (what stands now), and the split stands as a cMIP.
 - Principle 1's open question M1 (may a split service hold owed shares, under what cap): dropped as a question for him; it is a cMIP's choice, stated in its text ("In agreements, everything is a cMIP").
 - Each principle's list of acts and counts: shortened to a pointer to draft 5, so this file stays short.
-- Principle 3's "the award's draft 3, written together": dropped; the award draft belongs to the round, now superseded by DubLaw's contests.
 - Questions "to him one at a time": changed: they pass the MOR lead's gate first (`common.md`, Questions); the MOR lead's batch goes in `reports/dubpay/wave-N/questions-mor-lead.md`.
 - Principle 13 (an unseen session checks DubPay's own judgement): moved to section 7, beside `common.md`'s "Final", which now covers texts.
 - The wave-four prompt rules (the wish first, his warning, the ground by commit, the hand-back's draft PR and never merging, the diff check): dropped here; `common.md` holds them.
