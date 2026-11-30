@@ -1,0 +1,1200 @@
+{
+ "what": "DubPay I1b: the round’s payments by the payer’s role in the Terms they are tied to, with payouts apart. COUNTED by this script; rerun: node reports/dubpay/investigations/open-offer-invoices/I1b/payer-roles.mjs",
+ "used_is_not_checked": "Every count here counts payments made and the roles the Terms’ bytes give, never that a rule, a text or an app works.",
+ "read": {
+  "i1": "57e48f3c5f3240dc8fc92afabd970b3878ea5b46",
+  "dubweb_a": "954d941d043d7ae779209fcdfd1578472c34c049",
+  "acts": 17168,
+  "terms_acts": 269,
+  "agreements": 177
+ },
+ "rules": {
+  "roles": "receiver: a signer party whose position key 10 names; author: a signer party whose position key 3 lists; other party: a signer party, neither; taker: named as a signer in no Terms act of any tied root; unknown: tied, but no Terms act of the tie held. Wins: receiver, author, other party.",
+  "payout": "a payment done, tied to Terms, whose payer is receiver or author of them, paying another identity",
+  "pattern": "the invoice’s pattern (I1); for one of N, the pattern every candidate shares, else several; no invoice for a refused, failed or on-chain order (as DubWeb A)",
+  "rail_word": "Money draft 15: request rail (the payee asks first: a Lightning invoice), push rail (the payer pays with no request: an on-chain send)",
+  "tie": "the strongest of I1’s tie_how: field, then memo, then words; none"
+ },
+ "payments": {
+  "pay_orders_and_sends": 438,
+  "done_on_lightning": 395,
+  "tied_to_terms": 197,
+  "tied_by_payer_role": {
+   "taker": 136,
+   "receiver": 52,
+   "other party": 6,
+   "author": 3
+  },
+  "payouts": 55,
+  "not_payouts_tied": 142,
+  "other_party_paying": {
+   "count": 6,
+   "ids": [
+    "20261115210901258-001-bankpay-9259",
+    "20261115213114249-001-bankpay-540c",
+    "20261120073746828-001-bankpay-c2a3",
+    "20261120073748698-001-bankpay-46fb",
+    "20261120073750499-001-bankpay-91c6",
+    "20261120073752127-001-bankpay-db7d"
+   ]
+  },
+  "by_pattern": {
+   "manual": {
+    "payments": 197,
+    "done": 197,
+    "tied_to_terms": 131,
+    "payouts": 20,
+    "by_payer_role": {
+     "taker": 107,
+     "receiver": 18,
+     "other party": 4,
+     "author": 2
+    }
+   },
+   "batch": {
+    "payments": 7,
+    "done": 7,
+    "tied_to_terms": 4,
+    "payouts": 0,
+    "by_payer_role": {
+     "taker": 4
+    }
+   },
+   "answerer": {
+    "payments": 1,
+    "done": 1,
+    "tied_to_terms": 0,
+    "payouts": 0,
+    "by_payer_role": {}
+   },
+   "other": {
+    "payments": 152,
+    "done": 152,
+    "tied_to_terms": 27,
+    "payouts": 24,
+    "by_payer_role": {
+     "receiver": 23,
+     "other party": 2,
+     "author": 1,
+     "taker": 1
+    }
+   },
+   "several": {
+    "payments": 38,
+    "done": 38,
+    "tied_to_terms": 35,
+    "payouts": 11,
+    "by_payer_role": {
+     "taker": 24,
+     "receiver": 11
+    }
+   },
+   "no invoice": {
+    "payments": 43,
+    "done": 28,
+    "tied_to_terms": 0,
+    "payouts": 0,
+    "by_payer_role": {}
+   }
+  }
+ },
+ "invoices_by_rule": {
+  "ahead for one known taker": {
+   "invoices": 94,
+   "settled": 45,
+   "a candidate of a one-of-N payout": 29,
+   "unpaid": 49,
+   "paid, not by a payout": 16
+  },
+  "answerer": {
+   "invoices": 5,
+   "settled": 4,
+   "unpaid": 1,
+   "paid, not by a payout": 2,
+   "a candidate of a one-of-N payout": 2
+  },
+  "batch": {
+   "invoices": 44,
+   "settled": 7,
+   "paid, not by a payout": 7,
+   "unpaid": 37
+  },
+  "manual": {
+   "invoices": 243,
+   "settled": 200,
+   "paid, not by a payout": 180,
+   "unpaid": 43,
+   "paid by a payout": 14,
+   "a candidate of a one-of-N payout": 6
+  },
+  "one for anyone": {
+   "invoices": 8,
+   "settled": 6,
+   "paid, not by a payout": 6,
+   "unpaid": 2
+  },
+  "rent": {
+   "invoices": 84,
+   "settled": 84,
+   "paid, not by a payout": 84
+  },
+  "swept": {
+   "invoices": 47,
+   "settled": 27,
+   "paid, not by a payout": 26,
+   "unpaid": 20,
+   "a candidate of a one-of-N payout": 1
+  },
+  "unseen, several": {
+   "invoices": 5,
+   "settled": 3,
+   "paid, not by a payout": 3,
+   "unpaid": 2
+  },
+  "unseen": {
+   "invoices": 22,
+   "settled": 19,
+   "paid, not by a payout": 16,
+   "paid by a payout": 1,
+   "unpaid": 3,
+   "a candidate of a one-of-N payout": 2
+  }
+ },
+ "payouts": {
+  "count": 55,
+  "sats_where_invoice_known": 32738,
+  "invoice_known": 15,
+  "one_of_n": 40,
+  "payers": 6,
+  "payees": 18,
+  "by_whom_to_whom": {
+   "receiver (also author) → other party": 25,
+   "receiver (also author) → author": 12,
+   "receiver (also author) → no party": 7,
+   "receiver (also author) → receiver": 5,
+   "receiver → no party": 3,
+   "author → receiver": 2,
+   "author → no party": 1
+  },
+  "how_the_invoice_was_made": {
+   "other": 24,
+   "manual": 20,
+   "several": 11
+  },
+  "by_i1_rule_where_invoice_known": {
+   "manual": 14,
+   "unseen": 1
+  },
+  "by_i1_rules_of_the_candidates": {
+   "ahead for one known taker": 20,
+   "manual": 20,
+   "ahead for one known taker+manual": 9,
+   "ahead for one known taker+answerer+unseen": 2,
+   "ahead for one known taker+unseen": 2,
+   "ahead for one known taker+swept": 1,
+   "unseen": 1
+  },
+  "rail_word": {
+   "request rail": 55
+  },
+  "tie_to_terms": {
+   "field": 38,
+   "words": 9,
+   "several": 5,
+   "memo": 3
+  },
+  "role_basis": {
+   "one of N: every tied candidate gives this role": 35,
+   "its invoice’s Terms": 15,
+   "one of N: the candidates give different roles; the first in the order wins": 5
+  },
+  "tied_roots": {
+   "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020": 8,
+   "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74+82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e": 7,
+   "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74+82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e+c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae+e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e": 7,
+   "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e": 7,
+   "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74+82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e+b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a+c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020+e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e": 5,
+   "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df": 5,
+   "243186a6aeca5e8580faa871d378bc31efecddbbf0708d6ac0ed640552f32743": 3,
+   "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74+82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e+e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e": 3,
+   "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247": 3,
+   "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8": 2,
+   "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a": 1,
+   "40dcb4ccd1f6293e31a92ad1c5f779e3cce2cd489fedd80231c8f074f5bd5937": 1,
+   "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa": 1,
+   "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb": 1,
+   "bfac25d40629ca54b15c1ad9ee055237b3cf14cd1666727d3fc059f335bb4118": 1
+  },
+  "ids": [
+   "20261116083234227-001-bankpay-7760",
+   "20261116085042099-001-bankpay-780f",
+   "20261116172049498-001-bankpay-cbb6",
+   "20261116212050076-001-bankpay-cf92",
+   "20261116212058212-001-bankpay-c9b4",
+   "20261116212105335-001-bankpay-3a04",
+   "20261116212111506-001-bankpay-8103",
+   "20261116212119046-001-bankpay-dedf",
+   "20261116212125212-001-bankpay-383f",
+   "20261116212132376-001-bankpay-b799",
+   "20261116212138534-001-bankpay-89af",
+   "20261116212146075-001-bankpay-4b33",
+   "20261116212152244-001-bankpay-0bf4",
+   "20261116212159423-001-bankpay-62d3",
+   "20261116212205579-001-bankpay-34c6",
+   "20261117080606787-001-bankpay-ba90",
+   "20261117080643945-001-bankpay-58c5",
+   "20261117083338051-001-bankpay-2d2d",
+   "20261117083342574-001-bankpay-1c18",
+   "20261117085124263-001-bankpay-d733",
+   "20261117085131425-001-bankpay-24d6",
+   "20261117085139045-001-bankpay-f9ba",
+   "20261117085147210-001-bankpay-0c3c",
+   "20261117131702880-001-bankpay-4709",
+   "20261117131702934-001-bankpay-b889",
+   "20261117131702988-001-bankpay-36b6",
+   "20261117131703040-001-bankpay-ece2",
+   "20261117173333426-001-bankpay-bb68",
+   "20261117173333495-001-bankpay-d73a",
+   "20261117173333563-001-bankpay-b9c8",
+   "20261117180250645-001-bankpay-dbf5",
+   "20261117180251758-001-bankpay-d0af",
+   "20261117180448316-001-bankpay-5ca1",
+   "20261117180455991-001-bankpay-8f5c",
+   "20261117180504580-001-bankpay-d039",
+   "20261117180513174-001-bankpay-4251",
+   "20261118094917973-001-bankpay-01e0",
+   "20261118094921617-001-bankpay-9f65",
+   "20261118094930192-001-bankpay-d938",
+   "20261118094939001-001-bankpay-785f",
+   "20261118094955648-001-bankpay-8d23",
+   "20261118115738122-001-bankpay-3cea",
+   "20261118133135114-001-bankpay-29f6",
+   "20261118133224388-001-bankpay-8bc6",
+   "20261120080227382-001-bankpay-947d",
+   "20261120080303887-001-bankpay-d3ff",
+   "20261120080303980-001-bankpay-8203",
+   "20261120080329091-001-bankpay-3a48",
+   "20261120080354207-001-bankpay-0638",
+   "20261120080529361-001-bankpay-1866",
+   "20261120080529419-001-bankpay-4197",
+   "20261120081747070-001-bankpay-52a0",
+   "20261120210303585-001-bankpay-55cb",
+   "20261120210451089-001-bankpay-ab1e",
+   "20261120211800055-001-bankpay-f798"
+  ],
+  "what_the_rows_show": {
+   "note": "Over the payouts whose invoice I1 matched (invoice_known). TRACED to the columns named.",
+   "invoice_made_to_payment_seconds": {
+    "median": 1739,
+    "min": 175,
+    "max": 15345,
+    "from": "`made` of the invoice and of the pay order"
+   },
+   "a_request_seen_before_the_invoice": 5,
+   "invoice_in_a_public_act_before_payment": 14,
+   "an_act_carrying_the_invoice_signed_by_the_payee": 13,
+   "a_taker_named_on_the_invoice": 13,
+   "the_taker_i1_reads_is_the_payer": 13,
+   "closed_in_mor_by_a_report_or_statement": 6,
+   "closing_acts_signed_by": {
+    "the payer": 6
+   },
+   "the_payer_signs_a_public_act_naming_the_invoice": 8,
+   "payer_known_only_from_the_postman_log": 7
+  }
+ },
+ "failures": {
+  "i1_invoices": {
+   "manual": {
+    "reused: carried by more than one signer": {
+     "count": 2,
+     "paid, not by a payout": {
+      "count": 2,
+      "ids": [
+       "a712e5b121b8bea5de30bfe409546def76ae0a6df1a022b17bc7add3be02f2b5",
+       "b5eb375087002038f2ab77ab27e63c22544e75002ab360bdb83b7ad5ea6d1e20"
+      ]
+     }
+    },
+    "posted again (carried in more than one act)": {
+     "count": 4,
+     "paid by a payout": {
+      "count": 1,
+      "ids": [
+       "af1bec101f563e02d47f35ee27326928c3e43ebf569778dc50f42e63a2ee1270"
+      ]
+     },
+     "paid, not by a payout": {
+      "count": 3,
+      "ids": [
+       "529897f344587101c912e4973c0e305d387e9e7e87f4be04ccc8b81c7072539f",
+       "a712e5b121b8bea5de30bfe409546def76ae0a6df1a022b17bc7add3be02f2b5",
+       "b5eb375087002038f2ab77ab27e63c22544e75002ab360bdb83b7ad5ea6d1e20"
+      ]
+     }
+    },
+    "expired unpaid (expiry passed before the round ended)": {
+     "count": 2,
+     "unpaid": {
+      "count": 2,
+      "ids": [
+       "483a9adb56a61ddd7e9e0a77aa78275df3209c3387fb0d48941760f8c86f8729",
+       "9f4a56473db75037d3b4fe029e6b5ec64ce96fa94f57f7fa78293e2419a31901"
+      ]
+     }
+    },
+    "canceled by the bank": {
+     "count": 2,
+     "unpaid": {
+      "count": 2,
+      "ids": [
+       "483a9adb56a61ddd7e9e0a77aa78275df3209c3387fb0d48941760f8c86f8729",
+       "9f4a56473db75037d3b4fe029e6b5ec64ce96fa94f57f7fa78293e2419a31901"
+      ]
+     }
+    },
+    "reused: tied by memo or field to more than one Terms": {
+     "count": 10,
+     "a candidate of a one-of-N payout": {
+      "count": 6,
+      "ids": [
+       "194097413f96f879cdba82b73afd2e7c34b2e67ef06eb066d6f7bd20adc198c3",
+       "68bac6b50ab4a98c1a719395c39190045ffa1981ae0c04aba7433fe97ceeaa05",
+       "743024f52e106210b12b99be256c104e10cdd432dbd5b4fb1ce2bc7c8660300d",
+       "8a83f2f54ee0ee892212365a4892cce3658431b5ffc4c828a606f6056e583e2c",
+       "939d3b8f33020bb8c3fa13609226454a5ea5849be7a15c52bba6cf027f417fc3",
+       "dc07ff333f33a8f103039202f6a3da3ab9abf6be707b59fc8e8853e1a24bda92"
+      ]
+     },
+     "paid, not by a payout": {
+      "count": 4,
+      "ids": [
+       "25ca653501fe1757ca2fb1df90ae978b3aae59c86cae4f9dd9c8f8a93e49c5b8",
+       "48276bee9abcccb176b3b00b3c0b27cd518facef569e96f1ad3177243e263e0e",
+       "869233636078149ba5b4f4b7bd932ee16385e3de1f034f04149e2d84f457ebc3",
+       "fb9572a0d7cf4d216ab6661e6cd7fb6afcf6dfa62a8365d2dc3bf2118c9dca19"
+      ]
+     }
+    },
+    "paid for nothing an act or memo names (no Terms, no request, no taker)": {
+     "count": 30,
+     "paid, not by a payout": {
+      "count": 30,
+      "ids": [
+       "020111e881a299a357d8f2683d9f08dfb312929f3187baff10aab4a80ffdca46",
+       "140449df6059f9646aa5a37b23fba6acb1796c9b98780e6fd45bc7195d2dbab2",
+       "18006faf5554714e882de5775a65883f6f00ed415d969ba533c4d75e3117e8b1",
+       "2308150ce80c01b359c4338e1a1b7ed357518c6d6a19067214bd6050300a9014",
+       "354cec4168f71870c1cf754d3e5cff49cb67101233b4342a27ed7ff7d448ccc6",
+       "3e805d649b3ad7684c86601d0a3e1c4f76d46a531d03dca04f94b4079ac53db7",
+       "4364b61407d0936dc1774b865b3735a6e89fe610059bcae700aa6ad3645bc9e8",
+       "4c6a02909e3e1ada2845e55da8275e6974c39790e91ef8a19d050a81d40317db",
+       "5a3cbe41b60963fe9b380e3994909f93a8fc35f62de3ff24ee67e3e4bac27842",
+       "64b2eeaf45cb31e00c54bc960f3e5aa09165cb7597ff4977f1f163cb65f270a8",
+       "6c67608f1988cdc418f0e9ac820f09cda536502a3eae5c34e13dab6e8069e1b8",
+       "6ed0a57a8df7cf0bfc73740fad3f1179759901e42716578fc28aa6dc032834f3",
+       "7362539ce52bcf280dbcf906cad2bfc30815e3373a8b0843e8677b51d1cd0629",
+       "795f728aac44b0d19d39b2bae90bc8a1db1b27e05a3f8d490fd772c288d4e1a6",
+       "79a787b2765e8822590dd7b8b225058dd244e8ebe6f26e90f4f829f87a9b6999",
+       "7fd06592388b070dfb87a67c38994708a0e74e130f4e810e53659c866558aa6d",
+       "7ff76ae370d97fd0fd222ef00c7dc202965534ee64a699b536bd53437a1d2bd4",
+       "8bef95891c9489233221704e76733b33a6621acc8212f0cbecf5f47ce9a469b3",
+       "9ee6b0866174369a4b12b307f0868df3824a95d42ef43da28b37dd92afb44158",
+       "9fcc9ed695a40f850a65ec2bc655a0da9d34befeaa137e724f493c6f65ec4603",
+       "a074401ac75d6562f983f3542312dc4ed8cc349f90165e7f7d0572dba7c2790a",
+       "a147e2fb5e2143ee4ea49a3e8a59a98276f09dfb97acd1d126df04ea3fc2a8c0",
+       "a27bf215789479e2aa554c7993184742e0241132e2f40103eca48e9a793723cb",
+       "a3520677caafea66b5217a9bb23aee4200e40f4c58b6965e8f1bb1da2cebb080",
+       "bc836268d8e62d2d8afa0c7bf134f437b4d9415868c0fcffe12500939b7eef30",
+       "ca0609038cd775584199e88a9f2b5524cf7207c52ca1515dfe0feb05c0dde6f5",
+       "cb34f89e2c494ec4c6f1112a62f696f8656fd129967d4b930db048c5faec95f5",
+       "ef6d3e4f4a0fe4c70d148996d50075dedf527d93c267ebba8a8be65b24260735",
+       "f3a86932f0eb9d505e4e2c3aec2f6b2b9fcbeb59ff69a5c01677a69f39237ee0",
+       "f5f5cda6fd184eae810b49f3a492a18186cf5b2a76c641702795750dbcd7bf39"
+      ]
+     }
+    }
+   },
+   "batch": {
+    "expired unpaid (expiry passed before the round ended)": {
+     "count": 26,
+     "unpaid": {
+      "count": 26,
+      "ids": [
+       "05e137276fd0fa46fa1cb8459e79d03264aed2f7bfb21a2d6d9b6fa13dbbcf65",
+       "17c221a8c4c96014440f1a5ac04d39749db95b46121563cfe05b020c68c5b53e",
+       "20cd47178504ee6452686d207e0d3bc4a542b6c5faacdb7b6da763e3a51b802f",
+       "2d5b59abfb6bbfd25840f32fb1c3b7da1a712be12e0dda3cd116e768f7427c84",
+       "3654c8d9db6dafda01d4cb2055957acfac2a34283fad65a1353eed9e66521aee",
+       "590667d581cedf4eaa0ad60dccfe8938acbc0c97ae8d3e7c0431c164e3027229",
+       "610030e3c72bdfd549175b63079bc3c39a1ab670ce47cd7020adbb3514121b77",
+       "67b0afc1f1f89f2de6021bf6c28366ef27ce5b05bb37071177fa5a2bcc17e546",
+       "6a1823208f7142796856b965af1c9ae320809a269ee9bf9e91ae6aa4a4308b5d",
+       "886d7983ef5b7272430eff845b6c7a4a1b54454601f78ec988712f9a240e8071",
+       "8f06a394e597b7a3af87ffa6914d60c254620b0077ec3ba4a2ef0b320d1f79c9",
+       "92be92fb7bf786774881352cae5083bfb99e4fc64a0f3fac99e525cee09e1560",
+       "9fc96e552265e0c6c31e21dc7ac600dbaa6e1d5cab8919da3dbdee3f914cd435",
+       "b06565c136d7ee5c6388a14be866666408cef08a0857ca329463306d93b9f91f",
+       "ba50de3754afaaa89ef9e96232d9163307cbe0c3163a2691ea207af634ceaa4b",
+       "bcb4b42c9a7652df8574009b94828aab49fe35ce3e0d4b639799113e36412741",
+       "bdb88b9dd6960cb61573f0fddbf5183b09f1acf91e37609ceff032bbb368bf7c",
+       "ccf854b12112682d74cad1cab4aab88c1a1e52958802f3f49da6f06c47f67082",
+       "ce4e16efb09c44ea4494c38fef03354d006db8151d202ef6006d67226c2ae441",
+       "d0ea0b28b654d912b8c2c2e180c5398b83f5e44837d51df592eb1e2da4244c46",
+       "d2e3a833835b4c476ee902323cc53dfc15400ec32a9f85a0dc0fea9702b2fb4b",
+       "e1bf8e2e89bb5d5d11510e0cf98f864b0b9cf480e0b5705f7b6835497b4fed39",
+       "e30f66bba5e43085b0809318bc6961cefcf8b093c5554611eba202793c0b766f",
+       "f4a3a982aadc73be5e5b01a538fb10fbbda29329bd5af5939ba9e56af793f3a0",
+       "fad6be83b8cc9806944f5da08a398f785dc578c7561fb15ba556c3b3f4f95383",
+       "fef4277ba9ec64d40e8fdcccdfb2eb2aad86339495b3394115525c3f13a63f3e"
+      ]
+     }
+    },
+    "canceled by the bank": {
+     "count": 26,
+     "unpaid": {
+      "count": 26,
+      "ids": [
+       "05e137276fd0fa46fa1cb8459e79d03264aed2f7bfb21a2d6d9b6fa13dbbcf65",
+       "17c221a8c4c96014440f1a5ac04d39749db95b46121563cfe05b020c68c5b53e",
+       "20cd47178504ee6452686d207e0d3bc4a542b6c5faacdb7b6da763e3a51b802f",
+       "2d5b59abfb6bbfd25840f32fb1c3b7da1a712be12e0dda3cd116e768f7427c84",
+       "3654c8d9db6dafda01d4cb2055957acfac2a34283fad65a1353eed9e66521aee",
+       "590667d581cedf4eaa0ad60dccfe8938acbc0c97ae8d3e7c0431c164e3027229",
+       "610030e3c72bdfd549175b63079bc3c39a1ab670ce47cd7020adbb3514121b77",
+       "67b0afc1f1f89f2de6021bf6c28366ef27ce5b05bb37071177fa5a2bcc17e546",
+       "6a1823208f7142796856b965af1c9ae320809a269ee9bf9e91ae6aa4a4308b5d",
+       "886d7983ef5b7272430eff845b6c7a4a1b54454601f78ec988712f9a240e8071",
+       "8f06a394e597b7a3af87ffa6914d60c254620b0077ec3ba4a2ef0b320d1f79c9",
+       "92be92fb7bf786774881352cae5083bfb99e4fc64a0f3fac99e525cee09e1560",
+       "9fc96e552265e0c6c31e21dc7ac600dbaa6e1d5cab8919da3dbdee3f914cd435",
+       "b06565c136d7ee5c6388a14be866666408cef08a0857ca329463306d93b9f91f",
+       "ba50de3754afaaa89ef9e96232d9163307cbe0c3163a2691ea207af634ceaa4b",
+       "bcb4b42c9a7652df8574009b94828aab49fe35ce3e0d4b639799113e36412741",
+       "bdb88b9dd6960cb61573f0fddbf5183b09f1acf91e37609ceff032bbb368bf7c",
+       "ccf854b12112682d74cad1cab4aab88c1a1e52958802f3f49da6f06c47f67082",
+       "ce4e16efb09c44ea4494c38fef03354d006db8151d202ef6006d67226c2ae441",
+       "d0ea0b28b654d912b8c2c2e180c5398b83f5e44837d51df592eb1e2da4244c46",
+       "d2e3a833835b4c476ee902323cc53dfc15400ec32a9f85a0dc0fea9702b2fb4b",
+       "e1bf8e2e89bb5d5d11510e0cf98f864b0b9cf480e0b5705f7b6835497b4fed39",
+       "e30f66bba5e43085b0809318bc6961cefcf8b093c5554611eba202793c0b766f",
+       "f4a3a982aadc73be5e5b01a538fb10fbbda29329bd5af5939ba9e56af793f3a0",
+       "fad6be83b8cc9806944f5da08a398f785dc578c7561fb15ba556c3b3f4f95383",
+       "fef4277ba9ec64d40e8fdcccdfb2eb2aad86339495b3394115525c3f13a63f3e"
+      ]
+     }
+    },
+    "paid, but which taker paid it cannot be told from the log": {
+     "count": 2,
+     "paid, not by a payout": {
+      "count": 2,
+      "ids": [
+       "a7fd89c7116740d06c7d7f4dc16d08e8e484677a3f982c86ed294283ecbefe20",
+       "d7a419dbf176d959fd4d2d5e927314cff49429eecc858dd802d336c7cfa417ec"
+      ]
+     }
+    },
+    "paid for nothing an act or memo names (no Terms, no request, no taker)": {
+     "count": 3,
+     "paid, not by a payout": {
+      "count": 3,
+      "ids": [
+       "a7fd89c7116740d06c7d7f4dc16d08e8e484677a3f982c86ed294283ecbefe20",
+       "d7a419dbf176d959fd4d2d5e927314cff49429eecc858dd802d336c7cfa417ec",
+       "fcb5de65cf511880c840f38013e9808432a9754686a107304b3969944431a75a"
+      ]
+     }
+    },
+    "reused: carried by more than one signer": {
+     "count": 1,
+     "paid, not by a payout": {
+      "count": 1,
+      "ids": [
+       "fcb5de65cf511880c840f38013e9808432a9754686a107304b3969944431a75a"
+      ]
+     }
+    },
+    "posted again (carried in more than one act)": {
+     "count": 1,
+     "paid, not by a payout": {
+      "count": 1,
+      "ids": [
+       "fcb5de65cf511880c840f38013e9808432a9754686a107304b3969944431a75a"
+      ]
+     }
+    }
+   },
+   "answerer": {
+    "its issuer also made invoices that bear no program’s mark": {
+     "count": 5,
+     "not an invoice row": {
+      "count": 5,
+      "ids": [
+       "1b4b76828c459a762bcc02a568cd345022c75df57ed84e69639fac8f406fb2df",
+       "65f4847139f772c0b5c2afbbca892646ad4f98de3f3f4537921c37e10dd6c6a1",
+       "a48e4b2447087950f9bcb83babb17dbd8a64b0980babd896c115147fb73096c5",
+       "b13b480fad1cb906bfaaa3ffb15223fe22ba2187494723a58cc228ba1f8e56f6",
+       "e4ebf706e539fb9c3602b4b036b5346fbbad9bcc62fbeb08f99421e1649f0770"
+      ]
+     }
+    },
+    "answered in one run of an hour or less, and never again": {
+     "count": 4,
+     "not an invoice row": {
+      "count": 4,
+      "ids": [
+       "1b4b76828c459a762bcc02a568cd345022c75df57ed84e69639fac8f406fb2df",
+       "65f4847139f772c0b5c2afbbca892646ad4f98de3f3f4537921c37e10dd6c6a1",
+       "b13b480fad1cb906bfaaa3ffb15223fe22ba2187494723a58cc228ba1f8e56f6",
+       "e4ebf706e539fb9c3602b4b036b5346fbbad9bcc62fbeb08f99421e1649f0770"
+      ]
+     }
+    }
+   },
+   "other": {
+    "paid for nothing an act or memo names (no Terms, no request, no taker)": {
+     "count": 36,
+     "a candidate of a one-of-N payout": {
+      "count": 2,
+      "ids": [
+       "14500c6d2cb7ed13a17e8c6b591c6b35c0d55e142af36a95706b204aeca32c72",
+       "1990033e128b590e1278ec20a8dc3ff5b54cff9c2f3ba38282b19030acf4153d"
+      ]
+     },
+     "paid, not by a payout": {
+      "count": 34,
+      "ids": [
+       "0747255806bdb289e12b88e688444f8e7b10b84734095cad6d48713827dc5264",
+       "08d51ad7162fab933e7dfc17664f948ded19364f69d9daaab2e04c16612b96d7",
+       "13378df5c4eb3a4fe3821cebfbf4c2e1d3503fce8278b58e0518591b5b19a8bc",
+       "191749fd41f8f68c3b45d8e75d5bd909b09613ce4004575355a07bfd4cfe2f7e",
+       "23b7b0a2d00d34282ae5cd789d4f0fb024f1f8fd52d1fe378fcb99bc563b24eb",
+       "246c1a2a41bb4dc402270119d4f742c0395203971983556229a681f93e691397",
+       "2535d52ef1f863c9f894542806ceb1656a4fe983616cfed899adf095d43df6f4",
+       "2719f3fd7ae1cf5c553e59a188f09c0aee42646eed1f011c44d945b1a962a828",
+       "32246c521578441a6fed552e76f415bf22fbea3a38b31c9a19bf778d3a831794",
+       "447a5711eaea761d884f2cfbe3e21eba9d16eb0bf4a4822fee793dc5f0ffbad9",
+       "44b40d9ab8472ff9d02c81a54eb9d7beab357ec761e71a6c5eafcf51a8494436",
+       "467c2447653dd13f60d4061e7485e4561873629bced670f1c08f40ace5761247",
+       "4beba45fa39d3f066044ba2a6c9ce1d5bf4036aee24ddcec06012565f4b978c0",
+       "53e6234ffcbb9d37dca01f399ed13e653c1562d10fb4ff0ddb1c53f3cb3f3106",
+       "8820aa4eb519dc30a272c6b71a1d4bbb134a1740432d91fce5e0208c47a1a844",
+       "88802c4ec29ade51dd38912a9a54f721cbd6647b75cf6f81da9f5ba6c2bb7030",
+       "929d311e1e22a0de62d4f041a1f6cb60bb3fd9fff2836eb577cba1f0d3f5acaa",
+       "92d14703d6f00d5ef15d05e34497a802e6add72e9d76cc34e88d7c67391f6d22",
+       "93a25a8032b37d1d0a22aa985f765dfa18066fa99a65da2782d384d722127a49",
+       "941799485636135c9d1e08d0fe097061702bda8d071231766f1f61f1f4f2e621",
+       "a251ff3344295d900e73caadacd0983747ea9f4dd7bf61d05934d57f34295231",
+       "a74f95ee742717701dcd56ae5fc3c15c318658e99024ad552064378d1c335ba4",
+       "bee7f12f784608ff82819576a080142cdee0eebee668c91fb7fdc5906544dfa0",
+       "bf02adfc030b06da8ee6651e6bec19c06d59e6ce6e85b96d8cc9185fecfe3aeb",
+       "c21d05a921ea49ff6fe25edfa791d4a93cd0f373a90fa7ee3280aa9f472f4bcd",
+       "c37ce5bb2966c31b397ddcd5979021e4368f15e07d516e3ad61286cf2dce9613",
+       "cf73ccfe9c4629cd2afc8009536b8082879fa6bf20e5c5245a478e9d03eefdd9",
+       "dbaa4e755b0c3b5f53e96eab26a252b1db050a0bf296f3853b85bd2f680abfc4",
+       "df4e65786ae3ef226b8ccdd57d36916e05dc037fdce17838ab7c699a8a27df4a",
+       "e170af5a6d3d42d6d3b3b21019c7f2fe203c4f8bad39ddb81227763f02570ff4",
+       "e46c5d31f583b62e927182a040fb57ab803f12601ba63cf39bb0e49fec2522f5",
+       "ebcc892fefb5e391f8c9ab9eccc965a9e0c4cef7f30a32536d30487127b6c93e",
+       "f1f3623fa81c9178d34d59df6e68a0c0661830a01ef34cd3588148a0cbf9b83e",
+       "f341f1ed0eda4de275aa1ade89eb2ae70da6f5716f2504b6d4f343238adeacf7"
+      ]
+     }
+    },
+    "reused: tied by memo or field to more than one Terms": {
+     "count": 17,
+     "a candidate of a one-of-N payout": {
+      "count": 15,
+      "ids": [
+       "44a0b350507050b004a93e7844d68a49c67390e720b5e2ba6977fdd18f43144f",
+       "5059e04e620533963b9e91fd72e1753c3f8172dd8ad128ef41f52735b198b745",
+       "61732c6eeae6c0af3558488a8ded341b8c1d54f470197a49ecea188af120dc2d",
+       "735df2631b7972734439720b597af4221ac9b802af85894da0a3cc75121513f5",
+       "7e1559fc0aba2cecdc2bd7d5518606f0cf1e4e67d7c6c291086a876c44d7a255",
+       "93ce266a2f893e904a9e3c79d9e26a24ef4dbe7547e4f11b49cdec9b06769f5b",
+       "a0f2a3be928d8bea56dc8f1c4bf35a67fb3121d05895a65eccaf56e86eee7b8a",
+       "b5f995f25e2eac1e1491dea4337e16419dc2ec9c90b3754c99e17f5119561cae",
+       "c779b2c0127cdf057c60655eb69e80198a25232e20ca8b9acbe6e9cac0edeaa5",
+       "d9c55cb32fac0c38feb158b937c72b499d399dd9e2a5783368d43631181c47f9",
+       "dcc3f3f416d1a7ecba722a3940c8c7879a4601b81a914a5da0d356da5bc54859",
+       "e699a0503b77c9efcf970a888ac21119bf1f9cc2e4998c9f8e872f8e4c34f99a",
+       "ec43ec2c5eb7586725e589e34072618276be43c31ed3e6a6f9bf88398fb2dc0a",
+       "fddd67efd07f187c10c189401eb94c35483c509d8d8742423caf2a2c8f102d11",
+       "fdfc8f8669b0e81cd6b69035a29be6f542541250ed38bb2392c3aa052c071fb4"
+      ]
+     },
+     "paid, not by a payout": {
+      "count": 2,
+      "ids": [
+       "7ddd61d1380fa2c2dfaae60cda4d1f18d9be73dfebb3181c003fe5bf05967766",
+       "a46d9f87d605d4abd7cbe015b3718ad7f06e154e45d0a3ee1b6ab959106e0cc9"
+      ]
+     }
+    },
+    "expired unpaid (expiry passed before the round ended)": {
+     "count": 22,
+     "unpaid": {
+      "count": 22,
+      "ids": [
+       "0311d06e91158e36aeb54dc98f8d74a06f0b0cf10dfd6c1033c363eebd75a293",
+       "1fa24b3b5c0dade8464d6435ba589e373673ca9b4c11cc1f7ee1d24e21250220",
+       "2aba25a22586f263413b69b77e5b4bf6347c41c3d6ae1351d916a09c386a89fe",
+       "2e9218831cae0d309a05a45c404eacc8800ff499168abaa8dfcdac4540c07847",
+       "2eb367c7894779206b0c5456e2b03b65fadbd9b58b12958a109b5310038dc303",
+       "4ee11fbc94ae9b64e991496e0195ed1f004c72075e5b98d884457fdee7abdace",
+       "590cb81b5a1dbb955af6454a20dbe0d4fdfb8e1cd1b8e49b9b545b8d009ed016",
+       "5c3a46ec97295f45624e026a46113b8cfb3ffe660500aedeff0758796a1de776",
+       "5e60c50ad5521fb19e12b328e371bf5dbd4c8b12a8a1c141845a8aaa3cb88c40",
+       "5e8b7797de1aefba7876132ba1d05af6c8794e855fba05052a37c1c81027eade",
+       "8790355b083dd72e90a4b38c1ae28a0e776540b5d5c8df2cad82dbcfcc9156a6",
+       "8cd87af77b837c46bb38db32a72a3697995eec3badb8910049368a040fb1cc36",
+       "92ffbca9dd6f7940d3bdace88dddd9044ec0cda51507433a1a293192ac3eb857",
+       "96d2c5fbe2093c3092b7e1f665aa06ee9f6e1ffcf02e8d53d9c1accd9854cade",
+       "9937bf40db2d3204dff69a3fa5a33737a9cff61dd451b946df740534297b2d0e",
+       "9e6ebe46e9aeb42ebeacb43d480a473d4fa8b9de2f3b73848171bf4b2a76ae64",
+       "a656e86dac46d0cbfe4859743ca8814d92169913fb9cc87ad9cbba4cbb30b5cb",
+       "be73337e5b50a62e01aaef6b171c007995985402582a6e64b8f41745c782032c",
+       "d27cbb7a502d77be8b6eb550d7f9b062cb3e0b166ef0cd55f8a8f01bc28fb153",
+       "d5521a070323b3bbc3107e9a4425f3abebc185d6dfadbade47e8dbc1a87331c7",
+       "e6e0892f4be865c0b275f3231269cea94b64434bd4241eb0a6fd7cdc66d41835",
+       "f7083e0bb3953cde405cb17ab28a6c3cae85bbfadeca5d6a1e5d355388b50342"
+      ]
+     }
+    },
+    "canceled by the bank": {
+     "count": 22,
+     "unpaid": {
+      "count": 22,
+      "ids": [
+       "0311d06e91158e36aeb54dc98f8d74a06f0b0cf10dfd6c1033c363eebd75a293",
+       "1fa24b3b5c0dade8464d6435ba589e373673ca9b4c11cc1f7ee1d24e21250220",
+       "2aba25a22586f263413b69b77e5b4bf6347c41c3d6ae1351d916a09c386a89fe",
+       "2e9218831cae0d309a05a45c404eacc8800ff499168abaa8dfcdac4540c07847",
+       "2eb367c7894779206b0c5456e2b03b65fadbd9b58b12958a109b5310038dc303",
+       "4ee11fbc94ae9b64e991496e0195ed1f004c72075e5b98d884457fdee7abdace",
+       "590cb81b5a1dbb955af6454a20dbe0d4fdfb8e1cd1b8e49b9b545b8d009ed016",
+       "5c3a46ec97295f45624e026a46113b8cfb3ffe660500aedeff0758796a1de776",
+       "5e60c50ad5521fb19e12b328e371bf5dbd4c8b12a8a1c141845a8aaa3cb88c40",
+       "5e8b7797de1aefba7876132ba1d05af6c8794e855fba05052a37c1c81027eade",
+       "8790355b083dd72e90a4b38c1ae28a0e776540b5d5c8df2cad82dbcfcc9156a6",
+       "8cd87af77b837c46bb38db32a72a3697995eec3badb8910049368a040fb1cc36",
+       "92ffbca9dd6f7940d3bdace88dddd9044ec0cda51507433a1a293192ac3eb857",
+       "96d2c5fbe2093c3092b7e1f665aa06ee9f6e1ffcf02e8d53d9c1accd9854cade",
+       "9937bf40db2d3204dff69a3fa5a33737a9cff61dd451b946df740534297b2d0e",
+       "9e6ebe46e9aeb42ebeacb43d480a473d4fa8b9de2f3b73848171bf4b2a76ae64",
+       "a656e86dac46d0cbfe4859743ca8814d92169913fb9cc87ad9cbba4cbb30b5cb",
+       "be73337e5b50a62e01aaef6b171c007995985402582a6e64b8f41745c782032c",
+       "d27cbb7a502d77be8b6eb550d7f9b062cb3e0b166ef0cd55f8a8f01bc28fb153",
+       "d5521a070323b3bbc3107e9a4425f3abebc185d6dfadbade47e8dbc1a87331c7",
+       "e6e0892f4be865c0b275f3231269cea94b64434bd4241eb0a6fd7cdc66d41835",
+       "f7083e0bb3953cde405cb17ab28a6c3cae85bbfadeca5d6a1e5d355388b50342"
+      ]
+     }
+    },
+    "posted again (carried in more than one act)": {
+     "count": 13,
+     "a candidate of a one-of-N payout": {
+      "count": 5,
+      "ids": [
+       "61732c6eeae6c0af3558488a8ded341b8c1d54f470197a49ecea188af120dc2d",
+       "b5f995f25e2eac1e1491dea4337e16419dc2ec9c90b3754c99e17f5119561cae",
+       "d9c55cb32fac0c38feb158b937c72b499d399dd9e2a5783368d43631181c47f9",
+       "dae6d99b6b3c33d2228436adc7068caff3e0ca42598582bb301821afc7774e2e",
+       "dcc3f3f416d1a7ecba722a3940c8c7879a4601b81a914a5da0d356da5bc54859"
+      ]
+     },
+     "paid, not by a payout": {
+      "count": 2,
+      "ids": [
+       "246c1a2a41bb4dc402270119d4f742c0395203971983556229a681f93e691397",
+       "dbaa4e755b0c3b5f53e96eab26a252b1db050a0bf296f3853b85bd2f680abfc4"
+      ]
+     },
+     "unpaid": {
+      "count": 6,
+      "ids": [
+       "31b39430a3177cc682cbc84b7de20ef1c93129690fcbe36b2db9a298aff7dc3f",
+       "44f1056937630b57a3bd90817bd85997f3a07b76ee142d7513c14e8b084afced",
+       "6936c3ddfa2d1823b331a1dc97987035a944386a7c8f1481d1eadc40317fcabf",
+       "722bf10fb0ed2c112b14fd1839e8fda990568c0652bf6cb8f49e73baa31e8402",
+       "9e0f546d6e2427fefab9c4f604987b1f33d9e1b7b6290cfccaba530b4093369d",
+       "e3fb755868dabb5abadc9c0f9a2fa099fd2bc1bdf7357c710973561df96446a0"
+      ]
+     }
+    },
+    "reused: carried by more than one signer": {
+     "count": 2,
+     "paid, not by a payout": {
+      "count": 2,
+      "ids": [
+       "246c1a2a41bb4dc402270119d4f742c0395203971983556229a681f93e691397",
+       "dbaa4e755b0c3b5f53e96eab26a252b1db050a0bf296f3853b85bd2f680abfc4"
+      ]
+     }
+    },
+    "program left requests unanswered (Statements under the same agreement that no invoice answers; INFERRED requests)": {
+     "count": 23,
+     "not an invoice row": {
+      "count": 23,
+      "ids": [
+       "0f9922458f6e16f4ad8fb49cb390f0c40ce5786e3686b3b57fa3446196fd7a8b",
+       "198135f0125a3a42009c6694785d1c240a650d3c9ce19dbbc160199038289920",
+       "1afc7a530d09cbe1791f7d814a4123fd8599ec582dfbd734eb1be83e0eb937b6",
+       "208521c9887270c7b273644a04e284296b042d61edf6327a4b7f510158343e67",
+       "34958ccf458a3d6fd6eee0134f7d305e02f8c3c6fff816f2a95e771e97b1e422",
+       "3693f47f5d70c03c8a9b7f92e89e750036bdec923d4ab9698d00531bded31bde",
+       "3c45b0d028d10bde35442c3a20645aa93cf36cbcb7b5aa6f2523cd475b4dcca4",
+       "4457b572d8e80b761ac7bbb398f7ca9b0db5827630304d0abb2d6957f64fddc2",
+       "4e0774f44bd20d4426102fa2e2e45886e9de98d9a98eaa33953022c5a462092c",
+       "4e9f651c8475692ba60f5f0c8833fb2eb1808f24fa276a51d06f984e8e4019d6",
+       "5b3c63e8d578ecff1bc3004f105e097cd6b489e952d388c556ddde8332f9dae9",
+       "5e3e625d345d0f1f2afe68afd4220b59d89f10d269c5f1941f98a0e10af81a07",
+       "6f1a2f03768c405bd6b1e64ecaede7b0ab21b07da9f5b37ad292c4ecee6ea49e",
+       "7dce79ae82c91f9f16236ac54e343ff34ae2139448f74024eaaf5d19a9dcf174",
+       "9777e030aecf37d2584748a6c1249d708e8b67eb7e84b37761139a0d757c4999",
+       "a7f275007efaed0401bfedca9f16847f14fd29eefc83284b2b9681c9e2990d12",
+       "afa0098676d6adb4cfdba0b7af3655f42aceb8a6bb024e79c4538b8c79d52fbe",
+       "bc4282fe807685113ce6cd242f7ba1b1e07279156478c11967852a1178db235a",
+       "d766367699b706d29625a8b841fe0a8b586b2746a529ba2d051987d8bb0cbc8e",
+       "eb59584b748e187fdf7f145858f7d98f9e22fd281286aad25e79da905081f784",
+       "ece1714b95a0a0de09181c7be2d43b84a2d4f270a34a5f0f7ea34d4e7dc03484",
+       "f456fccf1a4d09da9d30932f9141b5ac0209c59f197f21678cfbbbba4ef2cfcc",
+       "f9ad142cdd44fa89bdf0b164b25d0f7673c6d3109d2be11c60044d23a3e83bc4"
+      ]
+     }
+    }
+   }
+  },
+  "i1_payments": {
+   "matched_no_invoice": 15,
+   "on_chain_sends": 28,
+   "note": "no payout among them: none is a payment done to an invoice"
+  },
+  "dubweb_a_payments": {
+   "manual": {
+    "a payment that matched no single invoice (one of N in I1)": {
+     "count": 106,
+     "payouts": {
+      "count": 6,
+      "ids": [
+       "20261116212105335-001-bankpay-3a04",
+       "20261116212111506-001-bankpay-8103",
+       "20261116212132376-001-bankpay-b799",
+       "20261116212138534-001-bankpay-89af",
+       "20261116212159423-001-bankpay-62d3",
+       "20261116212205579-001-bankpay-34c6"
+      ]
+     },
+     "not_payouts": 100,
+     "not_payouts_by_payer_role": {
+      "taker": 72,
+      "not tied": 24,
+      "other party": 4
+     }
+    },
+    "of those: the payee is another party the same Terms name (key 2), not their receiver": {
+     "count": 4,
+     "payouts": {
+      "count": 4,
+      "ids": [
+       "20261117173333426-001-bankpay-bb68",
+       "20261117173333495-001-bankpay-d73a",
+       "20261117173333563-001-bankpay-b9c8",
+       "20261118115738122-001-bankpay-3cea"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    },
+    "one payer paid the same payee the same amount more than once for the same Terms or request (could be honest)": {
+     "count": 4,
+     "payouts": {
+      "count": 4,
+      "ids": [
+       "20261118133135114-001-bankpay-29f6",
+       "20261118133224388-001-bankpay-8bc6",
+       "20261120080303887-001-bankpay-d3ff",
+       "20261120080354207-001-bankpay-0638"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    },
+    "paid a payee other than the receiver its Terms name (key 10; Terms tied by field or memo)": {
+     "count": 4,
+     "payouts": {
+      "count": 4,
+      "ids": [
+       "20261117173333426-001-bankpay-bb68",
+       "20261117173333495-001-bankpay-d73a",
+       "20261117173333563-001-bankpay-b9c8",
+       "20261118115738122-001-bankpay-3cea"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    },
+    "paid a payee other than the receiver of Terms an act carrying the invoice names in its words only (weak tie)": {
+     "count": 14,
+     "payouts": {
+      "count": 14,
+      "ids": [
+       "20261116085042099-001-bankpay-780f",
+       "20261116172049498-001-bankpay-cbb6",
+       "20261116212105335-001-bankpay-3a04",
+       "20261116212111506-001-bankpay-8103",
+       "20261116212132376-001-bankpay-b799",
+       "20261116212138534-001-bankpay-89af",
+       "20261116212159423-001-bankpay-62d3",
+       "20261116212205579-001-bankpay-34c6",
+       "20261117180250645-001-bankpay-dbf5",
+       "20261117180251758-001-bankpay-d0af",
+       "20261118133135114-001-bankpay-29f6",
+       "20261118133224388-001-bankpay-8bc6",
+       "20261120080303887-001-bankpay-d3ff",
+       "20261120080354207-001-bankpay-0638"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    },
+    "paid a payee who signed none of the acts that showed the invoice": {
+     "count": 1,
+     "payouts": {
+      "count": 1,
+      "ids": [
+       "20261117180251758-001-bankpay-d0af"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    },
+    "paid with nothing shown: no carrier and no Terms lodged before, as far as I can see (9 keepers)": {
+     "count": 31,
+     "payouts": {
+      "count": 0,
+      "ids": []
+     },
+     "not_payouts": 31,
+     "not_payouts_by_payer_role": {
+      "not tied": 31
+     }
+    },
+    "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+     "count": 29,
+     "payouts": {
+      "count": 8,
+      "ids": [
+       "20261116172049498-001-bankpay-cbb6",
+       "20261117173333426-001-bankpay-bb68",
+       "20261117173333495-001-bankpay-d73a",
+       "20261117173333563-001-bankpay-b9c8",
+       "20261117180250645-001-bankpay-dbf5",
+       "20261117180251758-001-bankpay-d0af",
+       "20261118115738122-001-bankpay-3cea",
+       "20261120080227382-001-bankpay-947d"
+      ]
+     },
+     "not_payouts": 21,
+     "not_payouts_by_payer_role": {
+      "taker": 12,
+      "not tied": 9
+     }
+    }
+   },
+   "batch": {
+    "a payment that matched no single invoice (one of N in I1)": {
+     "count": 2,
+     "payouts": {
+      "count": 0,
+      "ids": []
+     },
+     "not_payouts": 2,
+     "not_payouts_by_payer_role": {
+      "not tied": 2
+     }
+    },
+    "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+     "count": 4,
+     "payouts": {
+      "count": 0,
+      "ids": []
+     },
+     "not_payouts": 4,
+     "not_payouts_by_payer_role": {
+      "taker": 4
+     }
+    }
+   },
+   "answerer": {
+    "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+     "count": 1,
+     "payouts": {
+      "count": 0,
+      "ids": []
+     },
+     "not_payouts": 1,
+     "not_payouts_by_payer_role": {
+      "not tied": 1
+     }
+    }
+   },
+   "other": {
+    "a payment that matched no single invoice (one of N in I1)": {
+     "count": 127,
+     "payouts": {
+      "count": 23,
+      "ids": [
+       "20261116212050076-001-bankpay-cf92",
+       "20261116212058212-001-bankpay-c9b4",
+       "20261116212119046-001-bankpay-dedf",
+       "20261116212125212-001-bankpay-383f",
+       "20261116212146075-001-bankpay-4b33",
+       "20261116212152244-001-bankpay-0bf4",
+       "20261117083338051-001-bankpay-2d2d",
+       "20261117083342574-001-bankpay-1c18",
+       "20261117085124263-001-bankpay-d733",
+       "20261117085139045-001-bankpay-f9ba",
+       "20261117131702880-001-bankpay-4709",
+       "20261117131702934-001-bankpay-b889",
+       "20261117131702988-001-bankpay-36b6",
+       "20261117131703040-001-bankpay-ece2",
+       "20261117180448316-001-bankpay-5ca1",
+       "20261117180455991-001-bankpay-8f5c",
+       "20261117180504580-001-bankpay-d039",
+       "20261117180513174-001-bankpay-4251",
+       "20261120080303980-001-bankpay-8203",
+       "20261120080329091-001-bankpay-3a48",
+       "20261120080529361-001-bankpay-1866",
+       "20261120080529419-001-bankpay-4197",
+       "20261120211800055-001-bankpay-f798"
+      ]
+     },
+     "not_payouts": 104,
+     "not_payouts_by_payer_role": {
+      "not tied": 104
+     }
+    },
+    "of those: the payee is another party the same Terms name (key 2), not their receiver": {
+     "count": 4,
+     "payouts": {
+      "count": 4,
+      "ids": [
+       "20261117131702880-001-bankpay-4709",
+       "20261117131702934-001-bankpay-b889",
+       "20261117131702988-001-bankpay-36b6",
+       "20261117131703040-001-bankpay-ece2"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    },
+    "paid a payee other than the receiver its Terms name (key 10; Terms tied by field or memo)": {
+     "count": 11,
+     "payouts": {
+      "count": 11,
+      "ids": [
+       "20261116212058212-001-bankpay-c9b4",
+       "20261116212125212-001-bankpay-383f",
+       "20261116212152244-001-bankpay-0bf4",
+       "20261117131702880-001-bankpay-4709",
+       "20261117131702934-001-bankpay-b889",
+       "20261117131702988-001-bankpay-36b6",
+       "20261117131703040-001-bankpay-ece2",
+       "20261117180448316-001-bankpay-5ca1",
+       "20261117180455991-001-bankpay-8f5c",
+       "20261117180504580-001-bankpay-d039",
+       "20261117180513174-001-bankpay-4251"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    },
+    "paid a payee other than the receiver of Terms an act carrying the invoice names in its words only (weak tie)": {
+     "count": 9,
+     "payouts": {
+      "count": 9,
+      "ids": [
+       "20261116212050076-001-bankpay-cf92",
+       "20261116212119046-001-bankpay-dedf",
+       "20261116212146075-001-bankpay-4b33",
+       "20261117083338051-001-bankpay-2d2d",
+       "20261117083342574-001-bankpay-1c18",
+       "20261117085124263-001-bankpay-d733",
+       "20261117085139045-001-bankpay-f9ba",
+       "20261120080303980-001-bankpay-8203",
+       "20261120080329091-001-bankpay-3a48"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    },
+    "paid a payee who signed none of the acts that showed the invoice": {
+     "count": 2,
+     "payouts": {
+      "count": 2,
+      "ids": [
+       "20261117131702988-001-bankpay-36b6",
+       "20261117131703040-001-bankpay-ece2"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    },
+    "paid with nothing shown: no carrier and no Terms lodged before, as far as I can see (9 keepers)": {
+     "count": 112,
+     "payouts": {
+      "count": 0,
+      "ids": []
+     },
+     "not_payouts": 112,
+     "not_payouts_by_payer_role": {
+      "not tied": 112
+     }
+    },
+    "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+     "count": 1,
+     "payouts": {
+      "count": 0,
+      "ids": []
+     },
+     "not_payouts": 1,
+     "not_payouts_by_payer_role": {
+      "not tied": 1
+     }
+    }
+   },
+   "several": {
+    "a payment that matched no single invoice (one of N in I1)": {
+     "count": 38,
+     "payouts": {
+      "count": 11,
+      "ids": [
+       "20261117080606787-001-bankpay-ba90",
+       "20261117080643945-001-bankpay-58c5",
+       "20261117085131425-001-bankpay-24d6",
+       "20261117085147210-001-bankpay-0c3c",
+       "20261118094917973-001-bankpay-01e0",
+       "20261118094921617-001-bankpay-9f65",
+       "20261118094930192-001-bankpay-d938",
+       "20261118094939001-001-bankpay-785f",
+       "20261118094955648-001-bankpay-8d23",
+       "20261120210303585-001-bankpay-55cb",
+       "20261120210451089-001-bankpay-ab1e"
+      ]
+     },
+     "not_payouts": 27,
+     "not_payouts_by_payer_role": {
+      "taker": 24,
+      "not tied": 3
+     }
+    },
+    "paid a payee other than the receiver of Terms an act carrying the invoice names in its words only (weak tie)": {
+     "count": 4,
+     "payouts": {
+      "count": 4,
+      "ids": [
+       "20261117080606787-001-bankpay-ba90",
+       "20261117080643945-001-bankpay-58c5",
+       "20261117085131425-001-bankpay-24d6",
+       "20261117085147210-001-bankpay-0c3c"
+      ]
+     },
+     "not_payouts": 0,
+     "not_payouts_by_payer_role": {}
+    }
+   },
+   "no invoice": {
+    "a pay order that paid nothing (refused or failed by the bank)": {
+     "count": 15,
+     "payouts": {
+      "count": 0,
+      "ids": []
+     },
+     "not_payouts": 15,
+     "not_payouts_by_payer_role": {
+      "not tied": 15
+     }
+    },
+    "an on-chain send the log ties to no address and no invoice": {
+     "count": 28,
+     "payouts": {
+      "count": 0,
+      "ids": []
+     },
+     "not_payouts": 28,
+     "not_payouts_by_payer_role": {
+      "not tied": 28
+     }
+    }
+   }
+  },
+  "dubweb_a_invoices": {
+   "manual": {
+    "I1: posted again (carried in more than one act)": {
+     "count": 4,
+     "paid, not by a payout": 3,
+     "paid by a payout": 1
+    },
+    "I1: reused: carried by more than one signer": {
+     "count": 2,
+     "paid, not by a payout": 2
+    },
+    "I1: reused: tied by memo or field to more than one Terms": {
+     "count": 10,
+     "a candidate of a one-of-N payout": 6,
+     "paid, not by a payout": 4
+    },
+    "an invoice in no public act: it reached no home as far as I can see (9 keepers; it may have gone sealed or outside MOR)": {
+     "count": 37,
+     "paid, not by a payout": 36,
+     "unpaid": 1
+    }
+   },
+   "batch": {
+    "I1: posted again (carried in more than one act)": {
+     "count": 1,
+     "paid, not by a payout": 1
+    },
+    "I1: reused: carried by more than one signer": {
+     "count": 1,
+     "paid, not by a payout": 1
+    },
+    "an invoice in no public act: it reached no home as far as I can see (9 keepers; it may have gone sealed or outside MOR)": {
+     "count": 10,
+     "unpaid": 10
+    }
+   },
+   "answerer": {
+    "an invoice whose every carrying act reached no home (signed, never lodged)": {
+     "count": 1,
+     "unpaid": 1
+    }
+   },
+   "other": {
+    "I1: posted again (carried in more than one act)": {
+     "count": 13,
+     "unpaid": 6,
+     "a candidate of a one-of-N payout": 5,
+     "paid, not by a payout": 2
+    },
+    "I1: reused: carried by more than one signer": {
+     "count": 2,
+     "paid, not by a payout": 2
+    },
+    "I1: reused: tied by memo or field to more than one Terms": {
+     "count": 17,
+     "a candidate of a one-of-N payout": 15,
+     "paid, not by a payout": 2
+    },
+    "an invoice in no public act: it reached no home as far as I can see (9 keepers; it may have gone sealed or outside MOR)": {
+     "count": 156,
+     "paid, not by a payout": 135,
+     "unpaid": 18,
+     "a candidate of a one-of-N payout": 2,
+     "paid by a payout": 1
+    }
+   }
+  }
+ }
+}
