@@ -1,0 +1,2140 @@
+{
+  "about": [
+    "Vectors for \"Routing by unit limits, draft 1\" (reports/dubpay/wave-5/A/routing-cmip.md). DubPay W5-A, 30 November 2026.",
+    "Built on Money draft 15 (d0f77ae1) and Agreements draft 26 (6b058a9a), drafts, not a frozen core. This version of agreements is not to be used bare.",
+    "No bytes. Fields are named by draft 15's names; their keys are the encoding's (draft 15, Open technical parameters). Act ids, unit ids and rail Module fingerprints are short test names standing for hashes; identities are made-up test names; units are signet or test units only.",
+    "Every act listed is one Money counts by its own rules (signer, chain, fields): these cases test only where a payment lands.",
+    "stand-in (S-R3): \"carries\" below says which units each rail Module carries; draft 15 reads it from the Module and gives no field for it."
+  ],
+  "cmip": "cmip:routing-by-unit-limits:draft-1",
+  "carries": {
+    "LN": [
+      "SIGNET-SAT"
+    ],
+    "ONCHAIN": [
+      "SIGNET-SAT"
+    ],
+    "ECASH": [
+      "TEST-ECU"
+    ]
+  },
+  "question_forms": {
+    "payee, amount, rail": "a payer asks where a payment to payee of amount, on the rail Module rail, lands",
+    "answers": "the payment answers that invoice (R4)",
+    "refund_route_of": "the payment is to the refund route of that receipt (R10)",
+    "check_receipt": "a verifier asks whether that receipt meets Money rule 5's third condition (R11)"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "about": "No routing declared: the flow, by Money rule 3; this cMIP is not asked.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "Money rule 3",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "flow",
+          "pointer": "P1",
+          "rail": 0
+        },
+        "rule": "R12"
+      }
+    },
+    {
+      "id": "C02",
+      "about": "Within the unit's limit: the flow, on the rail paid.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "flow",
+          "pointer": "P1",
+          "rail": 0
+        },
+        "rule": "R5"
+      }
+    },
+    {
+      "id": "C03",
+      "about": "Above the unit's limit: the vault entry of that unit on the rail paid.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          150000
+        ],
+        "rail": "ONCHAIN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "vault",
+          "vault": "V1",
+          "entry": 0
+        },
+        "rule": "R7"
+      }
+    },
+    {
+      "id": "C04",
+      "about": "MUST FAIL TO FIND: above the limit on a rail the vault has no entry for: no entry on this rail; it would land on ONCHAIN.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          150000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": null,
+        "rule": "R8",
+        "nowhere": "on this rail",
+        "elsewhere": [
+          "ONCHAIN"
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "about": "A unit no limit names has limit 0: to the vault, if the vault carries it.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            },
+            {
+              "unit": "TEST-ECU",
+              "module": "ECASH",
+              "source": "ana-mint-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "TEST-ECU",
+          10
+        ],
+        "rail": "ECASH"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "vault",
+          "vault": "V1",
+          "entry": 1
+        },
+        "rule": "R3"
+      }
+    },
+    {
+      "id": "C06",
+      "about": "MUST FAIL TO FIND: a unit no limit names and no vault entry carries: nowhere to pay (Money rule 17's ordinary message).",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            },
+            {
+              "module": "ECASH",
+              "address": "ana-mint-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "TEST-ECU",
+          10
+        ],
+        "rail": "ECASH"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": null,
+        "rule": "R8",
+        "nowhere": "on any rail",
+        "elsewhere": []
+      }
+    },
+    {
+      "id": "C07",
+      "about": "A limit of 0 turns the flow off for that unit: even 1 goes to the vault.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "LN",
+              "source": "ana-vault-node-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  0
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          1
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "vault",
+          "vault": "V1",
+          "entry": 0
+        },
+        "rule": "R3"
+      }
+    },
+    {
+      "id": "C08",
+      "about": "Two limits for one unit: the smallest applies (suite v38, 5.2: 10,000 and 100,000, a payment of 50,000).",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "LN",
+              "source": "ana-vault-node-test"
+            },
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  10000
+                ],
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          50000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "vault",
+          "vault": "V1",
+          "entry": 0
+        },
+        "rule": "R3"
+      }
+    },
+    {
+      "id": "C09",
+      "about": "Within the limit, on a rail only the vault carries: the vault entry (the vault takes any amount of a unit it carries).",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "ONCHAIN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "vault",
+          "vault": "V1",
+          "entry": 0
+        },
+        "rule": "R6"
+      }
+    },
+    {
+      "id": "C10",
+      "about": "The first rail, in order of preference, on the rail Module paid that carries the unit.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "ECASH",
+              "address": "ana-mint-test"
+            },
+            {
+              "module": "LN",
+              "address": "ana-node-a-test"
+            },
+            {
+              "module": "LN",
+              "address": "ana-node-b-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "flow",
+          "pointer": "P1",
+          "rail": 1
+        },
+        "rule": "R6"
+      }
+    },
+    {
+      "id": "C11",
+      "about": "Answering an invoice: the invoice's amount is compared, not a smaller amount the payer meant to send.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "ana",
+          "payee": "ana",
+          "amount": [
+            "SIGNET-SAT",
+            150000
+          ],
+          "to": "ben",
+          "serves": "S1"
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "answers": "I1",
+        "amount": [
+          "SIGNET-SAT",
+          90000
+        ],
+        "rail": "ONCHAIN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "vault",
+          "vault": "V1",
+          "entry": 0
+        },
+        "rule": "R4"
+      }
+    },
+    {
+      "id": "C12",
+      "about": "MUST FAIL: parameters with a field the grammar does not give: shown, no entry; the client says it cannot run them.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ],
+              "open": true
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "shown"
+        ],
+        "lands": null,
+        "rule": "R2"
+      }
+    },
+    {
+      "id": "C13",
+      "about": "MUST FAIL: a limit that is not a whole number: shown, no entry.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  -5
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "shown"
+        ],
+        "lands": null,
+        "rule": "R2"
+      }
+    },
+    {
+      "id": "C14",
+      "about": "No limit at all (empty list): every unit to the vault.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": []
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          1
+        ],
+        "rail": "ONCHAIN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "vault",
+          "vault": "V1",
+          "entry": 0
+        },
+        "rule": "R3"
+      }
+    },
+    {
+      "id": "C15",
+      "about": "A forked pointer: the last pointer before the fork, the answer carrying fork.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "P2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "P1",
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-2-test"
+            }
+          ]
+        },
+        {
+          "id": "P2x",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "P1",
+          "rails": [
+            {
+              "module": "LN",
+              "address": "thief-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown",
+          "fork"
+        ],
+        "lands": {
+          "pot": "flow",
+          "pointer": "P1",
+          "rail": 0
+        },
+        "rule": "R9"
+      }
+    },
+    {
+      "id": "C16",
+      "about": "An unbroken chain: the latest pointer counts.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "P2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "P1",
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-2-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "flow",
+          "pointer": "P2",
+          "rail": 0
+        },
+        "rule": "R1"
+      }
+    },
+    {
+      "id": "C17",
+      "about": "A refund within the payer's limit: the refund route the payer's own receipt names.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "ben",
+          "rail": "LN",
+          "proof": "proof-test",
+          "amount": [
+            "SIGNET-SAT",
+            20000
+          ],
+          "paid": {
+            "pointer": "P1",
+            "rail": 0
+          },
+          "refund route": {
+            "module": "LN",
+            "address": "ben-refund-node-test"
+          }
+        },
+        {
+          "id": "PB1",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ben-node-test"
+            }
+          ]
+        },
+        {
+          "id": "VB1",
+          "kind": "vault",
+          "signer": "ben",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ben-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "DB1",
+          "kind": "routing declaration",
+          "signer": "ben",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  10000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ben",
+        "refund_route_of": "R1",
+        "amount": [
+          "SIGNET-SAT",
+          3000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "refund route",
+          "receipt": "R1"
+        },
+        "rule": "R10"
+      }
+    },
+    {
+      "id": "C18",
+      "about": "A refund above the payer's limit: the payer's vault, never the refund route.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "ben",
+          "rail": "LN",
+          "proof": "proof-test",
+          "amount": [
+            "SIGNET-SAT",
+            20000
+          ],
+          "paid": {
+            "pointer": "P1",
+            "rail": 0
+          },
+          "refund route": {
+            "module": "LN",
+            "address": "ben-refund-node-test"
+          }
+        },
+        {
+          "id": "PB1",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ben-node-test"
+            }
+          ]
+        },
+        {
+          "id": "VB1",
+          "kind": "vault",
+          "signer": "ben",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ben-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "DB1",
+          "kind": "routing declaration",
+          "signer": "ben",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  10000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ben",
+        "refund_route_of": "R1",
+        "amount": [
+          "SIGNET-SAT",
+          15000
+        ],
+        "rail": "ONCHAIN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "vault",
+          "vault": "VB1",
+          "entry": 0
+        },
+        "rule": "R10"
+      }
+    },
+    {
+      "id": "C19",
+      "about": "A refund route in a receipt the payee brought in counts for nothing: answered as any payment to ben (his flow).",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "ana",
+          "rail": "LN",
+          "proof": "proof-test",
+          "amount": [
+            "SIGNET-SAT",
+            20000
+          ],
+          "paid": {
+            "pointer": "P1",
+            "rail": 0
+          },
+          "refund route": {
+            "module": "LN",
+            "address": "ben-refund-node-test"
+          }
+        },
+        {
+          "id": "PB1",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ben-node-test"
+            }
+          ]
+        },
+        {
+          "id": "VB1",
+          "kind": "vault",
+          "signer": "ben",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ben-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "DB1",
+          "kind": "routing declaration",
+          "signer": "ben",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  10000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ben",
+        "refund_route_of": "R1",
+        "amount": [
+          "SIGNET-SAT",
+          3000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "flow",
+          "pointer": "PB1",
+          "rail": 0
+        },
+        "rule": "R10"
+      }
+    },
+    {
+      "id": "C20",
+      "about": "MUST FAIL TO FIND: a refund above the payer's limit on the refund route's rail, the vault carrying none: no entry on this rail.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "ben",
+          "rail": "LN",
+          "proof": "proof-test",
+          "amount": [
+            "SIGNET-SAT",
+            20000
+          ],
+          "paid": {
+            "pointer": "P1",
+            "rail": 0
+          },
+          "refund route": {
+            "module": "LN",
+            "address": "ben-refund-node-test"
+          }
+        },
+        {
+          "id": "PB1",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ben-node-test"
+            }
+          ]
+        },
+        {
+          "id": "VB1",
+          "kind": "vault",
+          "signer": "ben",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ben-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "DB1",
+          "kind": "routing declaration",
+          "signer": "ben",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  10000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ben",
+        "refund_route_of": "R1",
+        "amount": [
+          "SIGNET-SAT",
+          15000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": null,
+        "rule": "R8",
+        "nowhere": "on this rail",
+        "elsewhere": [
+          "ONCHAIN"
+        ]
+      }
+    },
+    {
+      "id": "C21",
+      "about": "A refund where the payer declares no routing cMIP: the refund route, by Money rule 16; this cMIP is not asked.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "ben",
+          "rail": "LN",
+          "proof": "proof-test",
+          "amount": [
+            "SIGNET-SAT",
+            20000
+          ],
+          "paid": {
+            "pointer": "P1",
+            "rail": 0
+          },
+          "refund route": {
+            "module": "LN",
+            "address": "ben-refund-node-test"
+          }
+        },
+        {
+          "id": "PB1",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ben-node-test"
+            }
+          ]
+        },
+        {
+          "id": "VB1",
+          "kind": "vault",
+          "signer": "ben",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ben-signet-descriptor-test"
+            }
+          ]
+        }
+      ],
+      "question": {
+        "payee": "ben",
+        "refund_route_of": "R1",
+        "amount": [
+          "SIGNET-SAT",
+          15000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "Money rule 16",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "refund route",
+          "receipt": "R1"
+        },
+        "rule": "R12"
+      }
+    },
+    {
+      "id": "C22",
+      "about": "A receipt paid where this cMIP answers: it meets rule 5's third condition.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "ana",
+          "rail": "LN",
+          "proof": "proof-test",
+          "amount": [
+            "SIGNET-SAT",
+            5000
+          ],
+          "paid": {
+            "pointer": "P1",
+            "rail": 0
+          }
+        }
+      ],
+      "question": {
+        "check_receipt": "R2"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "flow",
+          "pointer": "P1",
+          "rail": 0
+        },
+        "rule": "R11",
+        "meets_rule_5_third": true
+      }
+    },
+    {
+      "id": "C23",
+      "about": "MUST FAIL: a receipt of 150,000 paid to the flow, above the limit: not the entry; it counts for nothing (Money rule 5).",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "ben",
+          "rail": "LN",
+          "proof": "proof-test",
+          "amount": [
+            "SIGNET-SAT",
+            150000
+          ],
+          "paid": {
+            "pointer": "P1",
+            "rail": 0
+          }
+        }
+      ],
+      "question": {
+        "check_receipt": "R2"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": null,
+        "rule": "R11",
+        "nowhere": "on this rail",
+        "elsewhere": [
+          "ONCHAIN"
+        ],
+        "meets_rule_5_third": false
+      }
+    },
+    {
+      "id": "C24",
+      "about": "MUST FAIL: a receipt of 90,000 to the flow answering an invoice of 150,000: compared at 150,000, the entry is the vault; not met.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "ana",
+          "payee": "ana",
+          "amount": [
+            "SIGNET-SAT",
+            150000
+          ]
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "ben",
+          "rail": "LN",
+          "proof": "proof-test",
+          "amount": [
+            "SIGNET-SAT",
+            90000
+          ],
+          "paid": {
+            "pointer": "P1",
+            "rail": 0
+          },
+          "answers": "I1"
+        }
+      ],
+      "question": {
+        "check_receipt": "R2"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": null,
+        "rule": "R4",
+        "nowhere": "on this rail",
+        "elsewhere": [
+          "ONCHAIN"
+        ],
+        "meets_rule_5_third": false
+      }
+    },
+    {
+      "id": "C25",
+      "about": "An invoice made for an agreement: an agreement has no routing declaration (Money rule 4); its own pointer, by Money rule 3.",
+      "acts": [
+        {
+          "id": "PF1",
+          "kind": "payee pointer",
+          "signer": "film-f",
+          "payee": "film-f",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "film-node-test"
+            }
+          ]
+        },
+        {
+          "id": "I3",
+          "kind": "invoice",
+          "signer": "ana",
+          "payee": "film-f",
+          "amount": [
+            "SIGNET-SAT",
+            5000
+          ],
+          "for": "film-f",
+          "under": "T9"
+        }
+      ],
+      "question": {
+        "payee": "film-f",
+        "answers": "I3",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "Money rule 4",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "flow",
+          "pointer": "PF1",
+          "rail": 0
+        },
+        "rule": "R12"
+      }
+    },
+    {
+      "id": "C26",
+      "about": "The chain names another routing cMIP: not this cMIP's question; shown, no entry from it.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:some-other-routing",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          5000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "another cMIP",
+        "words": [
+          "shown"
+        ],
+        "lands": null,
+        "rule": "R12"
+      }
+    },
+    {
+      "id": "C27",
+      "about": "MUST FAIL TO FIND: routing declared, no vault, above the limit: nowhere to pay on any rail.",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          150000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": null,
+        "rule": "R8",
+        "nowhere": "on any rail",
+        "elsewhere": []
+      }
+    },
+    {
+      "id": "C28",
+      "about": "Exactly at the limit: still the flow (no larger than the limit).",
+      "acts": [
+        {
+          "id": "P1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "ana-node-test"
+            }
+          ]
+        },
+        {
+          "id": "V1",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "unit": "SIGNET-SAT",
+              "module": "ONCHAIN",
+              "source": "ana-signet-descriptor-test"
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "kind": "routing declaration",
+          "signer": "ana",
+          "routing": {
+            "cmip": "cmip:routing-by-unit-limits:draft-1",
+            "parameters": {
+              "limits": [
+                [
+                  "SIGNET-SAT",
+                  100000
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "question": {
+        "payee": "ana",
+        "amount": [
+          "SIGNET-SAT",
+          100000
+        ],
+        "rail": "LN"
+      },
+      "expected": {
+        "answered_by": "this cMIP",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "lands": {
+          "pot": "flow",
+          "pointer": "P1",
+          "rail": 0
+        },
+        "rule": "R5"
+      }
+    }
+  ]
+}
