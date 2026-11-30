@@ -1,6 +1,6 @@
 # DubLaw: the open-offer invoices investigation, prompt B (held)
 
-*DubLaw, 30 November 2026. Author: Nobody, allegedly. Held, not given: it runs once DubPay has announced I2b's three new items (C-(i+ii), a′, K-line) through Nobody, allegedly, as the seams agreed ("A fourth candidate goes through him to all three first"). It runs in the cloud. Given whole when it can run (docs/dubs/common.md: only prompts ready to run are given).*
+*DubLaw, 30 November 2026. Author: Nobody, allegedly. Ready: DubPay announced I2b's three new items (C-(i+ii), a′, K-line) through Nobody, allegedly, at 13:39, as the seams agreed. It runs in the cloud.*
 
 The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
 
@@ -42,7 +42,7 @@ Do this:
 3. Who may hold the power. Draft 26 says only known parties give powers (5.6.1(b)). Test C-(i+ii): can a power name "whoever fills this spot" (the taker, an unknown party) as a holder, through its K3 cMIP's parameters, without breaking 5.10.6 ("nothing that follows reaches a filling") or making the taker a party? And the payee's node as the other holder.
 4. a′. Write it as the parameters and the one rule of a K3 cMIP, in a sketch, never a cMIP; say what it reads (the Terms' `amount`, the invoice's amount: Money's) and whether a K3 cMIP may read a field of another layer's act.
 5. Against DubLaw's fifth-candidate reading. DubLaw's I2-recheck.md found the request derived from the assent the lightest of the five on the Agreements side, with nothing new in Agreements (the rail's rule in Money's socket on the price, 5.9.2). I2b, not having read it, places the fifth under "points to" and finds K most elegant. Put the two side by side by the lead's measure (acts and signers per taker's payment, what is said twice, who must be online, the same on push and pull rails or not), the Agreements side only; say where they truly differ and where they differ only because I2b did not read the recheck. Do not choose for DubPay's report: say what each costs.
-6. Anything that breaks: a holder's power ended with the agreement, a taker's fork, two invoices for one assent, an invoice made for an ended agreement, a power given by a party who later leaves.
+6. Anything that breaks: a holder's power ended with the agreement, a taker's fork, two invoices for one assent, an invoice made for an ended agreement, a power given by a party who later leaves. And check I2b's finding that a standing invoice cannot name the Terms that point to it (5.13.4), so that under "points to" only its seller can end it.
 
 What not to do: no cMIP text, no vectors, no code; nothing on rails, who must be online for a payment beyond what an Agreements rule decides, or what a taker is shown (DubPay's and DubWeb's: say so beside it). Nothing held is touched: endings beyond what K's power needs, the vow, the vow marketplace, contests.
 
