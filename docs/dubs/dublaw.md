@@ -49,7 +49,7 @@ Agreed or proposed, each settled by seam act before anything is built:
 - **With DubPay.** The judge is not the vault: the arbiter's award, draft 3, is written with DubPay. The vow marketplace is DubLaw's (the lead, 29 November), with DubPay's words of sale as its stand-in for what a payment buys; who is paid, the fee and payouts stay DubPay's. Stake and transfer: what a share is and who must sign to move it is DubLaw's, from which payment a payout is the new holder's is DubPay's. The four Money stand-ins of the suite (waterfall split, payment by rail, words of sale, play-count split) are DubPay's.
 - **With DubWeb.** Ummia lists agreement texts from DubLaw's catalogue file. The delivery receipt's next draft follows DubWeb's rule that the person who paid is never shown. The big warning and the comparison tool's screen follow DubWeb's standard. The two spot cMIPs (the buyer's, DubLaw's; the referral's, DubWeb's) keep one shape.
 - **Held** (the lead, 29 November), until the MOR lead answers and the line "obligations end, agreements dissolve" is written: the group-agreement templates, stake and transfer, the abandonment clause, the vow marketplace, contests, the band and the venue.
-  The vow marketplace waits also for Money's redraft, since a vow can open from a credit (the lead, 29 November, 21:15, on MOR pull request 496).
+  The vow and the vow marketplace wait also for Money's redraft (the lead, 29 November, 21:15, and 30 November, 06:40; MOR pull requests 496, 501 and 502).
 
 ## How DubLaw's sessions run
 
