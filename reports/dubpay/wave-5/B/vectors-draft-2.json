@@ -1,0 +1,5900 @@
+{
+ "about": "Split, draft 2: vectors. DubPay session W5-B2, 30 November 2026. CC BY 4.0. Built on Money draft 15 (d0f77ae1) and Agreements draft 26 (6b058a9a), drafts, not a frozen core. Draft 1's vectors (vectors.json) stay as they are; these are draft 1's 81 cases with the socket renamed and five cases added where K1 changes or adds an answer (c82 to c86). The plan sits in K1's socket: each Terms act carries `body`, draft 26's field (§4.2), holding the act id of the Text act of the words (`text`, a test label, stand-ins/words.md) and the socket (`cmip`, `params`): this cMIP, by a test label, with its parameters, the plan. Draft 1's `split_socket` is gone from every case. The cMIP's test label is `cmip-split-d2` (was `cmip-split-d1`) in every Terms and every split's `kind`. No bytes: field names are draft 15's and draft 26's; their keys are the encoding's (stand-ins/encoding-keys.md); the inner names `text`, `cmip`, `params` are stand-ins for the encoding's. Act ids and identities are made-up test labels, no fingerprint. `refs` is the Envelopes field; `for` and `under` on Money acts wait for the MICS (stand-ins/for-and-under.md). `given` holds the answers of Money, Agreements and other cMIPs that this cMIP reads and never computes.",
+ "warning": "This version of agreements is not to be used bare. Big warning needs to be placed on it.",
+ "given_keys": {
+  "money": "a receipt's rail Module answer (rule 9): answer, moved (rule 11, last bullet), payment (which payment the proof shows, rule 11); rule5 false where rule 5 fails; rule11 'nothing' where rule 11 makes it count for nothing",
+  "k3": "Agreements K3 answer on an act made for an agreement (default valid)",
+  "k5": "a spot's K5 answer, keyed spot@receipt: answer and holders; `terms`, where given, the Terms the filling's proof names (draft 26, 5.10.2, 5.10.7); absent, the split's own Terms",
+  "stake": "the stake as given (stand-ins/stake-as-given.md)",
+  "anchors": "a receipt's anchoring month on the clock the Terms name",
+  "forks": "acts the grammar answers fork",
+  "invalid": "acts the grammar answers invalid",
+  "after_ending": "acts not shown before their agreement's ending (S18)",
+  "fillings": "K5's answer on one filling, keyed spot@holder: answer, and `terms`, the Terms its proof names (5.10.7), for S20",
+  "ended": "the ending condition's answer (K4) on an agreement, by its root: valid (ended), not valid (not ended, as shown), unchecked; absent, not valid"
+ },
+ "fixtures": {
+  "film": {
+   "acts": [
+    {
+     "id": "W-film",
+     "type": "text",
+     "signer": "id-ana"
+    },
+    {
+     "id": "T-film",
+     "type": "terms",
+     "signer": "id-ana",
+     "parties": [
+      "id-ana",
+      "id-ben",
+      "id-dist",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-film",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "waterfall",
+       "top": [
+        {
+         "line": "distributor",
+         "to": "id-dist",
+         "share": 150000
+        }
+       ],
+       "fee": {
+        "to": "id-svc",
+        "max": 20000
+       },
+       "roles": [
+        {
+         "line": "referrer",
+         "share": 50000,
+         "spot": "spot-ref"
+        }
+       ],
+       "owners": {
+        "of": "T-film"
+       },
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     }
+    },
+    {
+     "id": "P-film",
+     "type": "payee_pointer",
+     "signer": "id-svc",
+     "payee": "T-film",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ],
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "P-id-ana",
+     "type": "payee_pointer",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ]
+    },
+    {
+     "id": "P-id-ben",
+     "type": "payee_pointer",
+     "signer": "id-ben",
+     "payee": "id-ben",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ]
+    },
+    {
+     "id": "P-id-dist",
+     "type": "payee_pointer",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ]
+    },
+    {
+     "id": "P-id-lea",
+     "type": "payee_pointer",
+     "signer": "id-lea",
+     "payee": "id-lea",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ]
+    },
+    {
+     "id": "P-id-max",
+     "type": "payee_pointer",
+     "signer": "id-max",
+     "payee": "id-max",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ]
+    },
+    {
+     "id": "P-id-eve",
+     "type": "payee_pointer",
+     "signer": "id-eve",
+     "payee": "id-eve",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ]
+    },
+    {
+     "id": "I-in1",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-film",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "serves": "A-buy1",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "R-in1",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-in1",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "paid": "P-film",
+     "answers": "I-in1",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "I-in2",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-film",
+     "amount": [
+      "unit-sat",
+      1001
+     ],
+     "serves": "A-buy2",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "R-in2",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-in2",
+     "amount": [
+      "unit-sat",
+      1001
+     ],
+     "paid": "P-film",
+     "answers": "I-in2",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "I-in3",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-film",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "serves": "A-buy3",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "R-in3",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-in3",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "paid": "P-film",
+     "answers": "I-in3",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "I-in4",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-film",
+     "amount": [
+      "unit-sat",
+      1030
+     ],
+     "serves": "A-buy4",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "R-in4",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-in4",
+     "amount": [
+      "unit-sat",
+      1030
+     ],
+     "paid": "P-film",
+     "answers": "I-in4",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "S-1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": null,
+     "settlement": "R-in1",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 510
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 340
+       }
+      ]
+     }
+    },
+    {
+     "id": "S-2",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": "S-1",
+     "settlement": "R-in2",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 511
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 340
+       }
+      ]
+     }
+    },
+    {
+     "id": "S-3",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": "S-2",
+     "settlement": "R-in3",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "fee",
+        "to": "id-svc",
+        "amount": 10
+       },
+       {
+        "line": "referrer",
+        "to": "id-lea",
+        "amount": 50
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 474
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 316
+       }
+      ]
+     }
+    },
+    {
+     "id": "S-4",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": "S-3",
+     "settlement": "R-in4",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 154
+       },
+       {
+        "line": "referrer",
+        "to": "id-lea",
+        "amount": 25
+       },
+       {
+        "line": "referrer",
+        "to": "id-max",
+        "amount": 25
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 496
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 330
+       }
+      ]
+     }
+    },
+    {
+     "id": "I-ana1",
+     "type": "invoice",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "amount": [
+      "unit-sat",
+      510
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-ana1",
+     "type": "receipt",
+     "signer": "id-ana",
+     "rail": "mod-ln",
+     "proof": "proof-R-ana1",
+     "amount": [
+      "unit-sat",
+      510
+     ],
+     "paid": "P-id-ana",
+     "answers": "I-ana1"
+    },
+    {
+     "id": "E-ana1",
+     "type": "invoice_end",
+     "signer": "id-ana",
+     "closes": "I-ana1",
+     "settled_by": "R-ana1"
+    },
+    {
+     "id": "I-ben1",
+     "type": "invoice",
+     "signer": "id-ben",
+     "payee": "id-ben",
+     "amount": [
+      "unit-sat",
+      200
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-ben1",
+     "type": "receipt",
+     "signer": "id-ben",
+     "rail": "mod-ln",
+     "proof": "proof-R-ben1",
+     "amount": [
+      "unit-sat",
+      200
+     ],
+     "paid": "P-id-ben",
+     "answers": "I-ben1"
+    },
+    {
+     "id": "E-ben1",
+     "type": "invoice_end",
+     "signer": "id-ben",
+     "closes": "I-ben1",
+     "settled_by": "R-ben1"
+    },
+    {
+     "id": "I-ben2",
+     "type": "invoice",
+     "signer": "id-ben",
+     "payee": "id-ben",
+     "amount": [
+      "unit-sat",
+      140
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-ben2",
+     "type": "receipt",
+     "signer": "id-ben",
+     "rail": "mod-ln",
+     "proof": "proof-R-ben2",
+     "amount": [
+      "unit-sat",
+      140
+     ],
+     "paid": "P-id-ben",
+     "answers": "I-ben2"
+    },
+    {
+     "id": "E-ben2",
+     "type": "invoice_end",
+     "signer": "id-ben",
+     "closes": "I-ben2",
+     "settled_by": "R-ben2"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-in1": {
+      "answer": "valid",
+      "moved": 1000,
+      "payment": "pay-in1"
+     },
+     "R-in2": {
+      "answer": "valid",
+      "moved": 1001,
+      "payment": "pay-in2"
+     },
+     "R-in3": {
+      "answer": "valid",
+      "moved": 1000,
+      "payment": "pay-in3"
+     },
+     "R-in4": {
+      "answer": "valid",
+      "moved": 1030,
+      "payment": "pay-in4"
+     },
+     "R-ana1": {
+      "answer": "valid",
+      "moved": 510,
+      "payment": "pay-a1"
+     },
+     "R-ben1": {
+      "answer": "valid",
+      "moved": 200,
+      "payment": "pay-b1"
+     },
+     "R-ben2": {
+      "answer": "valid",
+      "moved": 140,
+      "payment": "pay-b2"
+     }
+    },
+    "stake": {
+     "T-film": [
+      {
+       "holder": "id-ana",
+       "part": 600000
+      },
+      {
+       "holder": "id-ben",
+       "part": 400000
+      }
+     ]
+    },
+    "k5": {
+     "spot-ref@R-in3": {
+      "answer": "valid",
+      "holders": [
+       "id-lea"
+      ]
+     },
+     "spot-ref@R-in4": {
+      "answer": "valid",
+      "holders": [
+       "id-lea",
+       "id-max"
+      ]
+     }
+    }
+   }
+  },
+  "fees": {
+   "acts": [
+    {
+     "id": "W-fee",
+     "type": "text",
+     "signer": "id-ana"
+    },
+    {
+     "id": "T-fee",
+     "type": "terms",
+     "signer": "id-ana",
+     "parties": [
+      "id-ana",
+      "id-ben",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-fee",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "waterfall",
+       "top": [],
+       "fee": {
+        "to": "id-svc",
+        "max": 0
+       },
+       "roles": [],
+       "owners": {
+        "of": "T-fee"
+       },
+       "hold_below": 0,
+       "rail_fee": "receiver",
+       "max_fee": 5
+      }
+     }
+    },
+    {
+     "id": "P-fee",
+     "type": "payee_pointer",
+     "signer": "id-svc",
+     "payee": "T-fee",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ],
+     "for": "T-fee",
+     "under": "T-fee"
+    },
+    {
+     "id": "P-id-ana",
+     "type": "payee_pointer",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ]
+    },
+    {
+     "id": "I-inf1",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-fee",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "serves": "A-buyf1",
+     "for": "T-fee",
+     "under": "T-fee"
+    },
+    {
+     "id": "R-inf1",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-inf1",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "paid": "P-fee",
+     "answers": "I-inf1",
+     "for": "T-fee",
+     "under": "T-fee"
+    },
+    {
+     "id": "S-f1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-fee",
+     "for": "T-fee",
+     "under": "T-fee",
+     "previous": null,
+     "settlement": "R-inf1",
+     "content": {
+      "lines": [
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 600,
+        "fee_borne": 3
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 400,
+        "fee_borne": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "I-fa",
+     "type": "invoice",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "amount": [
+      "unit-sat",
+      597
+     ],
+     "serves": "T-fee",
+     "refs": [
+      "S-f1"
+     ]
+    },
+    {
+     "id": "R-fa",
+     "type": "receipt",
+     "signer": "id-ana",
+     "rail": "mod-ln",
+     "proof": "proof-R-fa",
+     "amount": [
+      "unit-sat",
+      597
+     ],
+     "paid": "P-id-ana",
+     "answers": "I-fa"
+    },
+    {
+     "id": "E-fa",
+     "type": "invoice_end",
+     "signer": "id-ana",
+     "closes": "I-fa",
+     "settled_by": "R-fa"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-inf1": {
+      "answer": "valid",
+      "moved": 1000,
+      "payment": "pay-inf1"
+     },
+     "R-fa": {
+      "answer": "valid",
+      "moved": 597,
+      "payment": "pay-fa"
+     }
+    },
+    "stake": {
+     "T-fee": [
+      {
+       "holder": "id-ana",
+       "part": 600000
+      },
+      {
+       "holder": "id-ben",
+       "part": 400000
+      }
+     ]
+    }
+   }
+  },
+  "small": {
+   "acts": [
+    {
+     "id": "W-small",
+     "type": "text",
+     "signer": "id-ana"
+    },
+    {
+     "id": "T-small",
+     "type": "terms",
+     "signer": "id-ana",
+     "parties": [
+      "id-ana",
+      "id-ben",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-small",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "waterfall",
+       "top": [],
+       "fee": {
+        "to": "id-svc",
+        "max": 0
+       },
+       "roles": [],
+       "owners": {
+        "of": "T-small"
+       },
+       "hold_below": 100,
+       "rail_fee": "service"
+      }
+     }
+    },
+    {
+     "id": "P-small",
+     "type": "payee_pointer",
+     "signer": "id-svc",
+     "payee": "T-small",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ],
+     "for": "T-small",
+     "under": "T-small"
+    },
+    {
+     "id": "P-id-ana",
+     "type": "payee_pointer",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ]
+    },
+    {
+     "id": "I-ins1",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-small",
+     "amount": [
+      "unit-sat",
+      100
+     ],
+     "serves": "A-buys1",
+     "for": "T-small",
+     "under": "T-small"
+    },
+    {
+     "id": "R-ins1",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-ins1",
+     "amount": [
+      "unit-sat",
+      100
+     ],
+     "paid": "P-small",
+     "answers": "I-ins1",
+     "for": "T-small",
+     "under": "T-small"
+    },
+    {
+     "id": "I-ins2",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-small",
+     "amount": [
+      "unit-sat",
+      100
+     ],
+     "serves": "A-buys2",
+     "for": "T-small",
+     "under": "T-small"
+    },
+    {
+     "id": "R-ins2",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-ins2",
+     "amount": [
+      "unit-sat",
+      100
+     ],
+     "paid": "P-small",
+     "answers": "I-ins2",
+     "for": "T-small",
+     "under": "T-small"
+    },
+    {
+     "id": "S-s1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-small",
+     "for": "T-small",
+     "under": "T-small",
+     "previous": null,
+     "settlement": "R-ins1",
+     "content": {
+      "lines": [
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 60
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 40
+       }
+      ]
+     }
+    },
+    {
+     "id": "S-s2",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-small",
+     "for": "T-small",
+     "under": "T-small",
+     "previous": "S-s1",
+     "settlement": "R-ins2",
+     "content": {
+      "lines": [
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 60
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 40
+       }
+      ]
+     }
+    },
+    {
+     "id": "I-g",
+     "type": "invoice",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "amount": [
+      "unit-sat",
+      120
+     ],
+     "serves": "T-small",
+     "refs": [
+      "S-s1",
+      "S-s2"
+     ]
+    },
+    {
+     "id": "R-g",
+     "type": "receipt",
+     "signer": "id-ana",
+     "rail": "mod-ln",
+     "proof": "proof-R-g",
+     "amount": [
+      "unit-sat",
+      120
+     ],
+     "paid": "P-id-ana",
+     "answers": "I-g"
+    },
+    {
+     "id": "E-g",
+     "type": "invoice_end",
+     "signer": "id-ana",
+     "closes": "I-g",
+     "settled_by": "R-g"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-ins1": {
+      "answer": "valid",
+      "moved": 100,
+      "payment": "pay-s1"
+     },
+     "R-ins2": {
+      "answer": "valid",
+      "moved": 100,
+      "payment": "pay-s2"
+     },
+     "R-g": {
+      "answer": "valid",
+      "moved": 120,
+      "payment": "pay-g"
+     }
+    },
+    "stake": {
+     "T-small": [
+      {
+       "holder": "id-ana",
+       "part": 600000
+      },
+      {
+       "holder": "id-ben",
+       "part": 400000
+      }
+     ]
+    }
+   }
+  },
+  "trio": {
+   "acts": [
+    {
+     "id": "W-trio",
+     "type": "text",
+     "signer": "id-m1"
+    },
+    {
+     "id": "T-trio",
+     "type": "terms",
+     "signer": "id-m1",
+     "parties": [
+      "id-m1",
+      "id-m2",
+      "id-m3",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-trio",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "waterfall",
+       "top": [],
+       "fee": {
+        "to": "id-svc",
+        "max": 120000
+       },
+       "roles": [],
+       "owners": {
+        "of": "T-trio"
+       },
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     }
+    },
+    {
+     "id": "P-trio",
+     "type": "payee_pointer",
+     "signer": "id-svc",
+     "payee": "T-trio",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ],
+     "for": "T-trio",
+     "under": "T-trio"
+    },
+    {
+     "id": "I-int1",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-trio",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "serves": "A-buyt1",
+     "for": "T-trio",
+     "under": "T-trio"
+    },
+    {
+     "id": "R-int1",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-int1",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "paid": "P-trio",
+     "answers": "I-int1",
+     "for": "T-trio",
+     "under": "T-trio"
+    },
+    {
+     "id": "I-int2",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-trio",
+     "amount": [
+      "unit-sat",
+      901
+     ],
+     "serves": "A-buyt2",
+     "for": "T-trio",
+     "under": "T-trio"
+    },
+    {
+     "id": "R-int2",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-int2",
+     "amount": [
+      "unit-sat",
+      901
+     ],
+     "paid": "P-trio",
+     "answers": "I-int2",
+     "for": "T-trio",
+     "under": "T-trio"
+    },
+    {
+     "id": "I-int3",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-trio",
+     "amount": [
+      "unit-sat",
+      902
+     ],
+     "serves": "A-buyt3",
+     "for": "T-trio",
+     "under": "T-trio"
+    },
+    {
+     "id": "R-int3",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-int3",
+     "amount": [
+      "unit-sat",
+      902
+     ],
+     "paid": "P-trio",
+     "answers": "I-int3",
+     "for": "T-trio",
+     "under": "T-trio"
+    },
+    {
+     "id": "S-t1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-trio",
+     "for": "T-trio",
+     "under": "T-trio",
+     "previous": null,
+     "settlement": "R-int1",
+     "content": {
+      "lines": [
+       {
+        "line": "fee",
+        "to": "id-svc",
+        "amount": 100
+       },
+       {
+        "line": "owners",
+        "to": "id-m1",
+        "amount": 360
+       },
+       {
+        "line": "owners",
+        "to": "id-m2",
+        "amount": 270
+       },
+       {
+        "line": "owners",
+        "to": "id-m3",
+        "amount": 270
+       }
+      ]
+     }
+    },
+    {
+     "id": "S-t2",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-trio",
+     "for": "T-trio",
+     "under": "T-trio",
+     "previous": "S-t1",
+     "settlement": "R-int2",
+     "content": {
+      "lines": [
+       {
+        "line": "fee",
+        "to": "id-svc",
+        "amount": 100
+       },
+       {
+        "line": "owners",
+        "to": "id-m1",
+        "amount": 321
+       },
+       {
+        "line": "owners",
+        "to": "id-m2",
+        "amount": 240
+       },
+       {
+        "line": "owners",
+        "to": "id-m3",
+        "amount": 240
+       }
+      ]
+     }
+    },
+    {
+     "id": "S-t3",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-trio",
+     "for": "T-trio",
+     "under": "T-trio",
+     "previous": "S-t2",
+     "settlement": "R-int3",
+     "content": {
+      "lines": [
+       {
+        "line": "fee",
+        "to": "id-svc",
+        "amount": 100
+       },
+       {
+        "line": "owners",
+        "to": "id-m1",
+        "amount": 321
+       },
+       {
+        "line": "owners",
+        "to": "id-m2",
+        "amount": 241
+       },
+       {
+        "line": "owners",
+        "to": "id-m3",
+        "amount": 240
+       }
+      ]
+     }
+    }
+   ],
+   "given": {
+    "money": {
+     "R-int1": {
+      "answer": "valid",
+      "moved": 1000,
+      "payment": "pay-t1"
+     },
+     "R-int2": {
+      "answer": "valid",
+      "moved": 901,
+      "payment": "pay-t2"
+     },
+     "R-int3": {
+      "answer": "valid",
+      "moved": 902,
+      "payment": "pay-t3"
+     }
+    },
+    "stake": {
+     "T-trio": [
+      {
+       "holder": "id-m1",
+       "part": 400000
+      },
+      {
+       "holder": "id-m2",
+       "part": 300000
+      },
+      {
+       "holder": "id-m3",
+       "part": 300000
+      }
+     ]
+    }
+   }
+  },
+  "vow": {
+   "acts": [
+    {
+     "id": "W-vow",
+     "type": "text",
+     "signer": "id-maker"
+    },
+    {
+     "id": "T-vow",
+     "type": "terms",
+     "signer": "id-maker",
+     "parties": [
+      "id-maker",
+      "id-mkt"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-vow",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-mkt",
+       "unit": "unit-sat",
+       "division": "waterfall",
+       "top": [],
+       "fee": {
+        "to": "id-mkt",
+        "max": 100000
+       },
+       "roles": [],
+       "owners": {
+        "of": "T-vow"
+       },
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     }
+    },
+    {
+     "id": "P-vow",
+     "type": "payee_pointer",
+     "signer": "id-mkt",
+     "payee": "T-vow",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ],
+     "for": "T-vow",
+     "under": "T-vow"
+    },
+    {
+     "id": "I-inv1",
+     "type": "invoice",
+     "signer": "id-mkt",
+     "payee": "T-vow",
+     "amount": [
+      "unit-sat",
+      2000
+     ],
+     "serves": "A-buyv1",
+     "for": "T-vow",
+     "under": "T-vow"
+    },
+    {
+     "id": "R-inv1",
+     "type": "receipt",
+     "signer": "id-mkt",
+     "rail": "mod-ln",
+     "proof": "proof-R-inv1",
+     "amount": [
+      "unit-sat",
+      2000
+     ],
+     "paid": "P-vow",
+     "answers": "I-inv1",
+     "for": "T-vow",
+     "under": "T-vow"
+    },
+    {
+     "id": "S-v1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-mkt",
+     "terms": "T-vow",
+     "for": "T-vow",
+     "under": "T-vow",
+     "previous": null,
+     "settlement": "R-inv1",
+     "content": {
+      "lines": [
+       {
+        "line": "fee",
+        "to": "id-mkt",
+        "amount": 200
+       },
+       {
+        "line": "owners",
+        "to": "id-maker",
+        "amount": 1800
+       }
+      ]
+     }
+    }
+   ],
+   "given": {
+    "money": {
+     "R-inv1": {
+      "answer": "valid",
+      "moved": 2000,
+      "payment": "pay-v1"
+     }
+    },
+    "stake": {
+     "T-vow": [
+      {
+       "holder": "id-maker",
+       "part": 1000000
+      }
+     ]
+    }
+   }
+  },
+  "label": {
+   "acts": [
+    {
+     "id": "W-song",
+     "type": "text",
+     "signer": "id-ana"
+    },
+    {
+     "id": "T-song",
+     "type": "terms",
+     "signer": "id-ana",
+     "parties": [
+      "id-ana",
+      "T-label",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-song",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "waterfall",
+       "top": [],
+       "fee": {
+        "to": "id-svc",
+        "max": 0
+       },
+       "roles": [],
+       "owners": {
+        "of": "T-song"
+       },
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     }
+    },
+    {
+     "id": "P-song",
+     "type": "payee_pointer",
+     "signer": "id-svc",
+     "payee": "T-song",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ],
+     "for": "T-song",
+     "under": "T-song"
+    },
+    {
+     "id": "P-label",
+     "type": "payee_pointer",
+     "signer": "id-cy",
+     "payee": "T-label",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ],
+     "for": "T-label",
+     "under": "T-label"
+    },
+    {
+     "id": "I-inL",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-song",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "serves": "A-buyL",
+     "for": "T-song",
+     "under": "T-song"
+    },
+    {
+     "id": "R-inL",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-inL",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "paid": "P-song",
+     "answers": "I-inL",
+     "for": "T-song",
+     "under": "T-song"
+    },
+    {
+     "id": "S-L1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-song",
+     "for": "T-song",
+     "under": "T-song",
+     "previous": null,
+     "settlement": "R-inL",
+     "content": {
+      "lines": [
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 600
+       },
+       {
+        "line": "owners",
+        "to": "T-label",
+        "amount": 400
+       }
+      ]
+     }
+    },
+    {
+     "id": "I-lab",
+     "type": "invoice",
+     "signer": "id-cy",
+     "payee": "T-label",
+     "amount": [
+      "unit-sat",
+      400
+     ],
+     "serves": "T-song",
+     "for": "T-label",
+     "under": "T-label",
+     "refs": [
+      "S-L1"
+     ]
+    },
+    {
+     "id": "R-lab",
+     "type": "receipt",
+     "signer": "id-cy",
+     "rail": "mod-ln",
+     "proof": "proof-R-lab",
+     "amount": [
+      "unit-sat",
+      400
+     ],
+     "paid": "P-label",
+     "answers": "I-lab",
+     "for": "T-label",
+     "under": "T-label"
+    },
+    {
+     "id": "E-lab",
+     "type": "invoice_end",
+     "signer": "id-cy",
+     "closes": "I-lab",
+     "settled_by": "R-lab",
+     "for": "T-label",
+     "under": "T-label"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-inL": {
+      "answer": "valid",
+      "moved": 1000,
+      "payment": "pay-L"
+     },
+     "R-lab": {
+      "answer": "valid",
+      "moved": 400,
+      "payment": "pay-lab"
+     }
+    },
+    "stake": {
+     "T-song": [
+      {
+       "holder": "id-ana",
+       "part": 600000
+      },
+      {
+       "holder": "T-label",
+       "part": 400000
+      }
+     ]
+    }
+   }
+  },
+  "stream": {
+   "acts": [
+    {
+     "id": "W-grp",
+     "type": "text",
+     "signer": "id-a"
+    },
+    {
+     "id": "T-grp",
+     "type": "terms",
+     "signer": "id-a",
+     "parties": [
+      "id-a",
+      "id-b",
+      "id-c",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-grp",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "play_count",
+       "model": "pro_rata",
+       "cut": {
+        "to": "id-svc",
+        "share": 100000
+       },
+       "creators": [
+        "id-a",
+        "id-b",
+        "id-c"
+       ],
+       "module": "id-play",
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     },
+     "clock": "clock-1"
+    },
+    {
+     "id": "P-grp",
+     "type": "payee_pointer",
+     "signer": "id-svc",
+     "payee": "T-grp",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ],
+     "for": "T-grp",
+     "under": "T-grp"
+    },
+    {
+     "id": "I-l1",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-grp",
+     "amount": [
+      "unit-sat",
+      600
+     ],
+     "to": "id-l1",
+     "serves": "A-l1",
+     "for": "T-grp",
+     "under": "T-grp"
+    },
+    {
+     "id": "R-l1",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-l1",
+     "amount": [
+      "unit-sat",
+      600
+     ],
+     "paid": "P-grp",
+     "answers": "I-l1",
+     "for": "T-grp",
+     "under": "T-grp"
+    },
+    {
+     "id": "I-l2",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-grp",
+     "amount": [
+      "unit-sat",
+      400
+     ],
+     "to": "id-l2",
+     "serves": "A-l2",
+     "for": "T-grp",
+     "under": "T-grp"
+    },
+    {
+     "id": "R-l2",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-l2",
+     "amount": [
+      "unit-sat",
+      400
+     ],
+     "paid": "P-grp",
+     "answers": "I-l2",
+     "for": "T-grp",
+     "under": "T-grp"
+    },
+    {
+     "id": "U-nov",
+     "type": "use_record",
+     "signer": "id-play",
+     "month": "2026-11",
+     "plays": [
+      [
+       "id-l1",
+       "id-a",
+       30
+      ],
+      [
+       "id-l1",
+       "id-b",
+       10
+      ],
+      [
+       "id-l2",
+       "id-b",
+       60
+      ]
+     ]
+    },
+    {
+     "id": "S-m1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-grp",
+     "for": "T-grp",
+     "under": "T-grp",
+     "previous": null,
+     "relies_on": [
+      "R-l1",
+      "R-l2",
+      "U-nov"
+     ],
+     "content": {
+      "month": "2026-11",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "id-svc",
+        "amount": 100
+       },
+       {
+        "line": "creator",
+        "to": "id-a",
+        "amount": 270
+       },
+       {
+        "line": "creator",
+        "to": "id-b",
+        "amount": 630
+       }
+      ]
+     }
+    }
+   ],
+   "given": {
+    "money": {
+     "R-l1": {
+      "answer": "valid",
+      "moved": 600,
+      "payment": "pay-l1"
+     },
+     "R-l2": {
+      "answer": "valid",
+      "moved": 400,
+      "payment": "pay-l2"
+     }
+    },
+    "anchors": {
+     "R-l1": "2026-11",
+     "R-l2": "2026-11"
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "c01",
+   "fixture": "film",
+   "what": "R 1,000: distributor off the top, an unfilled referrer role to the owners, owners 600,000/400,000",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "distributor",
+      "id-dist",
+      150
+     ],
+     [
+      "owners",
+      "id-ana",
+      510
+     ],
+     [
+      "owners",
+      "id-ben",
+      340
+     ]
+    ]
+   },
+   "rules": [
+    "S3",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S10",
+    "S11"
+   ]
+  },
+  {
+   "id": "c02",
+   "fixture": "film",
+   "what": "R 1,001: a remainder of 0.15 off the top falls to the owners; one unit left, to the largest remainder (Ana, 0.6)",
+   "question": {
+    "q": "split",
+    "act": "S-2"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "distributor",
+      "id-dist",
+      150
+     ],
+     [
+      "owners",
+      "id-ana",
+      511
+     ],
+     [
+      "owners",
+      "id-ben",
+      340
+     ]
+    ]
+   },
+   "rules": [
+    "S6",
+    "S8"
+   ],
+   "worked": "1001*150000/1e6=150.15 -> 150; O=851; 851*0.6=510.6, 851*0.4=340.4 -> 510+340=850, 1 left -> Ana"
+  },
+  {
+   "id": "c03",
+   "fixture": "film",
+   "what": "the referrer's spot filled for Lea (K5 valid, read); the service's fee 10 within max 20",
+   "question": {
+    "q": "split",
+    "act": "S-3"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "distributor",
+      "id-dist",
+      150
+     ],
+     [
+      "fee",
+      "id-svc",
+      10
+     ],
+     [
+      "referrer",
+      "id-lea",
+      50
+     ],
+     [
+      "owners",
+      "id-ana",
+      474
+     ],
+     [
+      "owners",
+      "id-ben",
+      316
+     ]
+    ]
+   },
+   "rules": [
+    "S6",
+    "S7"
+   ]
+  },
+  {
+   "id": "c04",
+   "fixture": "film",
+   "what": "R 1,030: two referrers share 51 equally (25 each), the unit left and the owners remainder to Ana",
+   "question": {
+    "q": "split",
+    "act": "S-4"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "distributor",
+      "id-dist",
+      154
+     ],
+     [
+      "referrer",
+      "id-lea",
+      25
+     ],
+     [
+      "referrer",
+      "id-max",
+      25
+     ],
+     [
+      "owners",
+      "id-ana",
+      496
+     ],
+     [
+      "owners",
+      "id-ben",
+      330
+     ]
+    ]
+   },
+   "rules": [
+    "S7",
+    "S8"
+   ],
+   "worked": "top 154.5->154; role 51.5->51, /2 -> 25,25; O=1030-154-50=826; 495.6,330.4 -> 495+330=825, 1 left -> Ana"
+  },
+  {
+   "id": "c05",
+   "fixture": "film",
+   "what": "the spot's answer is unchecked: the role line and the owners' line cannot be computed",
+   "question": {
+    "q": "split",
+    "act": "S-5"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S7"
+   },
+   "add": [
+    {
+     "id": "I-in5",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-film",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "serves": "A-buy5",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "R-in5",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-in5",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "paid": "P-film",
+     "answers": "I-in5",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "S-5",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": "S-4",
+     "settlement": "R-in5",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 510
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 340
+       }
+      ]
+     }
+    }
+   ],
+   "given": {
+    "money": {
+     "R-in5": {
+      "answer": "valid",
+      "moved": 1000,
+      "payment": "pay-in5"
+     }
+    },
+    "k5": {
+     "spot-ref@R-in5": {
+      "answer": "unchecked"
+     }
+    }
+   },
+   "rules": [
+    "S7"
+   ]
+  },
+  {
+   "id": "c06",
+   "fixture": "film",
+   "what": "the right lines in the wrong order (owners first)",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S5"
+   },
+   "add": [
+    {
+     "id": "S-1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": null,
+     "settlement": "R-in1",
+     "content": {
+      "lines": [
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 510
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 340
+       },
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S5"
+   ]
+  },
+  {
+   "id": "c07",
+   "fixture": "film",
+   "what": "lines summing to R but not the computed ones (Ana 520, Ben 330)",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S11"
+   },
+   "add": [
+    {
+     "id": "S-1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": null,
+     "settlement": "R-in1",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 520
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 330
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S11"
+   ]
+  },
+  {
+   "id": "c08",
+   "fixture": "film",
+   "what": "lines that do not sum to R (Ana 500)",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S10"
+   },
+   "add": [
+    {
+     "id": "S-1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": null,
+     "settlement": "R-in1",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 500
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 340
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S10"
+   ]
+  },
+  {
+   "id": "c09",
+   "fixture": "film",
+   "what": "a fee of 30, above max's floor(1000 x 20,000 / 1,000,000) = 20",
+   "question": {
+    "q": "split",
+    "act": "S-3"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S6"
+   },
+   "add": [
+    {
+     "id": "S-3",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": "S-2",
+     "settlement": "R-in3",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "fee",
+        "to": "id-svc",
+        "amount": 30
+       },
+       {
+        "line": "referrer",
+        "to": "id-lea",
+        "amount": 50
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 462
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 308
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S6"
+   ]
+  },
+  {
+   "id": "c10",
+   "fixture": "film",
+   "what": "a split signed by someone other than the service",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S2"
+   },
+   "add": [
+    {
+     "id": "S-1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-eve",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": null,
+     "settlement": "R-in1",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 510
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 340
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S2"
+   ]
+  },
+  {
+   "id": "c11",
+   "fixture": "film",
+   "what": "K3 answers not valid for the split: it does not count in the agreement's name",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S2"
+   },
+   "given": {
+    "k3": {
+     "S-1": "not valid"
+    }
+   },
+   "must_fail": true,
+   "rules": [
+    "S2"
+   ]
+  },
+  {
+   "id": "c12",
+   "fixture": "film",
+   "what": "K3's answer is unchecked (the verifier lacks the power's cMIP)",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S2"
+   },
+   "given": {
+    "k3": {
+     "S-1": "unchecked"
+    }
+   },
+   "rules": [
+    "S2"
+   ]
+  },
+  {
+   "id": "c13",
+   "fixture": "film",
+   "what": "the receipt the split divides is not held",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S3"
+   },
+   "drop": [
+    "R-in1"
+   ],
+   "rules": [
+    "S3"
+   ]
+  },
+  {
+   "id": "c14",
+   "fixture": "film",
+   "what": "the receipt's rail answer is pending",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "S3"
+   },
+   "given": {
+    "money": {
+     "R-in1": {
+      "answer": "pending",
+      "moved": 1000,
+      "payment": "pay-in1"
+     }
+    }
+   },
+   "rules": [
+    "S3"
+   ]
+  },
+  {
+   "id": "c15",
+   "fixture": "film",
+   "what": "the receipt landed at a pointer not made for the agreement (the service's own)",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S3"
+   },
+   "add": [
+    {
+     "id": "P-svc",
+     "type": "payee_pointer",
+     "signer": "id-svc",
+     "payee": "id-svc",
+     "version": 1,
+     "rails": [
+      [
+       "mod-ln",
+       "rail-data"
+      ]
+     ]
+    },
+    {
+     "id": "R-in1",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-in1",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "paid": "P-svc",
+     "answers": "I-in1",
+     "for": "T-film",
+     "under": "T-film"
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S3"
+   ]
+  },
+  {
+   "id": "c16",
+   "fixture": "film",
+   "what": "the receipt is in another unit than the plan names",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S3"
+   },
+   "add": [
+    {
+     "id": "R-in1",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-in1",
+     "amount": [
+      "unit-usd",
+      1000
+     ],
+     "paid": "P-film",
+     "answers": "I-in1",
+     "for": "T-film",
+     "under": "T-film"
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S3"
+   ]
+  },
+  {
+   "id": "c17",
+   "fixture": "film",
+   "what": "a receipt that came in and no split names stays owed whole",
+   "question": {
+    "q": "receipt",
+    "act": "R-in6"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "S3",
+    "qualifier": "as shown",
+    "owed": 700
+   },
+   "add": [
+    {
+     "id": "I-in6",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-film",
+     "amount": [
+      "unit-sat",
+      700
+     ],
+     "serves": "A-buy6",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "R-in6",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-in6",
+     "amount": [
+      "unit-sat",
+      700
+     ],
+     "paid": "P-film",
+     "answers": "I-in6",
+     "for": "T-film",
+     "under": "T-film"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-in6": {
+      "answer": "valid",
+      "moved": 700,
+      "payment": "pay-in6"
+     }
+    }
+   },
+   "rules": [
+    "S3"
+   ]
+  },
+  {
+   "id": "c18",
+   "fixture": "film",
+   "what": "a receipt a valid split names",
+   "question": {
+    "q": "receipt",
+    "act": "R-in1"
+   },
+   "expected": {
+    "answer": "shown",
+    "rule": "S3"
+   },
+   "rules": [
+    "S3"
+   ]
+  },
+  {
+   "id": "c19",
+   "fixture": "film",
+   "what": "a second split divides a second receipt of the same payment: each not valid",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S4"
+   },
+   "add": [
+    {
+     "id": "R-in1b",
+     "type": "receipt",
+     "signer": "id-buyer",
+     "rail": "mod-ln",
+     "proof": "proof-R-in1b",
+     "amount": [
+      "unit-sat",
+      1000
+     ],
+     "paid": "P-film",
+     "answers": "I-in1"
+    },
+    {
+     "id": "S-1b",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": "S-4",
+     "settlement": "R-in1b",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 510
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 340
+       }
+      ]
+     }
+    }
+   ],
+   "given": {
+    "money": {
+     "R-in1b": {
+      "answer": "valid",
+      "moved": 1000,
+      "payment": "pay-in1"
+     }
+    }
+   },
+   "must_fail": true,
+   "rules": [
+    "S4"
+   ]
+  },
+  {
+   "id": "c20",
+   "fixture": "film",
+   "what": "the plan out of form: a top share above 1,000,000",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S1"
+   },
+   "add": [
+    {
+     "id": "T-film",
+     "type": "terms",
+     "signer": "id-ana",
+     "parties": [
+      "id-ana",
+      "id-ben",
+      "id-dist",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-film",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "waterfall",
+       "top": [
+        {
+         "line": "distributor",
+         "to": "id-dist",
+         "share": 1200000
+        }
+       ],
+       "fee": {
+        "to": "id-svc",
+        "max": 20000
+       },
+       "roles": [
+        {
+         "line": "referrer",
+         "share": 50000,
+         "spot": "spot-ref"
+        }
+       ],
+       "owners": {
+        "of": "T-film"
+       },
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S1"
+   ]
+  },
+  {
+   "id": "c21",
+   "fixture": "film",
+   "what": "the split socket names another cMIP: this one is not asked; a verifier lacking that one answers unchecked",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S19"
+   },
+   "add": [
+    {
+     "id": "T-film",
+     "type": "terms",
+     "signer": "id-ana",
+     "parties": [
+      "id-ana",
+      "id-ben",
+      "id-dist",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-film",
+      "cmip": "cmip-other",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "waterfall",
+       "top": [
+        {
+         "line": "distributor",
+         "to": "id-dist",
+         "share": 150000
+        }
+       ],
+       "fee": {
+        "to": "id-svc",
+        "max": 20000
+       },
+       "roles": [
+        {
+         "line": "referrer",
+         "share": 50000,
+         "spot": "spot-ref"
+        }
+       ],
+       "owners": {
+        "of": "T-film"
+       },
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     }
+    }
+   ],
+   "rules": [
+    "S19"
+   ]
+  },
+  {
+   "id": "c22",
+   "fixture": "film",
+   "what": "two splits by the service naming the same previous: a fork of its line, beneath; not asked",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "fork",
+    "rule": "Agreements 5.7.2",
+    "beneath": "S19"
+   },
+   "given": {
+    "forks": [
+     "S-1"
+    ]
+   },
+   "rules": [
+    "S19"
+   ]
+  },
+  {
+   "id": "c23",
+   "fixture": "film",
+   "what": "an invalid split (its previous names another signer's act), beneath; not asked",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "Agreements 5.7.1",
+    "beneath": "S19"
+   },
+   "given": {
+    "invalid": [
+     "S-1"
+    ]
+   },
+   "must_fail": true,
+   "rules": [
+    "S19"
+   ]
+  },
+  {
+   "id": "c24",
+   "fixture": "film",
+   "what": "a split not shown before the agreement's ending: held, the text stops",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S18"
+   },
+   "given": {
+    "after_ending": [
+     "S-1"
+    ]
+   },
+   "rules": [
+    "S18"
+   ]
+  },
+  {
+   "id": "c25",
+   "fixture": "film",
+   "what": "Ana's payout: her invoice for 510, her receipt, her invoice end",
+   "question": {
+    "q": "line",
+    "split": "S-1",
+    "payee": "id-ana"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "S14",
+    "qualifier": "as shown"
+   },
+   "rules": [
+    "S12",
+    "S13",
+    "S14"
+   ]
+  },
+  {
+   "id": "c26",
+   "fixture": "film",
+   "what": "Ben's 340 paid in two parts, two invoices (200, 140), each settled whole",
+   "question": {
+    "q": "line",
+    "split": "S-1",
+    "payee": "id-ben"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "S14",
+    "qualifier": "as shown"
+   },
+   "rules": [
+    "S13",
+    "S14"
+   ]
+  },
+  {
+   "id": "c27",
+   "fixture": "film",
+   "what": "the distributor signs no invoice: its 150 stays owed in its name",
+   "question": {
+    "q": "line",
+    "split": "S-1",
+    "payee": "id-dist"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "S14",
+    "qualifier": "as shown",
+    "owed": 150
+   },
+   "rules": [
+    "S14"
+   ]
+  },
+  {
+   "id": "c28",
+   "fixture": "film",
+   "what": "Ana's payout invoice, as this cMIP reads it",
+   "question": {
+    "q": "payout",
+    "act": "I-ana1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S13"
+   },
+   "rules": [
+    "S12",
+    "S13"
+   ]
+  },
+  {
+   "id": "c29",
+   "fixture": "film",
+   "what": "Ana's payout invoice, as Money answers it",
+   "question": {
+    "q": "settled",
+    "act": "I-ana1"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "Money rule 15",
+    "qualifier": "as shown"
+   },
+   "rules": [
+    "S14"
+   ]
+  },
+  {
+   "id": "c30",
+   "fixture": "film",
+   "what": "an invoice for Ana signed by the service: Money's rule 7, invalid; not asked",
+   "question": {
+    "q": "payout",
+    "act": "I-x"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "Money rule 7"
+   },
+   "add": [
+    {
+     "id": "I-x",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "id-ana",
+     "amount": [
+      "unit-sat",
+      510
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S12"
+   ]
+  },
+  {
+   "id": "c31",
+   "fixture": "film",
+   "what": "a payout invoice by one who holds no line",
+   "question": {
+    "q": "payout",
+    "act": "I-eve"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S13"
+   },
+   "add": [
+    {
+     "id": "I-eve",
+     "type": "invoice",
+     "signer": "id-eve",
+     "payee": "id-eve",
+     "amount": [
+      "unit-sat",
+      50
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S13"
+   ]
+  },
+  {
+   "id": "c32",
+   "fixture": "film",
+   "what": "a payout invoice serving the buyer's assent, not the Terms",
+   "question": {
+    "q": "payout",
+    "act": "I-ana9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S12"
+   },
+   "add": [
+    {
+     "id": "I-ana9",
+     "type": "invoice",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "amount": [
+      "unit-sat",
+      510
+     ],
+     "serves": "A-buy1",
+     "refs": [
+      "S-1"
+     ]
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S12"
+   ]
+  },
+  {
+   "id": "c33",
+   "fixture": "film",
+   "what": "a payout invoice naming no split",
+   "question": {
+    "q": "payout",
+    "act": "I-ana9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S12"
+   },
+   "add": [
+    {
+     "id": "I-ana9",
+     "type": "invoice",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "amount": [
+      "unit-sat",
+      510
+     ],
+     "serves": "T-film"
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S12"
+   ]
+  },
+  {
+   "id": "c34",
+   "fixture": "film",
+   "what": "a payout invoice naming a split not held",
+   "question": {
+    "q": "payout",
+    "act": "I-ana9"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S12"
+   },
+   "add": [
+    {
+     "id": "I-ana9",
+     "type": "invoice",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "amount": [
+      "unit-sat",
+      510
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-404"
+     ]
+    }
+   ],
+   "rules": [
+    "S12"
+   ]
+  },
+  {
+   "id": "c35",
+   "fixture": "film",
+   "what": "a payout invoice in another unit",
+   "question": {
+    "q": "payout",
+    "act": "I-ana9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S12"
+   },
+   "add": [
+    {
+     "id": "I-ana9",
+     "type": "invoice",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "amount": [
+      "unit-usd",
+      510
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S12"
+   ]
+  },
+  {
+   "id": "c36",
+   "fixture": "film",
+   "what": "a third part invoice of 10 takes Ben's parts to 350, above his 340: each not valid",
+   "question": {
+    "q": "payout",
+    "act": "I-ben1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S13"
+   },
+   "add": [
+    {
+     "id": "I-ben3",
+     "type": "invoice",
+     "signer": "id-ben",
+     "payee": "id-ben",
+     "amount": [
+      "unit-sat",
+      10
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S13"
+   ]
+  },
+  {
+   "id": "c37",
+   "fixture": "film",
+   "what": "with the parts above the due, Ben's line has no valid payout: owed whole",
+   "question": {
+    "q": "line",
+    "split": "S-1",
+    "payee": "id-ben"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "S14",
+    "qualifier": "as shown",
+    "owed": 340
+   },
+   "add": [
+    {
+     "id": "I-ben3",
+     "type": "invoice",
+     "signer": "id-ben",
+     "payee": "id-ben",
+     "amount": [
+      "unit-sat",
+      10
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    }
+   ],
+   "rules": [
+    "S13",
+    "S14"
+   ]
+  },
+  {
+   "id": "c38",
+   "fixture": "film",
+   "what": "a receipt short of its payout invoice (140 of 150): the line not settled, 150 owed",
+   "question": {
+    "q": "line",
+    "split": "S-1",
+    "payee": "id-dist"
+   },
+   "expected": {
+    "answer": "not settled",
+    "rule": "S14",
+    "qualifier": "as shown",
+    "owed": 150
+   },
+   "add": [
+    {
+     "id": "I-d1",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-d1",
+     "type": "receipt",
+     "signer": "id-dist",
+     "rail": "mod-ln",
+     "proof": "proof-R-d1",
+     "amount": [
+      "unit-sat",
+      140
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d1"
+    },
+    {
+     "id": "E-d1",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d1",
+     "settled_by": "R-d1"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-d1": {
+      "answer": "valid",
+      "moved": 140,
+      "payment": "pay-d1"
+     }
+    }
+   },
+   "rules": [
+    "S14"
+   ]
+  },
+  {
+   "id": "c39",
+   "fixture": "film",
+   "what": "the same, as Money answers the invoice",
+   "question": {
+    "q": "settled",
+    "act": "I-d1"
+   },
+   "expected": {
+    "answer": "not settled",
+    "rule": "Money rule 15",
+    "qualifier": "as shown"
+   },
+   "add": [
+    {
+     "id": "I-d1",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-d1",
+     "type": "receipt",
+     "signer": "id-dist",
+     "rail": "mod-ln",
+     "proof": "proof-R-d1",
+     "amount": [
+      "unit-sat",
+      140
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d1"
+    },
+    {
+     "id": "E-d1",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d1",
+     "settled_by": "R-d1"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-d1": {
+      "answer": "valid",
+      "moved": 140,
+      "payment": "pay-d1"
+     }
+    }
+   },
+   "must_fail": true,
+   "rules": [
+    "S14"
+   ]
+  },
+  {
+   "id": "c40",
+   "fixture": "film",
+   "what": "two receipts of 75 never add up to an invoice of 150",
+   "question": {
+    "q": "settled",
+    "act": "I-d2"
+   },
+   "expected": {
+    "answer": "not settled",
+    "rule": "Money rule 15",
+    "qualifier": "as shown"
+   },
+   "add": [
+    {
+     "id": "I-d2",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-d2a",
+     "type": "receipt",
+     "signer": "id-dist",
+     "rail": "mod-ln",
+     "proof": "proof-R-d2a",
+     "amount": [
+      "unit-sat",
+      75
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d2"
+    },
+    {
+     "id": "R-d2b",
+     "type": "receipt",
+     "signer": "id-dist",
+     "rail": "mod-ln",
+     "proof": "proof-R-d2b",
+     "amount": [
+      "unit-sat",
+      75
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d2"
+    },
+    {
+     "id": "E-d2",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d2",
+     "settled_by": "R-d2a"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-d2a": {
+      "answer": "valid",
+      "moved": 75,
+      "payment": "pay-d2a"
+     },
+     "R-d2b": {
+      "answer": "valid",
+      "moved": 75,
+      "payment": "pay-d2b"
+     }
+    }
+   },
+   "must_fail": true,
+   "rules": [
+    "S13"
+   ]
+  },
+  {
+   "id": "c41",
+   "fixture": "film",
+   "what": "the invoice end names a receipt not held: the line unchecked, never a yes or a no",
+   "question": {
+    "q": "line",
+    "split": "S-1",
+    "payee": "id-dist"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S14"
+   },
+   "add": [
+    {
+     "id": "I-d3",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "E-d3",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d3",
+     "settled_by": "R-gone"
+    }
+   ],
+   "rules": [
+    "S14"
+   ]
+  },
+  {
+   "id": "c42",
+   "fixture": "film",
+   "what": "the same, as Money answers it: not settled, as shown",
+   "question": {
+    "q": "settled",
+    "act": "I-d3"
+   },
+   "expected": {
+    "answer": "not settled",
+    "rule": "Money rule 15",
+    "qualifier": "as shown"
+   },
+   "add": [
+    {
+     "id": "I-d3",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "E-d3",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d3",
+     "settled_by": "R-gone"
+    }
+   ],
+   "rules": [
+    "S14"
+   ]
+  },
+  {
+   "id": "c43",
+   "fixture": "film",
+   "what": "two invoice ends close one payout invoice: a fork (the scribe's lean, question 3)",
+   "question": {
+    "q": "line",
+    "split": "S-1",
+    "payee": "id-dist"
+   },
+   "expected": {
+    "answer": "fork",
+    "rule": "S19"
+   },
+   "add": [
+    {
+     "id": "I-d4",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-d4",
+     "type": "receipt",
+     "signer": "id-dist",
+     "rail": "mod-ln",
+     "proof": "proof-R-d4",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d4"
+    },
+    {
+     "id": "E-d4a",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d4",
+     "settled_by": "R-d4"
+    },
+    {
+     "id": "E-d4b",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d4"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-d4": {
+      "answer": "valid",
+      "moved": 150,
+      "payment": "pay-d4"
+     }
+    }
+   },
+   "rules": [
+    "S19"
+   ]
+  },
+  {
+   "id": "c44",
+   "fixture": "film",
+   "what": "an invoice end signed by another than the invoice's signer closes nothing",
+   "question": {
+    "q": "settled",
+    "act": "I-d5"
+   },
+   "expected": {
+    "answer": "not settled",
+    "rule": "Money rule 15",
+    "qualifier": "as shown"
+   },
+   "add": [
+    {
+     "id": "I-d5",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-d5",
+     "type": "receipt",
+     "signer": "id-dist",
+     "rail": "mod-ln",
+     "proof": "proof-R-d5",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d5"
+    },
+    {
+     "id": "E-d5",
+     "type": "invoice_end",
+     "signer": "id-eve",
+     "closes": "I-d5",
+     "settled_by": "R-d5"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-d5": {
+      "answer": "valid",
+      "moved": 150,
+      "payment": "pay-d5"
+     }
+    }
+   },
+   "must_fail": true,
+   "rules": [
+    "S14"
+   ]
+  },
+  {
+   "id": "c45",
+   "fixture": "film",
+   "what": "the service brings in the receipt for the agreement; K3 answers not valid for it; the line rests on the invoice's settlement alone",
+   "question": {
+    "q": "line",
+    "split": "S-1",
+    "payee": "id-dist"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "S14",
+    "qualifier": "as shown"
+   },
+   "add": [
+    {
+     "id": "I-d6",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-d6",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-d6",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d6",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "E-d6",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d6",
+     "settled_by": "R-d6"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-d6": {
+      "answer": "valid",
+      "moved": 150,
+      "payment": "pay-d6"
+     }
+    },
+    "k3": {
+     "R-d6": "not valid"
+    }
+   },
+   "rules": [
+    "S15"
+   ]
+  },
+  {
+   "id": "c46",
+   "fixture": "film",
+   "what": "that receipt, to a Money-only client",
+   "question": {
+    "q": "money_only",
+    "act": "R-d6"
+   },
+   "expected": {
+    "answer": "shown",
+    "rule": "Money rule 4"
+   },
+   "add": [
+    {
+     "id": "I-d6",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-1"
+     ]
+    },
+    {
+     "id": "R-d6",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-d6",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d6",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "E-d6",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d6",
+     "settled_by": "R-d6"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-d6": {
+      "answer": "valid",
+      "moved": 150,
+      "payment": "pay-d6"
+     }
+    }
+   },
+   "rules": [
+    "S15"
+   ]
+  },
+  {
+   "id": "c47",
+   "fixture": "film",
+   "what": "the incoming invoice made for the agreement, to a Money-only client",
+   "question": {
+    "q": "money_only",
+    "act": "I-in1"
+   },
+   "expected": {
+    "answer": "shown",
+    "rule": "Money rule 4"
+   },
+   "rules": [
+    "S3",
+    "S15"
+   ]
+  },
+  {
+   "id": "c48",
+   "fixture": "film",
+   "what": "one transaction, two outputs: the rail Module answers two payments, each settling its own invoice",
+   "question": {
+    "q": "line",
+    "split": "S-2",
+    "payee": "id-ben"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "S14",
+    "qualifier": "as shown"
+   },
+   "add": [
+    {
+     "id": "I-d7",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-2"
+     ]
+    },
+    {
+     "id": "I-b7",
+     "type": "invoice",
+     "signer": "id-ben",
+     "payee": "id-ben",
+     "amount": [
+      "unit-sat",
+      340
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-2"
+     ]
+    },
+    {
+     "id": "R-x1",
+     "type": "receipt",
+     "signer": "id-dist",
+     "rail": "mod-onchain",
+     "proof": "proof-R-x1",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d7"
+    },
+    {
+     "id": "R-x2",
+     "type": "receipt",
+     "signer": "id-ben",
+     "rail": "mod-onchain",
+     "proof": "proof-R-x2",
+     "amount": [
+      "unit-sat",
+      340
+     ],
+     "paid": "P-id-ben",
+     "answers": "I-b7"
+    },
+    {
+     "id": "E-d7",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d7",
+     "settled_by": "R-x1"
+    },
+    {
+     "id": "E-b7",
+     "type": "invoice_end",
+     "signer": "id-ben",
+     "closes": "I-b7",
+     "settled_by": "R-x2"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-x1": {
+      "answer": "valid",
+      "moved": 150,
+      "payment": "tx-1:0"
+     },
+     "R-x2": {
+      "answer": "valid",
+      "moved": 340,
+      "payment": "tx-1:1"
+     }
+    }
+   },
+   "rules": [
+    "S17"
+   ]
+  },
+  {
+   "id": "c49",
+   "fixture": "film",
+   "what": "one payment, two receipts answering two invoices: one payment, one count (rule 11 keeps R-y1); Ben's invoice not settled",
+   "question": {
+    "q": "line",
+    "split": "S-2",
+    "payee": "id-ben"
+   },
+   "expected": {
+    "answer": "not settled",
+    "rule": "S14",
+    "qualifier": "as shown",
+    "owed": 340
+   },
+   "add": [
+    {
+     "id": "I-d8",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-2"
+     ]
+    },
+    {
+     "id": "I-b8",
+     "type": "invoice",
+     "signer": "id-ben",
+     "payee": "id-ben",
+     "amount": [
+      "unit-sat",
+      340
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-2"
+     ]
+    },
+    {
+     "id": "R-y1",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-y1",
+     "amount": [
+      "unit-sat",
+      490
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d8",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "R-y2",
+     "type": "receipt",
+     "signer": "id-ben",
+     "rail": "mod-ln",
+     "proof": "proof-R-y2",
+     "amount": [
+      "unit-sat",
+      490
+     ],
+     "paid": "P-id-ben",
+     "answers": "I-b8"
+    },
+    {
+     "id": "E-d8",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d8",
+     "settled_by": "R-y1"
+    },
+    {
+     "id": "E-b8",
+     "type": "invoice_end",
+     "signer": "id-ben",
+     "closes": "I-b8",
+     "settled_by": "R-y2"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-y1": {
+      "answer": "valid",
+      "moved": 490,
+      "payment": "pay-y"
+     },
+     "R-y2": {
+      "answer": "valid",
+      "moved": 490,
+      "payment": "pay-y",
+      "rule11": "nothing"
+     }
+    }
+   },
+   "rules": [
+    "S17"
+   ]
+  },
+  {
+   "id": "c50",
+   "fixture": "film",
+   "what": "the same payment: the distributor's invoice, the one rule 11 keeps, settled",
+   "question": {
+    "q": "line",
+    "split": "S-2",
+    "payee": "id-dist"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "S14",
+    "qualifier": "as shown"
+   },
+   "add": [
+    {
+     "id": "I-d8",
+     "type": "invoice",
+     "signer": "id-dist",
+     "payee": "id-dist",
+     "amount": [
+      "unit-sat",
+      150
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-2"
+     ]
+    },
+    {
+     "id": "I-b8",
+     "type": "invoice",
+     "signer": "id-ben",
+     "payee": "id-ben",
+     "amount": [
+      "unit-sat",
+      340
+     ],
+     "serves": "T-film",
+     "refs": [
+      "S-2"
+     ]
+    },
+    {
+     "id": "R-y1",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-y1",
+     "amount": [
+      "unit-sat",
+      490
+     ],
+     "paid": "P-id-dist",
+     "answers": "I-d8",
+     "for": "T-film",
+     "under": "T-film"
+    },
+    {
+     "id": "R-y2",
+     "type": "receipt",
+     "signer": "id-ben",
+     "rail": "mod-ln",
+     "proof": "proof-R-y2",
+     "amount": [
+      "unit-sat",
+      490
+     ],
+     "paid": "P-id-ben",
+     "answers": "I-b8"
+    },
+    {
+     "id": "E-d8",
+     "type": "invoice_end",
+     "signer": "id-dist",
+     "closes": "I-d8",
+     "settled_by": "R-y1"
+    },
+    {
+     "id": "E-b8",
+     "type": "invoice_end",
+     "signer": "id-ben",
+     "closes": "I-b8",
+     "settled_by": "R-y2"
+    }
+   ],
+   "given": {
+    "money": {
+     "R-y1": {
+      "answer": "valid",
+      "moved": 490,
+      "payment": "pay-y"
+     },
+     "R-y2": {
+      "answer": "valid",
+      "moved": 490,
+      "payment": "pay-y",
+      "rule11": "nothing"
+     }
+    }
+   },
+   "rules": [
+    "S17"
+   ]
+  },
+  {
+   "id": "c51",
+   "fixture": "fees",
+   "what": "the rail fee borne by the receivers, stated per line, within max_fee 5",
+   "question": {
+    "q": "split",
+    "act": "S-f1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "owners",
+      "id-ana",
+      600
+     ],
+     [
+      "owners",
+      "id-ben",
+      400
+     ]
+    ]
+   },
+   "rules": [
+    "S16"
+   ]
+  },
+  {
+   "id": "c52",
+   "fixture": "fees",
+   "what": "Ana's net payout: her invoice for 597 (600 less 3), settled",
+   "question": {
+    "q": "line",
+    "split": "S-f1",
+    "payee": "id-ana"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "S14",
+    "qualifier": "as shown"
+   },
+   "rules": [
+    "S16"
+   ]
+  },
+  {
+   "id": "c53",
+   "fixture": "fees",
+   "what": "an invoice for the gross 600 exceeds the due of 597",
+   "question": {
+    "q": "payout",
+    "act": "I-fa2"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S13"
+   },
+   "add": [
+    {
+     "id": "I-fa2",
+     "type": "invoice",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "amount": [
+      "unit-sat",
+      600
+     ],
+     "serves": "T-fee",
+     "refs": [
+      "S-f1"
+     ]
+    }
+   ],
+   "drop": [
+    "I-fa",
+    "R-fa",
+    "E-fa"
+   ],
+   "must_fail": true,
+   "rules": [
+    "S16"
+   ]
+  },
+  {
+   "id": "c54",
+   "fixture": "fees",
+   "what": "a rail fee of 6 borne, above max_fee 5",
+   "question": {
+    "q": "split",
+    "act": "S-f1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S16"
+   },
+   "add": [
+    {
+     "id": "S-f1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-fee",
+     "for": "T-fee",
+     "under": "T-fee",
+     "previous": null,
+     "settlement": "R-inf1",
+     "content": {
+      "lines": [
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 600,
+        "fee_borne": 6
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 400,
+        "fee_borne": 2
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S16"
+   ]
+  },
+  {
+   "id": "c55",
+   "fixture": "film",
+   "what": "a rail fee stated borne where the plan says the service bears it",
+   "question": {
+    "q": "split",
+    "act": "S-1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S16"
+   },
+   "add": [
+    {
+     "id": "S-1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": null,
+     "settlement": "R-in1",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150,
+        "fee_borne": 1
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 510
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 340
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S16"
+   ]
+  },
+  {
+   "id": "c56",
+   "fixture": "small",
+   "what": "Ben's 40 is below hold_below 100: held, owed in his name",
+   "question": {
+    "q": "line",
+    "split": "S-s1",
+    "payee": "id-ben"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "S14",
+    "qualifier": "as shown",
+    "owed": 40
+   },
+   "rules": [
+    "S14"
+   ]
+  },
+  {
+   "id": "c57",
+   "fixture": "small",
+   "what": "Ana gathers her 60 and 60 of two splits in one invoice of 120: S-s1's line settled",
+   "question": {
+    "q": "line",
+    "split": "S-s1",
+    "payee": "id-ana"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "S14",
+    "qualifier": "as shown"
+   },
+   "rules": [
+    "S13"
+   ]
+  },
+  {
+   "id": "c58",
+   "fixture": "small",
+   "what": "... and S-s2's line settled by the same invoice",
+   "question": {
+    "q": "line",
+    "split": "S-s2",
+    "payee": "id-ana"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "S14",
+    "qualifier": "as shown"
+   },
+   "rules": [
+    "S13",
+    "S17"
+   ]
+  },
+  {
+   "id": "c59",
+   "fixture": "small",
+   "what": "a gathering for 110 where the dues it names come to 120",
+   "question": {
+    "q": "payout",
+    "act": "I-g2"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S13"
+   },
+   "add": [
+    {
+     "id": "I-g2",
+     "type": "invoice",
+     "signer": "id-ana",
+     "payee": "id-ana",
+     "amount": [
+      "unit-sat",
+      110
+     ],
+     "serves": "T-small",
+     "refs": [
+      "S-s1",
+      "S-s2"
+     ]
+    }
+   ],
+   "drop": [
+    "I-g",
+    "R-g",
+    "E-g"
+   ],
+   "must_fail": true,
+   "rules": [
+    "S13"
+   ]
+  },
+  {
+   "id": "c60",
+   "fixture": "trio",
+   "what": "R 1,000, fee 100, owners 400,000/300,000/300,000: 360, 270, 270",
+   "question": {
+    "q": "split",
+    "act": "S-t1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "fee",
+      "id-svc",
+      100
+     ],
+     [
+      "owners",
+      "id-m1",
+      360
+     ],
+     [
+      "owners",
+      "id-m2",
+      270
+     ],
+     [
+      "owners",
+      "id-m3",
+      270
+     ]
+    ]
+   },
+   "rules": [
+    "S8"
+   ]
+  },
+  {
+   "id": "c61",
+   "fixture": "trio",
+   "what": "R 901: 801 left, 320.4/240.3/240.3, the unit to m1",
+   "question": {
+    "q": "split",
+    "act": "S-t2"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "fee",
+      "id-svc",
+      100
+     ],
+     [
+      "owners",
+      "id-m1",
+      321
+     ],
+     [
+      "owners",
+      "id-m2",
+      240
+     ],
+     [
+      "owners",
+      "id-m3",
+      240
+     ]
+    ]
+   },
+   "rules": [
+    "S8"
+   ],
+   "worked": "O=801; 320.4,240.3,240.3 -> 800, 1 left -> m1 (.4)"
+  },
+  {
+   "id": "c62",
+   "fixture": "trio",
+   "what": "R 902: 802 left, 320.8/240.6/240.6: two units, m1 then the tie m2/m3 broken by the stake's order",
+   "question": {
+    "q": "split",
+    "act": "S-t3"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "fee",
+      "id-svc",
+      100
+     ],
+     [
+      "owners",
+      "id-m1",
+      321
+     ],
+     [
+      "owners",
+      "id-m2",
+      241
+     ],
+     [
+      "owners",
+      "id-m3",
+      240
+     ]
+    ]
+   },
+   "rules": [
+    "S8"
+   ],
+   "worked": "O=802; 320.8,240.6,240.6 -> 800, 2 left -> m1 (.8), m2 (.6, first in the stake)"
+  },
+  {
+   "id": "c63",
+   "fixture": "trio",
+   "what": "a split giving m3 200 and m1 430",
+   "question": {
+    "q": "split",
+    "act": "S-t1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S11"
+   },
+   "add": [
+    {
+     "id": "S-t1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-trio",
+     "for": "T-trio",
+     "under": "T-trio",
+     "previous": null,
+     "settlement": "R-int1",
+     "content": {
+      "lines": [
+       {
+        "line": "fee",
+        "to": "id-svc",
+        "amount": 100
+       },
+       {
+        "line": "owners",
+        "to": "id-m1",
+        "amount": 430
+       },
+       {
+        "line": "owners",
+        "to": "id-m2",
+        "amount": 270
+       },
+       {
+        "line": "owners",
+        "to": "id-m3",
+        "amount": 200
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S11"
+   ]
+  },
+  {
+   "id": "c64",
+   "fixture": "vow",
+   "what": "the marketplace's fee 200 of 2,000 (max 100,000), the maker's 1,800",
+   "question": {
+    "q": "split",
+    "act": "S-v1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "fee",
+      "id-mkt",
+      200
+     ],
+     [
+      "owners",
+      "id-maker",
+      1800
+     ]
+    ]
+   },
+   "rules": [
+    "S6"
+   ]
+  },
+  {
+   "id": "c65",
+   "fixture": "vow",
+   "what": "the marketplace's fee 250, above its max",
+   "question": {
+    "q": "split",
+    "act": "S-v1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S6"
+   },
+   "add": [
+    {
+     "id": "S-v1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-mkt",
+     "terms": "T-vow",
+     "for": "T-vow",
+     "under": "T-vow",
+     "previous": null,
+     "settlement": "R-inv1",
+     "content": {
+      "lines": [
+       {
+        "line": "fee",
+        "to": "id-mkt",
+        "amount": 250
+       },
+       {
+        "line": "owners",
+        "to": "id-maker",
+        "amount": 1750
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S6"
+   ]
+  },
+  {
+   "id": "c66",
+   "fixture": "label",
+   "what": "the label's 400: an invoice made for the label under its Terms, K3 valid, read",
+   "question": {
+    "q": "line",
+    "split": "S-L1",
+    "payee": "T-label"
+   },
+   "expected": {
+    "answer": "settled",
+    "rule": "S14",
+    "qualifier": "as shown"
+   },
+   "rules": [
+    "S12"
+   ]
+  },
+  {
+   "id": "c67",
+   "fixture": "label",
+   "what": "K3 answers not valid for the label's invoice: no payout of the label's",
+   "question": {
+    "q": "payout",
+    "act": "I-lab"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S12"
+   },
+   "given": {
+    "k3": {
+     "I-lab": "not valid"
+    }
+   },
+   "must_fail": true,
+   "rules": [
+    "S12"
+   ]
+  },
+  {
+   "id": "c68",
+   "fixture": "label",
+   "what": "K3's answer on the label's invoice is unchecked",
+   "question": {
+    "q": "payout",
+    "act": "I-lab"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S12"
+   },
+   "given": {
+    "k3": {
+     "I-lab": "unchecked"
+    }
+   },
+   "rules": [
+    "S12"
+   ]
+  },
+  {
+   "id": "c69",
+   "fixture": "label",
+   "what": "the label's invoice is not shown before the label's own ending: held",
+   "question": {
+    "q": "payout",
+    "act": "I-lab"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S18"
+   },
+   "given": {
+    "after_ending": [
+     "I-lab"
+    ]
+   },
+   "rules": [
+    "S18"
+   ]
+  },
+  {
+   "id": "c70",
+   "fixture": "label",
+   "what": "... and so the line",
+   "question": {
+    "q": "line",
+    "split": "S-L1",
+    "payee": "T-label"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S18"
+   },
+   "given": {
+    "after_ending": [
+     "I-lab"
+    ]
+   },
+   "rules": [
+    "S18"
+   ]
+  },
+  {
+   "id": "c71",
+   "fixture": "stream",
+   "what": "pro rata: receipts 600 and 400, cut 100; plays a 30, b 70 of 100: a 270, b 630",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "cut",
+      "id-svc",
+      100
+     ],
+     [
+      "creator",
+      "id-a",
+      270
+     ],
+     [
+      "creator",
+      "id-b",
+      630
+     ]
+    ]
+   },
+   "rules": [
+    "S9"
+   ]
+  },
+  {
+   "id": "c72",
+   "fixture": "stream",
+   "what": "pro rata remainder: 111 in, cut 11, pool 100 among three single plays: 34, 33, 33 (the tie to a, first in creators)",
+   "question": {
+    "q": "split",
+    "act": "S-m2"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "cut",
+      "id-svc",
+      11
+     ],
+     [
+      "creator",
+      "id-a",
+      34
+     ],
+     [
+      "creator",
+      "id-b",
+      33
+     ],
+     [
+      "creator",
+      "id-c",
+      33
+     ]
+    ]
+   },
+   "add": [
+    {
+     "id": "I-l4",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-grp",
+     "amount": [
+      "unit-sat",
+      111
+     ],
+     "to": "id-l4",
+     "serves": "A-l4",
+     "for": "T-grp",
+     "under": "T-grp"
+    },
+    {
+     "id": "R-l4",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-l4",
+     "amount": [
+      "unit-sat",
+      111
+     ],
+     "paid": "P-grp",
+     "answers": "I-l4",
+     "for": "T-grp",
+     "under": "T-grp"
+    },
+    {
+     "id": "U-dec",
+     "type": "use_record",
+     "signer": "id-play",
+     "month": "2026-12",
+     "plays": [
+      [
+       "id-l4",
+       "id-a",
+       1
+      ],
+      [
+       "id-l4",
+       "id-b",
+       1
+      ],
+      [
+       "id-l4",
+       "id-c",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "S-m2",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-grp",
+     "for": "T-grp",
+     "under": "T-grp",
+     "previous": "S-m1",
+     "relies_on": [
+      "R-l4",
+      "U-dec"
+     ],
+     "content": {
+      "month": "2026-12",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "id-svc",
+        "amount": 11
+       },
+       {
+        "line": "creator",
+        "to": "id-a",
+        "amount": 34
+       },
+       {
+        "line": "creator",
+        "to": "id-b",
+        "amount": 33
+       },
+       {
+        "line": "creator",
+        "to": "id-c",
+        "amount": 33
+       }
+      ]
+     }
+    }
+   ],
+   "given": {
+    "money": {
+     "R-l4": {
+      "answer": "valid",
+      "moved": 111,
+      "payment": "pay-l4"
+     }
+    },
+    "anchors": {
+     "R-l4": "2026-12"
+    }
+   },
+   "rules": [
+    "S9"
+   ],
+   "worked": "111*0.1=11.1 -> 11; pool 100/3 = 33.33 each -> 99, 1 left, tie -> id-a"
+  },
+  {
+   "id": "c73",
+   "fixture": "stream",
+   "what": "user-centric: each listener's own money (the incoming invoice's `to`) by their own plays: a 405, b 495",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "cut",
+      "id-svc",
+      100
+     ],
+     [
+      "creator",
+      "id-a",
+      405
+     ],
+     [
+      "creator",
+      "id-b",
+      495
+     ]
+    ]
+   },
+   "add": [
+    {
+     "id": "T-grp",
+     "type": "terms",
+     "signer": "id-a",
+     "parties": [
+      "id-a",
+      "id-b",
+      "id-c",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-grp",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "play_count",
+       "model": "user_centric",
+       "cut": {
+        "to": "id-svc",
+        "share": 100000
+       },
+       "creators": [
+        "id-a",
+        "id-b",
+        "id-c"
+       ],
+       "module": "id-play",
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     },
+     "clock": "clock-1"
+    },
+    {
+     "id": "S-m1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-grp",
+     "for": "T-grp",
+     "under": "T-grp",
+     "previous": null,
+     "relies_on": [
+      "R-l1",
+      "R-l2",
+      "U-nov"
+     ],
+     "content": {
+      "month": "2026-11",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "id-svc",
+        "amount": 100
+       },
+       {
+        "line": "creator",
+        "to": "id-a",
+        "amount": 405
+       },
+       {
+        "line": "creator",
+        "to": "id-b",
+        "amount": 495
+       }
+      ]
+     }
+    }
+   ],
+   "rules": [
+    "S9"
+   ]
+  },
+  {
+   "id": "c74",
+   "fixture": "stream",
+   "what": "user-centric with a silent listener paying 100: its 90 divided by all plays, a 27, b 63",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "cut",
+      "id-svc",
+      110
+     ],
+     [
+      "creator",
+      "id-a",
+      432
+     ],
+     [
+      "creator",
+      "id-b",
+      558
+     ]
+    ]
+   },
+   "add": [
+    {
+     "id": "T-grp",
+     "type": "terms",
+     "signer": "id-a",
+     "parties": [
+      "id-a",
+      "id-b",
+      "id-c",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-grp",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "play_count",
+       "model": "user_centric",
+       "cut": {
+        "to": "id-svc",
+        "share": 100000
+       },
+       "creators": [
+        "id-a",
+        "id-b",
+        "id-c"
+       ],
+       "module": "id-play",
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     },
+     "clock": "clock-1"
+    },
+    {
+     "id": "I-l3",
+     "type": "invoice",
+     "signer": "id-svc",
+     "payee": "T-grp",
+     "amount": [
+      "unit-sat",
+      100
+     ],
+     "to": "id-l3",
+     "serves": "A-l3",
+     "for": "T-grp",
+     "under": "T-grp"
+    },
+    {
+     "id": "R-l3",
+     "type": "receipt",
+     "signer": "id-svc",
+     "rail": "mod-ln",
+     "proof": "proof-R-l3",
+     "amount": [
+      "unit-sat",
+      100
+     ],
+     "paid": "P-grp",
+     "answers": "I-l3",
+     "for": "T-grp",
+     "under": "T-grp"
+    },
+    {
+     "id": "S-m1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-grp",
+     "for": "T-grp",
+     "under": "T-grp",
+     "previous": null,
+     "relies_on": [
+      "R-l1",
+      "R-l2",
+      "R-l3",
+      "U-nov"
+     ],
+     "content": {
+      "month": "2026-11",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "id-svc",
+        "amount": 110
+       },
+       {
+        "line": "creator",
+        "to": "id-a",
+        "amount": 432
+       },
+       {
+        "line": "creator",
+        "to": "id-b",
+        "amount": 558
+       }
+      ]
+     }
+    }
+   ],
+   "given": {
+    "money": {
+     "R-l3": {
+      "answer": "valid",
+      "moved": 100,
+      "payment": "pay-l3"
+     }
+    },
+    "anchors": {
+     "R-l3": "2026-11"
+    }
+   },
+   "rules": [
+    "S9"
+   ]
+  },
+  {
+   "id": "c75",
+   "fixture": "stream",
+   "what": "a receipt anchored in October named in November's split",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S9",
+    "qualifier": "per clock"
+   },
+   "given": {
+    "anchors": {
+     "R-l2": "2026-10"
+    }
+   },
+   "must_fail": true,
+   "rules": [
+    "S9"
+   ]
+  },
+  {
+   "id": "c76",
+   "fixture": "stream",
+   "what": "a receipt with no anchoring on the Terms' clock",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S9"
+   },
+   "given": {
+    "anchors": {
+     "R-l1": "2026-11",
+     "R-l2": null
+    }
+   },
+   "rules": [
+    "S9"
+   ]
+  },
+  {
+   "id": "c77",
+   "fixture": "stream",
+   "what": "a split naming no use record",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "S9"
+   },
+   "add": [
+    {
+     "id": "S-m1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-grp",
+     "for": "T-grp",
+     "under": "T-grp",
+     "previous": null,
+     "relies_on": [
+      "R-l1",
+      "R-l2"
+     ],
+     "content": {
+      "month": "2026-11",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "id-svc",
+        "amount": 100
+       },
+       {
+        "line": "creator",
+        "to": "id-a",
+        "amount": 270
+       },
+       {
+        "line": "creator",
+        "to": "id-b",
+        "amount": 630
+       }
+      ]
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S9"
+   ]
+  },
+  {
+   "id": "c78",
+   "fixture": "stream",
+   "what": "two use records of the module for one month that disagree",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S9"
+   },
+   "add": [
+    {
+     "id": "U-nov2",
+     "type": "use_record",
+     "signer": "id-play",
+     "month": "2026-11",
+     "plays": [
+      [
+       "id-l1",
+       "id-a",
+       40
+      ],
+      [
+       "id-l2",
+       "id-b",
+       60
+      ]
+     ]
+    }
+   ],
+   "rules": [
+    "S9"
+   ]
+  },
+  {
+   "id": "c79",
+   "fixture": "stream",
+   "what": "Terms that state no clock under a cMIP that declares it needs one: invalid, beneath (draft 26, 5.8.6)",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "Agreements 5.8.6",
+    "beneath": "S9"
+   },
+   "add": [
+    {
+     "id": "T-grp",
+     "type": "terms",
+     "signer": "id-a",
+     "parties": [
+      "id-a",
+      "id-b",
+      "id-c",
+      "id-svc"
+     ],
+     "previous": null,
+     "body": {
+      "text": "W-grp",
+      "cmip": "cmip-split-d2",
+      "params": {
+       "service": "id-svc",
+       "unit": "unit-sat",
+       "division": "play_count",
+       "model": "pro_rata",
+       "cut": {
+        "to": "id-svc",
+        "share": 100000
+       },
+       "creators": [
+        "id-a",
+        "id-b",
+        "id-c"
+       ],
+       "module": "id-play",
+       "hold_below": 0,
+       "rail_fee": "service"
+      }
+     }
+    }
+   ],
+   "must_fail": true,
+   "rules": [
+    "S9",
+    "S19"
+   ]
+  },
+  {
+   "id": "c80",
+   "fixture": "stream",
+   "what": "a month with no plays: the pool divided equally, 300 each",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "cut",
+      "id-svc",
+      100
+     ],
+     [
+      "creator",
+      "id-a",
+      300
+     ],
+     [
+      "creator",
+      "id-b",
+      300
+     ],
+     [
+      "creator",
+      "id-c",
+      300
+     ]
+    ]
+   },
+   "add": [
+    {
+     "id": "U-nov",
+     "type": "use_record",
+     "signer": "id-play",
+     "month": "2026-11",
+     "plays": []
+    },
+    {
+     "id": "S-m1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-grp",
+     "for": "T-grp",
+     "under": "T-grp",
+     "previous": null,
+     "relies_on": [
+      "R-l1",
+      "R-l2",
+      "U-nov"
+     ],
+     "content": {
+      "month": "2026-11",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "id-svc",
+        "amount": 100
+       },
+       {
+        "line": "creator",
+        "to": "id-a",
+        "amount": 300
+       },
+       {
+        "line": "creator",
+        "to": "id-b",
+        "amount": 300
+       },
+       {
+        "line": "creator",
+        "to": "id-c",
+        "amount": 300
+       }
+      ]
+     }
+    }
+   ],
+   "rules": [
+    "S9"
+   ]
+  },
+  {
+   "id": "c81",
+   "fixture": "stream",
+   "what": "two receipts of one payment named in one split count once",
+   "question": {
+    "q": "split",
+    "act": "S-m1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "cut",
+      "id-svc",
+      100
+     ],
+     [
+      "creator",
+      "id-a",
+      270
+     ],
+     [
+      "creator",
+      "id-b",
+      630
+     ]
+    ]
+   },
+   "add": [
+    {
+     "id": "R-l1b",
+     "type": "receipt",
+     "signer": "id-l1",
+     "rail": "mod-ln",
+     "proof": "proof-R-l1b",
+     "amount": [
+      "unit-sat",
+      600
+     ],
+     "paid": "P-grp",
+     "answers": "I-l1"
+    },
+    {
+     "id": "S-m1",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-grp",
+     "for": "T-grp",
+     "under": "T-grp",
+     "previous": null,
+     "relies_on": [
+      "R-l1",
+      "R-l1b",
+      "R-l2",
+      "U-nov"
+     ],
+     "content": {
+      "month": "2026-11",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "id-svc",
+        "amount": 100
+       },
+       {
+        "line": "creator",
+        "to": "id-a",
+        "amount": 270
+       },
+       {
+        "line": "creator",
+        "to": "id-b",
+        "amount": 630
+       }
+      ]
+     }
+    }
+   ],
+   "given": {
+    "money": {
+     "R-l1b": {
+      "answer": "valid",
+      "moved": 600,
+      "payment": "pay-l1"
+     }
+    },
+    "anchors": {
+     "R-l1b": "2026-11"
+    }
+   },
+   "rules": [
+    "S4"
+   ]
+  },
+  {
+   "id": "c82",
+   "fixture": "film",
+   "what": "K1's own part (S20): Lea's filling of the referrer's spot, read from the Terms its proof names (T-film); the plan states no end for a role line, the agreement not ended, as shown: what the filling gave still applies",
+   "question": {
+    "q": "filling",
+    "spot": "spot-ref",
+    "holder": "id-lea"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S20",
+    "qualifier": "as shown"
+   },
+   "given": {
+    "fillings": {
+     "spot-ref@id-lea": {
+      "answer": "valid",
+      "terms": "T-film"
+     }
+    }
+   },
+   "rules": [
+    "S20"
+   ]
+  },
+  {
+   "id": "c83",
+   "fixture": "film",
+   "what": "S20 after the agreement's ending (K4 valid, read): whether the filling still applies is held with endings, never answered no (5.5.3, 5.10.6)",
+   "question": {
+    "q": "filling",
+    "spot": "spot-ref",
+    "holder": "id-lea"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S18"
+   },
+   "given": {
+    "fillings": {
+     "spot-ref@id-lea": {
+      "answer": "valid",
+      "terms": "T-film"
+     }
+    },
+    "ended": {
+     "T-film": "valid"
+    }
+   },
+   "rules": [
+    "S18",
+    "S20"
+   ]
+  },
+  {
+   "id": "c84",
+   "fixture": "film",
+   "what": "S20 for a spot the plan names no line for (a buyer's spot): what else the words give, this cMIP does not read (friction FK1)",
+   "question": {
+    "q": "filling",
+    "spot": "spot-buyer",
+    "holder": "id-fan"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S20"
+   },
+   "given": {
+    "fillings": {
+     "spot-buyer@id-fan": {
+      "answer": "valid",
+      "terms": "T-film"
+     }
+    }
+   },
+   "rules": [
+    "S20"
+   ]
+  },
+  {
+   "id": "c85",
+   "fixture": "film",
+   "what": "5.10.7: the referrer's K5 answer is a filling whose proof names other Terms (T-old): what it has is T-old's alone; T-film's role line is not filled by it and falls to the owners' line: 150, 10, 504, 336",
+   "question": {
+    "q": "split",
+    "act": "S-3"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "S11",
+    "lines": [
+     [
+      "distributor",
+      "id-dist",
+      150
+     ],
+     [
+      "fee",
+      "id-svc",
+      10
+     ],
+     [
+      "owners",
+      "id-ana",
+      504
+     ],
+     [
+      "owners",
+      "id-ben",
+      336
+     ]
+    ]
+   },
+   "add": [
+    {
+     "id": "S-3",
+     "type": "statement",
+     "kind": "cmip-split-d2",
+     "signer": "id-svc",
+     "terms": "T-film",
+     "for": "T-film",
+     "under": "T-film",
+     "previous": "S-2",
+     "settlement": "R-in3",
+     "content": {
+      "lines": [
+       {
+        "line": "distributor",
+        "to": "id-dist",
+        "amount": 150
+       },
+       {
+        "line": "fee",
+        "to": "id-svc",
+        "amount": 10
+       },
+       {
+        "line": "owners",
+        "to": "id-ana",
+        "amount": 504
+       },
+       {
+        "line": "owners",
+        "to": "id-ben",
+        "amount": 336
+       }
+      ]
+     }
+    }
+   ],
+   "given": {
+    "k5": {
+     "spot-ref@R-in3": {
+      "answer": "valid",
+      "holders": [
+       "id-lea"
+      ],
+      "terms": "T-old"
+     }
+    }
+   },
+   "rules": [
+    "S7"
+   ]
+  },
+  {
+   "id": "c86",
+   "fixture": "film",
+   "what": "S20 where the ending condition's answer is unchecked: whether the filling still applies is unchecked, never a yes",
+   "question": {
+    "q": "filling",
+    "spot": "spot-ref",
+    "holder": "id-lea"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "S20"
+   },
+   "given": {
+    "fillings": {
+     "spot-ref@id-lea": {
+      "answer": "valid",
+      "terms": "T-film"
+     }
+    },
+    "ended": {
+     "T-film": "unchecked"
+    }
+   },
+   "rules": [
+    "S20"
+   ]
+  }
+ ],
+ "suite_steps": [
+  {
+   "step": "1.3",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "the division and each payout an invoice of the payee's own (c01, c25); a payout receipt the service signs in a contributor's name: under draft 15 an invoice the service signs for the contributor is invalid (Money rule 7, c30); the receipt's field 9 naming the ownership agreement does not fit: the plan names it (`owners.of`)"
+  },
+  {
+   "step": "1.4",
+   "names": "waterfall split",
+   "verdict": "open",
+   "why": "from which payment a transfer's payouts are the buyer's: stake and transfer, held with endings (S18)"
+  },
+  {
+   "step": "1.7a",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "the owners' line divided by the stake as given (S8); which stake a fork of two endings leaves is the stake's and the ending's, held; field 9 does not fit"
+  },
+  {
+   "step": "1.9d",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "partners off the top, the owners' line by the stake, a holder who is no party paid as given (c01); each receiver bearing its rail fee up to a maximum (S16, c51, c52)"
+  },
+  {
+   "step": "1.9f",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "the platform's 100,000 off the top, the rest the cleaner's: a top line and a one-holder owners' line (as c64)"
+  },
+  {
+   "step": "1.9g",
+   "names": "waterfall split",
+   "verdict": "does not fit",
+   "why": "the split \"by\" an agreement the receipt names in field 9: no such field in draft 15; the disowned signature is Identity's"
+  },
+  {
+   "step": "2.1",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "the publisher off the top, the owners' line (c01)"
+  },
+  {
+   "step": "2.2",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "two Terms each with its own plan, both `owners.of` the one agreement: each its own splits (S4 is per Terms)"
+  },
+  {
+   "step": "2.3",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "a creator-side fee is the `fee` line within `max` (S6, c09); \"shown with its computed payouts before signing\" has no header line (F9); \"split among its module stack\" is no line of this cMIP"
+  },
+  {
+   "step": "2.4",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "the referrer as a role line filled by the spot's K5 answer (c03); \"a referral signed in the buyer's claim\" does not fit (no claim act in draft 15); the second referrer with no pointer: owed in her name (S14)"
+  },
+  {
+   "step": "2.4d",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "a share below the minimum held owed (c56) and gathered later (c57, c58); payouts net of the receiver's rail fee, stated in the split (c52, c53); a shortfall owed (c38); \"one proof against two obligations\" is Money's rule 11 (c49)"
+  },
+  {
+   "step": "2.4e",
+   "names": "waterfall split",
+   "verdict": "does not fit",
+   "why": "a rail Module's role share evidenced by the service's receipt: no K5 spot answers it; waits for a spot cMIP that reads receipts"
+  },
+  {
+   "step": "2.4f",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "an unfilled role falls to the owners' line (c01); the relay's delivery record as evidence is a spot cMIP's, read through K5, not written"
+  },
+  {
+   "step": "2.4k",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "a payment naming no invoice is a receipt answering nothing (Money rule 13): it reaches the split only where it landed at the agreement's pointer, then divided as a sale (S3); the bypassing tag's \"what every other share would have been\" is no split the service signed"
+  },
+  {
+   "step": "2.4l",
+   "names": "waterfall split",
+   "verdict": "does not fit",
+   "why": "routes and hops are the conversion cMIP's (task 7); the split divides what the agreement's pointer received, whatever came before"
+  },
+  {
+   "step": "2.5b",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "a split omitting a declared fee line is not the computed split (S11, c07)"
+  },
+  {
+   "step": "3.6",
+   "names": "waterfall split",
+   "verdict": "open",
+   "why": "payouts the buyer's \"from the next payment\": stake and transfer, held"
+  },
+  {
+   "step": "3.7q",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "the departed holder's quarter paid by the stake as given (S8); whether it may be lowered is the stake's, held"
+  },
+  {
+   "step": "3.7t",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "360/270/270, 321/240/240 and the tie 321/241/240 (c60 to c62); 200 and 430 not valid (c63); a split not summing is not valid (c08), not \"invalid\" as the step says (F11)"
+  },
+  {
+   "step": "3.7x",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "the plan in force divides; whether a change may pay Cy less is the stake's, held"
+  },
+  {
+   "step": "3.7ai",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "the reserve is a top line to the collective, an agreement payee (S12); \"paid to its vault\": rule 4, an agreement has no vault; \"with no vault declared, invalid\" does not fit (F11)"
+  },
+  {
+   "step": "3.9b",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "nobody meets the ending condition: the plan still divides; nothing here reads an ending"
+  },
+  {
+   "step": "3.9h",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "the lender paid as a holder by the stake as given; the creditor's release is draft 14's, gone (an invoice end, Money rule 14)"
+  },
+  {
+   "step": "3.9o",
+   "names": "waterfall split",
+   "verdict": "open",
+   "why": "which stake at each receipt: the stake's, held; field 9 does not fit"
+  },
+  {
+   "step": "3.9t",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "50/50 on the owners' line; \"ownership terms naming a split cMIP are invalid\" does not fit (F11); a payout to the bypassing party's own pointer: the receipt landed at no pointer made for the agreement, not divided (c15)"
+  },
+  {
+   "step": "3.9u",
+   "names": "waterfall split",
+   "verdict": "does not fit",
+   "why": "backup services (publication fields 11, 12) are draft 24's; no split here reads a failed attempt"
+  },
+  {
+   "step": "3.9v",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "the label paid as an agreement payee at its own pointer (c66), its own split dividing by its stake"
+  },
+  {
+   "step": "3.9z",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "two receipts of one payment: Money's rule 11 decides which counts, and the split divides the one payment once (S4, c81); 33/67 by the stake as given"
+  },
+  {
+   "step": "3.9ad",
+   "names": "waterfall split",
+   "verdict": "open",
+   "why": "what each transfer confers and from which split: stake and transfer, held"
+  },
+  {
+   "step": "3.9ag",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "the successor's plan divides once its Terms count; whether the overhead needs consent is cmip-collective-control's"
+  },
+  {
+   "step": "3.9am",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "the \"we use\" agreement's split: an agreement with its own pointer and plan; the payment cMIP is named by the rail Module (Money rule 6), not by the agreement"
+  },
+  {
+   "step": "3b.7aj",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "the studio's 5% a top line; every holder paid alike less (S8)"
+  },
+  {
+   "step": "7.1",
+   "names": "play-count split",
+   "verdict": "pass in part",
+   "why": "pro rata (c71, c72) and user-centric (c73, c74) by the play-count division (S9); a payout invoice the service signs in a creator's name is invalid (Money rule 7, c30); \"batched monthly on the time reference\" is per clock (S9)"
+  },
+  {
+   "step": "7.4",
+   "names": "play-count split",
+   "verdict": "pass in part",
+   "why": "each payout an invoice with its own receipt (S12); one batched payout proof covering several payouts: one payment, one count (Money rule 11): each output its own payment (c48), or one gathering invoice (c57), never shares of one payment (c49) (S17)"
+  },
+  {
+   "step": "7.7",
+   "names": "play-count split",
+   "verdict": "pass in part",
+   "why": "a receipt no split names stays owed whole (c17); the service switch and the closing are other cMIPs'"
+  },
+  {
+   "step": "7.7d",
+   "names": "waterfall split",
+   "verdict": "open",
+   "why": "the label's part after its ending: money after an agreement ends, held (S18)"
+  },
+  {
+   "step": "7.8",
+   "names": "waterfall split",
+   "verdict": "pass",
+   "why": "the pool pays a publication; its split: the publisher off the top, the owners' line by the stake; a holder that is an agreement paid through its own pointer (c66); a payout to anyone with no line not valid (c31); a payout invoice the publisher's service signs as a holder's is invalid (Money rule 7)"
+  },
+  {
+   "step": "7.8a",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "a lone owner her own service (a one-holder owners' line); backups do not fit (as 3.9u)"
+  },
+  {
+   "step": "7.8b",
+   "names": "waterfall split",
+   "verdict": "pass in part",
+   "why": "150, 510 and 340 of 1,000, exactly (c01); the backup T and field 12's wait do not fit"
+  },
+  {
+   "step": "9.1",
+   "names": "waterfall split",
+   "verdict": "open",
+   "why": "from the first split citing the transfer: stake and transfer, held"
+  }
+ ]
+}
