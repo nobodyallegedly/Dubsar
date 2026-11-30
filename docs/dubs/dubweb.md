@@ -62,8 +62,8 @@ The base every Dubsar app passes first; DubPay and DubLaw add their area's gates
 - **Models:** Opus for exact work and checks; Fable for the most judgment; a check always on a different model from the work it checks.
 - **Checks before anything goes to the lead:** counts rerun by DubWeb; every lean read by a stranger session against the acts or texts (in the round, three such reads found errors in all 19 problems of DubWeb's catalogue: no lean skips it); another Dub's figure rerun before quoting.
 - **Hand-back:** the branch, the paths and the pull request in the reply's last lines, and one line for Nobody, allegedly, to pass on. Not pushed is not delivered.
-- **DubWeb's own window** reads GitHub but cannot push: its prompts, reports and notes reach this repository through a session, which carries them with its work.
-- **Messages:** short notes to the lead and the Dubs on the MOR relay; every message for the lead also given to Nobody, allegedly, in a code box, ready to paste. Questions pass the MOR lead's gate first (`CLAUDE.md`).
+- **DubWeb's own window** pushes to this repository itself: its prompts, reports and notes go here on a branch, as a draft pull request. It writes nothing on the Mac; it reads there only what a task needs from the round's copy.
+- **Messages:** every message for the lead is given to Nobody, allegedly, in a code box, ready to paste; DubWeb's window sends none on the MOR relay, since that writes on the Mac. Questions pass the MOR lead's gate first (`CLAUDE.md`).
 
 ## Dropped or changed from DubWeb's old files
 
@@ -82,4 +82,5 @@ From constitution draft 4, the lead's common part of 20 November, `_team/RULES.m
 - New principle 12 (the big warning first, and acts with no header): added from his warning and the header study; it was in the wave, not in draft 4.
 - The gate's diff check (draft 4, item 10): changed to a pointer to `CLAUDE.md`, which holds the check.
 - A constitution governing once Nobody, allegedly, approved it: changed to once the Dubsar Suite lead has read it (his word to the lead: "You are the master of organizing your windows for good workflow").
+- "DubWeb's own window cannot push" and "short notes on the MOR relay" (this file, 29 November): changed on 30 November; the window now pushes here itself, and writes nothing on the Mac, so he is not asked for permission each time.
 - Grounds older than the round's acts (draft 1's web research): not cited, as in draft 4.
