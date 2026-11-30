@@ -5,8 +5,8 @@
 | Session | Runs | Model | Ready when |
 |---|---|---|---|
 | A, the count | his Mac, Dubsar folder, reads `_research/` only | Opus | run: PR 15, 954d941 |
-| B, DubWeb's side of each candidate | cloud, nobodyallegedly/Dubsar | Fable | ready: I2b at f63b925, A at 954d941 |
-| C, the stranger's read | his Mac, Dubsar folder, reads `_research/` only | Opus | A and B have pushed |
+| B, DubWeb's side of each candidate | cloud, nobodyallegedly/Dubsar | Fable | run: PR 21, e9fe69f |
+| C, the stranger's read | his Mac, Dubsar folder, reads `_research/` only | Opus | ready: B at e9fe69f |
 
 ## A
 
@@ -71,7 +71,7 @@ His warning: "This version of agreements is not to be used bare. Big warning nee
 
 You are session C of DubWeb, of the Dubsar Suite: a stranger. You have seen none of DubWeb's reasoning, and you check, you don't defend. Read CLAUDE.md and docs/dubs/common.md ("Final") first, and follow them.
 
-Read: session A's results (reports/dubweb/investigations/open-offer-invoices/A/, branch claude/dubweb-oi-A-count) and session B's draft (reports/dubweb/investigations/open-offer-invoices/B/section-draft.md, branch claude/dubweb-oi-B-candidates), with the texts they cite: MOR at the commits PINS.md names (check draft 26's SHA-256), MOR's ground note docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md, DubPay's I1 and I2 and DubLaw's A on their branches.
+Read: session A's results (reports/dubweb/investigations/open-offer-invoices/A/, branch claude/dubweb-oi-A-count, commit 954d941, PR 15) and session B's draft (reports/dubweb/investigations/open-offer-invoices/B/section-draft.md, branch claude/dubweb-oi-b-candidates-7p5p09, commit e9fe69f, PR 21), with the texts they cite: MOR at the commits PINS.md names (check draft 26's SHA-256), MOR's ground note docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md, DubPay's I1 and I2 and DubLaw's A on their branches.
 
 Task:
 1. Rerun A's count.mjs; say whether its output is byte-identical to counts.json.
