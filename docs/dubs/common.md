@@ -51,7 +51,7 @@ A question for him passes the MOR lead's gate first: apply MOR's `docs/lead/prin
 
 ## Seams
 
-Where two Dubs' work meets, they settle it by a seam act before anything is built: one path, one checklist, one warnings file (DubWeb keeps it). Each cMIP of a wave takes the same form, the thirteen parts DubLaw proposed in wave four (`_team/dublaw/wave-4/prompts.md`, "The form of every cMIP text"), until the lead changes it.
+Where two Dubs' work meets, they settle it by a seam act before anything is built: one path, one checklist, one warnings file (DubWeb keeps it). Each cMIP of a wave takes the same form, the thirteen parts DubLaw proposed in wave four, now `docs/dubs/cmip-form.md`, until the lead changes it.
 
 ## Rules every Dub keeps
 
