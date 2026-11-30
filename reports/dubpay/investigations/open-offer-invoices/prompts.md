@@ -2,6 +2,8 @@
 
 *DubPay's working file, 30 November 2026, for the Dubsar Suite lead's order (`reports/lead/investigations/open-offer-invoices.md`, branch `claude/lead-open-offer-invoices`, 26cfcee). Seams settled with DubLaw (Dubsar PR 9) and DubWeb (Dubsar PR 8) through Nobody, allegedly, on 30 November. Four sessions: I1 and I2 run now, side by side; I3 after DubLaw's A and DubWeb's sections are pushed; I4 after I3. Prompts not yet ready are kept here and shared only when they are.*
 
+**Above everything in this investigation** (the lead, 30 November, 07:01), his words: "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant". The measure is elegance, not whether a candidate can be made to work. For each candidate, I2b and I3 say: how many acts and signers each taker's payment needs; what is said twice; who must be online; whether it works the same on push and pull rails; and whether one ingredient in the core would make it simpler, named in bytes. DubLaw's power sort is one candidate ingredient, not the answer; if another, or none, makes it more elegant, say so.
+
 ## Status
 
 | Session | What | Runs | Status |
