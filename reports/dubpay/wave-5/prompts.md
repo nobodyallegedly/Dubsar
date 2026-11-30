@@ -14,9 +14,11 @@
 | B-check | A stranger's read of the split cMIP, draft 2 | cloud | done: e9cecce, PR 27: 4 breaks, 9 misleads, 11 wording |
 | B3 | The split cMIP, draft 3, answering the findings | cloud | done: 149ea69, PR 24, checked: 24 findings answered (21 accepted, 3 in part), 105 cases, 86 mutants |
 | C | The custody cMIP (a task of its own, next free number, pending Development's table) | cloud | done: 0858a50, checked (38 cases, 33 mutants; flips caught) |
-| C-check | A stranger's read of the custody cMIP | cloud | ready |
+| C-check | A stranger's read of the custody cMIP | cloud | done: 06d8e9d: 3 breaks, 11 misleads, 7 wording |
+| C2 | The custody cMIP, draft 2, answering the findings | cloud | ready |
 | D | The conversion cMIP (task 7) | cloud | done: 4dc6f97, checked (38 cases, 35 mutants; flips caught) |
-| D-check | A stranger's read of the conversion cMIP | cloud | ready |
+| D-check | A stranger's read of the conversion cMIP | cloud | done: a35f6b4: 1 break, 9 misleads, 5 wording |
+| D2 | The conversion cMIP, draft 2, answering the findings | cloud | ready |
 
 ---
 
@@ -562,3 +564,91 @@ HAND-BACK
 - Before every push, read your diff: no key, no signing words, no address or port, no personal name.
 - End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
 ```
+
+---
+
+## C2: the custody cMIP, draft 2, answering the stranger's read
+
+Environment: a Code session in the cloud, on the repository nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach.
+Model: Opus.
+
+```
+DubPay session W5-C2: the custody cMIP, draft 2, answering in writing every finding of the stranger's read.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+
+Who asks: DubPay, the Money window of the Dubsar Suite. What follows "His" is quoted; everything else is DubPay's wording or a lead's, labelled so. docs/dubs/common.md, "Final": "A Dub's text is final only after a session that has not seen the Dub's reasoning has read it against its vectors and the acts, and every disagreement is answered in writing."
+
+WHAT YOU READ
+- Draft 1: nobodyallegedly/Dubsar, branch claude/dubpay-w5-c-custody at 0858a50: reports/dubpay/wave-5/C/ (custody-cmip.md, vectors.json, stand-ins/, report.md) and tools/dubpay/wave-5/custody/check.mjs.
+- The stranger's read: branch claude/dubpay-w5-c-check at 06d8e9d: reports/dubpay/wave-5/C-check/findings.md and report.md: twenty-one findings (three breaks: B1 replacing a routing declaration counts as a lock change even where the new one gives the same entry, putting out an honest payment to the owner's own live pointer, against draft 14 rule 29's "no longer follows"; B2 C12 tells a payer who sees a fork to pay the vault, where rules 3 and 5 make that receipt count for nothing; B3 Identity rule 34's acknowledgement rescue, which draft 14 closed for money, dropped; eleven misleads, among them M1: "never takes away" good faith overstates what C7 does; seven wording).
+- The ground, in nobodyallegedly/MOR at the commits Dubsar's PINS.md names: Money draft 15 at d0f77ae1 and Agreements draft 26 at 6b058a9a (check both SHA-256 against PINS.md); the header draft 1 at 96bd525e; Money draft 14 and Identity draft 16 on MOR main (the rules the stranger cites: draft 14 rules 6, 17, 24 to 29; Identity rules 28, 33, 34); the MOR lead's answers, MOR PR 513; MOR's docs/lead/principles.md and docs/lead/what-stands-now.md at the latest main, cited by commit. docs/dubs/common.md, docs/dubs/cmip-form.md and docs/dubs/dubpay.md on Dubsar main.
+
+THE TASK (DubPay's wording)
+1. answers.md: every finding, one by one, answered in writing: accepted (and what changed, where), accepted in part, or not accepted (and why, TRACED to the rule). Where the stranger and draft 1's report differ (the stranger's report, "Where I differ"), say which reading draft 2 takes and why. A finding that only the MOR lead can settle is named as a question for him, and the text says what it does meanwhile.
+2. custody-draft-2.md, a new file beside draft 1 (draft 1 unchanged): the thirteen parts as docs/dubs/cmip-form.md has them, every accepted change made. Where good faith is narrowed (M1), say so plainly, never "never takes away".
+3. vectors-draft-2.json and tools/dubpay/wave-5/custody/check-draft-2.mjs (draft 1's files unchanged): every case decides its named rule, so that the case fails if that rule is removed or changed; the cases the stranger found missing or undecided added or fixed; the checker reports, per case, which rule decided it, and fails a case whose named rule did not. Rerun; flip one expected answer and one named rule, and show both fail.
+4. Part 13 adds what the stranger found that it lacked, as friction where it is friction.
+5. report-draft-2.md (under 800 words): what changed and why; the checker's result and your two flips (COUNTED, with the command); what you did not accept and why; questions for the MOR lead in one batch, merging the session's and the stranger's questions where they overlap (none for Nobody, allegedly, unless MOR's docs/lead/principles.md cannot answer it, naming the line it fails on).
+
+HOW IT WILL BE CHECKED: DubPay reruns the new checker and flips answers and rules; the stranger's findings are read against answers.md one by one.
+
+RULES
+- Change nothing in draft 1's files or in the stranger's; no change to any core text; no app.
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name.
+- Licences: texts CC BY 4.0; the checker MIT or Apache 2.0.
+
+HAND-BACK
+- Push to the same branch, claude/dubpay-w5-c-custody, on top of 0858a50 (fetch it first): answers.md, custody-draft-2.md, report-draft-2.md, vectors-draft-2.json and any new stand-in under reports/dubpay/wave-5/C/; check-draft-2.mjs under tools/dubpay/wave-5/custody/. Open a draft pull request into main for the branch if none is open, titled "DubPay W5-C: the custody cMIP", or comment on the open one naming the new commit.
+- Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
+
+
+---
+
+## D2: the conversion cMIP, draft 2, answering the stranger's read
+
+Environment: a Code session in the cloud, on the repository nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach.
+Model: Opus.
+
+```
+DubPay session W5-D2: the conversion cMIP, draft 2, answering in writing every finding of the stranger's read.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+
+Who asks: DubPay, the Money window of the Dubsar Suite. What follows "His" is quoted; everything else is DubPay's wording or a lead's, labelled so. docs/dubs/common.md, "Final": "A Dub's text is final only after a session that has not seen the Dub's reasoning has read it against its vectors and the acts, and every disagreement is answered in writing."
+
+WHAT YOU READ
+- Draft 1: nobodyallegedly/Dubsar, branch claude/dubpay-w5-d-conversion at 4dc6f97: reports/dubpay/wave-5/D/ (conversion-cmip.md, vectors.json, stand-ins/, report.md) and tools/dubpay/wave-5/conversion/check.mjs.
+- The stranger's read: branch claude/dubpay-w5-d-check at a35f6b4: reports/dubpay/wave-5/D-check/findings.md and report.md: fifteen findings (one break: two orders naming one onward invoice are both "forwarded" on one receipt, and an invoice paid by anyone counts, dropping draft 14 rule 24's "paid by the previous hop's payee", which the text says it carries; nine misleads, among them the socket's label (this cMIP is K1's socket's own cMIP, not one in K1's parameters, so exception (b) is not its ground), K1's own question unanswered, and the checker accepting any rule a mutant of which moves the answer; five wording).
+- The ground, in nobodyallegedly/MOR at the commits Dubsar's PINS.md names: Money draft 15 at d0f77ae1 and Agreements draft 26 at 6b058a9a (check both SHA-256 against PINS.md); the header draft 1 at 96bd525e; Money draft 14 and Identity draft 16 on MOR main (the rules the stranger cites: draft 14 rules 6, 17, 24 to 29; Identity rules 28, 33, 34); the MOR lead's answers, MOR PR 513; MOR's docs/lead/principles.md and docs/lead/what-stands-now.md at the latest main, cited by commit. docs/dubs/common.md, docs/dubs/cmip-form.md and docs/dubs/dubpay.md on Dubsar main.
+
+THE TASK (DubPay's wording)
+1. answers.md: every finding, one by one, answered in writing: accepted (and what changed, where), accepted in part, or not accepted (and why, TRACED to the rule). Where the stranger and draft 1's report differ (the stranger's report, "Where I differ"), say which reading draft 2 takes and why. A finding that only the MOR lead can settle is named as a question for him, and the text says what it does meanwhile.
+2. conversion-draft-2.md, a new file beside draft 1 (draft 1 unchanged): the thirteen parts as docs/dubs/cmip-form.md has them, every accepted change made. On the socket: name it as the stranger reads it, with task 7's own socket a question for the MOR lead; drop "under the payment-side exception".
+3. vectors-draft-2.json and tools/dubpay/wave-5/conversion/check-draft-2.mjs (draft 1's files unchanged): every case decides its named rule, so that the case fails if that rule is removed or changed; the cases the stranger found missing or undecided added or fixed; the checker reports, per case, which rule decided it, and fails a case whose named rule did not. Rerun; flip one expected answer and one named rule, and show both fail.
+4. Part 13 adds what the stranger found that it lacked, as friction where it is friction. Make the checker strict: a case matches only where its named rule is the one rule whose mutant moves its answer, or the text says why two rules decide it together.
+5. report-draft-2.md (under 800 words): what changed and why; the checker's result and your two flips (COUNTED, with the command); what you did not accept and why; questions for the MOR lead in one batch, merging the session's and the stranger's questions where they overlap (none for Nobody, allegedly, unless MOR's docs/lead/principles.md cannot answer it, naming the line it fails on).
+
+HOW IT WILL BE CHECKED: DubPay reruns the new checker and flips answers and rules; the stranger's findings are read against answers.md one by one.
+
+RULES
+- Change nothing in draft 1's files or in the stranger's; no change to any core text; no app.
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name.
+- Licences: texts CC BY 4.0; the checker MIT or Apache 2.0.
+
+HAND-BACK
+- Push to the same branch, claude/dubpay-w5-d-conversion, on top of 4dc6f97 (fetch it first): answers.md, conversion-draft-2.md, report-draft-2.md, vectors-draft-2.json and any new stand-in under reports/dubpay/wave-5/D/; check-draft-2.mjs under tools/dubpay/wave-5/conversion/. Open a draft pull request into main for the branch if none is open, titled "DubPay W5-D: the conversion cMIP", or comment on the open one naming the new commit.
+- Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
+
