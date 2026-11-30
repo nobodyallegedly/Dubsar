@@ -13,7 +13,8 @@
 | I2b | "Points to" and "creates": the two shapes his answer leaves, sketched and costed | cloud | done: f63b925, PR 14, checked |
 | I1b | The round's payouts, by the payer's role (DubWeb's C, finding 3) | Mac | done: 584abb3, checked (rerun byte-identical on the Mac); DubWeb's A2 agrees, 395 of 395 |
 | I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | done: 7d5499c, checked (every quoted part verbatim against its source) |
-| I4 | A stranger's read of the report against the acts and texts | Mac | ready |
+| I4 | A stranger's read of the report against the acts and texts | Mac | done: df1c40b, PR 35: no break; reruns byte-identical; quotes 10 of 10 |
+| I5 | The report, draft 2, answering the stranger's read | cloud | ready |
 
 ---
 
@@ -344,4 +345,52 @@ HAND-BACK
 - Open a draft pull request into main titled "DubPay I4: a stranger's read of the open-offer report", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
 - Before every push, read your diff: no key, no signing words, no address or port, no personal name, no act text.
 - End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the findings. Not pushed is not delivered.
+```
+
+---
+
+## I5: the report, draft 2, answering the stranger's read
+
+Environment: a Code session in the cloud, on the repository nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach.
+Model: Opus.
+
+```
+DubPay session I5, the open-offer investigation: the report, draft 2, answering in writing every finding of the stranger's read.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+Above everything in this investigation, his words (via the Dubsar Suite lead, 30 November, 07:01): "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
+His words, MOR's docs/decisions.md, "Invoices and receipts" (30 November), read the whole entry: among them "So, we have acts that request transactions, no matter the rail. MOR still asks: pay this even to the push rails."
+
+Who asks: DubPay, which leads the investigation. What follows "His" is quoted; everything else is DubPay's wording, or a lead's or another Dub's, labelled so. docs/dubs/common.md, "Final": "A Dub's text is final only after a session that has not seen the Dub's reasoning has read it against its vectors and the acts, and every disagreement is answered in writing."
+
+WHAT YOU READ (in nobodyallegedly/Dubsar)
+- The report, draft 1: branch claude/dubpay-oo-i3-report-q49oim at 7d5499c: reports/dubpay/investigations/open-offer-invoices/report.md.
+- The stranger's read: branch claude/dubpay-oo-i4-read at df1c40b: reports/dubpay/investigations/open-offer-invoices/I4/ (findings.md, read.md, and its scripts). No break; misleads B1/A1 and M1 to M6; wording W1 to W9, A5, A7; one question for the MOR lead (which draft 26 question 4 reads).
+- What the report rests on, at the commits it names: I1, I1b, I2, I2b; DubLaw's and DubWeb's parts.
+- The ground, in nobodyallegedly/MOR: draft 26 at 6b058a9a (PINS.md) and at 6e9f0723 (where MOR's docs/lead/what-stands-now.md says it stands after the form pass); Money draft 15 at d0f77ae1 (check both pinned SHA-256 against PINS.md); MOR's docs/lead/principles.md, what-stands-now.md, the ground note and docs/decisions.md at the latest main, cited by commit.
+
+THE TASK (DubPay's wording)
+1. answers.md: every finding of findings.md, one by one: accepted (what changed, where), accepted in part, or not accepted (why, TRACED). The questions go to the MOR lead in one batch.
+2. On B1/A1, test what the stranger found untested: the seller's own node signing invoices in the seller's own name, with a key the seller's identity gives it (Identity's own provisions, read at source), as a candidate of its own. Measure it like the others, by his measure, and say whether it makes "nothing is missing" hold more widely than the manual row; if it does, §1's answer changes, and says so.
+3. On M1: say plainly whether the ingredient is missing by the texts or by his measure, citing his "MOR still asks: pay this even to the push rails" where it bears.
+4. On M2: read question 4 and the K row's cost at both 6b058a9a and 6e9f0723; give both readings; the report stays on PINS.md's pin and says which reading changes at the newer text. PINS.md moves only on the Dubsar Suite lead's word.
+5. M3 to M6 and the wording findings, as accepted.
+6. report-draft-2.md, a new file beside report.md (draft 1 unchanged): every accepted change made; DubLaw's and DubWeb's parts quoted whole and unchanged, as in draft 1; a short "What changed from draft 1" at the top.
+
+HOW IT WILL BE CHECKED: DubPay reads answers.md against findings.md one by one, checks the quoted parts are still byte-identical to their sources, and reruns the stranger's quotes.mjs and counts.mjs against draft 2.
+
+RULES
+- No code; no change to draft 1, to the stranger's files, to any Dub's file or to any core text; nothing built on Money's form: every candidate a sketch in field names, never a cMIP.
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name.
+- Act ids in prose: first eight characters and an ellipsis.
+- Licence: CC BY 4.0.
+
+HAND-BACK
+- Push to the same branch, claude/dubpay-oo-i3-report-q49oim, on top of 7d5499c (fetch it first): answers.md and report-draft-2.md under reports/dubpay/investigations/open-offer-invoices/. Open a draft pull request into main for the branch if none is open, titled "DubPay I3: open-offer invoices, the report", or comment on the open one naming the new commit.
+- Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
 ```
