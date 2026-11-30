@@ -1,0 +1,2104 @@
+{
+  "file": "vow-listing.json",
+  "warning": "Agreements is not to be used bare (draft 26, §0). His words: \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" And: \"If agreements it’s always a cMIP\"",
+  "built_on": "Agreements draft 26 (tagged hash c60cc43f…), a draft, not a frozen core; Money draft 15 (MOR PR 509, d0f77ae1), a draft under review, not LATEST.",
+  "text": "vow-listing-draft-1.md (K7)",
+  "author": "Nobody, allegedly",
+  "licence": "CC BY 4.0",
+  "no_bytes": "No bytes: encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 14, 15, 21), and Money draft 15 has no encoding yet. Act ids, identities, units, rails and cMIP names are test names (stand-ins/working-names.md), never fingerprints and never real identities.",
+  "given": "Each case's `given` holds what other tasks answer, taken as given, never computed: `k4` (an agreement's ending condition: its answer and the acts it names), `rail` (a rail Module's answer on a receipt, rules 5 and 9 of Money draft 15). An agreement absent from `k4` is not ended.",
+  "fields": "Agreements acts in draft 26's field names (§4.2, §4.3); Money acts in Money draft 15's (tables \"Invoice\", \"Receipt\", \"Invoice end\"); `refs` is Envelopes' field, read as a knot (5.13.1); `type` and `act` label each act for the checker.",
+  "cases": [
+    {
+      "id": "vl-ok",
+      "about": "The marketplace lists the vow within the agency agreement.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "VL-6",
+        "cmip": "vow-listing",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "vl-with-words",
+      "about": "The listing points to the marketplace's own words.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow",
+            "words": "X-listing-words"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "VL-6",
+        "cmip": "vow-listing",
+        "qualifier": "as shown",
+        "note": "the words are the marketplace's own, never part of the vow (VL-8)"
+      }
+    },
+    {
+      "id": "vl-states-a-price",
+      "about": "The listing states a price of its own.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow",
+            "price": {
+              "unit": "unit:test-signet-sat",
+              "value": 45000
+            }
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "VL-1",
+        "cmip": "vow-listing"
+      }
+    },
+    {
+      "id": "vl-no-vow",
+      "about": "The listing names no vow.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "words": "X-listing-words"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "VL-1",
+        "cmip": "vow-listing"
+      }
+    },
+    {
+      "id": "vl-made-for",
+      "about": "The listing is made for the maker under a power.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent",
+          "for": "id:test-maker",
+          "under": "T-agency"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "VL-2",
+        "cmip": "vow-listing"
+      }
+    },
+    {
+      "id": "vl-vow-not-held",
+      "about": "The verifier does not hold the vow.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "VL-3",
+        "cmip": "vow-listing"
+      }
+    },
+    {
+      "id": "vl-vow-not-terms",
+      "about": "What the listing names is a Statement, not Terms.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "S-agency-assent"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "VL-3",
+        "cmip": "vow-listing"
+      }
+    },
+    {
+      "id": "vl-no-power-for-agency",
+      "about": "The vow gives this marketplace no power under this agency agreement (\"No owner\").",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "VL-4",
+        "cmip": "vow-listing"
+      }
+    },
+    {
+      "id": "vl-no-power-for-signer",
+      "about": "The vow's power names this agency but another agent.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-other-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "VL-4",
+        "cmip": "vow-listing"
+      }
+    },
+    {
+      "id": "vl-agency-ended-before",
+      "about": "The listing is made after the agency ended, naming the ending.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow",
+            "T-close-agency"
+          ],
+          "previous": "S-agency-assent"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [],
+          "previous": null
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "VL-5",
+        "cmip": "vow-listing",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "vl-agency-ended-after",
+      "about": "The agency ends after the listing.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [
+            "S-listing"
+          ],
+          "previous": null
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "VL-6",
+        "cmip": "vow-listing",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "vl-agency-ended-unordered",
+      "about": "The agency ended; nothing orders the listing against it.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [],
+          "previous": null
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "VL-6",
+        "cmip": "vow-listing",
+        "qualifier": "as shown",
+        "note": "not shown before or after the ending (VL-5)"
+      }
+    },
+    {
+      "id": "vl-agency-ending-unchecked",
+      "about": "The agency's ending condition is unchecked.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [],
+          "previous": null
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "unchecked",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "VL-5",
+        "cmip": "vow-listing"
+      }
+    },
+    {
+      "id": "vl-lacks-cmip",
+      "about": "Beneath: the listing's kind names a cMIP the verifier lacks.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "unknown-cmip",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "§3.6",
+        "cmip": "unknown-cmip",
+        "beneath": true
+      }
+    },
+    {
+      "id": "vl-ends-and-powers-nothing",
+      "about": "A K4 or K3 cMIP asks whether a listing ends the agency or gives a power.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7-reading",
+        "statement": "S-listing"
+      },
+      "expected": {
+        "answer": "no",
+        "rule": "VL-7",
+        "cmip": "vow-listing",
+        "ends": false,
+        "gives_power": false
+      }
+    },
+    {
+      "id": "vl-words-not-the-vow",
+      "about": "Are the listing's words part of the vow's Terms, or of what a buyer's filling has?",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-listing",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "vow-listing",
+          "content": {
+            "vow": "T-vow",
+            "words": "X-listing-words"
+          },
+          "relies_on": [
+            "T-vow"
+          ],
+          "previous": "S-agency-assent"
+        }
+      ],
+      "given": {
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k7-part-of-terms",
+        "statement": "S-listing",
+        "terms": "T-vow"
+      },
+      "expected": {
+        "answer": "no",
+        "rule": "VL-8",
+        "cmip": "vow-listing"
+      }
+    }
+  ]
+}

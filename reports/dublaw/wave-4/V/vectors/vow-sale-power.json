@@ -1,0 +1,7565 @@
+{
+  "file": "vow-sale-power.json",
+  "warning": "Agreements is not to be used bare (draft 26, §0). His words: \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" And: \"If agreements it’s always a cMIP\"",
+  "built_on": "Agreements draft 26 (tagged hash c60cc43f…), a draft, not a frozen core; Money draft 15 (MOR PR 509, d0f77ae1), a draft under review, not LATEST.",
+  "text": "vow-sale-power-draft-1.md (K3), and the purchase reading of vow-marketplace-draft-1.md §3",
+  "author": "Nobody, allegedly",
+  "licence": "CC BY 4.0",
+  "no_bytes": "No bytes: encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 14, 15, 21), and Money draft 15 has no encoding yet. Act ids, identities, units, rails and cMIP names are test names (stand-ins/working-names.md), never fingerprints and never real identities.",
+  "given": "Each case's `given` holds what other tasks answer, taken as given, never computed: `k4` (an agreement's ending condition: its answer and the acts it names), `rail` (a rail Module's answer on a receipt, rules 5 and 9 of Money draft 15). An agreement absent from `k4` is not ended.",
+  "fields": "Agreements acts in draft 26's field names (§4.2, §4.3); Money acts in Money draft 15's (tables \"Invoice\", \"Receipt\", \"Invoice end\"); `refs` is Envelopes' field, read as a knot (5.13.1); `type` and `act` label each act for the checker.",
+  "cases": [
+    {
+      "id": "vs-ok",
+      "about": "The marketplace invoices the buyer for the vow at the maker's price, the agency standing.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "VS-9",
+        "cmip": "vow-sale-power",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "vs-params-missing-agent",
+      "about": "The power's parameters lack `agent`.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-1",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-params-extra-key",
+      "about": "The power's parameters carry a key of their own, `price`.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market",
+                  "price": 60000
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-1",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-not-for-vow",
+      "about": "The invoice is made for another agreement's root, under the vow's Terms.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-agency",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-2",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-not-an-invoice",
+      "about": "The act asked about is a receipt made for the vow, not an invoice.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Receipt",
+          "signer": "id:test-market",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-2",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-2",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-wrong-signer",
+      "about": "Another marketplace, with no power, invoices for the vow: no right to sell.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-other-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-3",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-payee-not-vow",
+      "about": "The marketplace names itself as payee.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "id:test-market",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-4",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-price-higher",
+      "about": "The marketplace asks more than the maker's price.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 60000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-5",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-price-lower",
+      "about": "The marketplace asks less than the maker's price.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 40000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-5",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-price-other-unit",
+      "about": "The same value in another unit.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-other-unit",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-5",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-vow-no-amount",
+      "about": "The vow carries no price: nothing to copy.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-5",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-serves-missing",
+      "about": "The invoice serves nothing.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-6",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-serves-not-held",
+      "about": "The invoice serves an act the verifier does not hold.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "VS-6",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-serves-assent-to-agency",
+      "about": "The invoice serves an assent to the agency agreement, not to the vow.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "serves": "S-agency-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-6",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-serves-assent-to-market-terms",
+      "about": "The invoice serves the buyer's assent to the marketplace's own Terms.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-market-own",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-market-own",
+          "type": "Terms",
+          "signer": "id:test-market",
+          "parties": [
+            {
+              "signer": "id:test-market"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-market-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-6",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-serves-assent-made-for",
+      "about": "The assent served was made for the buyer under a power, not in the buyer's own name.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null,
+          "for": "id:test-buyer",
+          "under": "T-agency"
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-6",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-to-mismatch",
+      "about": "The invoice is addressed to someone other than the assent's signer.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-someone-else",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-6",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-agency-not-held",
+      "about": "The verifier does not hold the agency agreement.",
+      "acts": [
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "VS-7",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-agency-other-parties",
+      "about": "The agency agreement the power names is between the maker and another marketplace.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-other-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-other-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-7",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-agency-not-complete",
+      "about": "The marketplace never assented to the agency agreement (as shown).",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-7",
+        "cmip": "vow-sale-power",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "vs-agency-ended-before",
+      "about": "The maker ended the agency; the invoice names the ending (Envelopes `refs`): no right to sell.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow",
+          "refs": [
+            "T-close-agency"
+          ]
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [],
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-8",
+        "cmip": "vow-sale-power",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "vs-agency-ended-after",
+      "about": "The maker ends the agency after the invoice, its pointer relying on it.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [
+            "M-invoice"
+          ],
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "VS-9",
+        "cmip": "vow-sale-power",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "vs-agency-ended-unordered",
+      "about": "The agency is ended; nothing orders the invoice against the ending.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [],
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "VS-9",
+        "cmip": "vow-sale-power",
+        "qualifier": "as shown",
+        "note": "not shown before or after the agency agreement's ending (VS-8)"
+      }
+    },
+    {
+      "id": "vs-agency-ending-unchecked",
+      "about": "The agency's ending condition is unchecked; nothing shows the invoice before the acts that would end it.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [],
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "unchecked",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "VS-8",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-agency-ending-unchecked-invoice-first",
+      "about": "The agency's ending condition is unchecked, but the would-be ending relies on the invoice.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [
+            "M-invoice"
+          ],
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "unchecked",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "VS-9",
+        "cmip": "vow-sale-power",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "vs-lacks-cmip",
+      "about": "The power's socket names a cMIP the verifier lacks.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "unknown-cmip",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "§3.6",
+        "cmip": "unknown-cmip",
+        "beneath": true
+      }
+    },
+    {
+      "id": "vs-vow-ended-before",
+      "about": "Beneath: the vow's own agreement ended, and the invoice is shown after its ending.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow",
+          "refs": [
+            "T-close-vow"
+          ]
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-close-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-vow"
+          ],
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          },
+          "T-vow": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-vow"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.6.4",
+        "beneath": true,
+        "note": "shown after the vow's ending: does not count through the vow's Terms"
+      }
+    },
+    {
+      "id": "vs-vow-ended-unordered",
+      "about": "Beneath: the vow's own agreement ended; nothing orders the invoice against it.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-close-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-vow"
+          ],
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          },
+          "T-vow": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-vow"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.6.4",
+        "beneath": true,
+        "note": "no order shown against the vow's ending"
+      }
+    },
+    {
+      "id": "vs-second-market-own-entry",
+      "about": "Two agencies, two entries; the second marketplace invoices; its own entry is asked.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            },
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency-2",
+                  "agent": "id:test-other-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency",
+            "T-agency-2"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-other-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-agency-2",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-other-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words-2",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-2-assent",
+          "type": "Statement",
+          "signer": "id:test-other-market",
+          "terms": "T-agency-2",
+          "kind": "assent",
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          },
+          "T-agency-2": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 1
+        }
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "VS-9",
+        "cmip": "vow-sale-power",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "vs-second-market-first-entry",
+      "about": "The same invoice asked under the first marketplace's entry.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            },
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency-2",
+                  "agent": "id:test-other-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency",
+            "T-agency-2"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-other-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-agency-2",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-other-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words-2",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-2-assent",
+          "type": "Statement",
+          "signer": "id:test-other-market",
+          "terms": "T-agency-2",
+          "kind": "assent",
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          },
+          "T-agency-2": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "VS-3",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-never-for-the-buyer",
+      "about": "Does the valid invoice count in the buyer's name, or change what the buyer's filling has?",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3-buyer",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        },
+        "buyer": "id:test-buyer"
+      },
+      "expected": {
+        "answer": "no",
+        "rule": "VS-10",
+        "cmip": "vow-sale-power"
+      }
+    },
+    {
+      "id": "vs-report",
+      "about": "What the verifier reports with a valid invoice.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "k3-report",
+        "act": "M-invoice",
+        "power": {
+          "terms": "T-vow",
+          "entry": 0
+        }
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "VS-11",
+        "cmip": "vow-sale-power",
+        "report": {
+          "invoice": "M-invoice",
+          "power": "T-vow#0",
+          "agent": "id:test-market",
+          "agency": "T-agency"
+        }
+      }
+    },
+    {
+      "id": "pu-with-k-settled",
+      "about": "With K: the marketplace invoices, the buyer pays and brings the receipt, the marketplace closes the invoice.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "valid",
+          "rule": "VS-9"
+        },
+        "money": {
+          "answer": "settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "T-vow",
+          "rule": "5.6.1(b)"
+        },
+        "purchase_under_V": {
+          "answer": "shown",
+          "rule": "VM-3.1"
+        }
+      }
+    },
+    {
+      "id": "pu-with-k-underpaid",
+      "about": "With K: the receipt moved less than the invoice's amount.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 40000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "valid",
+          "rule": "VS-9"
+        },
+        "money": {
+          "answer": "not settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "T-vow",
+          "rule": "5.6.1(b)"
+        },
+        "purchase_under_V": {
+          "answer": "not shown",
+          "rule": "VM-3.1"
+        }
+      }
+    },
+    {
+      "id": "pu-with-k-no-invoice-end",
+      "about": "With K: paid, but nobody has closed the invoice yet.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "valid",
+          "rule": "VS-9"
+        },
+        "money": {
+          "answer": "not settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "T-vow",
+          "rule": "5.6.1(b)"
+        },
+        "purchase_under_V": {
+          "answer": "not shown",
+          "rule": "VM-3.1"
+        }
+      }
+    },
+    {
+      "id": "pu-with-k-rail-pending",
+      "about": "With K: the rail's answer on the receipt is pending.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "pending"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "valid",
+          "rule": "VS-9"
+        },
+        "money": {
+          "answer": "not settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "T-vow",
+          "rule": "5.6.1(b)"
+        },
+        "purchase_under_V": {
+          "answer": "not shown",
+          "rule": "VM-3.1"
+        }
+      }
+    },
+    {
+      "id": "pu-ie-by-maker",
+      "about": "With K: the maker, not the invoice's signer, signs the invoice end in its own name: it closes nothing (rule 14).",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-maker",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "valid",
+          "rule": "VS-9"
+        },
+        "money": {
+          "answer": "not settled",
+          "rule": "Money rule 14"
+        },
+        "counts_in": {
+          "answer": "T-vow",
+          "rule": "5.6.1(b)"
+        },
+        "purchase_under_V": {
+          "answer": "not shown",
+          "rule": "VM-3.1"
+        }
+      }
+    },
+    {
+      "id": "pu-no-right-agency-ended",
+      "about": "No right to sell: the agency had ended before the invoice; the buyer paid and the invoice was closed.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow",
+          "refs": [
+            "T-close-agency"
+          ]
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [],
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "not valid",
+          "rule": "VS-8"
+        },
+        "money": {
+          "answer": "settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "none",
+          "rule": "DubPay reading 3"
+        },
+        "purchase_under_V": {
+          "answer": "not shown",
+          "rule": "VM-4"
+        }
+      }
+    },
+    {
+      "id": "pu-no-right-not-agent",
+      "about": "No right to sell: another marketplace invoices for the vow and closes its own invoice.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-other-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-other-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "not valid",
+          "rule": "VS-3"
+        },
+        "money": {
+          "answer": "settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "none",
+          "rule": "DubPay reading 3"
+        },
+        "purchase_under_V": {
+          "answer": "not shown",
+          "rule": "VM-4"
+        }
+      }
+    },
+    {
+      "id": "pu-no-right-wrong-price",
+      "about": "Outside what the power allows: the marketplace invoiced more, and the buyer paid it.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 60000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 60000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "not valid",
+          "rule": "VS-5"
+        },
+        "money": {
+          "answer": "settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "none",
+          "rule": "DubPay reading 3"
+        },
+        "purchase_under_V": {
+          "answer": "not shown",
+          "rule": "VM-4"
+        }
+      }
+    },
+    {
+      "id": "pu-agency-ended-after-sale",
+      "about": "The agency ends after the sale; the purchase stands (the buyer is protected).",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "T-vow",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent",
+          "for": "T-vow",
+          "under": "T-vow"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        },
+        {
+          "act": "T-close-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-close-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "closing_pointer": [
+            "T-agency"
+          ],
+          "relies_on": [
+            "M-invoice-end"
+          ],
+          "previous": null
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "valid",
+            "ending_acts": [
+              "T-close-agency"
+            ]
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "valid",
+          "rule": "VS-9"
+        },
+        "money": {
+          "answer": "settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "T-vow",
+          "rule": "5.6.1(b)"
+        },
+        "purchase_under_V": {
+          "answer": "shown",
+          "rule": "VM-5"
+        }
+      }
+    },
+    {
+      "id": "pu-without-k-maker-invoices",
+      "about": "Without K: the maker invoices as payee in its own name; the marketplace only shows it.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-maker",
+          "payee": "id:test-maker",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-maker-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-maker",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "not asked",
+          "rule": "5.6.3"
+        },
+        "money": {
+          "answer": "settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "id:test-maker",
+          "rule": "5.6.1(a)"
+        },
+        "purchase_under_V": {
+          "answer": "shown",
+          "rule": "VM-3.2"
+        }
+      }
+    },
+    {
+      "id": "pu-without-k-maker-price-differs",
+      "about": "Without K: the maker's own invoice asks another price; no cMIP checks it, the buyer's client compares.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-maker",
+          "payee": "id:test-maker",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 55000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 55000
+          },
+          "paid": "pointer:test-maker-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-maker",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "not asked",
+          "rule": "5.6.3"
+        },
+        "money": {
+          "answer": "settled",
+          "rule": "Money rule 15"
+        },
+        "counts_in": {
+          "answer": "id:test-maker",
+          "rule": "5.6.1(a)"
+        },
+        "purchase_under_V": {
+          "answer": "shown",
+          "rule": "VM-3.2"
+        },
+        "note": "the price is checked by no cMIP on this path (VM-3.3)"
+      }
+    },
+    {
+      "id": "pu-without-k-market-signs-for-maker",
+      "about": "Without K: the marketplace signs an invoice naming the maker as payee, with no `for` and `under`: invalid under Money rule 7.",
+      "acts": [
+        {
+          "act": "T-agency",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "signer": "id:test-market"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-agency-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "condition": {
+            "cmip": "ending-k-of-n-named",
+            "params": {
+              "named": [
+                0,
+                1
+              ],
+              "k": 1
+            }
+          },
+          "previous": null
+        },
+        {
+          "act": "S-agency-assent",
+          "type": "Statement",
+          "signer": "id:test-market",
+          "terms": "T-agency",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "T-vow",
+          "type": "Terms",
+          "signer": "id:test-maker",
+          "parties": [
+            {
+              "signer": "id:test-maker"
+            },
+            {
+              "role": {
+                "cmip": "buyer-spot",
+                "params": {
+                  "holds": "many"
+                }
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-vow-words",
+            "cmip": [
+              "test-body",
+              null
+            ]
+          },
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "powers": [
+            {
+              "sort": "stand-in K: Money, Invoice",
+              "socket": {
+                "cmip": "vow-sale-power",
+                "params": {
+                  "agency": "T-agency",
+                  "agent": "id:test-market"
+                }
+              }
+            }
+          ],
+          "relies_on": [
+            "T-agency"
+          ],
+          "previous": null
+        },
+        {
+          "act": "S-buyer-assent",
+          "type": "Statement",
+          "signer": "id:test-buyer",
+          "terms": "T-vow",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "act": "M-invoice",
+          "type": "Invoice",
+          "signer": "id:test-market",
+          "payee": "id:test-maker",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "to": "id:test-buyer",
+          "serves": "S-buyer-assent"
+        },
+        {
+          "act": "M-receipt",
+          "type": "Receipt",
+          "signer": "id:test-buyer",
+          "rail": "rail:test-signet-module",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "unit:test-signet-sat",
+            "value": 50000
+          },
+          "paid": "pointer:test-vow-pointer#0",
+          "answers": "M-invoice"
+        },
+        {
+          "act": "M-invoice-end",
+          "type": "InvoiceEnd",
+          "signer": "id:test-market",
+          "closes": "M-invoice",
+          "settled by": "M-receipt"
+        }
+      ],
+      "given": {
+        "rail": {
+          "M-receipt": "valid"
+        },
+        "k4": {
+          "T-agency": {
+            "answer": "not valid"
+          }
+        }
+      },
+      "question": {
+        "type": "purchase",
+        "invoice": "M-invoice"
+      },
+      "expected": {
+        "k3": {
+          "answer": "not asked",
+          "rule": "5.6.3"
+        },
+        "money": {
+          "answer": "invalid",
+          "rule": "Money rule 7"
+        },
+        "counts_in": {
+          "answer": "none",
+          "rule": "Money rule 7"
+        },
+        "purchase_under_V": {
+          "answer": "not shown",
+          "rule": "VM-3.2"
+        }
+      }
+    }
+  ]
+}
