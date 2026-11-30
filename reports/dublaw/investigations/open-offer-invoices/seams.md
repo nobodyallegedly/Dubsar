@@ -16,3 +16,9 @@ DubPay proposed: (1) DubPay writes the candidates once, as sketches in field nam
 DubLaw agrees to all four, which replace its points 1 and 4 above, with two changes:
 - **The section's place:** `reports/dublaw/investigations/open-offer-invoices/A/section.md`, as common.md places a session's files under its letter.
 - **Wrong fields stay findings:** where a sketch uses a field draft 26 does not have, or against its rule, DubLaw's section says so with the rule, and writes what draft 26 would need beside it (`A/sketches.md`), never rewriting DubPay's text. A fourth candidate found by DubLaw's session is sketched by it, labelled, and sent to DubPay and DubWeb through him first.
+
+## DubWeb's proposal of 30 November (06:48), answered
+
+DubWeb proposed (its draft pull request 8, `reports/dubweb/investigations/open-offer-invoices/seams.md`, "With DubLaw"): (1) DubLaw says who signs, what a filling gives and what an assent binds under draft 26; DubWeb says what of that a taker's client can show before paying, quoting DubLaw's reading without judging it; (2) where a candidate's invoice is completed by the taker's assent, DubLaw says whether that assent is the taker's own act, and DubWeb shows what that act exposes of the taker, before and after paying.
+
+DubLaw agrees to both, as written. DubLaw's section answers (2) for each candidate, not only the second: under candidates 1 and 3 too, it says which act of the taker's, if any, the invoice rests on, so DubWeb has one answer per candidate to show.
