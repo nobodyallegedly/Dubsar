@@ -13,7 +13,7 @@ Every prompt for a session opens with it, quoted.
 His words: "Wave: leads coordinate, lead gives me prompts for the three teams below it, teams give me prompts for sessions, teams report to lead, lead and I go over findings and questions, ready the next wave…" And: "For the Dubs, I want to work in waves, assume that each Dub will then provide me the prompts that I then run in Code sessions."
 
 1. The two leads exchange at the wave's start; the Dubsar Suite lead gives each Dub its part.
-2. Each Dub plans its part, cuts it into tasks a session can finish, and gives him one prompt per task, each in its own code box, with one line on what it is for and which can run side by side.
+2. Each Dub plans its part, cuts it into tasks a session can finish, and gives him one prompt per task, each in its own code box, with one line on what it is for and which can run side by side. Only prompts ready to run now are given. His words: "Never share prompts for sessions that are not ready to be run, save it somewhere for sharing later pls." The others are saved in this repository, in the Dub's `prompts.md` for that work, each saying what it waits for, and given once it is ready.
 3. Sessions do the work and hand it back.
 4. Each Dub reads every result, reruns or spot-checks its counts, and reports to the lead.
 5. The lead and he go over findings and questions; the leads exchange at the wave's end.
