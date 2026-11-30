@@ -1,0 +1,6528 @@
+{
+  "about": [
+    "Vectors for \"Conversion by stated rate, draft 1\" (reports/dubpay/wave-5/D/conversion-cmip.md). DubPay W5-D, 30 November 2026. Licence: CC BY 4.0.",
+    "Built on Money draft 15 (d0f77ae1) and Agreements draft 26 (6b058a9a), drafts, not a frozen core. In the words of Nobody, allegedly: \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\"",
+    "No bytes: the encoding is not settled (Money draft 15, open technical parameters). Fields are named by draft 15's names (invoice, receipt) and draft 26's (Terms: parties, authors, body, relies_on, amount, previous). Act ids, unit ids and rail Module fingerprints are short test names standing for hashes; identities (ana, ben, svc, svc2, eve) are made-up test names; units are signet or test units only; addresses are test words, no address of any service.",
+    "Every act listed is one its layer counts by its own rules (signer, chain, fields): these cases test only what this cMIP answers.",
+    "stand-in (S-C6): a case's \"rail_answers\" stands for the rail Module's answer to a receipt's proof (Money rule 9: its word and the amount the payment moved). It is no field of the receipt.",
+    "stand-in (S-C7): a case's \"rule_5\" gives, by hand, a receipt that fails Money rule 5 (false); a receipt it does not list meets rule 5. The routing cMIP (task 16) and the chain decide it, not this cMIP.",
+    "stand-in (S-C3): the payer's spot in an order's `parties` is written as a role with no cMIP; it is filled by no one unless the payer chooses.",
+    "Each case names in expected.rule the rule that decides it: the checker fails the case where removing or changing that rule (its mutants) leaves the answer unchanged. \"reading\", where present, labels an answer as DubPay's reading."
+  ],
+  "cmip": "cmip:conversion-by-stated-rate:draft-1",
+  "question_forms": {
+    "price": "a payer asks what the rate statement `rate` prices an onward amount `onward` at (C2 to C4)",
+    "route": "a payer asks, of the invoice it pays (`invoice`), whether the conversion it orders is forwarded, and if not, where it fails (C1, C5 to C11)",
+    "disclosure": "to whom this cMIP requires an act of a one-hop conversion, in the role named, to be shown (C12)"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "about": "The worked example of part 7: 1,001 test cents onward at 100 cents per 297 sat, a fixed fee of 10 sat and 5,000 millionths: base 2,973, fee 15 + 10, price 2,998 sat.",
+      "acts": [
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "question": {
+        "kind": "price",
+        "rate": "T0",
+        "onward": [
+          "TEST-CENT",
+          1001
+        ]
+      },
+      "expected": {
+        "answer": "price",
+        "words": [
+          "valid"
+        ],
+        "price": [
+          "SIGNET-SAT",
+          2998
+        ],
+        "rule": "C3"
+      }
+    },
+    {
+      "id": "C02",
+      "about": "The same unit on another rail Module is a conversion (draft 14 rule 25): on-chain sat to Lightning sat, 2,000 millionths: 250,001 onward costs 250,001 + 501 (500.002 rounded up).",
+      "acts": [
+        {
+          "id": "T1",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T1",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "ONCHAIN"
+              ],
+              "to": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "rate": [
+                1,
+                1
+              ],
+              "fee": [
+                0,
+                2000
+              ],
+              "range": [
+                1000,
+                5000000
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "question": {
+        "kind": "price",
+        "rate": "T1",
+        "onward": [
+          "SIGNET-SAT",
+          250001
+        ]
+      },
+      "expected": {
+        "answer": "price",
+        "words": [
+          "valid"
+        ],
+        "price": [
+          "SIGNET-SAT",
+          250502
+        ],
+        "rule": "C2"
+      }
+    },
+    {
+      "id": "C03",
+      "about": "A rate from a unit and rail Module to the same unit and rail Module converts nothing: not this grammar.",
+      "acts": [
+        {
+          "id": "T2",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T2",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "rate": [
+                1,
+                1
+              ],
+              "fee": [
+                1,
+                0
+              ],
+              "range": [
+                1,
+                1000
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "question": {
+        "kind": "price",
+        "rate": "T2",
+        "onward": [
+          "SIGNET-SAT",
+          500
+        ]
+      },
+      "expected": {
+        "answer": "no price",
+        "words": [
+          "shown"
+        ],
+        "fails_at": {
+          "act": "T2",
+          "rule": "C2"
+        },
+        "rule": "C2"
+      }
+    },
+    {
+      "id": "C04",
+      "about": "A rate statement with no range is not this grammar: a payer cannot know the bounds.",
+      "acts": [
+        {
+          "id": "T3",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T3",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "question": {
+        "kind": "price",
+        "rate": "T3",
+        "onward": [
+          "TEST-CENT",
+          1001
+        ]
+      },
+      "expected": {
+        "answer": "no price",
+        "words": [
+          "shown"
+        ],
+        "fails_at": {
+          "act": "T3",
+          "rule": "C2"
+        },
+        "rule": "C2"
+      }
+    },
+    {
+      "id": "C05",
+      "about": "A millionths fee above one million (more than the whole) is not this grammar.",
+      "acts": [
+        {
+          "id": "T4",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T4",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                1500000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "question": {
+        "kind": "price",
+        "rate": "T4",
+        "onward": [
+          "TEST-CENT",
+          1001
+        ]
+      },
+      "expected": {
+        "answer": "no price",
+        "words": [
+          "shown"
+        ],
+        "fails_at": {
+          "act": "T4",
+          "rule": "C2"
+        },
+        "rule": "C2"
+      }
+    },
+    {
+      "id": "C06",
+      "about": "An onward amount below the stated minimum (99 < 100) has no price.",
+      "acts": [
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "question": {
+        "kind": "price",
+        "rate": "T0",
+        "onward": [
+          "TEST-CENT",
+          99
+        ]
+      },
+      "expected": {
+        "answer": "no price",
+        "words": [
+          "shown"
+        ],
+        "fails_at": {
+          "act": "T0",
+          "rule": "C4"
+        },
+        "rule": "C4"
+      }
+    },
+    {
+      "id": "C07",
+      "about": "An onward amount equal to the maximum is inside the range: 1,000,000 cents, base 2,970,000, fee 14,850 + 10.",
+      "acts": [
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "question": {
+        "kind": "price",
+        "rate": "T0",
+        "onward": [
+          "TEST-CENT",
+          1000000
+        ]
+      },
+      "expected": {
+        "answer": "price",
+        "words": [
+          "valid"
+        ],
+        "price": [
+          "SIGNET-SAT",
+          2984860
+        ],
+        "rule": "C4"
+      }
+    },
+    {
+      "id": "C08",
+      "about": "An onward amount above the maximum has no price.",
+      "acts": [
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "question": {
+        "kind": "price",
+        "rate": "T0",
+        "onward": [
+          "TEST-CENT",
+          1000001
+        ]
+      },
+      "expected": {
+        "answer": "no price",
+        "words": [
+          "shown"
+        ],
+        "fails_at": {
+          "act": "T0",
+          "rule": "C4"
+        },
+        "rule": "C4"
+      }
+    },
+    {
+      "id": "C09",
+      "about": "Rounding up keeps the forward whole: 100 sat onward at 3 sat per cent: base 34 cents (33.33 rounded up; 33 would forward only 99), fee 10,000 millionths of 34 = 0.34, rounded up to 1: price 35.",
+      "acts": [
+        {
+          "id": "T5",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T5",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "to": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "rate": [
+                3,
+                1
+              ],
+              "fee": [
+                0,
+                10000
+              ],
+              "range": [
+                1,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "question": {
+        "kind": "price",
+        "rate": "T5",
+        "onward": [
+          "SIGNET-SAT",
+          100
+        ]
+      },
+      "expected": {
+        "answer": "price",
+        "words": [
+          "valid"
+        ],
+        "price": [
+          "TEST-CENT",
+          35
+        ],
+        "rule": "C3"
+      }
+    },
+    {
+      "id": "C10",
+      "about": "The onward receipt is brought in by the final payee, not the service: the forward is shown all the same; who paid it is not the question.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "ben",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "forwarded",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "hops": 1,
+        "applied": [
+          {
+            "rate": "T0",
+            "price": [
+              "SIGNET-SAT",
+              2998
+            ],
+            "onward": [
+              "TEST-CENT",
+              1001
+            ]
+          }
+        ],
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "C11",
+      "about": "The onward receipt's `amount` field says 900, its signer's word; the rail Module's answer states 1,001: forwarded.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            900
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "forwarded",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "hops": 1,
+        "applied": [
+          {
+            "rate": "T0",
+            "price": [
+              "SIGNET-SAT",
+              2998
+            ],
+            "onward": [
+              "TEST-CENT",
+              1001
+            ]
+          }
+        ],
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "C12",
+      "about": "The onward payment is on another rail Module than the rate states (TESTCOIN-2): the rate stated is not the one applied; not forwarded under this order.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN-2",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not forwarded",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "IB",
+          "rule": "C8"
+        },
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "C13",
+      "about": "The onward payment moved 1,000 of the 1,001 asked (its field says 1,001): not forwarded; one short is short.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1000
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not forwarded",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "IB",
+          "rule": "C8"
+        },
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "C14",
+      "about": "Two onward payments of 600 and 401 answer the onward invoice: Money does no sums (rule 15); not forwarded.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2a",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2a",
+          "amount": [
+            "TEST-CENT",
+            600
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        },
+        {
+          "id": "R2b",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2b",
+          "amount": [
+            "TEST-CENT",
+            401
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2a": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            600
+          ]
+        },
+        "R2b": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            401
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not forwarded",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "IB",
+          "rule": "C8"
+        },
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "C15",
+      "about": "The onward receipt fails Money rule 5 (it landed in an entry the final payee's routing does not give): it counts for nothing; not forwarded.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "rule_5": {
+        "R2": false
+      },
+      "expected": {
+        "answer": "not forwarded",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "IB",
+          "rule": "C8"
+        },
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "C16",
+      "about": "The onward proof is invalid: not forwarded. The payer brought in the receipt of its own payment, naming a refund route: shown beside, never that a refund will be made.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "ana",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1",
+          "refund route": {
+            "module": "LN",
+            "address": "ana-test-address"
+          }
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "invalid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not forwarded",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "IB",
+          "rule": "C8"
+        },
+        "refund_route": {
+          "receipt": "R1",
+          "words": [
+            "shown"
+          ]
+        },
+        "rule": "C11"
+      }
+    },
+    {
+      "id": "C17",
+      "about": "Not forwarded; the refund route is in a receipt the service brought in: it counts for nothing (Money rule 16) and is not shown.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1",
+          "refund route": {
+            "module": "LN",
+            "address": "svc-test-address"
+          }
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not forwarded",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "IB",
+          "rule": "C8"
+        },
+        "rule": "C11"
+      }
+    },
+    {
+      "id": "C18",
+      "about": "No receipt answers the onward invoice: not forwarded, as shown, naming the hop, its service and the invoice not paid on.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not forwarded",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "IB",
+          "rule": "C8"
+        },
+        "rule": "C11"
+      }
+    },
+    {
+      "id": "C19",
+      "about": "The onward payment is pending on its rail: pending, neither forwarded nor failed.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "pending",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "pending",
+        "words": [
+          "pending"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "R2",
+          "rule": "C9"
+        },
+        "rule": "C9"
+      }
+    },
+    {
+      "id": "C20",
+      "about": "The payer's payment in is pending on its rail: pending; nothing is asked of the service yet.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "pending",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "pending",
+        "words": [
+          "pending"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "R1",
+          "rule": "C9"
+        },
+        "rule": "C9"
+      }
+    },
+    {
+      "id": "C21",
+      "about": "The payer paid on-chain, not on the Lightning rail Module the rate states: not paid in under this order.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "ONCHAIN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not paid in",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "I1",
+          "rule": "C7"
+        },
+        "rule": "C7"
+      }
+    },
+    {
+      "id": "C22",
+      "about": "The payment in moved 2,997 of the 2,998 asked (its field says 2,998): not paid in.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2997
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not paid in",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "I1",
+          "rule": "C7"
+        },
+        "rule": "C7"
+      }
+    },
+    {
+      "id": "C23",
+      "about": "Two payments in of 1,500 and 1,498: Money does no sums; not paid in, so nothing is asked of the service.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        },
+        {
+          "id": "R1a",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1a",
+          "amount": [
+            "SIGNET-SAT",
+            1500
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R1b",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1b",
+          "amount": [
+            "SIGNET-SAT",
+            1498
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        }
+      ],
+      "rail_answers": {
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        },
+        "R1a": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            1500
+          ]
+        },
+        "R1b": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            1498
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not paid in",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "I1",
+          "rule": "C7"
+        },
+        "rule": "C7"
+      }
+    },
+    {
+      "id": "C24",
+      "about": "The payer paid 5,000 sat against an invoice of 2,998: what was moved beyond answers nothing (Money rule 15); the rate is applied to the invoice, and 1,001 forwarded is forwarded.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            5000
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            5000
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "forwarded",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "hops": 1,
+        "applied": [
+          {
+            "rate": "T0",
+            "price": [
+              "SIGNET-SAT",
+              2998
+            ],
+            "onward": [
+              "TEST-CENT",
+              1001
+            ]
+          }
+        ],
+        "rule": "C7"
+      }
+    },
+    {
+      "id": "C25",
+      "about": "The order asks 3,000 sat where its rate gives 2,998: not valid; the service may not ask more than the rate it stated, even when paid and forwarded.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            3000
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            3000
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            3000
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            3000
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "words": [
+          "not valid"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "TC",
+          "rule": "C5"
+        },
+        "rule": "C5"
+      }
+    },
+    {
+      "id": "C26",
+      "about": "An order signed by eve names svc's rate: a rate binds only the one who stated it; not valid.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "eve",
+          "parties": [
+            "eve",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "eve",
+          "payee": "eve",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PE",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        },
+        {
+          "id": "PE",
+          "kind": "payee pointer",
+          "signer": "eve",
+          "payee": "eve",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "eve-test-address"
+            }
+          ]
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "words": [
+          "not valid"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "eve",
+          "act": "TC",
+          "rule": "C5"
+        },
+        "rule": "C5"
+      }
+    },
+    {
+      "id": "C27",
+      "about": "The onward invoice asks sat, the rate converts to test cents: the order is not valid.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "SIGNET-SAT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "words": [
+          "not valid"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "TC",
+          "rule": "C5"
+        },
+        "rule": "C5"
+      }
+    },
+    {
+      "id": "C28",
+      "about": "An onward invoice of 50 cents, below the rate's minimum of 100: the order is not valid, whatever was paid.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            50
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            160
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            160
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            160
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            50
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "words": [
+          "not valid"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "TC",
+          "rule": "C4"
+        },
+        "rule": "C4"
+      }
+    },
+    {
+      "id": "C29",
+      "about": "The hop's invoice asks 3,100 where its order says 2,998: not valid.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            3100
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "words": [
+          "not valid"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "I1",
+          "rule": "C6"
+        },
+        "rule": "C6"
+      }
+    },
+    {
+      "id": "C30",
+      "about": "Eve signs her own invoice serving svc's order: the order's hop is paid to its service, never to another; not valid, whatever was paid.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "eve",
+          "payee": "eve",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "ana",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PE",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "PE",
+          "kind": "payee pointer",
+          "signer": "eve",
+          "payee": "eve",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "eve-test-address"
+            }
+          ]
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "words": [
+          "not valid"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "I1",
+          "rule": "C6"
+        },
+        "rule": "C6"
+      }
+    },
+    {
+      "id": "C31",
+      "about": "The hop's invoice serves Terms naming another cMIP: this one is not asked.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:some-other-conversion:test",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "shown",
+        "words": [
+          "shown"
+        ],
+        "answered_by": "not this cMIP",
+        "rule": "C1"
+      }
+    },
+    {
+      "id": "C32",
+      "about": "The order names a rate statement made under another cMIP: this cMIP reads no other cMIP's rate; shown.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:some-other-conversion:test",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "shown",
+        "words": [
+          "shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "T0",
+          "rule": "C1"
+        },
+        "rule": "C1"
+      }
+    },
+    {
+      "id": "C33",
+      "about": "The order names a rate whose millionths fee is above one million: not this grammar; shown, and no price.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                1500000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "shown",
+        "words": [
+          "shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "T0",
+          "rule": "C2"
+        },
+        "rule": "C2"
+      }
+    },
+    {
+      "id": "C34",
+      "about": "Two hops: sat to test cents (svc), test cents to test ecu (svc2). 900 ecu onward costs 1,005 cents at svc2 (1,000 + 5); 1,005 cents onward costs 3,010 sat at svc (2,985 + 15 + 10). Forwarded through both.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "PS2",
+          "kind": "payee pointer",
+          "signer": "svc2",
+          "payee": "svc2",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "svc2-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "ECASH",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T6",
+          "kind": "terms",
+          "signer": "svc2",
+          "parties": [
+            "svc2",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T6",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "to": [
+                "TEST-ECU",
+                "ECASH"
+              ],
+              "rate": [
+                9,
+                10
+              ],
+              "fee": [
+                5,
+                0
+              ],
+              "range": [
+                1,
+                100000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-ECU",
+            900
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC2",
+          "kind": "terms",
+          "signer": "svc2",
+          "parties": [
+            "svc2",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC2",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T6",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T6",
+            "IB"
+          ],
+          "amount": [
+            "TEST-CENT",
+            1005
+          ],
+          "previous": null
+        },
+        {
+          "id": "I2",
+          "kind": "invoice",
+          "signer": "svc2",
+          "payee": "svc2",
+          "amount": [
+            "TEST-CENT",
+            1005
+          ],
+          "serves": "TC2"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "I2"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "I2"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc2",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1005
+          ],
+          "paid": {
+            "pointer": "PS2",
+            "rail": 0
+          },
+          "answers": "I2"
+        },
+        {
+          "id": "R3",
+          "kind": "receipt",
+          "signer": "svc2",
+          "rail": "ECASH",
+          "proof": "test-proof-R3",
+          "amount": [
+            "TEST-ECU",
+            900
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1005
+          ]
+        },
+        "R3": {
+          "word": "valid",
+          "amount": [
+            "TEST-ECU",
+            900
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "forwarded",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "hops": 2,
+        "applied": [
+          {
+            "rate": "T0",
+            "price": [
+              "SIGNET-SAT",
+              3010
+            ],
+            "onward": [
+              "TEST-CENT",
+              1005
+            ]
+          },
+          {
+            "rate": "T6",
+            "price": [
+              "TEST-CENT",
+              1005
+            ],
+            "onward": [
+              "TEST-ECU",
+              900
+            ]
+          }
+        ],
+        "rule": "C10"
+      }
+    },
+    {
+      "id": "C35",
+      "about": "Two hops; svc paid svc2, svc2 paid nothing on: not forwarded at the second hop, naming svc2 and the final invoice.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "PS2",
+          "kind": "payee pointer",
+          "signer": "svc2",
+          "payee": "svc2",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "svc2-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "ECASH",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T6",
+          "kind": "terms",
+          "signer": "svc2",
+          "parties": [
+            "svc2",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T6",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "to": [
+                "TEST-ECU",
+                "ECASH"
+              ],
+              "rate": [
+                9,
+                10
+              ],
+              "fee": [
+                5,
+                0
+              ],
+              "range": [
+                1,
+                100000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-ECU",
+            900
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC2",
+          "kind": "terms",
+          "signer": "svc2",
+          "parties": [
+            "svc2",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC2",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T6",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T6",
+            "IB"
+          ],
+          "amount": [
+            "TEST-CENT",
+            1005
+          ],
+          "previous": null
+        },
+        {
+          "id": "I2",
+          "kind": "invoice",
+          "signer": "svc2",
+          "payee": "svc2",
+          "amount": [
+            "TEST-CENT",
+            1005
+          ],
+          "serves": "TC2"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "I2"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "I2"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc2",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1005
+          ],
+          "paid": {
+            "pointer": "PS2",
+            "rail": 0
+          },
+          "answers": "I2"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ]
+        },
+        "R2": {
+          "word": "valid",
+          "amount": [
+            "TEST-CENT",
+            1005
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not forwarded",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 1,
+          "service": "svc2",
+          "act": "IB",
+          "rule": "C8"
+        },
+        "rule": "C10"
+      }
+    },
+    {
+      "id": "C36",
+      "about": "Two hops; svc paid nothing on: the first failing hop is named (svc), not the later one that was never paid in.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "PS2",
+          "kind": "payee pointer",
+          "signer": "svc2",
+          "payee": "svc2",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "svc2-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "ECASH",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T6",
+          "kind": "terms",
+          "signer": "svc2",
+          "parties": [
+            "svc2",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T6",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "to": [
+                "TEST-ECU",
+                "ECASH"
+              ],
+              "rate": [
+                9,
+                10
+              ],
+              "fee": [
+                5,
+                0
+              ],
+              "range": [
+                1,
+                100000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-ECU",
+            900
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC2",
+          "kind": "terms",
+          "signer": "svc2",
+          "parties": [
+            "svc2",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC2",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T6",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T6",
+            "IB"
+          ],
+          "amount": [
+            "TEST-CENT",
+            1005
+          ],
+          "previous": null
+        },
+        {
+          "id": "I2",
+          "kind": "invoice",
+          "signer": "svc2",
+          "payee": "svc2",
+          "amount": [
+            "TEST-CENT",
+            1005
+          ],
+          "serves": "TC2"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "I2"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "I2"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        }
+      ],
+      "rail_answers": {
+        "R1": {
+          "word": "valid",
+          "amount": [
+            "SIGNET-SAT",
+            3010
+          ]
+        }
+      },
+      "question": {
+        "kind": "route",
+        "invoice": "I1"
+      },
+      "expected": {
+        "answer": "not forwarded",
+        "words": [
+          "as shown"
+        ],
+        "fails_at": {
+          "hop": 0,
+          "service": "svc",
+          "act": "I2",
+          "rule": "C8"
+        },
+        "rule": "C10"
+      }
+    },
+    {
+      "id": "C37",
+      "about": "The receipt of the payment in need be shown to no one by this cMIP; never to the final payee (draft 14 rule 26 required it).",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "question": {
+        "kind": "disclosure",
+        "route": "I1",
+        "role": "hop receipt",
+        "act": "R1"
+      },
+      "expected": {
+        "must_show_to": [],
+        "rule": "C12"
+      }
+    },
+    {
+      "id": "C38",
+      "about": "The onward receipt is shown to the payer: it is the payer's only proof that the forward was paid.",
+      "acts": [
+        {
+          "id": "PS",
+          "kind": "payee pointer",
+          "signer": "svc",
+          "payee": "svc",
+          "version": 1,
+          "rails": [
+            {
+              "module": "LN",
+              "address": "svc-test-address"
+            }
+          ]
+        },
+        {
+          "id": "PB",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            {
+              "module": "TESTCOIN",
+              "address": "ben-test-address"
+            }
+          ]
+        },
+        {
+          "id": "T0",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-T0",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "from": [
+                "SIGNET-SAT",
+                "LN"
+              ],
+              "to": [
+                "TEST-CENT",
+                "TESTCOIN"
+              ],
+              "rate": [
+                100,
+                297
+              ],
+              "fee": [
+                10,
+                5000
+              ],
+              "range": [
+                100,
+                1000000
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "IB",
+          "kind": "invoice",
+          "signer": "ben",
+          "payee": "ben",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "to": "ana"
+        },
+        {
+          "id": "TC",
+          "kind": "terms",
+          "signer": "svc",
+          "parties": [
+            "svc",
+            {
+              "role": "payer",
+              "spot": "stand-in S-C3: the payer's spot, filled by no one unless the payer chooses"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "words": "W-TC",
+            "cmip": "cmip:conversion-by-stated-rate:draft-1",
+            "parameters": {
+              "rate": "T0",
+              "onward": "IB"
+            }
+          },
+          "relies_on": [
+            "T0",
+            "IB"
+          ],
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "previous": null
+        },
+        {
+          "id": "I1",
+          "kind": "invoice",
+          "signer": "svc",
+          "payee": "svc",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "serves": "TC"
+        },
+        {
+          "id": "R1",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "LN",
+          "proof": "test-proof-R1",
+          "amount": [
+            "SIGNET-SAT",
+            2998
+          ],
+          "paid": {
+            "pointer": "PS",
+            "rail": 0
+          },
+          "answers": "I1"
+        },
+        {
+          "id": "R2",
+          "kind": "receipt",
+          "signer": "svc",
+          "rail": "TESTCOIN",
+          "proof": "test-proof-R2",
+          "amount": [
+            "TEST-CENT",
+            1001
+          ],
+          "paid": {
+            "pointer": "PB",
+            "rail": 0
+          },
+          "answers": "IB"
+        }
+      ],
+      "question": {
+        "kind": "disclosure",
+        "route": "I1",
+        "role": "onward receipt",
+        "act": "R2"
+      },
+      "expected": {
+        "must_show_to": [
+          "payer"
+        ],
+        "rule": "C12"
+      }
+    }
+  ]
+}
