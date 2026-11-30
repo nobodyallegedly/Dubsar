@@ -8,9 +8,9 @@
 
 | Session | What | Runs | Status |
 |---|---|---|---|
-| I1 | The round's invoicing, by pattern: one list, one script | Mac | ready |
-| I2 | The candidates as sketches; Money's side; rails and their costs | cloud | ready |
-| I2b | "Points to" and "creates": the two shapes his answer leaves, sketched and costed | cloud | after I2 |
+| I1 | The round's invoicing, by pattern: one list, one script | Mac | done: 57e48f3, PR 13, checked |
+| I2 | The candidates as sketches; Money's side; rails and their costs | cloud | done: bce92cb, PR 12, checked |
+| I2b | "Points to" and "creates": the two shapes his answer leaves, sketched and costed | cloud | ready |
 | I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | after DubLaw A, DubWeb A and B |
 | I4 | A stranger's read of the report against the acts and texts | Mac | after I3 |
 
@@ -134,13 +134,66 @@ HAND-BACK
 
 ---
 
-## I2b: "points to" and "creates" (not ready: after I2)
+## I2b: "points to" and "creates", by the elegance measure
 
-His answer of 30 November (via the lead, 07:00), quoted whole: "From a money layer point of view, no it is not the invoice. It is a condition that points to or creates one I believe". Arrived at, to check: the Terms' price is a condition; the invoice is Money's own act, which the condition points to (an invoice that exists already, paid by many) or creates (one per taker). The lead's reading: "creates" needs someone to sign a Money act for the agreement, DubLaw's one missing ingredient, a power sort for another layer's act (§4.2, K3), to be tested as the core change it would be, in bytes; "points to": what closes each payment of a standing invoice, and what a taker can check.
+Environment: a Code session in the cloud, on the repository nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach.
+Model: Opus.
 
-To be written when I2 is back: it takes I2's candidates and costs and recasts them as the two shapes, with DubLaw's A/sketches.md for the Agreements side (not I2's own), says which of I2's candidates fall under each and which are set aside by his answer, sketches the power sort in bytes, and costs both on push and pull rails. DubLaw rechecks its Agreements fields in its window; DubWeb reads both for what a taker sees.
+```
+DubPay session I2b, the open-offer investigation: "points to" and "creates", the two shapes his answer leaves, by the elegance measure.
 
-From DubLaw (30 November, A-after-his-answer.md, dba48ad, in Dubsar PR 9; quoted whole in I3 beside its section A): set aside "the Terms are the invoice" and "the core misses nothing for 3 or the fourth"; "creates" is A's candidate 1 as a Money act, its one ingredient a power whose sort names another layer's act (K3); "points to" untested by A. Its Agreements-side measure per taker's payment: creates = assent plus an invoice signed for the agreement, the price twice, the power holder online for every taker; points to = assent only, nobody online on this side, the price once if the Terms point to the invoice; the assent as the invoice = two taker acts, the price twice. I2b tests, on Money's side, two more candidate ingredients DubLaw names: (a) an invoice whose amount is read from the Terms it names (the price said once); (b) an invoice the taker may make for the agreement under the Terms' condition (nobody else online; it needs the same power sort).
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+
+Above everything in this investigation, his words (via the Dubsar Suite lead, 30 November, 07:01): "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
+
+His answer to DubLaw's question "Are an open offer's Terms, with their price, already the invoice?" (via the lead, 30 November, 07:00), quoted whole: "From a money layer point of view, no it is not the invoice. It is a condition that points to or creates one I believe"
+
+His words on the question, as the MOR lead quotes them (MOR's ledger, PRs 501 and 502, "Invoices and receipts"): "all we have are invoices and receipts, invoices can then be marked as settled or not"; "It still has three statements, invoice, invoice end, receipt."; "the obligation sits in the agreement layer". And: "The question then becomes, how does the agreement trigger the invoice when requested by the agreement"
+
+Who asks: DubPay, which leads this investigation for the Dubsar Suite lead. What follows "His" is quoted; everything else is DubPay's wording, or the lead's or DubLaw's, labelled so.
+
+WHAT HIS ANSWER CHANGES (the lead's reading, to check, 07:00): the Terms' price is a condition; the invoice is Money's own act, which the condition points to (an invoice that exists already, paid by many) or creates (one per taker). "Creates": someone signs a Money act for the agreement; DubLaw's one missing ingredient is a power sort for another layer's act (§4.2 powers, K3), to be tested as the core change it would be, in bytes. "Points to": the Terms name a standing invoice that many takers pay; test what closes each payment and what a taker can check. The measure is elegance, not whether a candidate can be made to work.
+
+READ WHOLE FIRST (in nobodyallegedly/Dubsar)
+- DubPay's I2: branch claude/dubpay-oo-i2-candidates-7rp00a (bce92cb), reports/dubpay/investigations/open-offer-invoices/I2/ (candidates.md, costs.md, new-fields.md, report.md). It ran before his answer: its lean (A), "the offer is the bill… the open invoice is the Terms' price as Money sees it", is the reading his answer sets aside. Its rail findings stand unless you find otherwise; its outside sources were read at the commits it names.
+- DubPay's I1: branch claude/dubpay-oo-i1-patterns (57e48f3), reports/dubpay/investigations/open-offer-invoices/I1/ (report.md, counts.json, README.md): the round's manual invoices, batches, answerers and others, counted. Cite its counts by name; do not recount.
+- DubLaw's section A: branch claude/dublaw-oi-a-candidates (8f9deca), reports/dublaw/investigations/open-offer-invoices/A/ (section.md, sketches.md). Its Agreements fields are the ones you use, unchanged.
+- DubLaw's note after his answer: branch claude/dublaw-open-offer-invoices (dba48ad), reports/dublaw/investigations/open-offer-invoices/A-after-his-answer.md: what it sets aside, what holds, its Agreements-side measure, and two more candidate ingredients for Money's side.
+- The lead's order: branch claude/lead-open-offer-invoices (26cfcee), reports/lead/investigations/open-offer-invoices.md. docs/dubs/common.md, docs/dubs/dubpay.md and PINS.md on main.
+
+THE GROUND (in nobodyallegedly/MOR)
+- Agreements draft 26 at the commit PINS.md names (check its SHA-256 as PINS.md gives it).
+- MOR's docs/lead/principles.md, docs/lead/what-stands-now.md and docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md at the latest main; cite the commit. Money's form is being redrafted: build nothing on it.
+- Labels: Money's side only as invoice, receipt, invoice end, each "Money's, to check with the redraft"; Agreements' side in draft 26's §4 field names; anything else NEW. Never "credit" or "debt".
+
+THE TASK (DubPay's wording)
+1. Sort every candidate of I2 and DubLaw's A under his answer, in shapes.md: under "points to", under "creates", or set aside by it, each with the line of his answer and of I2 or A it rests on. Candidate 5 of I2 (the request derived from the assent) is placed too; it has not yet been tested by DubLaw or DubWeb, so say so beside it.
+2. Sketch each shape in field names, labelled "a sketch, never a cMIP", by the naming rule above, the acts in order, who signs each, what each carries, which names which:
+   - Points to: the Terms name a standing invoice (Money's) that many takers pay. What closes each taker's payment (an invoice end per payment, per taker, or none), what a taker can check before paying, what a third party can check after.
+   - Creates: one invoice per taker, made under the Terms' condition. Test each way it can be made: (i) by the holder of a power whose sort names another layer's act (DubLaw's ingredient, K3); (ii) by the taker for the agreement, under the Terms' condition (DubLaw's ingredient b, which needs the same power sort); (iii) by the rail itself (BOLT 12's invoice request and invoice, as I2 read them), with no MOR act per taker before payment.
+   - DubLaw's ingredient a, on both shapes: an invoice whose amount is read from the Terms it names, so the price is said once.
+3. The measure, in measure.md, one row per candidate and way, nothing else: acts per taker's payment; signers per taker's payment; what is said twice (the price, the payee, the taker); who must be online, and when; whether it works the same on a push rail and a pull rail, and where not, why. Counts are of sketch acts, by hand: say so ("counted in the sketch, not in any act").
+4. The ingredient, in ingredients.md: for each candidate ingredient (DubLaw's power sort; DubLaw's amount read from the Terms; I2's instance, as A or B; any you find), named in bytes (the field, its type, the act it sits on, the rule a verifier applies), what it makes simpler in the measure and what it costs, and whether it is core business by MOR's admission test ("part of the shared language every act is written in, or a guarantee no module may be able to break") or a cMIP's. Then your finding: which one ingredient, or none, makes it most elegant, with the measure's rows that show it. DubLaw's power sort is one candidate, not the answer. Each claim TRACED, your lean INFERRED.
+5. A new candidate or ingredient you find is named first in your reply, so DubPay can send it through Nobody, allegedly, to DubLaw and DubWeb before they test it.
+
+Your report (report.md, under 1,200 words): what you read, at which commits; the sort under his answer; the measure's headline; the finding on the ingredient; what I2 had that his answer sets aside; your questions, for the MOR lead in one batch (none for Nobody, allegedly, unless docs/lead/principles.md cannot answer it, naming the line it fails on).
+
+RULES
+- No code; no build of any app; no change to any core text; nothing built on Money's form.
+- Marks: TRACED, COUNTED, INFERRED.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. In anything you write, the author is "Nobody, allegedly", never another name.
+- Act ids in prose: first eight characters and an ellipsis.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from the current main (fetch it first): claude/dubpay-oo-i2b-shapes. Commit only your files, under reports/dubpay/investigations/open-offer-invoices/I2b/ (shapes.md, measure.md, ingredients.md, report.md).
+- Open a draft pull request into main titled "DubPay I2b: points to and creates, by the elegance measure", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
+
+---
 
 ## I3: the one report (not ready: after DubLaw's A and DubWeb's A and B)
 
