@@ -28,7 +28,7 @@ A Dub's window stays light: it frames, prompts, checks and proposes. The heavy w
 | A Dub's report to the lead | `reports/<dub>/wave-N/report.md` |
 | Questions for the MOR lead | `reports/<dub>/wave-N/questions-mor-lead.md`, one batch per wave |
 | Work that must read the round's research copy | a session on his Mac, reading `_research/` only; its results come here, citing the data by path, never copying it |
-| Short messages between the Dubs and the lead | through him, or on MOR's relay where a window has its tray; one message says one thing and points to a file |
+| Short messages between the Dubs and the lead | through him, in a code box, ready to paste; one message says one thing and points to a file. No window writes on his Mac to send one (MOR's relay writes there) |
 | What he keeps across Claude | the project, and only that: what he asks to see there |
 
 Nothing new goes into MOR's repository: "a thing built on the core starts in Dubsar's repository, never in MOR's". The Dubs' open draft pull requests in MOR stay there until the move.
