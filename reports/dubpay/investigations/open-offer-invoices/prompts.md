@@ -11,7 +11,7 @@
 | I1 | The round's invoicing, by pattern: one list, one script | Mac | done: 57e48f3, PR 13, checked |
 | I2 | The candidates as sketches; Money's side; rails and their costs | cloud | done: bce92cb, PR 12, checked |
 | I2b | "Points to" and "creates": the two shapes his answer leaves, sketched and costed | cloud | done: f63b925, PR 14, checked |
-| I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | after DubWeb's section (after its B and its stranger C) and DubLaw B (reports/dublaw/investigations/open-offer-invoices/B/, prompt-B.md 7118a2a) |
+| I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | after DubWeb's section (after its B and its stranger C); DubLaw B in (ce8aa00) |
 | I4 | A stranger's read of the report against the acts and texts | Mac | after I3 |
 
 ---
@@ -200,6 +200,8 @@ HAND-BACK
 DubLaw's recheck of I2 and its test of the fifth candidate (Dubsar PR 9, a640ea0, reports/dublaw/investigations/open-offer-invoices/I2-recheck.md) came after I2b started: I3 quotes it whole beside section A and A-after-his-answer.md, and reconciles I2b against its five points (notably: a rail rule belongs in Money's socket on the price, in T's own bytes, not in `relies_on`; under "creates" the power sort is needed twice per taker, for the invoice and the invoice end; the fifth candidate is the lightest on the Agreements side, and whether a "pay this" signed by nobody is an invoice is Money's).
 
 Money draft 15 (MOR PR 509, d0f77ae1, a draft under review) came in at 13:45: I3 reads against it too. Its rule 4 makes "creates" possible (an invoice made for an agreement, carrying `for` and `under`, signed under its Terms) and leaves whether it counts in the agreement's name to Agreements (§5.6, K3): that is DubLaw's ingredient K, and the report says so. Its invoice has `serves` (Terms or an assent) and `to`; rule 7 (who signs an invoice), rule 14 (who closes one, whole) and rule 15 (settled whole, "two receipts never add up", "an invoice paid in parts is several invoices") bear on "points to"; rule 6 ends K1's stand-in exception; the report's item 4 leaves who issues an invoice for each part of a payment in parts to the agreement.
+
+DubLaw's B is in (30 November, 14:14; Dubsar PR 17, claude/dublaw-oi-b-k-in-bytes-9c3vkr, ce8aa00; reports/dublaw/investigations/open-offer-invoices/B/ k-in-bytes.md, side-by-side.md, report.md): I3 quotes it whole, beside DubLaw's reread against Money draft 15 (Dubsar PR 19, reread-money-15.md), since B read draft 26 only. Its findings to carry: K holds and needs more than I2b named (a sentence in §4's opening, a pair form for the sort in §4.1, 5.1.2 kept to powers, K3 may ask whether an assent counts, the stated where 5.8.2), core by the admission test's second half; K-line: draft 26 already says "in no line"; C-(i+ii) works with K alone; a′ is a K3 rule; a new cost, an ended offer's open invoices unordered against the ending (5.6.4, held with endings); I2b's 5.13.4 finding stands. DubWeb's B is pushed too (Dubsar PR 21); its section follows its stranger C. DubPay's own W5-B found the same gap from the split's side (F3: K3 cannot be asked of a Money act).
 
 To be written when those are pushed: it reads I1, I2, DubLaw's A/section.md and A/sketches.md, DubWeb's section.md; quotes both sections whole; lists every NEW field once with the Dub that needed it; answers the order's "what comes back"; at reports/dubpay/investigations/open-offer-invoices/report.md.
 
