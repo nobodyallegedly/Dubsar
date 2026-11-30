@@ -55,7 +55,7 @@ Write, under reports/dublaw/investigations/open-offer-invoices/A/:
 The rules that never bend (CLAUDE.md and docs/dubs/common.md):
 - Never ask for or paste a private key, signing words or a key file. Test identities only; regtest or signet only; no real money.
 - No server address, onion address or port of a running service; nothing from the hosts' folders or the round's research copy beyond counts and act ids. The author is "Nobody, allegedly", never another name.
-- Push to nobodyallegedly/Dubsar on a new branch of your own, cut from current main: claude/dublaw-oi-a-candidates. Commit only your files under reports/dublaw/investigations/open-offer-invoices/A/. Open a draft pull request into main titled "DubLaw, open-offer invoices, A: the candidates against draft 26". Never merge, never push to main, never change another branch: merging takes his word and green CI.
+- Push to nobodyallegedly/Dubsar on a new branch of your own, cut from current main: claude/dublaw-oi-a-candidates. Commit only your files under reports/dublaw/investigations/open-offer-invoices/A/. Open a draft pull request into main titled "DubLaw, open-offer invoices, A: the candidates against draft 26". Never merge, never push to main, never change another branch: the Dubsar Suite lead merges, when he and the lead agree it is time (CLAUDE.md, "Merging").
 - Your texts are under CC BY 4.0 (README.md).
 - Before every push, read the diff: no key, no signing words, no address or port, no personal name.
 - End your reply with the branch, the paths and the pull request link; do not paste the section. A result that is not pushed is not delivered.
