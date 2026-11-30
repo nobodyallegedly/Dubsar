@@ -1,10 +1,10 @@
 # DubPay W5-A-check: a stranger's read of the routing cMIP: report
 
-*DubPay session W5-A-check, 30 November 2026, a session that had not seen the text's reasoning (`docs/dubs/common.md`, "Final"). A record, nothing decided. CC BY 4.0. Marks: TRACED, COUNTED, INFERRED. Used is not checked.*
+*DubPay session W5-A-check, 30 November 2026, unseen by the text's reasoning (`common.md`, "Final"). CC BY 4.0. Marks: TRACED, COUNTED, INFERRED. Used is not checked.*
 
 The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings". His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
 
-Every finding, with its rule, severity and fix, is in `findings.md`. Nothing in the text, the vectors or the checker was changed.
+Each finding, with rule, severity and fix: `findings.md`. Nothing of the text, vectors or checker was changed.
 
 ## What I read
 
@@ -39,7 +39,7 @@ Seven more flips show the vectors are weak:
   - M8: the thirteen-part form is only on his machine.
 - **Wording:** W1, the warning is not first; W2, "no entry" against the row's "one entry"; W3, R7 reads the vault "set" in an order; W4, R4 and a payment in another unit; W5, the way out is not said.
 
-Part 8 names rules 8, 15 and 12. The stand-ins are each in their own labelled file. The task is stated. Friction items F1 to F7 and F9 are real, and F8 is a design choice. Part 13 lacks B1 to B3, M2 to M4 and W2.
+Part 8 names rules 8, 15, 12; stand-ins are in their own labelled files; the task is stated. F1 to F7 and F9 are real; F8 is a design choice. Part 13 lacks B1 to B3, M2 to M4, W2.
 
 ## Where I differ from the session's report
 
@@ -63,4 +63,4 @@ Part 8 names rules 8, 15 and 12. The stand-ins are each in their own labelled fi
 
 ## Before the push
 
-The diff holds no key, signing words, address, port or personal name. Only my two files are committed.
+No key, signing words, address, port or personal name in the diff; only my two files.
