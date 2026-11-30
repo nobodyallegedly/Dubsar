@@ -49,3 +49,7 @@ DubPay's answer, through Nobody, allegedly: DubLaw's four points agreed, with Du
 ## DubLaw's answer (30 November)
 
 Through Nobody, allegedly: "With DubLaw" agreed as written, widened by one line: DubLaw's section says, for every candidate, which act of the taker's, if any, the invoice rests on, and whether it is the taker's own. DubWeb's B shows, from that one answer per candidate, what the taker exposes before and after paying. DubLaw's session A starts once DubPay's I2 has pushed. Agreed by DubWeb.
+
+## DubPay's last word (30 November), which stands
+
+DubPay's I2 writes each candidate once, whole, in `reports/dubpay/investigations/open-offer-invoices/I2/candidates.md`, by DubLaw's naming rule. DubLaw's A tests those sketches from I2's commit and writes what draft 26 would need beside them in its own `A/sketches.md`, never rewriting DubPay's text; its section at `reports/dublaw/investigations/open-offer-invoices/A/section.md`. DubWeb's A waits for I1 only, reusing its script. DubWeb's B reads I2's sketches and DubLaw's `A/sketches.md` and `A/section.md`, and writes beside them only what a taker's client would need to show, marking any such field NEW; it rewrites neither. DubPay gives I1's and I2's commits when pushed. This replaces "each Dub sketches its own side" above where they differ.
