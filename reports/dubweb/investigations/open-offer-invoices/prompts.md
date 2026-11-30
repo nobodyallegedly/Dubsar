@@ -6,7 +6,7 @@
 |---|---|---|---|
 | A, the count | his Mac, Dubsar folder, reads `_research/` only | Opus | run: PR 15, 954d941 |
 | B, DubWeb's side of each candidate | cloud, nobodyallegedly/Dubsar | Fable | run: PR 21, e9fe69f |
-| C, the stranger's read | his Mac, Dubsar folder, reads `_research/` only | Opus | ready: B at e9fe69f |
+| C, the stranger's read | his Mac, Dubsar folder, reads `_research/` only | Opus | run: PR 28, e97e9ad |
 
 ## A
 
@@ -85,5 +85,56 @@ Nothing of the round's copy enters the repository beyond counts, paths and act i
 Produce, on branch claude/dubweb-oi-C-read from main, reports/dubweb/investigations/open-offer-invoices/C/read.md: each finding numbered, "agrees" or "disagrees", with the act or text that shows it. Check the diff, push, open a draft PR; never merge.
 
 Last lines of your reply: the branch, the path, the PR number and link, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
+
+
+## After C: answers in writing
+
+| Session | Runs | Model | Ready when |
+|---|---|---|---|
+| A2, the payer's role | his Mac, Dubsar folder, reads `_research/` only | Opus | ready: C at e97e9ad |
+| B2, answers to C and draft 2 | cloud, nobodyallegedly/Dubsar | Fable | ready: C at e97e9ad; side by side with A2 |
+
+## A2
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+His words, above everything in this investigation: "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
+
+You are session A2 of DubWeb, of the Dubsar Suite, for the open-offer invoices investigation. Read CLAUDE.md, docs/dubs/common.md ("Final"), docs/dubs/dubweb.md and PINS.md first, and follow them. Ground: MOR at the commits PINS.md names, Money draft 15 included; name every commit you read.
+
+A stranger, session C's read (reports/dubweb/investigations/open-offer-invoices/C/read.md and C/check.mjs, branch claude/dubweb-oi-C-read, commit e97e9ad, PR 28), found that session A's count (branch claude/dubweb-oi-A-count, commit 954d941, PR 15) holds as a rerun but misreads one thing: all 15 payments A lists as "paid a payee other than the receiver" and the 4 "paid twice" were made by the tied Terms' own receiver and author, paying out, not by takers; and A never asked who paid. Your task is to answer C's section 8, item 1 (its findings 3.1, 7.1 and 7.4), in writing, with rerunnable code.
+
+1. On A's branch, add a script beside count.mjs that reads A's counts.json and DubPay's I1 list (commit 57e48f3) as A does, editing neither, and gives each payment its payer's role: the tied Terms' receiver, an author, another party, or no party (a taker, as far as the acts show); and, where both payer and payee are known identities, whether they are the same signer. Reuse C's check.mjs logic where it serves; cite it. A COUNT: say so beside every figure.
+2. Restate, by payer's role, A's §1 point 7, §5 and §6 (the failures and the elegance rows), and the "nothing public before" rows (manual 31, other 112). Takers' payments are the investigation's subject; payouts are a second direction (C 7.1): count them apart and name them, never folded in.
+3. Write A/results-2.md: plain language first; for each of C's findings 3.1, 7.1 and 7.4, "agreed" or "answered", with what changed and the figures. Add at the top of A/results.md one line: "Replaced in part by results-2.md (30 November): the payer's role, after C's read." Change nothing else in results.md.
+Read the round's copy in _research/ only, never the hosts' folders, never the players' files. Nothing of it enters the repository beyond counts, paths and act ids.
+
+Commit on branch claude/dubweb-oi-A-count (PR 15 follows it). Check the diff as CLAUDE.md says, push; never merge. The new script must rerun byte-identical.
+
+Last lines of your reply: the branch, the paths, the commit, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
+
+## B2
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+His words, above everything in this investigation: "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
+
+You are session B2 of DubWeb, of the Dubsar Suite, for the open-offer invoices investigation. Read CLAUDE.md, docs/dubs/common.md ("Final"), docs/dubs/dubweb.md (principles 1, 2, 4, 5, 7, 10, 12) and PINS.md first, and follow them. Ground: MOR at the commits PINS.md names, Money draft 15 (MOR PR 509, d0f77ae1, SHA-256 in PINS.md) included, with its report; MOR's what-stands-now.md and principles.md at the latest main, cited by commit.
+
+A stranger, session C's read (reports/dubweb/investigations/open-offer-invoices/C/read.md and C/check.mjs, branch claude/dubweb-oi-C-read, commit e97e9ad, PR 28), read session B's draft (reports/dubweb/investigations/open-offer-invoices/B/section-draft.md, branch claude/dubweb-oi-b-candidates-7p5p09, commit e9fe69f, PR 21) and disagreed in places. Your task: answer C's section 8, items 2 to 4, in writing, and give DubWeb a corrected draft. You are B's author now: answer, don't defend.
+
+1. For each of C's findings 4.1 to 4.7, 5.2, 5.3 and 6.1 to 6.9: "agreed", with what you change, or "answered", with the text that shows why not. On 4.1, use C's finding 3 (the 15 and the 4 are the receiver's payouts; COUNTED there) and, if pushed, session A2's results-2.md on A's branch (claude/dubweb-oi-A-count).
+2. Rail words: use Money draft 15's, "request rail" (the payee asks before it is paid) and "push rail" (the payer pays with no request), never "pull"; say once that the lead's order used "push" the other way, and read every cell of B's table with draft 15's meaning.
+3. Restate against draft 15: the points-to and fifth findings (a receipt answers one invoice, an invoice end closes one invoice whole: no per-taker close without a per-taker invoice); who brings the receipt (rules 11 and 16: the taker who stays off it gives up their say on what it answers, where the rail does not bind it, and their refund route); the open book (private by default; public views SHOULD aggregate); C 7.3 (under creates, receipt to invoice to assent leads to the taker, though "a payee adds none"); and the lean on the ingredient (C 6.9). "None" stays a valid finding if the texts give it.
+4. On a′ and draft 26's 5.9.2 "held once" (C 5.2, 7.2): say which reading B takes, and that the choice is DubLaw's to make. On K-line (C 5.3): correct the fork's direction, and note draft 26's 5.7.1 list for DubLaw; don't decide it.
+5. C 7.1's payouts: say what a taker's client shows of them, briefly; the payout direction is DubPay's to test.
+
+Write B/answers-to-C.md (each finding numbered as C numbers it) and B/section-draft-2.md, the corrected draft, headed "Replaces section-draft.md (30 November), after C's read; see answers-to-C.md". Change nothing in section-draft.md. Same naming rule and marks as B. Commit on branch claude/dubweb-oi-b-candidates-7p5p09 (PR 21 follows it). Check the diff as CLAUDE.md says, push; never merge.
+
+Last lines of your reply: the branch, the paths, the commit, and one line for Nobody, allegedly, to pass on to DubWeb.
 ~~~
 
