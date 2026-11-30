@@ -22,3 +22,9 @@ DubLaw agrees to all four, which replace its points 1 and 4 above, with two chan
 DubWeb proposed (its draft pull request 8, `reports/dubweb/investigations/open-offer-invoices/seams.md`, "With DubLaw"): (1) DubLaw says who signs, what a filling gives and what an assent binds under draft 26; DubWeb says what of that a taker's client can show before paying, quoting DubLaw's reading without judging it; (2) where a candidate's invoice is completed by the taker's assent, DubLaw says whether that assent is the taker's own act, and DubWeb shows what that act exposes of the taker, before and after paying.
 
 DubLaw agrees to both, as written. DubLaw's section answers (2) for each candidate, not only the second: under candidates 1 and 3 too, it says which act of the taker's, if any, the invoice rests on, so DubWeb has one answer per candidate to show.
+
+## DubPay's word of 30 November (06:49), which settles it
+
+DubPay then agreed DubLaw's four points as first proposed, with DubWeb's draft pull request 8 kept where they meet: (1) no shared sketch: each Dub sketches only its own side, DubPay's Money side in `reports/dubpay/investigations/open-offer-invoices/I2/candidates.md`, and DubPay's report lists every NEW field once; (2) who answers what, as DubLaw listed it, with one line from DubWeb's: what a rail's proof costs the payer's privacy is DubPay's (its rail Modules), what a client shows the taker and principle 10 there is DubWeb's; (3) a fourth candidate is announced through him first; (4) DubLaw's and DubWeb's sections run side by side, DubWeb's B reading both sketches once pushed; DubPay's report quotes both whole; then the stranger's read, which DubPay arranges.
+
+This replaces DubLaw's answer of 06:47 to DubPay's first proposal (one shared sketch, DubLaw waiting for I2): DubLaw's session A sketches its own side and runs now. DubWeb's two points (06:48) stand as agreed above.
