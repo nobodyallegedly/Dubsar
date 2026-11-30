@@ -11,6 +11,7 @@
 | I1 | The round's invoicing, by pattern: one list, one script | Mac | done: 57e48f3, PR 13, checked |
 | I2 | The candidates as sketches; Money's side; rails and their costs | cloud | done: bce92cb, PR 12, checked |
 | I2b | "Points to" and "creates": the two shapes his answer leaves, sketched and costed | cloud | done: f63b925, PR 14, checked |
+| I1b | The round's payouts, by the payer's role (DubWeb's C, finding 3) | Mac | ready |
 | I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | after DubWeb's section (after its B and its stranger C); DubLaw B in (ce8aa00) |
 | I4 | A stranger's read of the report against the acts and texts | Mac | after I3 |
 
@@ -195,6 +196,54 @@ HAND-BACK
 
 ---
 
+---
+
+## I1b: the round's payouts, by the payer's role
+
+Environment: a Code session on the Mac, opened on the folder ~/Documents/mor-round-2 (it reads _research/ and _team/dubpay/wave-2/kit/ only, never _research/ACCESS-hosts-only.md), with the repository nobodyallegedly/Dubsar to push to and nobodyallegedly/MOR to read.
+Model: Opus.
+
+```
+DubPay session I1b, the open-offer investigation: the round's payouts, by the payer's role, added to I1's list.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+Above everything in this investigation, his words (via the Dubsar Suite lead, 30 November, 07:01): "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
+
+Who asks: DubPay, which leads the investigation. What follows "His" is quoted; everything else is DubPay's wording, or DubWeb's, labelled so.
+
+WHY (DubWeb's stranger's read, Dubsar PR 28 at e97e9ad, reports/dubweb/investigations/open-offer-invoices/C/read.md, finding 3 and 7.1): all 15 of DubWeb's A's "paid other than the receiver" payments and the 4 "paid twice" were made by the tied Terms' own receiver and author, paying out to parties or suppliers. I1 has no class for this: it counted them as takers' payments. Under every candidate this is the agreement paying, not being paid: the second direction an open offer needs.
+
+WHAT YOU READ
+- I1: nobodyallegedly/Dubsar, branch claude/dubpay-oo-i1-patterns at 57e48f3: reports/dubpay/investigations/open-offer-invoices/I1/ (report.md, README.md, invoicing-patterns.mjs, list.csv, counts.json). Rerun it first and see it gives the same counts.
+- DubWeb's read, above, whole: its section 2 table and 7.1.
+- The ground, in nobodyallegedly/MOR at the commits Dubsar's PINS.md names: Agreements draft 26 at 6b058a9a (its Terms' receiver and authors, by their keys); Money draft 15 at d0f77ae1. Rail words, as agreed with DubWeb: Money draft 15's "request rail" (the payee asks first) and "push rail" (the payer pays with no request); never "pull".
+- The round's data, on this Mac, read only, as I1 read it.
+
+THE TASK (DubPay's wording)
+1. Add to I1's script, as a new file beside it (I1's files unchanged), the payer's role for every payment tied to Terms: taker (no party to the Terms), receiver, author, other party, or unknown; by code, never by hand; the rule for each written out, and what wins where two fit.
+2. A new pattern, payout: a payment whose payer is the tied Terms' receiver or an author, paying another. Recount every count of I1 with payouts apart: invoices and payments by pattern, the failures (paid other than the receiver, paid twice, and the rest), each failure with its act ids, and say which of I1's and DubWeb's A's failures were payouts.
+3. For the payouts, counted: how many, by whom to whom (roles only), how each invoice was made (manual, batch, answerer, other), on which rail word, and how each ties to the Terms (field, memo, words, none).
+4. What the payouts show for an open offer, from the acts: who had to be online, what the payee could check, what a third party cannot tell. Each claim TRACED to rows, or INFERRED.
+5. A new list (list-payer-roles.csv) with I1's rows plus the payer's role and the payout mark, columns described in a short README; DubWeb's A2 counts from it.
+
+Your report (report.md, under 1,000 words): what you read at which commits; I1 rerun, same or not; the role rules; the counts with payouts apart (COUNTED, with the command); what changes in I1's reading; questions for the MOR lead in one batch (none for Nobody, allegedly, unless MOR's docs/lead/principles.md cannot answer it, naming the line it fails on).
+
+RULES
+- No code but the script; no app; no change to any core text, to I1's files or to the round's data.
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name. Players' names and ids are fine.
+- Nothing from the hosts' folders; nothing of _research/ beyond counts, paths and act ids: no act's or message's text.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from the current main (fetch it first): claude/dubpay-oo-i1b-payouts. Commit only your files, under reports/dubpay/investigations/open-offer-invoices/I1b/ (report.md, README.md, the script, list-payer-roles.csv, counts.json).
+- Open a draft pull request into main titled "DubPay I1b: the round's payouts, by the payer's role", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name, no act text.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
+
+
 ## I3: the one report (not ready: after DubLaw's A and DubWeb's A and B)
 
 DubLaw's recheck of I2 and its test of the fifth candidate (Dubsar PR 9, a640ea0, reports/dublaw/investigations/open-offer-invoices/I2-recheck.md) came after I2b started: I3 quotes it whole beside section A and A-after-his-answer.md, and reconciles I2b against its five points (notably: a rail rule belongs in Money's socket on the price, in T's own bytes, not in `relies_on`; under "creates" the power sort is needed twice per taker, for the invoice and the invoice end; the fifth candidate is the lightest on the Agreements side, and whether a "pay this" signed by nobody is an invoice is Money's).
@@ -202,6 +251,8 @@ DubLaw's recheck of I2 and its test of the fifth candidate (Dubsar PR 9, a640ea0
 Money draft 15 (MOR PR 509, d0f77ae1, a draft under review) came in at 13:45: I3 reads against it too. Its rule 4 makes "creates" possible (an invoice made for an agreement, carrying `for` and `under`, signed under its Terms) and leaves whether it counts in the agreement's name to Agreements (§5.6, K3): that is DubLaw's ingredient K, and the report says so. Its invoice has `serves` (Terms or an assent) and `to`; rule 7 (who signs an invoice), rule 14 (who closes one, whole) and rule 15 (settled whole, "two receipts never add up", "an invoice paid in parts is several invoices") bear on "points to"; rule 6 ends K1's stand-in exception; the report's item 4 leaves who issues an invoice for each part of a payment in parts to the agreement.
 
 DubLaw's B is in (30 November, 14:14; Dubsar PR 17, claude/dublaw-oi-b-k-in-bytes-9c3vkr, ce8aa00; reports/dublaw/investigations/open-offer-invoices/B/ k-in-bytes.md, side-by-side.md, report.md): I3 quotes it whole, beside DubLaw's reread against Money draft 15 (Dubsar PR 19, reread-money-15.md), since B read draft 26 only. Its findings to carry: K holds and needs more than I2b named (a sentence in §4's opening, a pair form for the sort in §4.1, 5.1.2 kept to powers, K3 may ask whether an assent counts, the stated where 5.8.2), core by the admission test's second half; K-line: draft 26 already says "in no line"; C-(i+ii) works with K alone; a′ is a K3 rule; a new cost, an ended offer's open invoices unordered against the ending (5.6.4, held with endings); I2b's 5.13.4 finding stands. DubWeb's B is pushed too (Dubsar PR 21); its section follows its stranger C. DubPay's own W5-B found the same gap from the split's side (F3: K3 cannot be asked of a Money act).
+
+Rail words (agreed with DubWeb, 30 November, 18:15): Money draft 15's "request rail" (the payee asks first, as on Lightning) and "push rail" (the payer pays with no request); never "pull". The lead's order, I2 and I2b used "push" for what draft 15 calls a request rail: I3 says so once and maps them. I3 also tests the payout direction (the agreement paying, I1b), which no candidate tested yet.
 
 To be written when those are pushed: it reads I1, I2, DubLaw's A/section.md and A/sketches.md, DubWeb's section.md; quotes both sections whole; lists every NEW field once with the Dub that needed it; answers the order's "what comes back"; at reports/dubpay/investigations/open-offer-invoices/report.md.
 
