@@ -8,6 +8,7 @@
 |---|---|---|---|
 | I1 | The round's invoicing, by pattern: one list, one script | Mac | ready |
 | I2 | The candidates as sketches; Money's side; rails and their costs | cloud | ready |
+| I2b | "Points to" and "creates": the two shapes his answer leaves, sketched and costed | cloud | after I2 |
 | I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | after DubLaw A, DubWeb A and B |
 | I4 | A stranger's read of the report against the acts and texts | Mac | after I3 |
 
@@ -130,6 +131,12 @@ HAND-BACK
 ```
 
 ---
+
+## I2b: "points to" and "creates" (not ready: after I2)
+
+His answer of 30 November (via the lead, 07:00), quoted whole: "From a money layer point of view, no it is not the invoice. It is a condition that points to or creates one I believe". Arrived at, to check: the Terms' price is a condition; the invoice is Money's own act, which the condition points to (an invoice that exists already, paid by many) or creates (one per taker). The lead's reading: "creates" needs someone to sign a Money act for the agreement, DubLaw's one missing ingredient, a power sort for another layer's act (§4.2, K3), to be tested as the core change it would be, in bytes; "points to": what closes each payment of a standing invoice, and what a taker can check.
+
+To be written when I2 is back: it takes I2's candidates and costs and recasts them as the two shapes, with DubLaw's A/sketches.md for the Agreements side (not I2's own), says which of I2's candidates fall under each and which are set aside by his answer, sketches the power sort in bytes, and costs both on push and pull rails. DubLaw rechecks its Agreements fields in its window; DubWeb reads both for what a taker sees.
 
 ## I3: the one report (not ready: after DubLaw's A and DubWeb's A and B)
 
