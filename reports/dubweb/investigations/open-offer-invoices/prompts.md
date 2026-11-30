@@ -18,11 +18,14 @@ You are session A of DubWeb, of the Dubsar Suite, for the open-offer invoices in
 
 Ground: MOR at the commits PINS.md names; check draft 26's SHA-256 against PINS.md; MOR's docs/lead/what-stands-now.md and docs/lead/principles.md at the latest main, and docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md there; name every commit in your result. Use only the labels invoice, receipt and invoice end for Money ("Money's, to check with the redraft"), never credit or debt.
 
+His words, above everything in this investigation: "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant". The measure is elegance, not whether a candidate can be made to work.
+
 Task: count, for each payment in DubPay's I1 list, what the taker was shown before paying.
 1. DubPay's I1 is at commit <I1 COMMIT> (reports/dubpay/investigations/open-offer-invoices/I1/). Use its list and import its script at that commit; edit none of it, and add no classification of your own. Patterns: manual, batch, answerer, other.
 2. For each payment, from the round's acts: which acts the taker could have fetched before paying, and from them whether the price, the payee, the Terms (by act id and hash) and the signer were there, and whether the signer could be checked against the identity's record. "Before" comes only from a keeper's record or an anchor, never a feed's numbering. Where neither exists, say "as far as I can see", naming how many keepers.
 3. Where it went wrong, by pattern: paid with nothing shown, paid the wrong payee, an invoice that reached no home, one invoice paid twice, a payment that matched no invoice, and anything else the acts show. Name each kind; give counts and act ids in full.
-4. Used is not checked: say beside every count whether it is a count or a check.
+4. For elegance, by pattern: how many acts and how many signers each taker's payment needed, what was said twice (the same price, payee or Terms in more than one act), and who had to be online for the taker to pay.
+5. Used is not checked: say beside every count whether it is a count or a check.
 
 Read the round's copy in _research/ only, never the hosts' folders, never the players' files. Nothing of it enters the repository beyond counts, paths and act ids.
 
@@ -43,6 +46,8 @@ Ground: MOR at the commits PINS.md names; check draft 26's SHA-256 against PINS.
 
 Read: DubPay's candidates, written whole (reports/dubpay/investigations/open-offer-invoices/I2/candidates.md, commit <I2 COMMIT>); DubLaw's A/sketches.md and A/section.md (reports/dublaw/investigations/open-offer-invoices/A/, commit <DUBLAW A COMMIT>), including its answer, per candidate, on which act of the taker's the invoice rests on and whether it is the taker's own; and session A's results (reports/dubweb/investigations/open-offer-invoices/A/, branch claude/dubweb-oi-A-count), if pushed; if not, say so and work from the sketches.
 
+His words, above everything in this investigation: "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant". The measure is elegance, not whether a candidate can be made to work.
+
 His answer of 30 November, to DubLaw, quoted whole: "From a money layer point of view, no it is not the invoice. It is a condition that points to or creates one I believe". I2 sketches both forms: "points to" (the Terms name a standing invoice that many takers pay) and "creates" (one invoice per taker, signed for the agreement under a power). Treat each as a candidate; for "points to", say what a taker can check of whether their own payment is closed, and what the many payments on one invoice show of each taker; for "creates", say whether the taker can check, before paying, the power of whoever signed the invoice for the agreement.
 
 Task: for each candidate in I2 (and any fourth announced through him), write DubWeb's side, rewriting neither DubPay's text nor DubLaw's:
@@ -50,6 +55,7 @@ Task: for each candidate in I2 (and any fourth announced through him), write Dub
 2. What the taker exposes, before and after paying (principle 10: "the person who paid is never shown"), from DubLaw's answer on the taker's act. Cite DubPay's rail figures for each rail's proof cost; don't redo them.
 3. Against A's failures by pattern: which each candidate would have let the taker see coming, and which not.
 4. Beside the sketches, only what a taker's client would need that they lack, each marked NEW.
+5. For elegance, from the taker's side: how many acts and signers the taker must fetch and check before paying, what the taker is shown twice, who must be online for the taker to see it, and whether it is the same on push and pull rails. Then say whether one ingredient in the core, named in bytes, would make what the taker sees simpler; DubLaw's power sort is one candidate ingredient, not the answer, and "none" is a valid finding.
 Quote DubLaw's readings where you need them; don't judge them. Where one Dub's answer decides yours, say so and name that Dub.
 
 Produce, on branch claude/dubweb-oi-B-candidates from main, reports/dubweb/investigations/open-offer-invoices/B/section-draft.md: plain language first, then precisely; the commits read. Check the diff, push, open a draft PR; never merge. It will be read by a stranger session on a different model (C).
