@@ -171,3 +171,5 @@ MOR's ledger, PR 496, "Credit and debt: Money forgot credit". What it arrived at
 **One thing to watch, DubWeb's:** a Credit act is signed by the giver, so the payer is on the act; DubWeb's principle 10 ("the person who paid is never shown") meets it. The lead has raised it with the MOR lead.
 
 *Note, 30 November, 06:40 (the lead's): Money relabelled (MOR ledger, PRs 501 and 502, "Invoices and receipts"); "credit" and "debt" set aside as jargon. This list stays as written and is reread against the new labels when the redraft lands, not before.*
+
+*Note, 30 November, 06:45 (the lead's settlement): after the move, the rail Modules (lightning, onchain, airgap) come to Dubsar and are DubPay's; each specification says what its proof is and what it costs a payer's privacy, and DubWeb reads each against its principle 10 (MOR PR 503, the MOR lead's reading, to check). Nothing written before the move.*
