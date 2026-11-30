@@ -197,6 +197,8 @@ HAND-BACK
 
 ## I3: the one report (not ready: after DubLaw's A and DubWeb's A and B)
 
+DubLaw's recheck of I2 and its test of the fifth candidate (Dubsar PR 9, a640ea0, reports/dublaw/investigations/open-offer-invoices/I2-recheck.md) came after I2b started: I3 quotes it whole beside section A and A-after-his-answer.md, and reconciles I2b against its five points (notably: a rail rule belongs in Money's socket on the price, in T's own bytes, not in `relies_on`; under "creates" the power sort is needed twice per taker, for the invoice and the invoice end; the fifth candidate is the lightest on the Agreements side, and whether a "pay this" signed by nobody is an invoice is Money's).
+
 To be written when those are pushed: it reads I1, I2, DubLaw's A/section.md and A/sketches.md, DubWeb's section.md; quotes both sections whole; lists every NEW field once with the Dub that needed it; answers the order's "what comes back"; at reports/dubpay/investigations/open-offer-invoices/report.md.
 
 ## I4: the stranger's read (not ready: after I3)
