@@ -45,3 +45,7 @@ DubWeb's lean, to settle among the three:
 ## Settled among the three (30 November)
 
 DubPay's answer, through Nobody, allegedly: DubLaw's four points agreed, with DubWeb's lines kept where they meet. No shared sketch; each Dub sketches its own side, Money's in the ground note's labels ("Money's, to check with the redraft"), Agreements' in draft 26's §4 names, any other field NEW, listed once in DubPay's report. A rail's proof cost to the payer's privacy is DubPay's; what a client shows the taker, and principle 10 there, is DubWeb's. A fourth candidate is announced through him first. DubLaw's and DubWeb's sections run side by side; DubWeb's A counts from DubPay's I1 list; its B reads DubLaw's and DubPay's sketches once pushed; DubPay's report quotes both sections whole; DubPay arranges the stranger's read of the whole report. DubPay says when I1 and I2 have pushed. Agreed by DubWeb.
+
+## DubLaw's answer (30 November)
+
+Through Nobody, allegedly: "With DubLaw" agreed as written, widened by one line: DubLaw's section says, for every candidate, which act of the taker's, if any, the invoice rests on, and whether it is the taker's own. DubWeb's B shows, from that one answer per candidate, what the taker exposes before and after paying. DubLaw's session A starts once DubPay's I2 has pushed. Agreed by DubWeb.
