@@ -11,8 +11,8 @@
 | I1 | The round's invoicing, by pattern: one list, one script | Mac | done: 57e48f3, PR 13, checked |
 | I2 | The candidates as sketches; Money's side; rails and their costs | cloud | done: bce92cb, PR 12, checked |
 | I2b | "Points to" and "creates": the two shapes his answer leaves, sketched and costed | cloud | done: f63b925, PR 14, checked |
-| I1b | The round's payouts, by the payer's role (DubWeb's C, finding 3) | Mac | ready |
-| I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | after DubWeb's section (after its B and its stranger C); DubLaw B in (ce8aa00) |
+| I1b | The round's payouts, by the payer's role (DubWeb's C, finding 3) | Mac | done: 584abb3, checked (rerun byte-identical on the Mac); DubWeb's A2 agrees, 395 of 395 |
+| I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | ready |
 | I4 | A stranger's read of the report against the acts and texts | Mac | after I3 |
 
 ---
@@ -244,17 +244,61 @@ HAND-BACK
 ```
 
 
-## I3: the one report (not ready: after DubLaw's A and DubWeb's A and B)
+## I3: the one report
 
-DubLaw's recheck of I2 and its test of the fifth candidate (Dubsar PR 9, a640ea0, reports/dublaw/investigations/open-offer-invoices/I2-recheck.md) came after I2b started: I3 quotes it whole beside section A and A-after-his-answer.md, and reconciles I2b against its five points (notably: a rail rule belongs in Money's socket on the price, in T's own bytes, not in `relies_on`; under "creates" the power sort is needed twice per taker, for the invoice and the invoice end; the fifth candidate is the lightest on the Agreements side, and whether a "pay this" signed by nobody is an invoice is Money's).
+Environment: a Code session in the cloud, on the repository nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach.
+Model: Opus.
 
-Money draft 15 (MOR PR 509, d0f77ae1, a draft under review) came in at 13:45: I3 reads against it too. Its rule 4 makes "creates" possible (an invoice made for an agreement, carrying `for` and `under`, signed under its Terms) and leaves whether it counts in the agreement's name to Agreements (§5.6, K3): that is DubLaw's ingredient K, and the report says so. Its invoice has `serves` (Terms or an assent) and `to`; rule 7 (who signs an invoice), rule 14 (who closes one, whole) and rule 15 (settled whole, "two receipts never add up", "an invoice paid in parts is several invoices") bear on "points to"; rule 6 ends K1's stand-in exception; the report's item 4 leaves who issues an invoice for each part of a payment in parts to the agreement.
+```
+DubPay session I3, the open-offer investigation: the one report to the MOR lead.
 
-DubLaw's B is in (30 November, 14:14; Dubsar PR 17, claude/dublaw-oi-b-k-in-bytes-9c3vkr, ce8aa00; reports/dublaw/investigations/open-offer-invoices/B/ k-in-bytes.md, side-by-side.md, report.md): I3 quotes it whole, beside DubLaw's reread against Money draft 15 (Dubsar PR 19, reread-money-15.md), since B read draft 26 only. Its findings to carry: K holds and needs more than I2b named (a sentence in §4's opening, a pair form for the sort in §4.1, 5.1.2 kept to powers, K3 may ask whether an assent counts, the stated where 5.8.2), core by the admission test's second half; K-line: draft 26 already says "in no line"; C-(i+ii) works with K alone; a′ is a K3 rule; a new cost, an ended offer's open invoices unordered against the ending (5.6.4, held with endings); I2b's 5.13.4 finding stands. DubWeb's B is pushed too (Dubsar PR 21); its section follows its stranger C. DubPay's own W5-B found the same gap from the split's side (F3: K3 cannot be asked of a Money act).
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+Above everything in this investigation, his words (via the Dubsar Suite lead, 30 November, 07:01): "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
+His answer to DubLaw's question "Are an open offer's Terms, with their price, already the invoice?" (via the lead, 30 November, 07:00), quoted whole: "From a money layer point of view, no it is not the invoice. It is a condition that points to or creates one I believe"
+His words on the question, as the MOR lead quotes them (MOR's ledger, PRs 501 and 502): "Ah yes, the simulation has issues with this. For a while they did manual invoices, then started to publish batches of invoices… nobody solved it elegantly. I suspect the solution sits in agreement. We have a deal offered to unknown parties, that is what we are dealing with" Then: "The question then becomes, how does the agreement trigger the invoice when requested by the agreement" And: "I think it’s worth investigating now. See if maybe the core is missing something to make it elegant"
 
-Rail words (agreed with DubWeb, 30 November, 18:15): Money draft 15's "request rail" (the payee asks first, as on Lightning) and "push rail" (the payer pays with no request); never "pull". The lead's order, I2 and I2b used "push" for what draft 15 calls a request rail: I3 says so once and maps them. I3 also tests the payout direction (the agreement paying, I1b), which no candidate tested yet.
+Who asks: DubPay, which leads this investigation and writes its one report. What follows "His" is quoted; everything else is DubPay's wording, or DubLaw's, DubWeb's or a lead's, labelled so.
 
-To be written when those are pushed: it reads I1, I2, DubLaw's A/section.md and A/sketches.md, DubWeb's section.md; quotes both sections whole; lists every NEW field once with the Dub that needed it; answers the order's "what comes back"; at reports/dubpay/investigations/open-offer-invoices/report.md.
+THE ORDER: nobodyallegedly/Dubsar, branch claude/lead-open-offer-invoices, reports/lead/investigations/open-offer-invoices.md, at its latest commit (corrected 30 November, 18:20: push and pull as Money draft 15 has them). Its "What comes back" is your report's outline: read it whole.
+
+WHAT YOU READ (in nobodyallegedly/Dubsar, each at the commit named)
+- DubPay: I1 (claude/dubpay-oo-i1-patterns, 57e48f3); I1b, the payouts (claude/dubpay-oo-i1b-payouts, 584abb3); I2 (claude/dubpay-oo-i2-candidates-7rp00a, bce92cb); I2b (claude/dubpay-oo-i2b-shapes-0vdhj0, f63b925); all under reports/dubpay/investigations/open-offer-invoices/. DubPay's prompts file (claude/dubpay-oo-prompts, same folder, prompts.md): its notes for I3 list every point to carry.
+- DubLaw, to quote whole: section A (claude/dublaw-oi-a-candidates, 8f9deca: reports/dublaw/investigations/open-offer-invoices/A/section.md, with A/sketches.md); its notes A-after-his-answer.md, I2-recheck.md and after-dubweb-read.md (claude/dublaw-open-offer-invoices, 4782313, same folder); B, K in bytes (claude/dublaw-oi-b-k-in-bytes-9c3vkr, ce8aa00: B/k-in-bytes.md, B/side-by-side.md, B/report.md); its reread against Money draft 15 (Dubsar PR 19, reports/dublaw/wave-4/reread-money-15.md).
+- DubWeb, to quote whole: its final section (claude/dubweb-open-offer-invoices, bf49bd0: reports/dubweb/investigations/open-offer-invoices/section.md), after its stranger's read (Dubsar PR 28, C/read.md) and every disagreement answered. DubWeb's check: its A2 (PR 15, f4e6002) agrees with I1b's list payment by payment, 395 of 395.
+- The ground, in nobodyallegedly/MOR at the commits Dubsar's PINS.md names: Agreements draft 26 at 6b058a9a and Money draft 15 at d0f77ae1 (check both SHA-256 against PINS.md); MOR's docs/lead/principles.md, docs/lead/what-stands-now.md and docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md at the latest main, cited by commit.
+
+WHAT TO CARRY (DubPay's notes, each to be checked against its source, never taken on trust)
+- Money draft 15's rule 4 makes "creates" possible (an invoice made for an agreement, with `for` and `under`, under its Terms) and leaves whether it counts in the agreement's name to Agreements (§5.6, K3): that is DubLaw's ingredient K, and the report says so. Draft 26's powers judge Statements only, so K3 cannot yet be asked of a Money act (DubLaw's K; DubPay's split cMIP found the same, its F3).
+- Draft 15's rule 15 (one invoice settled whole; "two receipts never add up"; "an invoice paid in parts is several invoices") and rule 14 (who closes an invoice) bear on "points to": a standing invoice cannot name the Terms that point to it (5.13.4), so only its signer can end it.
+- Rail words: Money draft 15's "request rail" (the payee asks first) and "push rail" (the payer pays with no request), never "pull". I2 and I2b used "push" for a request rail: say so once and map them.
+- The payout direction (I1b; DubWeb's C, finding 3): 55 of 197 tied payments in the round were the agreement paying out, all on request rails. Test it under each candidate, as no candidate yet did.
+
+THE TASK (DubPay's wording)
+Write report.md, the one report, under 3,000 words of your own, plus the sections quoted whole:
+1. The answer first: whether the core is missing an ingredient that would make it elegant, named in bytes (a field, a knot, a form), with the candidate it serves; or "nothing is missing; it is a cMIP's", if the evidence says so. Weigh every candidate ingredient named (DubLaw's K and what B found it needs; a′, a K3 rule; the K-line, which draft 26 already answers "in no line"; any other), by his measure.
+2. The measure, one table, one row per candidate and way, under "points to" and "creates" and the fifth: acts and signers per taker's payment, what is said twice, who must be online and when, request rail against push rail, what a taker can check before paying, what a third party can verify afterwards, what the taker's privacy pays (principle 10: "the person who paid is never shown"). The payout direction beside each. Every cell TRACED to I2, I2b, DubLaw's or DubWeb's file, never new.
+3. The round's evidence: the manual invoices, the batches, the answerers, and the payouts, counted (I1, I1b), and why each was not elegant, with the command that reruns each count. Used is not checked.
+4. Every NEW field once, with the Dub that needed it.
+5. DubLaw's parts and DubWeb's section quoted whole, each under its own heading, unchanged; where they disagree with DubPay's or with each other, say where, and how each disagreement was answered.
+6. Questions for the MOR lead in one batch, merged from the three Dubs' files, each with whose it is and its lean. For Nobody, allegedly: none, unless MOR's docs/lead/principles.md cannot answer it, naming the line it fails on.
+
+HOW IT WILL BE CHECKED: DubPay reads every quote against its source and every cell against the file it cites; then a session that has seen none of the three Dubs' reasoning reads the report against the acts and the texts cited, and every disagreement is answered in writing, before the report goes to the MOR lead by link.
+
+RULES
+- No code; no change to any Dub's file or to any core text; nothing built on Money's form: every candidate a sketch in field names, never a cMIP.
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name.
+- Act ids in prose: first eight characters and an ellipsis.
+- Licence: CC BY 4.0.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from the current main (fetch it first): claude/dubpay-oo-i3-report. Commit only reports/dubpay/investigations/open-offer-invoices/report.md.
+- Open a draft pull request into main titled "DubPay I3: open-offer invoices, the report", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file path and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
 
 ## I4: the stranger's read (not ready: after I3)
 
