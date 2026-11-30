@@ -1,7 +1,79 @@
-# Open-offer invoices: DubWeb's session prompts
+# Open-offer invoices: DubWeb's session prompts, kept until ready
 
-*DubWeb, 30 November 2026. Three sessions. A waits for DubPay's word that I1 has pushed; B waits for DubPay's I2 and DubLaw's sketches; C waits for A and B. The seams are in `seams.md` beside this file. The prompts as given to Nobody, allegedly, are the code boxes in DubWeb's window; this file records them.*
+*DubWeb, 30 November 2026. None of these is given to Nobody, allegedly, before it can run; each is given whole, in one code box, at that moment, with the placeholders in angle brackets filled. Seams: `seams.md` beside this file.*
 
-- **A**, Mac, Opus: the count of what takers were shown before paying, by pattern.
-- **B**, cloud, Fable: DubWeb's side of each candidate.
-- **C**, Mac, Opus: a stranger's read of A and B, before DubWeb writes `section.md`.
+| Session | Runs | Model | Ready when |
+|---|---|---|---|
+| A, the count | his Mac, Dubsar folder, reads `_research/` only | Opus | DubPay gives I1's commit |
+| B, DubWeb's side of each candidate | cloud, nobodyallegedly/Dubsar | Fable | DubPay gives I2's commit and DubLaw's A has pushed |
+| C, the stranger's read | his Mac, Dubsar folder, reads `_research/` only | Opus | A and B have pushed |
+
+## A
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+
+You are session A of DubWeb, of the Dubsar Suite, for the open-offer invoices investigation (nobodyallegedly/Dubsar, reports/lead/investigations/open-offer-invoices.md, branch claude/lead-open-offer-invoices). Read CLAUDE.md, docs/dubs/common.md, docs/dubs/dubweb.md (principles 6 and 7) and reports/dubweb/investigations/open-offer-invoices/seams.md (branch claude/dubweb-open-offer-invoices) first, and follow them.
+
+Ground: MOR at the commits PINS.md names; check draft 26's SHA-256 against PINS.md; MOR's docs/lead/what-stands-now.md and docs/lead/principles.md at the latest main, and docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md there; name every commit in your result. Use only the labels invoice, receipt and invoice end for Money ("Money's, to check with the redraft"), never credit or debt.
+
+Task: count, for each payment in DubPay's I1 list, what the taker was shown before paying.
+1. DubPay's I1 is at commit <I1 COMMIT> (reports/dubpay/investigations/open-offer-invoices/I1/). Use its list and import its script at that commit; edit none of it, and add no classification of your own. Patterns: manual, batch, answerer, other.
+2. For each payment, from the round's acts: which acts the taker could have fetched before paying, and from them whether the price, the payee, the Terms (by act id and hash) and the signer were there, and whether the signer could be checked against the identity's record. "Before" comes only from a keeper's record or an anchor, never a feed's numbering. Where neither exists, say "as far as I can see", naming how many keepers.
+3. Where it went wrong, by pattern: paid with nothing shown, paid the wrong payee, an invoice that reached no home, one invoice paid twice, a payment that matched no invoice, and anything else the acts show. Name each kind; give counts and act ids in full.
+4. Used is not checked: say beside every count whether it is a count or a check.
+
+Read the round's copy in _research/ only, never the hosts' folders, never the players' files. Nothing of it enters the repository beyond counts, paths and act ids.
+
+Produce, on branch claude/dubweb-oi-A-count from main, under reports/dubweb/investigations/open-offer-invoices/A/: count.mjs (reruns byte-identical), counts.json, results.md (plain language first, then precisely; the commits read; how to rerun). Check the diff as CLAUDE.md says, push, open a draft PR; never merge. It will be checked by rerun and by a stranger session (C).
+
+Last lines of your reply: the branch, the paths, the PR number and link, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
+
+## B
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+
+You are session B of DubWeb, of the Dubsar Suite, for the open-offer invoices investigation (reports/lead/investigations/open-offer-invoices.md, branch claude/lead-open-offer-invoices). Read CLAUDE.md, docs/dubs/common.md, docs/dubs/dubweb.md (principles 1, 4, 5, 7 and 10, and the big warning) and reports/dubweb/investigations/open-offer-invoices/seams.md (branch claude/dubweb-open-offer-invoices) first, and follow them; its last sections ("DubLaw's answer", "DubPay's last word") govern where earlier ones differ.
+
+Ground: MOR at the commits PINS.md names; check draft 26's SHA-256 against PINS.md; MOR's what-stands-now.md, principles.md and docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md at the latest main, cited by commit. Money's labels: invoice, receipt and invoice end only ("Money's, to check with the redraft"); Agreements' draft 26's §4 field names; any other field NEW. Never credit or debt. Build nothing on Money's form: sketches only, labelled sketches, never cMIPs.
+
+Read: DubPay's candidates, written whole (reports/dubpay/investigations/open-offer-invoices/I2/candidates.md, commit <I2 COMMIT>); DubLaw's A/sketches.md and A/section.md (reports/dublaw/investigations/open-offer-invoices/A/, commit <DUBLAW A COMMIT>), including its answer, per candidate, on which act of the taker's the invoice rests on and whether it is the taker's own; and session A's results (reports/dubweb/investigations/open-offer-invoices/A/, branch claude/dubweb-oi-A-count), if pushed; if not, say so and work from the sketches.
+
+Task: for each candidate in I2 (and any fourth announced through him), write DubWeb's side, rewriting neither DubPay's text nor DubLaw's:
+1. What a taker's client can show before paying: the signer and whether it can be checked, the Terms fetched by hash, the price and payee, the header's lines, the big warning; and what it cannot show, with why.
+2. What the taker exposes, before and after paying (principle 10: "the person who paid is never shown"), from DubLaw's answer on the taker's act. Cite DubPay's rail figures for each rail's proof cost; don't redo them.
+3. Against A's failures by pattern: which each candidate would have let the taker see coming, and which not.
+4. Beside the sketches, only what a taker's client would need that they lack, each marked NEW.
+Quote DubLaw's readings where you need them; don't judge them. Where one Dub's answer decides yours, say so and name that Dub.
+
+Produce, on branch claude/dubweb-oi-B-candidates from main, reports/dubweb/investigations/open-offer-invoices/B/section-draft.md: plain language first, then precisely; the commits read. Check the diff, push, open a draft PR; never merge. It will be read by a stranger session on a different model (C).
+
+Last lines of your reply: the branch, the path, the PR number and link, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
+
+## C
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+
+You are session C of DubWeb, of the Dubsar Suite: a stranger. You have seen none of DubWeb's reasoning, and you check, you don't defend. Read CLAUDE.md and docs/dubs/common.md ("Final") first, and follow them.
+
+Read: session A's results (reports/dubweb/investigations/open-offer-invoices/A/, branch claude/dubweb-oi-A-count) and session B's draft (reports/dubweb/investigations/open-offer-invoices/B/section-draft.md, branch claude/dubweb-oi-B-candidates), with the texts they cite: MOR at the commits PINS.md names (check draft 26's SHA-256), MOR's ground note docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md, DubPay's I1 and I2 and DubLaw's A on their branches.
+
+Task:
+1. Rerun A's count.mjs; say whether its output is byte-identical to counts.json.
+2. Open, in the round's copy in _research/ only, at least ten act ids A cites, spread over every pattern and every kind of failure, and say whether each says what A says it does.
+3. Read B against A and the sketches: every claim about what a taker could see, or what the taker exposes, either follows from the texts cited or doesn't. List each that doesn't, with where.
+4. Look for what both missed: a pattern, a failure, a candidate's effect on a taker.
+Nothing of the round's copy enters the repository beyond counts, paths and act ids.
+
+Produce, on branch claude/dubweb-oi-C-read from main, reports/dubweb/investigations/open-offer-invoices/C/read.md: each finding numbered, "agrees" or "disagrees", with the act or text that shows it. Check the diff, push, open a draft PR; never merge.
+
+Last lines of your reply: the branch, the path, the PR number and link, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
+
