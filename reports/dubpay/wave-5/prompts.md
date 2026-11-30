@@ -7,8 +7,8 @@
 | Session | What | Runs | Status |
 |---|---|---|---|
 | A | The routing cMIP (task 16) | cloud | ready |
-| B | The split cMIP (task pending, MOR lead) | cloud | ready |
-| C | The custody cMIP (task pending, MOR lead) | cloud | after A and B |
+| B | The split cMIP (K1) | cloud | ready |
+| C | The custody cMIP (a task of its own, next free number, pending Development's table) | cloud | after A and B |
 | D | The conversion cMIP (task 7) | cloud | after A and B |
 
 ---
@@ -92,7 +92,7 @@ His words on Money, as Money draft 15 quotes them: "all we have are invoices and
 
 Who asks: DubPay, the Money window of the Dubsar Suite. What follows "His" is quoted; everything else is DubPay's wording or a lead's, labelled so.
 
-ITS TASK IS NOT YET SETTLED. Money draft 15's task table has no task for the split. Which task it plugs into changes the core's task table, so it is the MOR lead's to answer; DubPay's lean, sent as DubPay's: an Agreements K-task (it divides what an agreement received), Money keeping only the knot (rule 13). Until he answers, name the task "pending, MOR lead", and put that in a stand-in file labelled "stand-in: the split's task, waits for the MOR lead". Never invent a number.
+ITS TASK: K1. The MOR lead's answer (30 November, MOR PR 513, docs/lead/notes/2026-11-30-answers-mo1.md, read it whole): no new task; Agreements draft 26's 5.9.2 puts splits in the words, so the split cMIP plugs into K1; Money keeps only the knot (rule 13); K8 is not reused. Name K1, its socket and its one question, quoted from draft 26 §6.
 
 THE GROUND
 - In nobodyallegedly/Dubsar: PINS.md, docs/dubs/common.md, docs/dubs/dubpay.md, README.md (licences) on main at 82d2a9c or later. DubPay's plan: draft PR 18, reports/dubpay/plans/money-15-cmips.md. DubPay's seam with DubLaw on the vow marketplace (Dubsar PR 1, reports/dubpay/wave-4/seam-vow-marketplace.md): the marketplace's fee and the maker's payouts are this cMIP's.
@@ -107,17 +107,17 @@ Write the split cMIP, draft 1: how what an agreement received is divided among t
 4. Batches: one rail payment answering several invoices (draft 15's question 4, the scribe's lean: one receipt answers one invoice, several from one payment are the split cMIP's), and draft 15 rule 15's "two receipts never add up" and "an invoice paid in parts is several invoices".
 5. Where it meets others' work: DubLaw's vow marketplace (its fee and payouts), the referrer's cut (W4-E), payouts to an agreement that is itself a party (W4-D). Endings stay held: money after an agreement ends is not written; say where the text stops for it.
 
-THE FORM (DubLaw's thirteen parts, the form of every cMIP of the wave, docs/dubs/common.md "Seams"; for this cMIP its task is pending, its answer words and header lines are Money draft 15's and Agreements draft 26's as each applies):
+THE FORM (DubLaw's thirteen parts, the form of every cMIP of the wave, docs/dubs/common.md "Seams"; for this cMIP its task is Agreements' K1, its answer words and header lines are Money draft 15's and Agreements draft 26's as each applies):
 1. Title: "<name>, draft 1", and under it: "Built on Money draft 15 (d0f77ae1) and Agreements draft 26 (6b058a9a), drafts, not a frozen core."
 2. The warning, first, in a box: his two lines quoted above.
-3. The task it plugs into: "pending, MOR lead", with the stand-in file named above; its socket and its one question as DubPay's lean would make them, labelled as the lean.
+3. The task it plugs into: K1, its socket (the field) and its one question, quoted from draft 26 §6.
 4. Parameters: each with its type and meaning.
 5. Accepts and produces.
 6. What it declares it needs (a clock, a keeper, a use record), in plain words, in a file under stand-ins/ labelled "stand-in: declaration form, waits for Development".
 7. The rules a verifier or client applies under it: MUST, SHOULD, MAY. Every answer in the core's words (Money draft 15's valid, shown, as shown, fork; settled, not settled; Agreements draft 26 §3.6's words where it answers in an agreement), naming this cMIP.
 8. What it never does: each guarantee Money draft 15 keeps beneath it (among them rules 5, 7, 11, 14; rule 8, an invoice binds nobody; rule 15, Money does no sums; rule 12, a receipt carries nothing more of the payer), and Agreements draft 26's §6 guarantees (who signed, what names what, a fork, the stated where) where an act counts in an agreement; and how it leaves each whole. It moves nothing and holds nothing.
 9. The header lines a client shows for it, by the header draft 1's line ids, read with draft 15's report "For the header"; any line a person would need that the header lacks.
-10. Stand-ins: the task, the use record, the encoding's keys, the MICS's common fields `for` and `under`, each in its own file under stand-ins/, labelled with what it waits for. None folded into the text.
+10. Stand-ins: the use record, the encoding's keys, the MICS's common fields `for` and `under`, each in its own file under stand-ins/, labelled with what it waits for. None folded into the text.
 11. Vectors: one JSON file of cases, each a set of acts in draft 15's and draft 26's field names, the question asked, and the expected answer with its words and the rule it names; at least one case per rule of the cMIP and one per answer word, the remainders worked, and the cases that must fail. No bytes: the keys are the encoding's; say so. Identities are made-up test names.
 12. Suite steps: every step of the freeze test suite v38 (MOR branch claude/freeze-suite-v38-rewrite-n7xipv, spec/03-MOR-freeze-test-suite-v38.md) naming the waterfall split or the play-count split: how it runs with this cMIP, pass or fail, where it does not fit.
 13. Friction and breaking: where it cannot be built on draft 15 and draft 26 as written; where another honest reader would build it differently; where the header misleads; what the core lacks. Each with the rule's number and your lean, marked INFERRED.
@@ -147,7 +147,7 @@ HAND-BACK
 
 ## C: the custody cMIP (not ready: after A and B)
 
-To be written then: draft 14's good faith (rule 29) and clock declaration, the walk to which pointer is paid (rule 17), "no clock" (rule 6), all "the custody cMIP, named in the chain key's slot" (draft 15's companion, section 2); its task "pending, MOR lead" until he answers; DubWeb on what an owner is told.
+To be written then: draft 14's good faith (rule 29) and clock declaration, the walk to which pointer is paid (rule 17), "no clock" (rule 6), all "the custody cMIP, named in the chain key's slot" (draft 15's companion, section 2); its task "next free number, pending Development's table" (the MOR lead's answer, MOR PR 513); the payer's good faith stays the core's (a receipt to the entry the receiver's chain showed at payment counts); DubWeb on what an owner is told.
 
 ## D: the conversion cMIP (not ready: after A and B)
 
