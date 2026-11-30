@@ -12,9 +12,9 @@
 | B | The split cMIP | cloud | done: a13abd8, PR 24; named its task "pending" (launched before the MOR lead's answer) |
 | B2 | The split cMIP, draft 2: task set to K1 | cloud | done: a49bdc9, PR 24, checked |
 | B-check | A stranger's read of the split cMIP, draft 2 | cloud | done: e9cecce, PR 27: 4 breaks, 9 misleads, 11 wording |
-| B3 | The split cMIP, draft 3, answering the findings | cloud | ready |
-| C | The custody cMIP (a task of its own, next free number, pending Development's table) | cloud | after B3 |
-| D | The conversion cMIP (task 7) | cloud | after B3 |
+| B3 | The split cMIP, draft 3, answering the findings | cloud | done: 149ea69, PR 24, checked: 24 findings answered (21 accepted, 3 in part), 105 cases, 86 mutants |
+| C | The custody cMIP (a task of its own, next free number, pending Development's table) | cloud | ready |
+| D | The conversion cMIP (task 7) | cloud | ready |
 
 ---
 
@@ -374,10 +374,102 @@ HAND-BACK
 
 ---
 
-## C: the custody cMIP (not ready: after A and B)
+## C: the custody cMIP
 
-To be written then: draft 14's good faith (rule 29) and clock declaration, the walk to which pointer is paid (rule 17), "no clock" (rule 6), all "the custody cMIP, named in the chain key's slot" (draft 15's companion, section 2); its task "next free number, pending Development's table" (the MOR lead's answer, MOR PR 513); the payer's good faith stays the core's (a receipt to the entry the receiver's chain showed at payment counts); DubWeb on what an owner is told.
+Environment: a Code session in the cloud, on the repository nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach.
+Model: Opus.
 
-## D: the conversion cMIP (not ready: after A and B)
+```
+DubPay session W5-C: the custody cMIP, draft 1, under Money draft 15.
 
-To be written then: task 7; draft 14's rules 24 to 28 (hop, route, conversion service, first payer), receipt fields 6 and 7 and claim field 10, all "the conversion cMIP"; each hop an invoice and a receipt answering it.
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+
+Who asks: DubPay, the Money window of the Dubsar Suite. What follows "His" is quoted; everything else is DubPay's wording or a lead's, labelled so.
+
+ITS TASK: a task of its own, "next free number, pending Development's table" (the MOR lead's answer, 30 November, MOR PR 513, docs/lead/notes/2026-11-30-answers-mo1.md; read it whole). Write it so, in a stand-in file labelled "stand-in: custody's task number, waits for Development's table". The MOR lead's answer also keeps the payer's good faith in the core: "a receipt to the entry the receiver's chain showed at payment counts". This cMIP never takes that away.
+
+THE GROUND
+- In nobodyallegedly/Dubsar, main at e8e97ad or later: PINS.md, docs/dubs/common.md, docs/dubs/cmip-form.md (the thirteen parts: follow it), docs/dubs/dubpay.md, README.md (licences). DubPay's plan: draft PR 18, reports/dubpay/plans/money-15-cmips.md. The routing cMIP, now on main (reports/dubpay/wave-5/A/routing-draft-2.md, its stand-in S-R4 "the chain as it stood for a payment", which waits for this cMIP), and its checker tools/dubpay/wave-5/routing/check-draft-2.mjs as the model for yours.
+- In nobodyallegedly/MOR, at the commits PINS.md names: Money draft 15, docs/money-redraft/ at d0f77ae1 (check the MIR's SHA-256 against PINS.md): its companion's section 2, which sends to "the custody cMIP, named in the chain key's slot" draft 14's good faith (rule 29) and clock declaration, the walk to which pointer a debt is paid (rule 17), and "the owner is informed" with no clock (rule 6); its rules 1, 2 and 5. Money draft 14, spec/MIR-money-draft-14.md on main, those rules read whole. Agreements draft 26 at 6b058a9a (check its SHA-256) where an obligation is the agreement's. MOR's docs/lead/principles.md and docs/lead/what-stands-now.md at the latest main, cited by commit. Endings stay held.
+
+THE TASK (DubPay's wording)
+Write the custody cMIP, draft 1: what an identity's chain key names in its slot to keep, over time, which pointer and vault a payment was owed to, so that a payer acting in good faith on what the chain showed is never made to pay twice, and an owner whose chain changed is told.
+1. What it inherits from draft 14 (rules 6, 17, 29, the clock declaration), as draft 15's companion sends it: for each, how this cMIP carries it under draft 15's labels (invoice, receipt, invoice end), or why not. Never "credit" or "debt".
+2. "As the chain stood for that payment": what this cMIP reads to say it, with which clock or keeper, and what it answers when it cannot tell (routing's S-R4 waits for this).
+3. The owner informed: how, by an ordinary message or an act, and when there is no clock.
+4. What it never does: it holds no money, moves none, decides no one's obligation; the payer's good faith stays the core's.
+
+THE FORM: docs/dubs/cmip-form.md, the thirteen parts, as it gives them for a Money cMIP (task table, answer words and header lines Money draft 15's; part 8 naming draft 15's guarantees beneath it, among them rules 8, 12 and 15; draft 26's §6 guarantees only where an act counts in an agreement).
+
+The checker: one short Node script with no dependency, under tools/dubpay/wave-5/custody/, that reads the vectors, applies the rules as code, and, as routing's does, runs each case again with each rule removed or changed: a case matches only where its answer is expected and its named rule decided it. Its first lines say it checks the text against its vectors and verifies nothing of the core. Flip one expected answer and one named rule yourself and show both fail.
+
+Your report (report.md, under 1,500 words): what you wrote, file by file; what you read, at which commits; the vectors' count, the mutants and the checker's result (COUNTED, with the command); each freeze-suite step (v38, MOR branch claude/freeze-suite-v38-rewrite-n7xipv) touching good faith, the walk or "no clock", pass or fail; the friction; the stand-ins; your questions, for the MOR lead in one batch (none for Nobody, allegedly, unless MOR's docs/lead/principles.md cannot answer it, naming the line it fails on).
+
+HOW IT WILL BE CHECKED: DubPay reruns the checker and its mutants, flips an answer and a rule, reads the text against draft 15 rule by rule, and has a session that has not seen your reasoning read it before it is called final.
+
+RULES
+- No code but the checker; no app; no change to any core text.
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name.
+- Act ids in prose: first eight characters and an ellipsis.
+- Licences (README.md): the text and report CC BY 4.0; the checker MIT or Apache 2.0.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from the current main (fetch it first): claude/dubpay-w5-c-custody. Commit only your files: the text, vectors, stand-ins and report under reports/dubpay/wave-5/C/; the checker under tools/dubpay/wave-5/custody/.
+- Open a draft pull request into main titled "DubPay W5-C: the custody cMIP, draft 1", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
+
+---
+
+## D: the conversion cMIP
+
+Environment: a Code session in the cloud, on the repository nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach.
+Model: Opus.
+
+```
+DubPay session W5-D: the conversion cMIP, task 7 of Money draft 15, draft 1.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+
+Who asks: DubPay, the Money window of the Dubsar Suite. What follows "His" is quoted; everything else is DubPay's wording or a lead's, labelled so.
+
+THE GROUND
+- In nobodyallegedly/Dubsar, main at e8e97ad or later: PINS.md, docs/dubs/common.md, docs/dubs/cmip-form.md (the thirteen parts: follow it), docs/dubs/dubpay.md, README.md (licences). DubPay's plan: draft PR 18, reports/dubpay/plans/money-15-cmips.md. The routing cMIP on main (reports/dubpay/wave-5/A/routing-draft-2.md) and its checker tools/dubpay/wave-5/routing/check-draft-2.mjs as the model for yours.
+- In nobodyallegedly/MOR, at the commits PINS.md names: Money draft 15, docs/money-redraft/ at d0f77ae1 (check the MIR's SHA-256 against PINS.md): task 7's row ("How is a conversion priced and evidenced?": given "a conversion service's stated rate, and a payment received on one rail or unit"; produces "how the service's onward payment on another rail or unit is evidenced, as invoices and receipts of its own"); its companion's section 2, which sends to the conversion cMIP draft 14's routes (rules 24 to 28: a valid route, only conversion hops forward, disclosure along the route, a hop that forwarded nothing, failure named), receipt fields 6 and 7 and claim field 10; rules 5, 9, 11 to 15. Money draft 14, spec/MIR-money-draft-14.md on main, rules 24 to 28 read whole. Agreements draft 26 at 6b058a9a (check its SHA-256). MOR's docs/lead/principles.md and docs/lead/what-stands-now.md at the latest main, cited by commit.
+
+THE TASK (DubPay's wording)
+Write the conversion cMIP, draft 1: how a conversion service states its rate, and how each hop of a payment converted from one rail or unit to another is evidenced, each hop an invoice and a receipt answering it, in draft 15's three statements (invoice, receipt, invoice end; never "credit" or "debt").
+1. What it inherits from draft 14 (rules 24 to 28, the fields named above): for each, how it is carried by invoices and receipts of the service's own, or why not.
+2. The rate: where it is stated, by whom signed, how a payer sees it before paying, and how a receipt shows the rate applied; whole numbers in the smallest unit, every rounding an integer rule with a worked example.
+3. A hop that forwarded nothing, a failure named, and what the payer can prove from bytes alone; what is the service's word.
+4. Disclosure along the route: what each hop learns of the payer and the payee, against draft 15 rule 12 ("nothing more of the payer").
+5. What it never does: it holds no one's money beyond the hop, decides no obligation, and adds no field to Money.
+
+THE FORM: docs/dubs/cmip-form.md, the thirteen parts, as it gives them for a Money cMIP (task 7, its row quoted; part 8 naming draft 15's guarantees beneath it, among them rules 8, 12 and 15; draft 26's §6 guarantees only where an act counts in an agreement).
+
+The checker: one short Node script with no dependency, under tools/dubpay/wave-5/conversion/, that reads the vectors, applies the rules as code (the rate's rounding included), and, as routing's does, runs each case again with each rule removed or changed: a case matches only where its answer is expected and its named rule decided it. Its first lines say it checks the text against its vectors and verifies nothing of the core. Flip one expected answer and one named rule yourself and show both fail.
+
+Your report (report.md, under 1,500 words): what you wrote, file by file; what you read, at which commits; the vectors' count, the mutants and the checker's result (COUNTED, with the command); each freeze-suite step (v38, MOR branch claude/freeze-suite-v38-rewrite-n7xipv) touching routes or conversion, pass or fail; the friction; the stand-ins; your questions, for the MOR lead in one batch (none for Nobody, allegedly, unless MOR's docs/lead/principles.md cannot answer it, naming the line it fails on).
+
+HOW IT WILL BE CHECKED: DubPay reruns the checker and its mutants, flips an answer and a rule, works two conversions by hand, reads the text against draft 15 rule by rule, and has a session that has not seen your reasoning read it before it is called final.
+
+RULES
+- No code but the checker; no app; no change to any core text.
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name.
+- Act ids in prose: first eight characters and an ellipsis.
+- Licences (README.md): the text and report CC BY 4.0; the checker MIT or Apache 2.0.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from the current main (fetch it first): claude/dubpay-w5-d-conversion. Commit only your files: the text, vectors, stand-ins and report under reports/dubpay/wave-5/D/; the checker under tools/dubpay/wave-5/conversion/.
+- Open a draft pull request into main titled "DubPay W5-D: the conversion cMIP, draft 1", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
+
