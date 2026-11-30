@@ -17,10 +17,10 @@
 | B3 | The split cMIP, draft 3, answering the findings | cloud | done: 149ea69, PR 24, checked: 24 findings answered (21 accepted, 3 in part), 105 cases, 86 mutants |
 | C | The custody cMIP (a task of its own, next free number, pending Development's table) | cloud | done: 0858a50, checked (38 cases, 33 mutants; flips caught) |
 | C-check | A stranger's read of the custody cMIP | cloud | done: 06d8e9d: 3 breaks, 11 misleads, 7 wording |
-| C2 | The custody cMIP, draft 2, answering the findings | cloud | ready |
+| C2 | The custody cMIP, draft 2, answering the findings | cloud | done: 095c34d, checked: 21 answered (19, 2 in part); 52 cases, 47 mutants; flips caught |
 | D | The conversion cMIP (task 7) | cloud | done: 4dc6f97, checked (38 cases, 35 mutants; flips caught) |
 | D-check | A stranger's read of the conversion cMIP | cloud | done: a35f6b4: 1 break, 9 misleads, 5 wording |
-| D2 | The conversion cMIP, draft 2, answering the findings | cloud | ready |
+| D2 | The conversion cMIP, draft 2, answering the findings | cloud | done: 77159a8, checked: 15 answered (13, 2 in part); 53 cases, 44 mutants; flips caught |
 
 ---
 
