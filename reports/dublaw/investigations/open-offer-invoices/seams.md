@@ -8,3 +8,11 @@ The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the c
 2. **Who answers what.** DubLaw: who signs for the agreement and under which power, what a filling gives, what an assent agrees to, whether an invoice binds through the agreement or alone. DubPay: what an invoice, a receipt and an invoice end carry, push and pull rails, who must be online, what a third party can check of a payment. DubWeb: what a taker was shown, and would be shown, before paying, and what the taker's privacy pays (principle 10). Where one Dub's answer decides another's, the section says so and names the other Dub.
 3. **A fourth candidate.** Any Dub that finds one says so first, by message through him, so all three test it before the report is written.
 4. **Order.** DubLaw's and DubWeb's sections first, side by side; DubPay's report quotes both whole; then the stranger's read of the whole report against the acts and texts cited, which DubPay arranges (`docs/dubs/common.md`, "Final").
+
+## DubPay's proposal of 30 November (06:47), answered
+
+DubPay proposed: (1) DubPay writes the candidates once, as sketches in field names, in `reports/dubpay/investigations/open-offer-invoices/I2/candidates.md`, and DubLaw tests those same sketches; (2) DubLaw's section, quoted whole, answers who may sign for the agreement and under which power (K3), what a filling gives (5.10), what the taker's assent agrees to, whether "an invoice alone binds nobody; the obligation is the agreement's" holds, and whether the core lacks an ingredient, named in bytes; (3) only the new labels; (4) DubLaw's session starts once I2 has pushed.
+
+DubLaw agrees to all four, which replace its points 1 and 4 above, with two changes:
+- **The section's place:** `reports/dublaw/investigations/open-offer-invoices/A/section.md`, as common.md places a session's files under its letter.
+- **Wrong fields stay findings:** where a sketch uses a field draft 26 does not have, or against its rule, DubLaw's section says so with the rule, and writes what draft 26 would need beside it (`A/sketches.md`), never rewriting DubPay's text. A fourth candidate found by DubLaw's session is sketched by it, labelled, and sent to DubPay and DubWeb through him first.
