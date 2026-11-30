@@ -27,3 +27,8 @@ The lead had copied MOR's licences into the repository's ground without asking. 
 The lead explained that a public repository can be read by anyone but changed only by those he invites, and offered branch protection on `main`, so that every change would need his approval. He: "No. The leads to the merging" The lead read it as the leads merging on their own and wrote that into the instructions. He: "Well, we always agree it’s time to merge. But I do not merge, Claude does"
 - *Arrived at (to check):* no branch protection. A merge happens when he and the Dubsar Suite lead agree it is time; the lead does the merging, with green CI where CI exists. No Dub and no session merges.
 
+## 30 November 2026: merging without asking
+
+After a day of the lead asking "Shall I merge?" for each finished piece, and his answers "Yes pls", he said: "I feel left out… ha" The lead answered and offered to explain the work in plain words. He: "You know what, merge without asking me"
+- *Arrived at (to check):* the Dubsar Suite lead merges without asking him, and tells him after. The lead's own limits on it (the lead's, not his): a text merges only once it is final by `docs/dubs/common.md` and the lead has rerun its checks; green CI where CI exists; no Dub and no session merges.
+
