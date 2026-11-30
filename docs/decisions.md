@@ -32,3 +32,8 @@ The lead explained that a public repository can be read by anyone but changed on
 After a day of the lead asking "Shall I merge?" for each finished piece, and his answers "Yes pls", he said: "I feel left out… ha" The lead answered and offered to explain the work in plain words. He: "You know what, merge without asking me"
 - *Arrived at (to check):* the Dubsar Suite lead merges without asking him, and tells him after. The lead's own limits on it (the lead's, not his): a text merges only once it is final by `docs/dubs/common.md` and the lead has rerun its checks; green CI where CI exists; no Dub and no session merges.
 
+## 30 November 2026: the open-offer investigation's measure
+
+The MOR lead gave Dubsar the investigation of how an open offer gives each taker their invoice ("Give it to Dubsar, they deal with it", in MOR's ledger). DubLaw asked him, through the lead: "Are an open offer's Terms, with their price, already the invoice?" He: "From a money layer point of view, no it is not the invoice. It is a condition that points to or creates one I believe" (recorded in MOR's ledger and in DubLaw's answers-him.md). The lead passed it to the three Dubs, leaning on one candidate ingredient. He: "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
+- *Arrived at (to check):* the measure of the investigation is elegance (how many acts and signers per taker, what is said twice, who must be online, push and pull rails alike), not whether a candidate can be made to work; "nothing is missing" is a valid answer.
+
