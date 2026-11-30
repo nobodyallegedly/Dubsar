@@ -29,3 +29,15 @@ A and B wait for DubPay's list and sketches; C waits for both.
 ## Settled with DubPay (30 November)
 
 DubPay's answer, through Nobody, allegedly: one pattern list and one script, its I1 (Mac), sorting the round's invoicing into manual, batch, answerer and other, and counting the invoice side; DubWeb's session reuses that script, at the commit I1 pushes, and edits none of it, so the round is counted once. DubPay's I2 writes the candidates as sketches in field names, with each rail's privacy cost (`reports/dubpay/investigations/open-offer-invoices/I2/candidates.md`); DubWeb reads them for what each lets a taker see, and against principle 10. DubWeb's section at the path above, quoted whole. DubWeb's sessions start once I1 and I2 have pushed; DubPay says when. Agreed by DubWeb, as proposed.
+
+## DubLaw's proposal (PR #9), and where it differs from DubPay's
+
+DubLaw proposes one set of names and no shared sketch: Money's side in the ground note's labels (invoice, receipt, invoice end), marked "Money's, to check with the redraft"; Agreements' side in draft 26's §4 field names; each Dub sketches only its own side; any other field marked NEW, listed once in DubPay's report. It puts "what the taker's privacy pays" with DubWeb, and DubLaw's and DubWeb's sections first, side by side.
+
+DubPay proposed I2's sketches first, each rail's privacy cost in them, and DubWeb's sessions after I1 and I2.
+
+DubWeb's lean, to settle among the three:
+1. **Names: DubLaw's rule.** DubWeb sketches its own side (what a taker's client shows) in those names, and does not wait for I2's sketches. I2's candidates, when pushed, are read against DubWeb's side, and any mismatch is a NEW field.
+2. **Counting: still I1's script.** DubWeb's count session waits for I1 only, so the round is counted once.
+3. **Privacy: split by what it is.** What each rail's proof costs a payer is DubPay's, in I2, since the rail Modules are its (the lead's settlement of 30 November). What the taker's privacy pays in each candidate, as a whole, is DubWeb's section, citing DubPay's rail figures and not redoing them.
+4. **Order:** DubWeb's sketch reading runs beside DubLaw's; DubWeb's count follows I1.
