@@ -4,6 +4,8 @@
 
 *The form below is DubLaw's thirteen parts (`docs/dubs/common.md`, Seams), with only its sources moved for a Money cMIP: the task table, the answer words and the header lines are Money draft 15's, Agreements draft 26's where an act counts in an agreement; part 8 names the guarantees draft 15 keeps beneath it (agreed with DubLaw, 30 November, 13:51).*
 
+**From the lead, 30 November, 19:10:** PINS.md now names the freeze test suite v38 (MOR PR 373, spec/03-MOR-freeze-test-suite-v38.md at c894ab4c; Dubsar main ca70714): part 12 of every cMIP reads that, until v39 after the form pass. K1's exception (b) has ended (Money draft 15's report, "For Agreements" 4): the payment cMIP is named by the rail Module in the receiver's pointer or vault (rule 6); every cMIP from now follows it.
+
 | Session | What | Runs | Status |
 |---|---|---|---|
 | A | The routing cMIP (task 16) | cloud | done: 4113be3, PR 22; part 8 completed by DubPay, 8b512b2 |
