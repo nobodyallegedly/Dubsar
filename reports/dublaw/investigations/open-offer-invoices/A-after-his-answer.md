@@ -21,3 +21,18 @@ Arrived at (the lead's, to check): the Terms' price is a condition; the invoice 
 - **"Points to"** was not tested by the section: Terms naming a standing invoice that many takers pay. What closes each payment, and what a taker can check, are DubPay's and DubWeb's; on the Agreements side, the question is only how the Terms name it (in the words, `relies_on`, or a socket's parameters) and whether a taker's assent then agrees to it or only relies on it (5.13.2). DubLaw rechecks it on I2's sketch.
 - **Candidate 2** stays as the section found it: not one act (§4.3); as two, the price held twice (5.9.2).
 - **The four questions for the MOR lead** stand; the second (a power sort for another layer's acts) is now the ingredient the investigation tests.
+
+## The measure: elegance (the lead, 07:01)
+
+His words: "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
+
+The Agreements side of each way, per taker's payment, from the section's findings (TRACED to the rules it cites; the reading INFERRED). Acts of Money's (invoice, receipt, invoice end) are counted as Money's, to check with the redraft; push and pull rails are DubPay's.
+
+| Way | Agreements acts per taker, and signers | Said twice | Must be online when a taker takes | Ingredient it needs |
+|---|---|---|---|---|
+| Creates, signed for the agreement by the seller or a service (the section's candidate 1, as a Money act) | the taker's assent (taker); then Money's invoice signed for the agreement (power holder) | the price: in the Terms' `amount` and in each invoice | the power holder, for every taker | a power whose sort names another layer's act (K3) |
+| Creates, after and naming the taker's assent (the fourth) | the same two, in that order | the price, twice | the power holder | the same |
+| Points to a standing invoice, signed once | the taker's assent (taker) only | the price, where both the Terms and the invoice carry it; once, if the Terms carry none and point to the invoice | nobody on the Agreements side; what closes each taker's payment of one standing invoice is DubPay's (one invoice end per invoice) | none on the Agreements side; whether the Terms point to it in the words, `relies_on` or a socket is to settle, and an assent then only relies on it (5.13.2) |
+| The taker's assent as the invoice (candidate 2) | two acts, both the taker's | the price, twice | nobody else | none that helps: an assent holds no content (§4.3) |
+
+What DubLaw reads from it (INFERRED, a proposal): on the Agreements side, "points to" is the lightest (one act per taker, nobody else online), and "creates" pays a signer online for every taker and the price written twice, for the ingredient. The power sort is one candidate ingredient, not the answer. Two others, for DubPay's I2 to test on the Money side, since they are Money's form: an invoice whose amount is read from the Terms it names rather than written again (so the price is said once, under "creates" too); and an invoice a taker may make for the agreement under the Terms' condition, so that nobody else must be online (it needs the same power sort, given to whoever fills the spot). Whether any of the three, or none, makes a taker's payment simpler is the report's to say, with DubPay's rails and DubWeb's screens.
