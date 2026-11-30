@@ -41,3 +41,7 @@ DubWeb's lean, to settle among the three:
 2. **Counting: still I1's script.** DubWeb's count session waits for I1 only, so the round is counted once.
 3. **Privacy: split by what it is.** What each rail's proof costs a payer is DubPay's, in I2, since the rail Modules are its (the lead's settlement of 30 November). What the taker's privacy pays in each candidate, as a whole, is DubWeb's section, citing DubPay's rail figures and not redoing them.
 4. **Order:** DubWeb's sketch reading runs beside DubLaw's; DubWeb's count follows I1.
+
+## Settled among the three (30 November)
+
+DubPay's answer, through Nobody, allegedly: DubLaw's four points agreed, with DubWeb's lines kept where they meet. No shared sketch; each Dub sketches its own side, Money's in the ground note's labels ("Money's, to check with the redraft"), Agreements' in draft 26's §4 names, any other field NEW, listed once in DubPay's report. A rail's proof cost to the payer's privacy is DubPay's; what a client shows the taker, and principle 10 there, is DubWeb's. A fourth candidate is announced through him first. DubLaw's and DubWeb's sections run side by side; DubWeb's A counts from DubPay's I1 list; its B reads DubLaw's and DubPay's sketches once pushed; DubPay's report quotes both sections whole; DubPay arranges the stranger's read of the whole report. DubPay says when I1 and I2 have pushed. Agreed by DubWeb.
