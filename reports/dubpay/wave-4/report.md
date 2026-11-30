@@ -173,3 +173,27 @@ MOR's ledger, PR 496, "Credit and debt: Money forgot credit". What it arrived at
 *Note, 30 November, 06:40 (the lead's): Money relabelled (MOR ledger, PRs 501 and 502, "Invoices and receipts"); "credit" and "debt" set aside as jargon. This list stays as written and is reread against the new labels when the redraft lands, not before.*
 
 *Note, 30 November, 06:45 (the lead's settlement): after the move, the rail Modules (lightning, onchain, airgap) come to Dubsar and are DubPay's; each specification says what its proof is and what it costs a payer's privacy, and DubWeb reads each against its principle 10 (MOR PR 503, the MOR lead's reading, to check). Nothing written before the move.*
+
+## 12. Money's stand-ins reread against Money draft 15 (30 November; the lead's note of 13:45)
+
+Money draft 15: MOR PR 509, `docs/money-redraft/MIR-money-draft-15.md` at d0f77ae1 (SHA-256 1994a93f…4452), a draft under review, not LATEST. DubPay's reading of its stand-ins file (A, MOR draft PR 456), each line INFERRED unless a rule is named; nothing rewritten until draft 15 is pinned.
+
+| Stand-in | Against draft 15 | What happens to it |
+|---|---|---|
+| S1 price in Money's amount form | `amount = [unit, value]`, the unit named by its Text act's id (Definitions), no longer by fingerprint | changes: the unit's naming |
+| S2 payment cMIP named in the words | rule 6: the payment cMIP is the one the paid rail Module names in its field 5; nothing else names it | **retired**, with K1's stand-in exception (b) |
+| S3 price matched with payment | rule 13: the receipt `answers` the invoice, the invoice `serves` Terms or an assent; rule 15: settled where the receipt moved at least the amount; the match with the Terms is Agreements' to state (the report, "For Agreements" 1) | changes: Money gives settled or not; the match moves to Agreements' side |
+| S4 settlement as a receipt or claim | rule 11: a receipt, brought in by payee or payer on equal footing; no claim act; `settlement` names a receipt | changes: receipt only |
+| S5 payment naming the Terms | rule 13: through the invoice; a receipt answering no invoice names nothing | changes: the knot runs receipt → invoice → Terms or assent |
+| S6 receiver named in the words | the payee pointer's and the invoice's `payee`; the receipt's `paid` (rules 3, 5) | changes: read from Money's acts, not the words |
+| S7 payee of an agreement party | rule 4: an agreement's own pointer, made for it by `for` and `under`; no vault, no routing; waits on the MICS's common fields | changes: answered in shape, waits on the MICS |
+| S8 refund route shown | rule 16: a receipt's `refund route`, counted only in one the payer brings in | changes: narrowed to the payer's receipt |
+| S9 cMIP fee shown, owed only by the words | draft 14's rule 22 deleted (question 8); Development rule 14 | unchanged, Development's |
+| S10 flow or vault by Money's rule 3 | rule 3 with the routing cMIP (task 16), from bytes the payer sees | changes: goes to the routing cMIP |
+| S11 no Control, receipts only | no Control in draft 15 | unchanged |
+| S12 referral by the buyer's knot | no referral field; a cut is an invoice for the agreement (rule 4) or a split's payout | changes: to the split cMIP |
+| S13 payment by rail | rules 6, 9: the rail Module's rule, its field 5 naming the payment cMIP (task 6) | changes: the payment cMIP named by the rail Module |
+| S14 words of sale | a tip, a gift or an overshoot is a receipt answering no invoice, "shown, answering nothing" (rule 13), or what a receipt moved beyond its invoice, which "answers nothing" (rule 15); a purchase is a receipt answering an invoice that serves the assent | changes |
+| S15 waterfall split | the split cMIP: each payout an invoice of its own for the agreement, with the knot to what came in (the report, "For the Dubsar Suite" 7) | changes: to the split cMIP |
+
+**For A to F's next pass (DubPay's reading):** K1's exception (b) ends (the report, "For Agreements" 4): payment-side cMIPs leave K1's parameters; the payment cMIP is named by the rail Module in the receiver's pointer or vault (rule 6). Rule 15's "an invoice paid in parts is several invoices" and "two receipts never add up" touch B (splits), C (a partial refund) and E (a cut). Endings stay held.
