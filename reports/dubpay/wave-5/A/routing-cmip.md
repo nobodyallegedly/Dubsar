@@ -101,6 +101,8 @@ Where the payer declares no routing cMIP, this cMIP is not asked: the refund rou
 | Money rule 5, the payee accepts its rails | it gives one entry; whether a receipt counts is rule 5's, applied by the verifier (R11) |
 | Money rule 9, the rail's proof | it reads no proof; the amount moved is the rail Module's answer |
 | Money rule 12, nothing more of the payer | it reads no payer; the refund route is the payer's own act (R10) |
+| Money rule 8, an invoice binds nobody | it reads an invoice and what it `serves` only to give an entry; it never says whether anyone owes it |
+| Money rule 15, settled or not, Money does no sums | it compares one amount with a limit (R4) and keeps no tally; settled or not settled is never its answer |
 
 It reads nothing above Money: no Terms, no assent, no `serves`, no agreement's words. It moves nothing, holds nothing, signs nothing, and makes no act. It decides no one's obligation: whether anything is owed, or owed back, is never its answer (Money rules 8, 16). It says where a payment lands, never whether it should be made.
 
