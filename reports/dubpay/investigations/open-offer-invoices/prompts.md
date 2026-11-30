@@ -12,8 +12,8 @@
 | I2 | The candidates as sketches; Money's side; rails and their costs | cloud | done: bce92cb, PR 12, checked |
 | I2b | "Points to" and "creates": the two shapes his answer leaves, sketched and costed | cloud | done: f63b925, PR 14, checked |
 | I1b | The round's payouts, by the payer's role (DubWeb's C, finding 3) | Mac | done: 584abb3, checked (rerun byte-identical on the Mac); DubWeb's A2 agrees, 395 of 395 |
-| I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | ready |
-| I4 | A stranger's read of the report against the acts and texts | Mac | after I3 |
+| I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | done: 7d5499c, checked (every quoted part verbatim against its source) |
+| I4 | A stranger's read of the report against the acts and texts | Mac | ready |
 
 ---
 
@@ -300,6 +300,48 @@ HAND-BACK
 - End your reply with the branch, the commit, the file path and the pull request link. Do not paste the report. Not pushed is not delivered.
 ```
 
-## I4: the stranger's read (not ready: after I3)
+## I4: a stranger's read of the report
 
-To be written when I3 is pushed: a session that has seen none of the three Dubs' reasoning reads the report against the acts (on the Mac, _research/ only) and the texts cited; every disagreement answered in writing (common.md, "Final"), before the report goes to the MOR lead by link.
+Environment: a Code session on the Mac, opened on the folder ~/Documents/mor-round-2 (it reads _research/ and _team/dubpay/wave-2/kit/ only, never _research/ACCESS-hosts-only.md), with the repository nobodyallegedly/Dubsar to push to and nobodyallegedly/MOR to read.
+Model: Opus.
+
+```
+DubPay session I4, the open-offer investigation: a stranger's read of the report, against the acts and the texts it cites, before it goes to the MOR lead.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+Above everything in this investigation, his words (via the Dubsar Suite lead, 30 November, 07:01): "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
+
+Who asks: DubPay, which leads the investigation. You have seen none of the three Dubs' reasoning; that is why you read it. The lead's order, "Who does what": "Before the report goes to the MOR lead, a session that has seen none of the three Dubs' reasoning reads it against the acts and the texts cited, and every disagreement is answered in writing (docs/dubs/common.md, "Final")."
+
+WHAT YOU READ
+- The report: nobodyallegedly/Dubsar, branch claude/dubpay-oo-i3-report-q49oim at 7d5499c: reports/dubpay/investigations/open-offer-invoices/report.md. It quotes DubLaw's and DubWeb's parts whole; read those against their sources at the commits it names.
+- The order: branch claude/lead-open-offer-invoices, reports/lead/investigations/open-offer-invoices.md, its "What comes back".
+- The texts it cites, in nobodyallegedly/MOR at the commits Dubsar's PINS.md names: Agreements draft 26 at 6b058a9a and Money draft 15 at d0f77ae1 (check both SHA-256 against PINS.md); encoding 3 beside draft 26; MOR's docs/lead/principles.md and docs/lead/what-stands-now.md at the latest main, cited by commit.
+- The round's data, on this Mac, read only: _research/feeds/, _research/windows/*/acts/, _research/postman/; the kit at _team/dubpay/wave-2/kit/. Do not read the sessions' reports (I1, I1b, I2, I2b) until you have written your findings; their scripts you may run.
+
+THE TASK
+1. The answer (report §1): does the evidence carry "the core is missing one ingredient, in Agreements: a power whose sort names an act type of another layer (K)"? Read each of its five reasons against the rule it cites, word for word. Is "nothing is missing; it is a cMIP's" ruled out by the texts, or only by the measure? Is any candidate or ingredient left untested?
+2. The measure (report §2): read at least eight cells against the file each cites. Name any cell that is new, or that its source does not say.
+3. The round's evidence (report §3): rerun I1's and I1b's scripts from their commits (57e48f3, 584abb3) on this Mac, check their outputs come out byte-identical to the committed ones, and check at least five of the report's counts against them. Read at least five act ids the report names against the acts themselves (who signed, what names what, when lodged): does each say what the report says it says? COUNTED.
+4. The quotes (report §5): check that each Dub's part is quoted whole and unchanged; read §5.0's account of each disagreement against both sides.
+5. The NEW fields (report §4): is each listed once, with the right Dub, and is any missing?
+6. Questions (report §6): does each pass the MOR lead's gate as the report says, naming the line of principles.md it rests on?
+7. Then read the sessions' reports and say where your reading differs.
+
+Write findings.md (each finding: what, where, which text or act, severity: breaks, misleads, or wording; and what would fix it) and a short read.md (under 1,000 words): what you read at which commits; the reruns, byte-identical or not; your findings by severity; where you differ; questions for the MOR lead in one batch (none for Nobody, allegedly, unless MOR's docs/lead/principles.md cannot answer it, naming the line it fails on). You change nothing in the report: DubPay answers your findings in writing.
+
+RULES
+- No code but reruns of the sessions' scripts and short counts of your own, each rerunnable and committed beside your findings; no change to the report, to any Dub's file, to any core text or to the round's data.
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name. Players' names and ids are fine.
+- Nothing from the hosts' folders; nothing of _research/ beyond counts, paths and act ids: no act's or message's text.
+- Licence: CC BY 4.0 for what you write.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from the current main (fetch it first): claude/dubpay-oo-i4-read. Commit only your files, under reports/dubpay/investigations/open-offer-invoices/I4/ (findings.md, read.md, and any count script of your own).
+- Open a draft pull request into main titled "DubPay I4: a stranger's read of the open-offer report", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name, no act text.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the findings. Not pushed is not delivered.
+```
