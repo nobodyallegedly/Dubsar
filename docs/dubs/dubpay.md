@@ -75,7 +75,7 @@ From constitution draft 5 (both parts), `_team/RULES.md` as DubPay applied it, a
 - "A cloud session gets what it needs attached": changed: cloud sessions read the repositories; only sessions needing `_research/` use the Mac (20:30 order).
 - Principle 4's and 8's provisional mark on "valid means in force": dropped; "Valid is the one word… no pin, no 'in force'" (what stands now).
 - Principle 12's provisional mark (a text named by hash or by id): dropped; "A specification is a Text act, named by its id" (what stands now).
-- Principle 6's "Agreements says what is owed; Money, what was paid": dropped; Money is recentred on the debt (what stands now), and the split stands as a cMIP.
+- Principle 6's "Agreements says what is owed; Money, what was paid": dropped; Money records invoices, receipts and invoice ends; the obligation is the agreement's (MOR ledger, PRs 501 and 502), and the split stands as a cMIP.
 - Principle 1's open question M1 (may a split service hold owed shares, under what cap): dropped as a question for him; it is a cMIP's choice, stated in its text ("In agreements, everything is a cMIP").
 - Each principle's list of acts and counts: shortened to a pointer to draft 5, so this file stays short.
 - Questions "to him one at a time": changed: they pass the MOR lead's gate first (`common.md`, Questions); the MOR lead's batch goes in `reports/dubpay/wave-N/questions-mor-lead.md`.
