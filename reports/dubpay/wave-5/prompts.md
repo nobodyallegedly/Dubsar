@@ -2,7 +2,7 @@
 
 *DubPay's working file, 30 November 2026, under the Dubsar Suite lead's note of 13:50 (Money draft 15 in `PINS.md`, Dubsar main 82d2a9c; DubPay's plan, Dubsar PR 18, stands). Routing (A) and split (B) run now, side by side; custody (C) and conversion (D) after them. Prompts not yet ready are kept here and shared only when they are.*
 
-*The form below is DubLaw's thirteen parts (`docs/dubs/common.md`, Seams), with only its sources moved from Agreements to Money for a Money cMIP: the task table, the answer words and the header lines are Money draft 15's. DubPay tells DubLaw so.*
+*The form below is DubLaw's thirteen parts (`docs/dubs/common.md`, Seams), with only its sources moved for a Money cMIP: the task table, the answer words and the header lines are Money draft 15's, Agreements draft 26's where an act counts in an agreement; part 8 names the guarantees draft 15 keeps beneath it (agreed with DubLaw, 30 November, 13:51).*
 
 | Session | What | Runs | Status |
 |---|---|---|---|
@@ -48,7 +48,7 @@ THE FORM (DubLaw's thirteen parts, the form of every cMIP of the wave, docs/dubs
 5. Accepts and produces: what draft 15's row says it is given and produces; anything more it needs, named.
 6. What it declares it needs (a clock, a keeper, a fresh address source), in plain words, in a file under stand-ins/ labelled "stand-in: declaration form, waits for Development".
 7. The rules a verifier or client applies under it: MUST, SHOULD, MAY. Every answer in draft 15's words (valid, shown, as shown, fork; the rail's four where a rail answers), naming this cMIP.
-8. What it never does: each guarantee Money keeps beneath it (rules 1, 2, 5, 9, 12: who signed, which pot by which key, the payee accepts its rails, the rail's proof, nothing more of the payer), and how this cMIP leaves it whole.
+8. What it never does: each guarantee Money draft 15 keeps beneath it (among them rules 1, 2, 5, 9; rule 8, an invoice binds nobody; rule 15, Money does no sums; rule 12, a receipt carries nothing more of the payer), and Agreements draft 26's §6 guarantees only where an act counts in an agreement; and how this cMIP leaves each whole.
 9. The header lines a client shows for it, by the header draft 1's line ids, read with draft 15's report "For the header"; any line a person would need that the header lacks.
 10. Stand-ins: anything resting on a text not yet written (the encoding's keys, Development's declaration form, the MICS's common fields) in its own file under stand-ins/, labelled with the rule it waits for. None folded into the text.
 11. Vectors: one JSON file of cases, each a set of acts in draft 15's field names (a payee pointer, a vault, a routing declaration, an invoice, a receipt), the question asked, and the expected answer with its words and the rule it names; at least one case per rule of the cMIP and one per answer word it can give, and the cases that must fail. No bytes: the keys are the encoding's (draft 15's open technical parameters); say so in the file. Identities are made-up test names.
@@ -115,7 +115,7 @@ THE FORM (DubLaw's thirteen parts, the form of every cMIP of the wave, docs/dubs
 5. Accepts and produces.
 6. What it declares it needs (a clock, a keeper, a use record), in plain words, in a file under stand-ins/ labelled "stand-in: declaration form, waits for Development".
 7. The rules a verifier or client applies under it: MUST, SHOULD, MAY. Every answer in the core's words (Money draft 15's valid, shown, as shown, fork; settled, not settled; Agreements draft 26 §3.6's words where it answers in an agreement), naming this cMIP.
-8. What it never does: each guarantee beneath it (Money's rules 5, 7, 11, 12, 14, 15; Agreements' who signed, what names what, a fork, the stated where), and how it leaves each whole. It moves nothing and holds nothing.
+8. What it never does: each guarantee Money draft 15 keeps beneath it (among them rules 5, 7, 11, 14; rule 8, an invoice binds nobody; rule 15, Money does no sums; rule 12, a receipt carries nothing more of the payer), and Agreements draft 26's §6 guarantees (who signed, what names what, a fork, the stated where) where an act counts in an agreement; and how it leaves each whole. It moves nothing and holds nothing.
 9. The header lines a client shows for it, by the header draft 1's line ids, read with draft 15's report "For the header"; any line a person would need that the header lacks.
 10. Stand-ins: the task, the use record, the encoding's keys, the MICS's common fields `for` and `under`, each in its own file under stand-ins/, labelled with what it waits for. None folded into the text.
 11. Vectors: one JSON file of cases, each a set of acts in draft 15's and draft 26's field names, the question asked, and the expected answer with its words and the rule it names; at least one case per rule of the cMIP and one per answer word, the remainders worked, and the cases that must fail. No bytes: the keys are the encoding's; say so. Identities are made-up test names.
