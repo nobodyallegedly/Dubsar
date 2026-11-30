@@ -77,7 +77,8 @@ Task:
 1. Rerun A's count.mjs; say whether its output is byte-identical to counts.json.
 2. Open, in the round's copy in _research/ only, at least ten act ids A cites, spread over every pattern and every kind of failure, and say whether each says what A says it does.
 3. Read B against A and the sketches: every claim about what a taker could see, or what the taker exposes, either follows from the texts cited or doesn't. List each that doesn't, with where.
-4. Look for what both missed: a pattern, a failure, a candidate's effect on a taker.
+4. Check that B answered, from the taker's side, DubPay's three items announced on 30 November and written in I2b (f63b925): C-(i+ii), one Terms whose power's cMIP accepts the taker or the payee's node, the same acts on push and pull rails; a′, the price copied onto each invoice and checked equal to the Terms' by the power's cMIP (the taker shown the price twice); K-line, whether a Money act made for an agreement sits in its signer's line, so that a service's parallel invoices would fork (what a taker would see of such a fork). Also I2b's finding that a standing invoice cannot name the Terms that point to it, so under "points to" only its seller can end it. Say for each whether B covered it, and if not, what it misses.
+5. Look for what both missed: a pattern, a failure, a candidate's effect on a taker.
 Nothing of the round's copy enters the repository beyond counts, paths and act ids.
 
 Produce, on branch claude/dubweb-oi-C-read from main, reports/dubweb/investigations/open-offer-invoices/C/read.md: each finding numbered, "agrees" or "disagrees", with the act or text that shows it. Check the diff, push, open a draft PR; never merge.
