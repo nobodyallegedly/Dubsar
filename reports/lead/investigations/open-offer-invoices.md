@@ -27,7 +27,7 @@ Other candidates are welcome, each tested the same way.
 
 One report to the MOR lead, by link, saying:
 - **Whether the core is missing an ingredient** that would make it elegant, named in bytes (a field, a knot, a form), with the candidate it serves. "Nothing is missing; it is a cMIP's" is a valid finding, if the evidence says so.
-- **What each candidate costs:** who must be online, who signs what, what a taker can check before paying, what breaks on a push rail (where the payee must issue each request, such as Lightning) and on a pull rail, what a third party can verify afterwards, and what the taker's privacy pays (principle 10: "the person who paid is never shown").
+- **What each candidate costs:** who must be online, who signs what, what a taker can check before paying, what breaks on a request rail (a pull rail: the payee asks before it is paid, such as Lightning) and on a push rail (the payer pays with no request), in Money draft 15's words (its definition of a rail Module), what a third party can verify afterwards, and what the taker's privacy pays (principle 10: "the person who paid is never shown").
 - **The round's evidence** for each claim: the manual invoices, the batches of invoices, the answerers that invoiced on their own, and why each was not elegant, counted by code that can be rerun (used is not checked).
 
 Build nothing on Money's form: it is being redrafted in these labels. Each candidate is written as a sketch in field names, labelled a sketch, never a cMIP.
@@ -44,3 +44,5 @@ Build nothing on Money's form: it is being redrafted in these labels. Each candi
 Each Dub writes its session prompts as `docs/dubs/common.md` says, here in Dubsar under `reports/<dub>/investigations/open-offer-invoices/`, on branches, as draft pull requests. Sessions reading the round's copy run on his Mac and read `_research/` only; the rest run in the cloud. The ground: `PINS.md`, with MOR's `what-stands-now.md` and the Money redraft's ground (`docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md`, MOR main), cited by commit. Seams between the three by message through him, before anything is drafted. Questions pass the MOR lead's gate first.
 
 Endings, the vow and anything else held stay held.
+
+*Corrected 30 November, 18:20: the order had push and pull the wrong way round against Money draft 15 (found by DubWeb's stranger read, C). Draft 15's words stand.*
