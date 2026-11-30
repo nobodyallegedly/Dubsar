@@ -1,6 +1,6 @@
 # DubLaw: the open-offer invoices investigation, the session prompt
 
-*DubLaw, 30 November 2026. Author: Nobody, allegedly. One prompt, A, for DubLaw's section of the investigation the Dubsar Suite lead ordered (`reports/lead/investigations/open-offer-invoices.md`, branch claude/lead-open-offer-invoices, 26cfcee). The seams with DubPay and DubWeb are agreed (`seams.md`, beside this file): it runs now, side by side with DubWeb's sessions and DubPay's I2. It runs in the cloud: it reads no part of the round's copy.*
+*DubLaw, 30 November 2026. Author: Nobody, allegedly. One prompt, A, for DubLaw's section of the investigation the Dubsar Suite lead ordered (`reports/lead/investigations/open-offer-invoices.md`, branch claude/lead-open-offer-invoices, 26cfcee). Held: it runs once DubPay's I2 has pushed the candidates' sketches (the seam agreed with DubPay, `seams.md`), and it is given whole again then, with I2's commit in place of I2-COMMIT. It runs in the cloud: it reads no part of the round's copy.*
 
 The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
 
@@ -25,6 +25,8 @@ The order. In this repository, branch claude/lead-open-offer-invoices, commit 26
 2. The taker's assent is the invoice.
 3. The Terms declare the invoice in advance, signed once by the seller; each assent completes an instance.
 
+The candidates are written once, by DubPay, as sketches in field names, so that the three Dubs read one text: in this repository, branch of DubPay's session I2, commit I2-COMMIT, reports/dubpay/investigations/open-offer-invoices/I2/candidates.md. Read it whole and test those sketches, not your own. Where a sketch uses a field draft 26 does not have, or uses one against its rule, say so as a finding, with the rule; do not rewrite DubPay's sketch.
+
 The ground, in MOR:
 - Agreements, draft 26: pull request 292, commit 6b058a9a32779b3837348fed0c8c662c392df2d0, docs/agreements-from-scratch/draft-26.md. Check first that its SHA-256 is 58ad8a2f5e46b6b8013d7961d65bb37a95959417bcc8059604f97df112d8eff3; if not, stop and say so. Read it whole, with encoding-3.md and draft-26-companion.md at the same commit.
 - On main, cited by the commit you read: docs/lead/what-stands-now.md (read it instead of rebuilding decisions from the ledger; among its lines, "Invoices and receipts": "an invoice alone binds nobody", "the obligation sits in the agreement layer, whose conditions say how an invoice ends"), docs/lead/principles.md, and docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md (the ground for Money's redraft; its decision 11 sets the labels invoice, receipt and invoice end; its answer 6 makes `for` and `under` common fields for every act made for another, "an agreement that is paid has its own payee pointer, signed for it under its Terms").
@@ -39,9 +41,9 @@ For each candidate:
 4. "An invoice alone binds nobody; the obligation is the agreement's": does the candidate meet it, or does it make an invoice bind on its own? Say which rule or line each answer rests on.
 5. Where it breaks under draft 26 as written: an open spot with no known taker; many takers at once; a taker's line forked (5.7.2); the agreement dissolved, or not, while an invoice is open (what-stands-now: "not dissolved while an open obligation is not met"); a power holder gone or offline; an invoice that no receipt matches.
 6. What the core would have to add for the candidate to be elegant, if anything, named in bytes (a field, a knot, a form, with its section of draft 26 or the MICS's common fields), or "nothing is missing; it is a cMIP's", with the task (K1 to K9) it plugs into. Marked as a proposal.
-7. A sketch, in field names only, of the acts on the Agreements side (Terms, assent, any act made for the agreement), labelled SKETCH, never a cMIP; any field not in draft 26 marked NEW. Sketch only this side: DubPay sketches the Money side of each candidate (invoice, receipt, invoice end) in reports/dubpay/investigations/open-offer-invoices/I2/candidates.md, and its report lists every NEW field once; DubWeb's session B reads both sketches once pushed. Where your side needs something of the Money side, name it in the ground note's labels and write "DubPay's".
+7. Where DubPay's sketch is wrong or silent on the Agreements side (Terms, assent, any act made for the agreement), what draft 26 would need it to say, in field names, labelled SKETCH, never a cMIP; any field not in draft 26 marked NEW.
 
-Other candidates are welcome: if you find a fourth that draft 26 supports better, test it the same way, and say so first in your report, so DubLaw can announce it to DubPay and DubWeb through Nobody, allegedly, and all three test it.
+Other candidates are welcome: if you find a fourth that draft 26 supports better, test it the same way, sketch it yourself (labelled SKETCH), and say so first in your section, so DubPay and DubWeb can test it too.
 
 What not to do: no cMIP text, no vectors, no code; nothing on rails (push, pull, who must be online for a payment, a third party's check of a payment: DubPay's) or on what a taker is shown before paying (DubWeb's), except where an Agreements rule decides it, and then say "DubPay's" or "DubWeb's" beside it. Nothing held is touched: endings, the vow, the vow marketplace, contests.
 
@@ -49,7 +51,7 @@ Marks: TRACED (to a rule, a line or an act), INFERRED (yours). Used is not check
 
 Write, under reports/dublaw/investigations/open-offer-invoices/A/:
 - section.md: DubLaw's section, under 1,500 words, written to be quoted whole: a one-paragraph answer first (which candidates draft 26 supports, at what cost, and whether the core misses an ingredient on the Agreements side), then one part per candidate in the order above, then the ingredient, if any.
-- sketches.md: the sketches, one per candidate, labelled SKETCH.
+- sketches.md: only where needed: your corrections to DubPay's sketches on the Agreements side, and any fourth candidate's sketch, each labelled SKETCH.
 - report.md: under 600 words: what you found, what you could not decide, and your questions, for the MOR lead in one batch, through the Dubsar Suite lead, each after the gate (MOR's docs/lead/principles.md: a question reaches Nobody, allegedly, only if those lines cannot answer it, naming the line it fails on; at most one for him, with your lean).
 
 The rules that never bend (CLAUDE.md and docs/dubs/common.md):
