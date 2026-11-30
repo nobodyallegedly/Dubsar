@@ -1,0 +1,3671 @@
+{
+  "cmip": "custody-by-the-owners-clock-draft-1",
+  "about": "Vectors of \"Custody by the owner's clock, draft 1\" (reports/dubpay/wave-5/C/custody-cmip.md). DubPay W5-C, 30 November 2026. Built on Money draft 15 (MOR d0f77ae1), a draft, not a frozen core. Licence: CC BY 4.0.",
+  "no_bytes": "No bytes: keys are the encoding's (open technical parameters of draft 15), so acts are written by draft 15's field names, with ids that are test names. Identities (ana, ben, cy) are made-up test names; units and rails are regtest or signet test names; clocks are test names.",
+  "given_by_hand": {
+    "voids": "which acts a rotation leaves out or disowns (Identity rules 33, 34), given by hand: stand-in S-C4",
+    "followed": "the acts a payment followed: the pointer or vault entry its `paid` names, and the routing declaration where the payer applied one, given by hand: stand-in S-C4",
+    "payment": "which receipts are of one payment, the rail Module's answer (Money rule 11), given by hand: stand-in S-C6",
+    "rail_answer": "the rail Module's answer to each receipt's proof (Money rule 9), given by hand: stand-in S-C6",
+    "point_and_anchors": "a lock change's point and each anchor, as a number on a named clock, and whether the verifier holds that clock's answer (held: false where it does not), given by hand: stand-in S-C5",
+    "proof_point": "on a clock that reads the rail's proof, the point of the block holding the payment, given by hand: stand-in S-C5",
+    "payee_of_refund": "read only by the checker's mutant C11:payee-chain, never by the text",
+    "decl_custody": "the custody declaration in the chain key's slot, its field and kind the encoding's: stand-in S-C3"
+  },
+  "clocks": {
+    "clock-signet-blocks": {
+      "reads_rail_proof": "rail-onchain-signet"
+    },
+    "clock-test-a": {},
+    "clock-test-b": {},
+    "clock-test-other": {},
+    "clock-test-c": {}
+  },
+  "cases": [
+    {
+      "id": "K01",
+      "title": "A payment to an older pointer of an unbroken chain, answering no invoice, stood",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p1",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p1"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "kept",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C3"
+      }
+    },
+    {
+      "id": "K02",
+      "title": "A payment to a pointer older than the one the payee's invoice holds did not stand",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-inv1",
+          "kind": "invoice",
+          "signer": "ana",
+          "payee": "ana",
+          "amount": [
+            "unit-sat-test",
+            5000
+          ],
+          "cites": [
+            "ana-p2"
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p1",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p1"
+          ],
+          "rail_answer": "valid",
+          "anchors": [],
+          "answers": "ana-inv1"
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "kept",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C3"
+      }
+    },
+    {
+      "id": "K03",
+      "title": "The walk passes only through the payee's own acts: a later pointer another identity's act cites does not count",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ben-assent",
+          "kind": "act",
+          "signer": "ben",
+          "cites": [
+            "ana-p2"
+          ]
+        },
+        {
+          "id": "ana-inv1",
+          "kind": "invoice",
+          "signer": "ana",
+          "payee": "ana",
+          "amount": [
+            "unit-sat-test",
+            5000
+          ],
+          "cites": [
+            "ana-p1",
+            "ben-assent"
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p1",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p1"
+          ],
+          "rail_answer": "valid",
+          "anchors": [],
+          "answers": "ana-inv1"
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "kept",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C3"
+      }
+    },
+    {
+      "id": "K04",
+      "title": "An invoice the stolen key signed, voided by the owner's rotation, holds no pointer: a payment to the owner's own latest pointer stood",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-inv-thief",
+          "kind": "invoice",
+          "signer": "ana",
+          "payee": "ana",
+          "amount": [
+            "unit-sat-test",
+            5000
+          ],
+          "cites": [
+            "ana-p3-thief"
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief",
+            "ana-inv-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p2",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p2"
+          ],
+          "rail_answer": "valid",
+          "anchors": [],
+          "answers": "ana-inv-thief"
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "kept",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C3"
+      }
+    },
+    {
+      "id": "K05",
+      "title": "A payment to the last pointer before a fork stood, and the fork is shown",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2a",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2b",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p1",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p1"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "kept",
+        "words": [
+          "valid",
+          "as shown",
+          "fork"
+        ],
+        "rule": "C4"
+      }
+    },
+    {
+      "id": "K06",
+      "title": "A payment to a side of a fork no rotation has decided stood, the fork shown",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2a",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2b",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p2b",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p2b"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "kept",
+        "words": [
+          "valid",
+          "as shown",
+          "fork"
+        ],
+        "rule": "C4"
+      }
+    },
+    {
+      "id": "K07",
+      "title": "A rotation that keeps one side decides the fork: a payment to the side kept stood, no fork shown",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2a",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2b",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p2b"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p2a",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p2a"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "kept",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C4"
+      }
+    },
+    {
+      "id": "K08",
+      "title": "No clock declared: a payment to the stolen key's pointer stood, as the chain stood before the lock change",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {}
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C6"
+      }
+    },
+    {
+      "id": "K09",
+      "title": "A clock declared, the lock change not anchored: the payment stood",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": []
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C6"
+      }
+    },
+    {
+      "id": "K10",
+      "title": "The earliest of the payer's anchors counts: one before the point, the payment stood",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 110
+            },
+            {
+              "clock": "clock-test-a",
+              "at": 130
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "K11",
+      "title": "An anchor at the lock change's point counts",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "K12",
+      "title": "Anchored after the point, no receipt of the payee's: the payment did not stand",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 130
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "after ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C7"
+      }
+    },
+    {
+      "id": "K13",
+      "title": "The payee's own receipt of the payment, on a line the rotation kept, keeps it standing",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 130
+            }
+          ]
+        },
+        {
+          "id": "ana-r1",
+          "kind": "receipt",
+          "signer": "ana",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C7"
+      }
+    },
+    {
+      "id": "K14",
+      "title": "A receipt in the payee's name that the rotation voided saves nothing",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-r-thief",
+          "kind": "receipt",
+          "signer": "ana",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief",
+            "ana-r-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 130
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "after ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C7"
+      }
+    },
+    {
+      "id": "K15",
+      "title": "Lock change anchored on the backup only: an anchor on the main clock counts as made, whatever its point",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-b",
+              "at": 50
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 999
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "K16",
+      "title": "An anchor on a clock the payee never named is no anchor for this: the payment did not stand",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-other",
+              "at": 100
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "after ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "K17",
+      "title": "On a clock that reads the rail's proof, the block holding the payment is its anchor: before the point, it stood",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-signet-blocks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-vault",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "id": "ana-v-e1",
+              "unit": "unit-sat-signet",
+              "module": "rail-onchain-signet"
+            }
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-v-e1"
+          ],
+          "point": [
+            {
+              "clock": "clock-signet-blocks",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-onchain-signet",
+          "paid": {
+            "vault": "ana-vault",
+            "entry": "ana-v-e1"
+          },
+          "followed": [
+            "ana-v-e1"
+          ],
+          "rail_answer": "valid",
+          "anchors": [],
+          "proof_point": {
+            "clock": "clock-signet-blocks",
+            "at": 100
+          }
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "K18",
+      "title": "On that clock, a payment mined after the point did not stand, whatever the receipt's own anchor",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-signet-blocks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-vault",
+          "kind": "vault",
+          "signer": "ana",
+          "entries": [
+            {
+              "id": "ana-v-e1",
+              "unit": "unit-sat-signet",
+              "module": "rail-onchain-signet"
+            }
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-v-e1"
+          ],
+          "point": [
+            {
+              "clock": "clock-signet-blocks",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-onchain-signet",
+          "paid": {
+            "vault": "ana-vault",
+            "entry": "ana-v-e1"
+          },
+          "followed": [
+            "ana-v-e1"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-signet-blocks",
+              "at": 110
+            }
+          ],
+          "proof_point": {
+            "clock": "clock-signet-blocks",
+            "at": 130
+          }
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "after ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "K19",
+      "title": "The rail still answers pending: it cannot tell yet, and names the chain the payment followed",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "pending",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 110
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "shown"
+        ],
+        "rule": "C10"
+      }
+    },
+    {
+      "id": "K20",
+      "title": "No receipt of the payment is valid and none can become so (invalid): anchors count for nothing",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "invalid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 110
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "after ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C8"
+      }
+    },
+    {
+      "id": "K21",
+      "title": "Several lock changes: the first anchored decides",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-routing",
+          "kind": "routing",
+          "signer": "ana"
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-routing"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 100
+            }
+          ]
+        },
+        {
+          "id": "ana-rot2",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 2,
+          "voids": [
+            "ana-p2"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 150
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p2",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p2",
+            "ana-routing"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "after ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C9"
+      }
+    },
+    {
+      "id": "K22",
+      "title": "A rotation replacing the routing declaration is a lock change for a payment that followed it",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-routing",
+          "kind": "routing",
+          "signer": "ana"
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-routing"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 100
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p2",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p2",
+            "ana-routing"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "after ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C5"
+      }
+    },
+    {
+      "id": "K23",
+      "title": "Anchors are compared on the clock the chain named before the lock change, not the one it names after",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ],
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-c"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 130
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "after ana-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C5"
+      }
+    },
+    {
+      "id": "K24",
+      "title": "The verifier lacks the clock's answer to the lock change's anchor: it cannot tell",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120,
+              "held": false
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 130
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "shown"
+        ],
+        "rule": "C10"
+      }
+    },
+    {
+      "id": "K25",
+      "title": "The verifier lacks the clock's answer to the payer's anchor: it cannot tell",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p3-thief",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p3-thief"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 110,
+              "held": false
+            }
+          ]
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": true,
+        "chain": "before ana-rot1",
+        "words": [
+          "shown"
+        ],
+        "rule": "C10"
+      }
+    },
+    {
+      "id": "K26",
+      "title": "A refund to a route that the stolen key named in the payer's receipt: the payer's chain is read, and its anchored lock change puts the refund out",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ben-genesis",
+          "kind": "genesis",
+          "signer": "ben",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ben-p1",
+          "kind": "payee pointer",
+          "signer": "ben",
+          "payee": "ben",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ben-r-route",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p1",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p1"
+          ],
+          "rail_answer": "valid",
+          "anchors": [],
+          "refund route": [
+            "rail-lightning-regtest",
+            "test-route"
+          ]
+        },
+        {
+          "id": "ben-rot1",
+          "kind": "rotation",
+          "signer": "ben",
+          "seq": 1,
+          "voids": [
+            "ben-r-route"
+          ],
+          "point": [
+            {
+              "clock": "clock-test-a",
+              "at": 120
+            }
+          ]
+        },
+        {
+          "id": "ana-r-refund",
+          "kind": "receipt",
+          "signer": "ana",
+          "payment": "pay-refund",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "route": "ben-r-route"
+          },
+          "followed": [
+            "ben-r-route"
+          ],
+          "rail_answer": "valid",
+          "anchors": [
+            {
+              "clock": "clock-test-a",
+              "at": 130
+            }
+          ],
+          "payee_of_refund": "ana"
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ana-r-refund"
+      },
+      "expected": {
+        "stood": false,
+        "chain": "after ben-rot1",
+        "words": [
+          "valid",
+          "as shown"
+        ],
+        "rule": "C11"
+      }
+    },
+    {
+      "id": "K27",
+      "title": "A payment to an agreement's pointer: this cMIP is not asked",
+      "acts": [
+        {
+          "id": "cy-genesis",
+          "kind": "genesis",
+          "signer": "cy",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "film-p1",
+          "kind": "payee pointer",
+          "signer": "cy",
+          "payee": "film-agreement-root",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ],
+          "for": "film-agreement-root",
+          "under": "film-terms"
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "film-p1",
+            "rail": 0
+          },
+          "followed": [
+            "film-p1"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": null,
+        "chain": null,
+        "words": [
+          "shown"
+        ],
+        "rule": "C1"
+      }
+    },
+    {
+      "id": "K28",
+      "title": "The chain names no custody cMIP: this cMIP is not asked",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": null
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p1",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p1"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": null,
+        "chain": null,
+        "words": [
+          "shown"
+        ],
+        "rule": "C1"
+      }
+    },
+    {
+      "id": "K29",
+      "title": "The chain names another custody cMIP: this cMIP is not asked",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-other-test",
+              "params": {}
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p1",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p1"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": null,
+        "chain": null,
+        "words": [
+          "shown"
+        ],
+        "rule": "C1"
+      }
+    },
+    {
+      "id": "K30",
+      "title": "Parameters that are not this cMIP's grammar: shown, no answer from it",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a"
+                },
+                "rate": 5
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ben-r1",
+          "kind": "receipt",
+          "signer": "ben",
+          "payment": "pay-1",
+          "rail": "rail-lightning-regtest",
+          "paid": {
+            "pointer": "ana-p1",
+            "rail": 0
+          },
+          "followed": [
+            "ana-p1"
+          ],
+          "rail_answer": "valid",
+          "anchors": []
+        }
+      ],
+      "question": {
+        "asks": "stood",
+        "receipt": "ben-r1"
+      },
+      "expected": {
+        "stood": null,
+        "chain": null,
+        "words": [
+          "shown"
+        ],
+        "rule": "C2"
+      }
+    },
+    {
+      "id": "K31",
+      "title": "The owner signs a genesis naming this cMIP with no clock: told before signing",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {}
+            }
+          }
+        }
+      ],
+      "question": {
+        "asks": "owner told",
+        "when": "signing",
+        "act": "ana-genesis"
+      },
+      "expected": {
+        "say": "no clock: a theft's loss will be yours, whatever you anchor",
+        "how": "the owner's client, before it signs",
+        "rule": "C12"
+      }
+    },
+    {
+      "id": "K32",
+      "title": "The owner signs a rotation naming a clock: nothing to tell",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {}
+            }
+          }
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [],
+          "point": [],
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "question": {
+        "asks": "owner told",
+        "when": "signing",
+        "act": "ana-rot1"
+      },
+      "expected": {
+        "say": null,
+        "rule": "C12"
+      }
+    },
+    {
+      "id": "K33",
+      "title": "After a lock change, with a clock: the owner's client anchors the quorum on the main clock",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": []
+        }
+      ],
+      "question": {
+        "asks": "owner told",
+        "when": "after lock change",
+        "act": "ana-rot1",
+        "main_usable": true
+      },
+      "expected": {
+        "say": "anchor the home receipts of its quorum on the main clock",
+        "how": "the owner's client",
+        "rule": "C12"
+      }
+    },
+    {
+      "id": "K34",
+      "title": "After a lock change, with no clock: the owner is told what was paid before stands",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {}
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": []
+        }
+      ],
+      "question": {
+        "asks": "owner told",
+        "when": "after lock change",
+        "act": "ana-rot1"
+      },
+      "expected": {
+        "say": "no clock: what was paid to the chain before this rotation stands; the window's loss is yours",
+        "how": "the owner's client",
+        "rule": "C12"
+      }
+    },
+    {
+      "id": "K35",
+      "title": "A payer's wallet that sees a fork tells the owner by an ordinary message",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2a",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2b",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        }
+      ],
+      "question": {
+        "asks": "owner told",
+        "when": "payer sees a fork",
+        "act": "ana-genesis"
+      },
+      "expected": {
+        "say": "your payee pointer chain forks; I paid the last pointer before the fork",
+        "how": "an ordinary message to the owner's inbox route, a text act, no Money act",
+        "rule": "C12"
+      }
+    },
+    {
+      "id": "K36",
+      "title": "A payer's client that cannot anchor on the payee's clock says so before paying",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        }
+      ],
+      "question": {
+        "asks": "before paying",
+        "payee": "ana",
+        "payer_anchors_on": [
+          "clock-test-other"
+        ]
+      },
+      "expected": {
+        "say": "this payment will not be protected against a lock change",
+        "how": "the payer's client, before paying",
+        "rule": "C13"
+      }
+    },
+    {
+      "id": "K37",
+      "title": "A payee's client signing an invoice cites the latest of its pointers",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": []
+        }
+      ],
+      "question": {
+        "asks": "invoice cites",
+        "payee": "ana"
+      },
+      "expected": {
+        "cites": "ana-p2",
+        "rule": "C13"
+      }
+    },
+    {
+      "id": "K38",
+      "title": "With the main clock unusable, the owner's client anchors the quorum on the backup",
+      "acts": [
+        {
+          "id": "ana-genesis",
+          "kind": "genesis",
+          "signer": "ana",
+          "decl": {
+            "custody": {
+              "cmip": "custody-by-the-owners-clock-draft-1",
+              "params": {
+                "clock": {
+                  "main": "clock-test-a",
+                  "backup": "clock-test-b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "ana-p1",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 1,
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p2",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 2,
+          "previous": "ana-p1",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-p3-thief",
+          "kind": "payee pointer",
+          "signer": "ana",
+          "payee": "ana",
+          "version": 3,
+          "previous": "ana-p2",
+          "rails": [
+            [
+              "rail-lightning-regtest",
+              "test-address"
+            ]
+          ]
+        },
+        {
+          "id": "ana-rot1",
+          "kind": "rotation",
+          "signer": "ana",
+          "seq": 1,
+          "voids": [
+            "ana-p3-thief"
+          ],
+          "point": []
+        }
+      ],
+      "question": {
+        "asks": "owner told",
+        "when": "after lock change",
+        "act": "ana-rot1",
+        "main_usable": false
+      },
+      "expected": {
+        "say": "anchor the home receipts of its quorum on the backup clock",
+        "how": "the owner's client",
+        "rule": "C12"
+      }
+    }
+  ]
+}
