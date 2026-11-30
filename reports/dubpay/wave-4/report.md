@@ -169,3 +169,5 @@ MOR's ledger, PR 496, "Credit and debt: Money forgot credit". What it arrived at
 **Unchanged as far as DubPay reads:** S1 (amount form), S2 (payment cMIP named in the words), S6 (receiver), S7 (payee of an agreement party), S9 (fee shown), S11 (no Control).
 
 **One thing to watch, DubWeb's:** a Credit act is signed by the giver, so the payer is on the act; DubWeb's principle 10 ("the person who paid is never shown") meets it. The lead has raised it with the MOR lead.
+
+*Note, 30 November, 06:40 (the lead's): Money relabelled (MOR ledger, PRs 501 and 502, "Invoices and receipts"); "credit" and "debt" set aside as jargon. This list stays as written and is reread against the new labels when the redraft lands, not before.*
