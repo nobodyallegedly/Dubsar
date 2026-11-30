@@ -55,6 +55,7 @@ Agreed or proposed, each settled by seam act before anything is built:
 
 What `docs/dubs/common.md` says about every session prompt holds. DubLaw adds:
 
+- A prompt is given to him only when its session can run now. A prompt that waits for something (another session's commit, a seam, an answer) is kept in this repository, beside its wave's files, and given whole once it can run. His words (30 November 2026): "Never share prompts for sessions that are not ready to be run, save it somewhere for sharing later pls."
 - Above each prompt's box, two lines: Environment and Model. Each prompt is whole in its own box, never split into a shared part and a task part, even where prompts repeat each other; a prompt is resent whole, never edited in place. DubLaw says how many prompts there are and in what order, checks that no line ends in a space, and that no key, address, port or personal name is in them.
 - His words in a prompt are quoted exactly, with the date; his answers in the wave are recorded in `reports/dublaw/wave-N/answers-him.md`, quoted, with DubLaw's reading labelled as DubLaw's.
 - A session that reads `_research/` runs on his Mac with the folder connected; any other runs in the cloud, and any file it needs is attached or in this repository.
