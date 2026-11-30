@@ -1,3 +1,5 @@
+Replaced in part by results-2.md (30 November): the payer’s role, after C’s read.
+
 # Open-offer invoices, DubWeb A: what each taker was shown before paying
 
 *DubWeb, of the Dubsar Suite, session A, 30 November 2026. Author: Nobody, allegedly. A record of work: counts made by `count.mjs` in this folder, from DubPay's I1 list and the round's acts. What is inferred is marked as such, and nothing here is a proposal. It is not a cMIP and not a sketch. Money's words are used only as invoice, receipt and invoice end (Money's, to check with the redraft).*
