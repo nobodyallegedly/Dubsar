@@ -11,7 +11,7 @@
 | I1 | The round's invoicing, by pattern: one list, one script | Mac | done: 57e48f3, PR 13, checked |
 | I2 | The candidates as sketches; Money's side; rails and their costs | cloud | done: bce92cb, PR 12, checked |
 | I2b | "Points to" and "creates": the two shapes his answer leaves, sketched and costed | cloud | done: f63b925, PR 14, checked |
-| I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | after DubWeb B and DubLaw B (reports/dublaw/investigations/open-offer-invoices/B/, prompt-B.md 7118a2a) |
+| I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | after DubWeb's section (after its B and its stranger C) and DubLaw B (reports/dublaw/investigations/open-offer-invoices/B/, prompt-B.md 7118a2a) |
 | I4 | A stranger's read of the report against the acts and texts | Mac | after I3 |
 
 ---
