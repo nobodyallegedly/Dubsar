@@ -1,0 +1,140 @@
+# DubPay: prompts for the open-offer investigation
+
+*DubPay's working file, 30 November 2026, for the Dubsar Suite lead's order (`reports/lead/investigations/open-offer-invoices.md`, branch `claude/lead-open-offer-invoices`, 26cfcee). Seams settled with DubLaw (Dubsar PR 9) and DubWeb (Dubsar PR 8) through Nobody, allegedly, on 30 November. Four sessions: I1 and I2 run now, side by side; I3 after DubLaw's A and DubWeb's sections are pushed; I4 after I3. Prompts not yet ready are kept here and shared only when they are.*
+
+## Status
+
+| Session | What | Runs | Status |
+|---|---|---|---|
+| I1 | The round's invoicing, by pattern: one list, one script | Mac | ready |
+| I2 | The candidates as sketches; Money's side; rails and their costs | cloud | ready |
+| I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | after DubLaw A, DubWeb A and B |
+| I4 | A stranger's read of the report against the acts and texts | Mac | after I3 |
+
+---
+
+## I1: the round's invoicing, by pattern
+
+Environment: a Code session on the Mac, opened on the folder ~/Documents/mor-round-2 (it reads _research/ and _team/dubpay/wave-2/kit/ only, never _research/ACCESS-hosts-only.md), with the repository nobodyallegedly/Dubsar to push to and nobodyallegedly/MOR to read.
+Model: Opus.
+
+```
+DubPay session I1, the open-offer investigation: the round's invoicing, by pattern, in one list and one script.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+
+His words on the question, as the MOR lead quotes them (MOR's ledger, PRs 501 and 502, "Invoices and receipts"): "Ah yes, the simulation has issues with this. For a while they did manual invoices, then started to publish batches of invoices… nobody solved it elegantly. I suspect the solution sits in agreement. We have a deal offered to unknown parties, that is what we are dealing with" Then: "The question then becomes, how does the agreement trigger the invoice when requested by the agreement" And: "I think it’s worth investigating now. See if maybe the core is missing something to make it elegant"
+
+Who asks: DubPay, which leads this investigation for the Dubsar Suite lead; DubLaw and DubWeb write sections of the same report. What follows "His" is quoted; everything else is DubPay's wording, or the lead's, labelled so.
+
+THE ORDER AND THE SEAMS (read whole first, in nobodyallegedly/Dubsar)
+- The lead's order: branch claude/lead-open-offer-invoices (26cfcee), reports/lead/investigations/open-offer-invoices.md.
+- DubWeb's seams: draft PR 8, reports/dubweb/investigations/open-offer-invoices/seams.md. Its point 1 is your task's shape: one list, DubPay's, that DubWeb counts from without reclassifying.
+- docs/dubs/common.md and docs/dubs/dubpay.md on main; PINS.md.
+
+THE GROUND (in nobodyallegedly/MOR)
+- At the commits PINS.md names. MOR's docs/lead/what-stands-now.md, docs/lead/principles.md and docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md at the latest main; cite the commit you read.
+- DubPay's header study (draft PR 465, branch claude/dubpay-w4-header-study): reports/dubsar/dubpay/wave-4/H/header-study-money.mjs and .md. It already decodes the round's acts and found 395 bank invoices paid, 253 tied to no Terms. Reuse its reading of the data (how it finds acts, invoices, payments and memos); say what you reuse and rerun it first to see it gives the same counts.
+- DubPay's catalogue v2 (branch claude/dubpay-w3-catalogue-v2, docs/dubpay/catalogue/v2/): its "asking to be paid" category, problem M11 (an invoice the seller must make first, privately), and M2 and M14 where they touch invoices. A starting point, checked, never trusted: every claim of it you use, you recount.
+- The round's data, on this Mac, read only: _research/feeds/, _research/windows/*/acts/, _research/postman/log/carried.jsonl, _research/postman/bank-state.json; the kit at _team/dubpay/wave-2/kit/ to decode acts.
+- Labels: Money's side only in the ground note's labels, invoice, receipt, invoice end, each marked "Money's, to check with the redraft". Never "credit" or "debt" in what you write. Build nothing on Money's form.
+
+THE TASK (DubPay's wording)
+1. One list, every row an invoice of the round or a payment, act id or bank record in full: for each invoice, who issued it, when (from a keeper's record or the postman's log; never a feed's numbering), on which rail, for which Terms or offer if any and how that tie is made (an act's field, a memo, words only, none), whether it was paid, by which payment, and whether anything closed it. Each row marked with one pattern:
+   - manual: an invoice made by a person for one taker, on request;
+   - batch: invoices published ahead, several at once, for takers not yet known;
+   - answerer: an invoice made by a program on its own when a request came;
+   - other: anything else, each kind named.
+   Write the rule for each pattern as code, never by hand; where a row could be two patterns, the rule says which wins and why. Rows a rule cannot place go to "other", counted.
+2. The script: one Node file, no dependency beyond the kit, rerunnable, that reads the data and writes the list (list.json, list.csv) and the counts (counts.json). Its first lines say what it reads and that it never opens _research/ACCESS-hosts-only.md.
+3. For each pattern, counted: invoices, paid, unpaid, closed or not, tied to Terms (and how), takers, issuers, the time from request to invoice where it can be seen, and the failures: an invoice paid twice, a batch invoice paid by the wrong taker, an expired or reused invoice, a payment that matched no invoice, an answerer that stopped. Each failure with its act ids. Used is not checked: say beside every count that it counts uses.
+4. Why each pattern was not elegant, from the acts: who had to be online, what the taker could not check, what a third party cannot tell afterwards. Each claim TRACED to rows, or marked INFERRED.
+5. For DubWeb: the list is the one DubWeb's A counts from. Keep its columns stable; describe each column in a short README.
+
+Your report (report.md, under 1,500 words): what you read, at which commits; the patterns' rules; the counts (COUNTED, rerunnable, with the command); the failures by pattern; why each was not elegant; what the catalogue had wrong or missed; your questions, those for the MOR lead in one batch (none for Nobody, allegedly, unless docs/lead/principles.md cannot answer it, naming the line it fails on).
+
+RULES
+- No code but the script; no build of any app; no change to any core text or to the round's data.
+- Marks: TRACED, COUNTED, INFERRED.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. In anything you write, the author is "Nobody, allegedly", never another name. Players' names and ids are fine.
+- Act ids in prose: first eight characters and an ellipsis; in full in the list.
+- Nothing from the hosts' folders; nothing of _research/ beyond counts, paths and act ids: the list holds ids, times, amounts, patterns and ties, never an act's or a message's text.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from the current main (fetch it first): claude/dubpay-oo-i1-patterns. Commit only your files, under reports/dubpay/investigations/open-offer-invoices/I1/ (report.md, README.md, the script, list.json, list.csv, counts.json).
+- Open a draft pull request into main titled "DubPay I1: the round's invoicing, by pattern", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name, no act text.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
+
+---
+
+## I2: the candidates as sketches, Money's side, and the rails
+
+Environment: a Code session in the cloud, on the repository nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach.
+Model: Opus.
+
+```
+DubPay session I2, the open-offer investigation: the candidates as sketches, Money's side, and what each costs on each rail.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+
+His words on the question, as the MOR lead quotes them (MOR's ledger, PRs 501 and 502, "Invoices and receipts"): "all we have are invoices and receipts, invoices can then be marked as settled or not"; "It still has three statements, invoice, invoice end, receipt."; "the obligation sits in the agreement layer". On open offers: "Ah yes, the simulation has issues with this. For a while they did manual invoices, then started to publish batches of invoices… nobody solved it elegantly. I suspect the solution sits in agreement. We have a deal offered to unknown parties, that is what we are dealing with" Then: "The question then becomes, how does the agreement trigger the invoice when requested by the agreement" And: "I think it’s worth investigating now. See if maybe the core is missing something to make it elegant"
+
+Who asks: DubPay, which leads this investigation for the Dubsar Suite lead; DubLaw and DubWeb write sections of the same report and test your sketches. What follows "His" is quoted; everything else is DubPay's wording, or the lead's, labelled so.
+
+THE ORDER AND THE SEAMS (read whole first, in nobodyallegedly/Dubsar)
+- The lead's order: branch claude/lead-open-offer-invoices (26cfcee), reports/lead/investigations/open-offer-invoices.md: the question, the MOR lead's three candidates, what comes back.
+- DubLaw's seams, draft PR 9, and DubWeb's, draft PR 8 (reports/<dub>/investigations/open-offer-invoices/seams.md). Settled (DubPay's summary): you write each candidate once, whole; DubLaw tests your sketches and writes beside them what draft 26 would need; DubWeb reads them for what a taker sees; each rail's privacy cost is yours.
+- docs/dubs/common.md and docs/dubs/dubpay.md on main; PINS.md.
+
+THE GROUND (in nobodyallegedly/MOR)
+- Agreements draft 26 at the commit PINS.md names (check its SHA-256 as PINS.md gives it): its §4 field names, its powers (K3), what a filling gives (5.10), the assent, the open spot.
+- MOR's docs/lead/what-stands-now.md, docs/lead/principles.md and docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md at the latest main; cite the commit. Money's form is being redrafted: build nothing on it.
+- DubPay's stand-ins for Money (MOR draft PR 456, branch claude/dubpay-w4-stand-ins, reports/dubsar/dubpay/wave-4/A/stand-ins-money.md) and its payment by rail (MOR draft PR 471, reports/dubsar/dubpay/wave-4/F/): what was already found about a payment naming its Terms. Read, never restate.
+- Outside, read at source and cited by exact version or commit: Lightning's BOLT 11 (one invoice per payment, made by the payee) and BOLT 12 (offers: a standing offer from which each payer requests its own invoice); LNURL-pay; Cashu's payment requests (NUT-18); on-chain addresses derived per payer from one published key, and silent payments (BIP 352). A source you could not read at source is marked unchecked.
+
+THE TASK (DubPay's wording)
+1. The candidates, each as a sketch in field names, labelled "a sketch, never a cMIP", in candidates.md: the MOR lead's three (the agreement as a party, its invoices signed for it under its Terms by whoever holds the power; the taker's assent is the invoice; the Terms declare the invoice in advance, signed once by the seller, each assent completing an instance), and any other you find, each tested the same way. A new candidate is named in your reply first, so DubPay can send it through Nobody, allegedly, to DubLaw and DubWeb before they test it.
+   - Naming rule (agreed with DubLaw): Money's side only in the ground note's labels, invoice, receipt, invoice end, marked "Money's, to check with the redraft"; Agreements' side in draft 26's §4 field names; any other field marked NEW. Never "credit" or "debt".
+   - For each: the acts in order, who signs each, what each carries, which names which.
+2. Money's side of each candidate, in costs.md, one table per candidate:
+   - who must be online, and when;
+   - who signs what;
+   - what a taker can check before paying, from bytes alone;
+   - a push rail (the payee must make each request, such as Lightning's BOLT 11): what breaks, and whether BOLT 12's offers or LNURL-pay mend it, and at what cost;
+   - a pull rail (the payer can pay from a standing instruction, such as an on-chain address per payer or a Cashu payment request): what breaks, and what mends it;
+   - what a third party can verify afterwards: that this receipt answers this invoice for this taker under these Terms;
+   - what each rail's proof costs the payer's privacy (DubPay's part; DubWeb judges what the client shows against its principle 10, "the person who paid is never shown").
+3. The question the MOR lead asks: is the core missing an ingredient that would make it elegant, named in bytes (a field, a knot, a form), with the candidate it serves? "Nothing is missing; it is a cMIP's" is a valid finding if the evidence says so. Each claim TRACED to a rule, a field or a source; your lean marked INFERRED.
+4. Every NEW field once, in new-fields.md, with the candidate and the reason.
+5. The round's evidence comes from DubPay's I1 (branch claude/dubpay-oo-i1-patterns), not from you: where a claim needs it and I1 is pushed, cite its rows; if not, mark the claim "awaits I1".
+
+Your report (report.md, under 1,500 words): what you read, at which commits and versions; the candidates in one line each; the cost tables' headlines; the finding on the missing ingredient; what the outside rails already solved; your questions, for the MOR lead in one batch (none for Nobody, allegedly, unless docs/lead/principles.md cannot answer it, naming the line it fails on).
+
+RULES
+- No code; no build of any app; no change to any core text; nothing built on Money's form.
+- Marks: TRACED, COUNTED, INFERRED.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. In anything you write, the author is "Nobody, allegedly", never another name.
+- Act ids in prose: first eight characters and an ellipsis.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from the current main (fetch it first): claude/dubpay-oo-i2-candidates. Commit only your files, under reports/dubpay/investigations/open-offer-invoices/I2/ (candidates.md, costs.md, new-fields.md, report.md).
+- Open a draft pull request into main titled "DubPay I2: the candidates, Money's side and the rails", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
+
+---
+
+## I3: the one report (not ready: after DubLaw's A and DubWeb's A and B)
+
+To be written when those are pushed: it reads I1, I2, DubLaw's A/section.md and A/sketches.md, DubWeb's section.md; quotes both sections whole; lists every NEW field once with the Dub that needed it; answers the order's "what comes back"; at reports/dubpay/investigations/open-offer-invoices/report.md.
+
+## I4: the stranger's read (not ready: after I3)
+
+To be written when I3 is pushed: a session that has seen none of the three Dubs' reasoning reads the report against the acts (on the Mac, _research/ only) and the texts cited; every disagreement answered in writing (common.md, "Final"), before the report goes to the MOR lead by link.
