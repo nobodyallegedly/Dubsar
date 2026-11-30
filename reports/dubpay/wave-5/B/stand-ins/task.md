@@ -1,5 +1,9 @@
 # stand-in: the split's task, waits for the MOR lead
 
+**answered: K1 (the MOR lead, 30 November)**
+
+*Marked in DubPay's session W5-B2, 30 November 2026; nothing below is deleted. The MOR lead's answer (MOR PR 513, `docs/lead/notes/2026-11-30-answers-mo1.md`, on MOR main at 36fb8c6), quoted: "**Split:** no new task. Draft 26 holds the split in the words (5.9.2: "Anything more (a split, a price per unit, payouts) is in the words and the cMIPs"), so the split cMIP plugs into K1, the words' task; Money keeps only the knot (rule 13). K8 is not reused." Split, draft 2 (`split-draft-2.md`) reads the plan from K1's socket, the Terms' `body`; `split_socket` below is draft 1's alone. What follows is kept as it stood.*
+
 > **Not to be used bare.** Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP"
 >
 > **A stand-in, not a rule.** Kept apart in its own file so it can be swapped when what it waits for lands; never folded into `split-draft-1.md`, which cites it. DubPay's session W5-B, 30 November 2026: a proposal, DubPay's. CC BY 4.0. Built on Money draft 15 (d0f77ae1) and Agreements draft 26 (6b058a9a), drafts, not a frozen core.
