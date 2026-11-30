@@ -25,3 +25,7 @@ From the round's acts: what takers were shown before paying, in each pattern (ma
 - **C (cloud, a different model):** a stranger's read of A and B against the acts and the sketches, before the section goes to DubPay.
 
 A and B wait for DubPay's list and sketches; C waits for both.
+
+## Settled with DubPay (30 November)
+
+DubPay's answer, through Nobody, allegedly: one pattern list and one script, its I1 (Mac), sorting the round's invoicing into manual, batch, answerer and other, and counting the invoice side; DubWeb's session reuses that script, at the commit I1 pushes, and edits none of it, so the round is counted once. DubPay's I2 writes the candidates as sketches in field names, with each rail's privacy cost (`reports/dubpay/investigations/open-offer-invoices/I2/candidates.md`); DubWeb reads them for what each lets a taker see, and against principle 10. DubWeb's section at the path above, quoted whole. DubWeb's sessions start once I1 and I2 have pushed; DubPay says when. Agreed by DubWeb, as proposed.
