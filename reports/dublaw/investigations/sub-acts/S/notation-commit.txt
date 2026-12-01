@@ -1,0 +1,3 @@
+The notation (step 1) was pushed alone in commit d613f311166e55e4ce21deebf661babaff1a063a
+(branch claude/dublaw-sa-s-cases-bsd5pd, file reports/dublaw/investigations/sub-acts/S/notation.md).
+DubPay and DubWeb build on that commit.
