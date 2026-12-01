@@ -81,7 +81,7 @@ On S2's finding 4 (the source of "Agreed, as a test"): the exchange is DubLaw's 
 Task:
 1. For every S2 finding that disagrees, wholly or in part (4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 25, 26, 27, 28, 29, 30, 31): "agreed", with what you change, or "answered", with the text that shows why not. Answer S2's ten questions in its section 6 one by one.
 2. Where S2 finds a NEW you did not list (a block compared with its Terms entry; a block picked by `opened by`), add it to your NEW table, numbered on from W10. Mark every line that rests on a NEW as resting on it.
-3. Where S2 sends something to DubLaw or DubPay (23, 25, 31; NEW 7 and NEW 8), say so and name the Dub; don't decide it.
+3. Where S2 sends something to DubLaw or DubPay (23, 25, 31; NEW 7 and NEW 8), say so and name the Dub; don't decide it. DubLaw has read 23, 25 and 27 (reports/dublaw/investigations/sub-acts/on-dubweb-s2.md, branch claude/dublaw-sub-acts, commit 83fa373): quote its answers and correct your lines to match (27: "opened by" reads "each assent naming party 2's role", filling stays K5's).
 4. Keep the three words exact: refused only for what is final (an invalid opener, a line that does not match); unchecked, with why, for what may change (a fork tip; not at the keepers read; a cMIP not held).
 
 Write, on branch claude/dubweb-sa-s1-screens-fo2hyz (PR 42 follows it): S1/answers-to-S2.md (each finding numbered as S2 numbers it, then S2's ten questions) and S1/section-draft-2.md, headed "Replaces section-draft.md (1 December), after S2's read; see answers-to-S2.md". Change nothing in section-draft.md. Same marks and naming rule as S1. Check the diff as CLAUDE.md says, push; never merge.
