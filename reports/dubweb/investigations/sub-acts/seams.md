@@ -21,3 +21,9 @@ For each case: what each party sees before signing (the sub-act's full text on t
 - **S2** (cloud, Opus): a stranger's read of S1 against the texts cited.
 
 Both cloud; no session reads the round's copy. Prompts kept in `prompts.md` beside this file until ready to run.
+
+## DubPay's proposal (1 December), and DubWeb's answer
+
+DubPay proposes: DubLaw, as lead, writes the sub-act socket once as a sketch in field names (where it sits, how one signature covers both acts, the computed name, what a verifier sees, the one-hop rule in bytes), on the new ground; DubPay and DubWeb build on it, any other field marked NEW and sent back to DubLaw. DubPay builds cases 3 and 4 and the Money side of 1 and 2, with a second-hop attempt in each. DubWeb reads DubLaw's shape and DubPay's sketches. The firewall: every prompt names exactly what its session reads, and nothing on MOR about sub-acts beyond the ledger entry (PR 529) and the lead's exploration note. The report's stranger read is DubLaw's to arrange.
+
+**Agreed by DubWeb, as proposed.** DubWeb's S1 reads DubLaw's shape, DubLaw's case sketches and DubPay's, and waits for all three. DubWeb's prompts carry the firewall in DubPay's words. DubWeb's own stranger read (S2) of its section still runs before the section goes to DubLaw (`docs/dubs/dubweb.md`), apart from the report's.
