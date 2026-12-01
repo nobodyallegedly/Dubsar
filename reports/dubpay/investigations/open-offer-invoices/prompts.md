@@ -14,7 +14,7 @@
 | I1b | The round's payouts, by the payer's role (DubWeb's C, finding 3) | Mac | done: 584abb3, checked (rerun byte-identical on the Mac); DubWeb's A2 agrees, 395 of 395 |
 | I3 | The one report, quoting DubLaw's and DubWeb's sections whole | cloud | done: 7d5499c, checked (every quoted part verbatim against its source) |
 | I4 | A stranger's read of the report against the acts and texts | Mac | done: df1c40b, PR 35: no break; reruns byte-identical; quotes 10 of 10 |
-| I5 | The report, draft 2, answering the stranger's read | cloud | ready |
+| I5 | The report, draft 2, answering the stranger's read | cloud | done: 064ee13, checked: 18 findings answered (17 accepted, 1 in part); quoted parts byte-identical, 8 of 8 |
 
 ---
 
