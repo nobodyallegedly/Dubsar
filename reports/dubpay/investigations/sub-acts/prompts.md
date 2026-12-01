@@ -6,7 +6,7 @@
 
 | Session | What | Runs | Status |
 |---|---|---|---|
-| P1 | The Money cases: 3, 4, the Money side of 1 and 2, the Money instance of 7, second-hop attempts | cloud | ready |
+| P1 | The Money cases: 3, 4, the Money side of 1 and 2, the Money instance of 7, second-hop attempts | cloud | done: 00e5c12, checked (pins and quotes at source) |
 
 ---
 
