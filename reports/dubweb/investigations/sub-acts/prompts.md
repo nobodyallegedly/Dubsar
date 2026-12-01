@@ -4,8 +4,8 @@
 
 | Session | Runs | Model | Ready when |
 |---|---|---|---|
-| S1, the screens | cloud, nobodyallegedly/Dubsar | Fable | ready: DubLaw d613f311 and eb3bdfd, DubPay 00e5c12 |
-| S2, a stranger's read | cloud, nobodyallegedly/Dubsar | Opus | S1 has pushed |
+| S1, the screens | cloud, nobodyallegedly/Dubsar | Fable | run: PR 42, f7ad870 |
+| S2, a stranger's read | cloud, nobodyallegedly/Dubsar | Opus | ready: S1 at f7ad870 |
 
 ## S1
 
@@ -45,7 +45,7 @@ You are session S2 of DubWeb, of the Dubsar Suite: a stranger. You have seen non
 
 The wall: you read MOR only at the commits PINS.md names (main 3b0a1b83; draft 26 d631e713; Money draft 15 50dc49b6; header draft 2 54e5566a), each SHA-256 checked against PINS.md; on sub-acts, only the ledger entry in MOR's docs/decisions.md ("Sub-acts: "also sign this", one hop", PR 529) and docs/lead/notes/2026-11-30-exploration-sub-acts.md, at main 3b0a1b83. No later MOR file about sub-acts, and nothing by Fable, or written from Fable's attack, anywhere: if you meet one, stop reading it and say so.
 
-Read: DubWeb's S1 draft (reports/dubweb/investigations/sub-acts/S1/section-draft.md, branch <S1 BRANCH>, commit <S1 COMMIT>), and the texts it cites: DubLaw's notation and case sketches, DubPay's sketches, at the commits S1 names; header draft 2; draft 26; Money draft 15.
+Read: DubWeb's S1 draft (reports/dubweb/investigations/sub-acts/S1/section-draft.md, branch claude/dubweb-sa-s1-screens-fo2hyz, commit f7ad870, Dubsar PR 42), and the texts it cites: DubLaw's notation and case sketches, DubPay's sketches, at the commits S1 names; header draft 2; draft 26; Money draft 15.
 
 Task:
 1. Every claim about what a party is shown, what a header line says, what the signature covers, or what a party exposes: it follows from the texts cited, or it doesn't. List each that doesn't, with where.
