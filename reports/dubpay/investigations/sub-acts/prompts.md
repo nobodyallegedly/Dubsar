@@ -4,7 +4,7 @@
 
 | Session | What | Runs | Status |
 |---|---|---|---|
-| P1 | The Money cases: 3, 4, the Money side of 1 and 2, the Money instance of 7, second-hop attempts | cloud | waits for DubLaw's S (the notation) to be pushed |
+| P1 | The Money cases: 3, 4, the Money side of 1 and 2, the Money instance of 7, second-hop attempts | cloud | ready |
 
 ---
 
@@ -26,7 +26,7 @@ THE WALL (agreed by the three Dubs): read MOR only at the pinned commits (main 3
 
 WHAT YOU READ
 - The order: nobodyallegedly/Dubsar, main da8c6fd or later, reports/lead/investigations/sub-acts-by-fire.md, whole. The seams: DubLaw's (PR 38, reports/dublaw/investigations/sub-acts/seams.md, 196ec83) and DubWeb's (PR 37, reports/dubweb/investigations/sub-acts/seams.md).
-- DubLaw's notation, the shape every case uses: branch {S_BRANCH} at {S_COMMIT}: {S_PATH}. Use its fields and words as written; any field outside it or the texts is marked NEW, and listed for DubLaw.
+- DubLaw's notation, the shape every case uses: branch claude/dublaw-sa-s-cases-bsd5pd at d613f311: reports/dublaw/investigations/sub-acts/S/notation.md (DubLaw's own cases, for reference, at eb3bdfd under S/cases/). Use its fields and words as written; any field outside it or the texts is marked NEW, and listed for DubLaw.
 - DubPay's final split cMIP, on Dubsar main: reports/dubpay/wave-5/B/split-draft-3.md and its vectors; and DubPay's open-offer report, draft 2 (branch claude/dubpay-oo-i3-report-q49oim, 064ee13), for the candidates already measured. docs/dubs/common.md, docs/dubs/cmip-form.md, docs/dubs/dubpay.md, PINS.md on main.
 - The ground, in nobodyallegedly/MOR, as PINS.md names it (check each SHA-256 and name it in your report): Agreements draft 26 at d631e713, Money draft 15 at 50dc49b6, the header's draft 2 at 54e5566a, MOR main 3b0a1b83 (docs/lead/principles.md, docs/lead/what-stands-now.md). Rail words as Money draft 15 has them: a request rail (the payee asks before it is paid) and a push rail (the payer pays with no request).
 
