@@ -1,0 +1,59 @@
+# The sub-act by fire: DubWeb's session prompts, kept until ready
+
+*DubWeb, 1 December 2026. None is given to Nobody, allegedly, before it can run; each is given whole, in one code box, at that moment, with the placeholders in angle brackets filled. Seams: `seams.md` beside this file.*
+
+| Session | Runs | Model | Ready when |
+|---|---|---|---|
+| S1, the screens | cloud, nobodyallegedly/Dubsar | Fable | DubLaw's notation and case sketches, and DubPay's sketches, are pushed |
+| S2, a stranger's read | cloud, nobodyallegedly/Dubsar | Opus | S1 has pushed |
+
+## S1
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+
+You are session S1 of DubWeb, of the Dubsar Suite, for the test of the sub-act by fire (nobodyallegedly/Dubsar, reports/lead/investigations/sub-acts-by-fire.md, main da8c6fd). Read CLAUDE.md, docs/dubs/common.md, docs/dubs/dubweb.md (principles 1 to 5, 10 and 12) and reports/dubweb/investigations/sub-acts/seams.md (branch claude/dubweb-sub-acts) first, and follow them.
+
+The wall: you read MOR only at the commits PINS.md names (main 3b0a1b83; draft 26 d631e713; Money draft 15 50dc49b6; header draft 2 54e5566a), each SHA-256 checked against PINS.md; on sub-acts, only the ledger entry in MOR's docs/decisions.md ("Sub-acts: "also sign this", one hop", PR 529) and docs/lead/notes/2026-11-30-exploration-sub-acts.md, at main 3b0a1b83. No later MOR file about sub-acts, and nothing by Fable, or written from Fable's attack, anywhere: if you meet one, stop reading it and say so.
+
+His words (the ledger entry, quoted there whole): "Yes, sub-act socket really means “also sign this”"; "Yes, the sub act needs its full text somewhere so naturally it’s on the same header as the act above"; "So, sub-acts is not be used bare. It plugs into a cMIP on the target layer. Its purpose is to sign multiple acts with a single signature."; "One hop, never more."; "True, the verifier sees the unsigned act, the socket and the signature. It knows it’s a hop." And his test for the header: "what is needed in order to decide must have the human translation of the bytes" (the exploration note). The sub-act is an idea under test, not a rule: sketches only, labelled sketches, never cMIPs.
+
+Read: DubLaw's notation of the socket (reports/dublaw/investigations/sub-acts/, commit <DUBLAW NOTATION COMMIT>) and DubLaw's case sketches 1, 2, 5, 6 and 7 (commit <DUBLAW CASES COMMIT>); DubPay's sketches for cases 3, 4, the Money side of 1 and 2, and its version of case 7 (reports/dubpay/investigations/sub-acts/, commit <DUBPAY COMMIT>). Use their field names; anything else is NEW, marked so, for DubLaw.
+
+Task, for every case they sketched, the second-hop attempts included:
+1. Who the parties are: each signer of the act above, and each party the sub-act names who did not sign (a payee of a computed invoice, a split's payees, a buyer under an agent's choice).
+2. What each is shown, and when: before signing (the act above; the sub-act's full text on the same header; the cMIP it plugs into and whether the client holds it; the three words, word first: checked naming the cMIP, unchecked with why, refused with why), and after, for those who did not sign.
+3. The header line for the act above, as a client would show it, in plain words; then whether it is the human translation of what the signature covers, and nothing more. Case 7: say what a signer could be shown that differs from what they sign, and whether anything in the bytes or the header's lines stops it.
+4. Hop or chain: whether a reader can tell, on screen and without the bytes, one signature over two acts from two signed acts; what a reader sees of a refused second hop.
+5. Principle 10 ("the person who paid is never shown"): what each sub-act exposes of the person paying, and to whom; cite DubPay for each rail's proof cost and DubLaw for what the act above names; don't redo them.
+6. By his measure, from each party's side: acts and signatures they make, what they are shown twice, who must be online for them to see it, request and push rails alike (Money draft 15's words: a request rail, where the payee asks before it is paid; a push rail, where the payer pays with no request).
+Where one Dub's answer decides yours, say so and name that Dub.
+
+Produce, on branch claude/dubweb-sa-S1-screens from main, reports/dubweb/investigations/sub-acts/S1/section-draft.md: plain language first, then precisely, case by case; every commit read. Check the diff as CLAUDE.md says, push, open a draft PR; never merge. A stranger session on a different model reads it next (S2).
+
+Last lines of your reply: the branch, the path, the PR number and link, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
+
+## S2
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+
+You are session S2 of DubWeb, of the Dubsar Suite: a stranger. You have seen none of DubWeb's reasoning, and you check, you don't defend. Read CLAUDE.md and docs/dubs/common.md ("Final") first, and follow them.
+
+The wall: you read MOR only at the commits PINS.md names (main 3b0a1b83; draft 26 d631e713; Money draft 15 50dc49b6; header draft 2 54e5566a), each SHA-256 checked against PINS.md; on sub-acts, only the ledger entry in MOR's docs/decisions.md ("Sub-acts: "also sign this", one hop", PR 529) and docs/lead/notes/2026-11-30-exploration-sub-acts.md, at main 3b0a1b83. No later MOR file about sub-acts, and nothing by Fable, or written from Fable's attack, anywhere: if you meet one, stop reading it and say so.
+
+Read: DubWeb's S1 draft (reports/dubweb/investigations/sub-acts/S1/section-draft.md, branch <S1 BRANCH>, commit <S1 COMMIT>), and the texts it cites: DubLaw's notation and case sketches, DubPay's sketches, at the commits S1 names; header draft 2; draft 26; Money draft 15.
+
+Task:
+1. Every claim about what a party is shown, what a header line says, what the signature covers, or what a party exposes: it follows from the texts cited, or it doesn't. List each that doesn't, with where.
+2. Case 7 and every second-hop attempt: check S1's reading of what stops each, against DubLaw's and DubPay's sketches.
+3. Look for what S1 missed: a party not shown, a case where the header line says more or less than the signature covers, a way principle 10 breaks.
+
+Produce, on branch claude/dubweb-sa-S2-read from main, reports/dubweb/investigations/sub-acts/S2/read.md: each finding numbered, "agrees" or "disagrees", with the text that shows it; at the end, a short list for S1's author to answer in writing. Check the diff, push, open a draft PR; never merge.
+
+Last lines of your reply: the branch, the path, the PR number and link, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
+

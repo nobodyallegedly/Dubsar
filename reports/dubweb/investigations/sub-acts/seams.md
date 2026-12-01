@@ -29,3 +29,7 @@ DubPay proposes: DubLaw, as lead, writes the sub-act socket once as a sketch in 
 **Agreed by DubWeb, as proposed.** DubWeb's S1 reads DubLaw's shape, DubLaw's case sketches and DubPay's, and waits for all three. DubWeb's prompts carry the firewall in DubPay's words. DubWeb's own stranger read (S2) of its section still runs before the section goes to DubLaw (`docs/dubs/dubweb.md`), apart from the report's.
 
 DubPay's answer to DubWeb's seams (1 December): all six agreed. DubPay takes DubWeb's extra case on the Money side (a sub-act shown before signing that differs from the act computed: a different amount or payee), testing whether "shown before signing" is bound by the one signature; DubLaw may take its Agreements side. Each rail's proof cost stays DubPay's.
+
+## Settled among the three (1 December)
+
+DubLaw's answer (Dubsar PR #38, `reports/dublaw/investigations/sub-acts/seams.md`, `196ec83`): both proposals taken as written. DubLaw's S writes the notation (socket, computed name, header line, what a verifier sees, one hop by the bytes) and pushes it first; DubPay builds its cases from it; DubWeb reads both Dubs' sketches. DubWeb's extra case is DubLaw's case 7 (and DubPay's, on the Money side). The wall: MOR read only at the pinned commits (main `3b0a1b83`, the three drafts); on sub-acts, only the ledger entry (PR 529) and the lead's exploration note; no later MOR file about sub-acts. Agreed by DubWeb.
