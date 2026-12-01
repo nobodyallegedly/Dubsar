@@ -4,7 +4,7 @@
 
 | Session | Runs | Model | Ready when |
 |---|---|---|---|
-| S1, the screens | cloud, nobodyallegedly/Dubsar | Fable | DubPay's sketches pushed (DubLaw's notation d613f311 and cases eb3bdfd are in) |
+| S1, the screens | cloud, nobodyallegedly/Dubsar | Fable | ready: DubLaw d613f311 and eb3bdfd, DubPay 00e5c12 |
 | S2, a stranger's read | cloud, nobodyallegedly/Dubsar | Opus | S1 has pushed |
 
 ## S1
@@ -19,7 +19,7 @@ The wall: you read MOR only at the commits PINS.md names (main 3b0a1b83; draft 2
 
 His words (the ledger entry, quoted there whole): "Yes, sub-act socket really means “also sign this”"; "Yes, the sub act needs its full text somewhere so naturally it’s on the same header as the act above"; "So, sub-acts is not be used bare. It plugs into a cMIP on the target layer. Its purpose is to sign multiple acts with a single signature."; "One hop, never more."; "True, the verifier sees the unsigned act, the socket and the signature. It knows it’s a hop." And his test for the header: "what is needed in order to decide must have the human translation of the bytes" (the exploration note). The sub-act is an idea under test, not a rule: sketches only, labelled sketches, never cMIPs. The test's working assumption, not a rule (his answer of 1 December to DubLaw's question "Should the recipe sit only in agreements, while anything signed may set it off?", quoted whole: "Agreed, as a test"): the recipe sits only in an agreement's Terms; any signed act may set it off (an assent, a receipt). For each case, say what a signer of an act that is not an assent (a receipt, say) is shown of the recipe it sets off, which sits in Terms the signer may never have read.
 
-Read: DubLaw's notation of the socket (reports/dublaw/investigations/sub-acts/S/notation.md, branch claude/dublaw-sa-s-cases-bsd5pd, commit d613f311, Dubsar PR #40) and DubLaw's case sketches 1, 2, 5, 6 and 7 (cases/, same branch, commit eb3bdfd or later); DubPay's sketches for cases 3, 4 and the Money side of 1 and 2 (and a Money instance of case 7, if DubLaw took one) (reports/dubpay/investigations/sub-acts/, commit <DUBPAY COMMIT>). Use their field names; anything else is NEW, marked so, for DubLaw.
+Read: DubLaw's notation of the socket (reports/dublaw/investigations/sub-acts/S/notation.md, branch claude/dublaw-sa-s-cases-bsd5pd, commit d613f311, Dubsar PR #40) and DubLaw's case sketches 1, 2, 5, 6 and 7 (cases/, same branch, commit eb3bdfd or later); DubPay's sketches for cases 3, 4 and the Money side of 1 and 2 (and a Money instance of case 7, if DubLaw took one) (reports/dubpay/investigations/sub-acts/P1/section.md and cases.md, branch claude/dubpay-sa-p1-money-cases, commit 00e5c12, Dubsar PR 41). Use their field names; anything else is NEW, marked so, for DubLaw.
 
 Task, for every case they sketched, the second-hop attempts included:
 1. Who the parties are: each signer of the act above, and each party the sub-act names who did not sign (a payee of a computed invoice, a split's payees, a buyer under an agent's choice).
