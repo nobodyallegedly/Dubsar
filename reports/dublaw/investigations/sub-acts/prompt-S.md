@@ -1,6 +1,6 @@
 # DubLaw: the sub-act tested by fire, prompt S (held)
 
-*DubLaw, 1 December 2026. Author: Nobody, allegedly. Held, not given: it runs once DubPay and DubWeb have agreed the seams (`seams.md`, beside this file) through Nobody, allegedly. It runs in the cloud. Given whole when it can run.*
+*DubLaw, 1 December 2026. Author: Nobody, allegedly. Ready: DubPay and DubWeb agreed the seams through Nobody, allegedly, at 07:10 (`seams.md`, beside this file). It runs in the cloud.*
 
 The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
 
@@ -47,6 +47,7 @@ Step 2, DubLaw's cases, one file each under S/cases/, each a sketch in the notat
 - Case 5, should fail: an agent choosing what to sell (the vow marketplace's agent, as V wrote it). Say exactly where a choice breaks "also sign this".
 - Case 6, should fail: a cancellation (an invoice end with no receipt). Same.
 - The second hop, should fail by the bytes: at least three attempts (a sub-act carrying a socket; a signed act whose socket's cMIP computes an act that would itself open one; two signed acts each opening a sub-act that names the other), each failing, or not, by the bytes alone.
+- Case 7, DubWeb's question (its seams, draft pull request 37): the header shows one sub-act text, but the act above is signed over another. Is "shown before signing" bound by the signature, by the bytes alone? Say what in the notation makes the shown text and the signed text one and the same, or that nothing does.
 - Any other case you find, either way.
 Also test, across the cases, his question "Have the sub act socket only on the agreement layer?": what is lost and what is safer if only Agreements acts may carry one.
 
