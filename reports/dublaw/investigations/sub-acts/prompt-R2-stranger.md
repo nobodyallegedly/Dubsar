@@ -1,6 +1,8 @@
 # Prompt R2: the stranger's read of R's report
 
-*DubLaw, 1 December 2026. Ready: R's report is pushed (Dubsar PR 44, `c765e39`). Environment: a cloud Code session on nobodyallegedly/Dubsar (reading nobodyallegedly/MOR, public, at the pinned commits only); it pushes its own branch and opens a draft pull request; it never merges. Model: Opus 5.5.*
+*Withdrawn, not run (1 December, 09:36): his words, "Not running, and this stint already had its straneger reading. Itks just a report". Kept as a record only.*
+
+*DubLaw, 1 December 2026. Was ready: R's report is pushed (Dubsar PR 44, `c765e39`). Environment: a cloud Code session on nobodyallegedly/Dubsar (reading nobodyallegedly/MOR, public, at the pinned commits only); it pushes its own branch and opens a draft pull request; it never merges. Model: Opus 5.5.*
 
 ```
 The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
