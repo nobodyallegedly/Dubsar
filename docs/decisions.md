@@ -37,3 +37,8 @@ After a day of the lead asking "Shall I merge?" for each finished piece, and his
 The MOR lead gave Dubsar the investigation of how an open offer gives each taker their invoice ("Give it to Dubsar, they deal with it", in MOR's ledger). DubLaw asked him, through the lead: "Are an open offer's Terms, with their price, already the invoice?" He: "From a money layer point of view, no it is not the invoice. It is a condition that points to or creates one I believe" (recorded in MOR's ledger and in DubLaw's answers-him.md). The lead passed it to the three Dubs, leaning on one candidate ingredient. He: "Keep in mind. We’re doing this exploration to see if the core is missing something to make it elegant"
 - *Arrived at (to check):* the measure of the investigation is elegance (how many acts and signers per taker, what is said twice, who must be online, push and pull rails alike), not whether a candidate can be made to work; "nothing is missing" is a valid answer.
 
+## 1 December 2026: layer dots in the apps
+
+To DubWeb, his words exactly: "Idea for the Dubsar apps: color coded dots that show the layers involved."
+- *Arrived at (to check):* an idea for the shared standard, not built. DubWeb's lean (its own, not his): one dot per layer an act touches, a sub-act's target included, each carrying its layer's initial (I, T, E, M, A, D) so colour is never alone; the dots say which layers are involved, never a status, which stays in the three words beside them.
+
