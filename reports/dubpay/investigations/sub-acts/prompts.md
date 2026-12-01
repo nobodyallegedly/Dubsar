@@ -2,6 +2,8 @@
 
 *DubPay's working file, 1 December 2026, for the Dubsar Suite lead's order (`reports/lead/investigations/sub-acts-by-fire.md`, main `da8c6fd`). Seams settled with DubLaw (Dubsar PR 38, 196ec83) and DubWeb (PR 37), through Nobody, allegedly. Prompts are shared only when ready to run.*
 
+**The test's working assumption** (the lead, 1 December, 07:29; his answer to DubLaw's question "Should the recipe sit only in agreements, while anything signed may set it off?", quoted whole: "Agreed, as a test"): the recipe sits only in an agreement's Terms; any signed act may set it off (an assent, a receipt). Not a rule. P1 was written before it: DubPay checks P1's cases against it, case 4 above all (a receipt setting off its invoice's end under a Terms' recipe).
+
 | Session | What | Runs | Status |
 |---|---|---|---|
 | P1 | The Money cases: 3, 4, the Money side of 1 and 2, the Money instance of 7, second-hop attempts | cloud | ready |
