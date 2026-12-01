@@ -42,3 +42,6 @@ The MOR lead gave Dubsar the investigation of how an open offer gives each taker
 To DubWeb, his words exactly: "Idea for the Dubsar apps: color coded dots that show the layers involved."
 - *Arrived at (to check):* an idea for the shared standard, not built. DubWeb's lean (its own, not his): one dot per layer an act touches, a sub-act's target included, each carrying its layer's initial (I, T, E, M, A, D) so colour is never alone; the dots say which layers are involved, never a status, which stays in the three words beside them.
 
+Then, to the lead: "Also, MOR has separate acts, but when they interact with each other via agreements the apps could show it as one unique item that evolves"
+- *Arrived at (to check):* an idea for the apps, not built. The lead's reading (its own): the acts stay separate and none is updated; the app gathers the acts tied to one agreement (its Terms, assents, invoices, receipts, invoice ends, endings) into one item whose state it computes from them, and shows that it is assembled, from which acts, and what it cannot see.
+
