@@ -28,7 +28,7 @@ The three sections, read whole, at these commits:
 - DubLaw's S: branch claude/dublaw-sa-s-cases-bsd5pd, commit eb3bdfd70774678372ebcd4ef9b50ca158a9c56e (draft pull request 40): reports/dublaw/investigations/sub-acts/S/ (notation.md, cases/, report.md). The notation was pushed alone at d613f311166e55e4ce21deebf661babaff1a063a.
 - DubPay's P1: branch claude/dubpay-sa-p1-money-cases, commit 00e5c12 (draft pull request 41): reports/dubpay/investigations/sub-acts/P1/ (section.md, cases.md).
 - DubWeb's section: branch DUBWEB-BRANCH, commit DUBWEB-COMMIT: DUBWEB-PATH.
-- DubLaw's seams and his answer: branch claude/dublaw-sub-acts (draft pull request 38), reports/dublaw/investigations/sub-acts/ (seams.md, answers-him.md).
+- DubLaw's seams, his answer, and DubLaw's reading of three points of DubWeb's stranger's read: branch claude/dublaw-sub-acts (draft pull request 38), reports/dublaw/investigations/sub-acts/ (seams.md, answers-him.md, on-dubweb-s2.md). Carry on-dubweb-s2.md's three points into the report: 23 as a gap, 27 as a correction to the notation, 25 as a finding.
 
 Your task, R: the one report, for the MOR lead, through the Dubsar Suite lead.
 
