@@ -5,7 +5,7 @@
 | Session | Runs | Model | Ready when |
 |---|---|---|---|
 | S1, the screens | cloud, nobodyallegedly/Dubsar | Fable | run: PR 42, f7ad870 |
-| S2, a stranger's read | cloud, nobodyallegedly/Dubsar | Opus | ready: S1 at f7ad870 |
+| S2, a stranger's read | cloud, nobodyallegedly/Dubsar | Opus | run: S2 at 76c8f8c |
 
 ## S1
 
@@ -57,3 +57,34 @@ Produce, on branch claude/dubweb-sa-S2-read from main, reports/dubweb/investigat
 Last lines of your reply: the branch, the path, the PR number and link, and one line for Nobody, allegedly, to pass on to DubWeb.
 ~~~
 
+
+## After S2: answers in writing
+
+| Session | Runs | Model | Ready when |
+|---|---|---|---|
+| S3, S1's author answers S2 | cloud, nobodyallegedly/Dubsar | Fable | ready: S2 at 76c8f8c |
+
+## S3
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+
+You are session S3 of DubWeb, of the Dubsar Suite: S1's author now, answering a stranger's read in writing. Answer, don't defend. Read CLAUDE.md, docs/dubs/common.md ("Final"), docs/dubs/dubweb.md and reports/dubweb/investigations/sub-acts/seams.md (branch claude/dubweb-sub-acts) first, and follow them.
+
+The wall: you read MOR only at the commits PINS.md names (main 3b0a1b83; draft 26 d631e713; Money draft 15 50dc49b6; header draft 2 54e5566a), each SHA-256 checked against PINS.md; on sub-acts, only the ledger entry in MOR's docs/decisions.md ("Sub-acts: "also sign this", one hop", PR 529) and docs/lead/notes/2026-11-30-exploration-sub-acts.md, at main 3b0a1b83. No later MOR file about sub-acts, and nothing by Fable, or written from Fable's attack, anywhere: if you meet one, stop reading it and say so.
+
+Read: S1's draft (reports/dubweb/investigations/sub-acts/S1/section-draft.md, branch claude/dubweb-sa-s1-screens-fo2hyz, commit f7ad870, Dubsar PR 42); S2's read of it (reports/dubweb/investigations/sub-acts/S2/read.md, branch claude/dubweb-sa-s2-read-s3pzx7, commit 76c8f8c); and every text either cites, at the commits they name (DubLaw's notation d613f311 and cases eb3bdfd, branch claude/dublaw-sa-s-cases-bsd5pd, PR 40; DubPay's P1 00e5c12, branch claude/dubpay-sa-p1-money-cases, PR 41; header draft 2; draft 26; Money draft 15).
+
+On S2's finding 4 (the source of "Agreed, as a test"): the exchange is DubLaw's question to him, recorded in DubLaw's reports/dublaw/investigations/sub-acts/answers-him.md (branch claude/dublaw-sub-acts), line 7: "His words (quoted by the lead at 07:29): "Agreed, as a test"". Read that file whole, cite it, and quote the question with the answer.
+
+Task:
+1. For every S2 finding that disagrees, wholly or in part (4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 25, 26, 27, 28, 29, 30, 31): "agreed", with what you change, or "answered", with the text that shows why not. Answer S2's ten questions in its section 6 one by one.
+2. Where S2 finds a NEW you did not list (a block compared with its Terms entry; a block picked by `opened by`), add it to your NEW table, numbered on from W10. Mark every line that rests on a NEW as resting on it.
+3. Where S2 sends something to DubLaw or DubPay (23, 25, 31; NEW 7 and NEW 8), say so and name the Dub; don't decide it.
+4. Keep the three words exact: refused only for what is final (an invalid opener, a line that does not match); unchecked, with why, for what may change (a fork tip; not at the keepers read; a cMIP not held).
+
+Write, on branch claude/dubweb-sa-s1-screens-fo2hyz (PR 42 follows it): S1/answers-to-S2.md (each finding numbered as S2 numbers it, then S2's ten questions) and S1/section-draft-2.md, headed "Replaces section-draft.md (1 December), after S2's read; see answers-to-S2.md". Change nothing in section-draft.md. Same marks and naming rule as S1. Check the diff as CLAUDE.md says, push; never merge.
+
+Last lines of your reply: the branch, the paths, the commit, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
