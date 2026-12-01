@@ -1,6 +1,6 @@
 # DubLaw: the sub-act tested by fire, prompt R, the report (held)
 
-*DubLaw, 1 December 2026. Author: Nobody, allegedly. Held, not given: it runs once DubWeb's section is pushed, after its own stranger's read, and is given whole then, with DUBWEB-BRANCH, DUBWEB-COMMIT and DUBWEB-PATH filled in. It runs in the cloud. After it, a stranger's read of the whole report (DubLaw arranges it).*
+*DubLaw, 1 December 2026. Author: Nobody, allegedly. Ready: DubWeb's section is final (09:16). It runs in the cloud. After it, a stranger's read of the whole report (DubLaw arranges it).*
 
 The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
 
@@ -27,7 +27,7 @@ The ground, in MOR, each hash checked first (stop if one does not match): draft 
 The three sections, read whole, at these commits:
 - DubLaw's S: branch claude/dublaw-sa-s-cases-bsd5pd, commit eb3bdfd70774678372ebcd4ef9b50ca158a9c56e (draft pull request 40): reports/dublaw/investigations/sub-acts/S/ (notation.md, cases/, report.md). The notation was pushed alone at d613f311166e55e4ce21deebf661babaff1a063a.
 - DubPay's P1: branch claude/dubpay-sa-p1-money-cases, commit 00e5c12 (draft pull request 41): reports/dubpay/investigations/sub-acts/P1/ (section.md, cases.md).
-- DubWeb's section: branch DUBWEB-BRANCH, commit DUBWEB-COMMIT: DUBWEB-PATH.
+- DubWeb's section, final: branch claude/dubweb-sub-acts, commit 28d1a23e832aa964c28a5cb53682b1a246900a7d (draft pull request 37): reports/dubweb/investigations/sub-acts/section.md. It applies at its head DubLaw's reading of three points of DubWeb's stranger's read.
 - DubLaw's seams, his answer, and DubLaw's reading of three points of DubWeb's stranger's read: branch claude/dublaw-sub-acts (draft pull request 38), reports/dublaw/investigations/sub-acts/ (seams.md, answers-him.md, on-dubweb-s2.md). Carry on-dubweb-s2.md's three points into the report: 23 as a gap, 27 as a correction to the notation, 25 as a finding.
 
 Your task, R: the one report, for the MOR lead, through the Dubsar Suite lead.
