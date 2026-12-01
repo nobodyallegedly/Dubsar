@@ -105,7 +105,7 @@ Counts cited by DubPay and DubWeb, rerun by them, not by session R: 41 payout li
 | D7 | Does a public receipt leak more with sub-acts? | DubPay (answers to DubWeb, 2): no new leak; it keeps the one `serves` already has | DubWeb (§4.4): the link is the same, but who can follow it changes: a signed invoice's id is learned only from whoever gives it, a sub-act's name by anyone holding the assent, the Terms' keepers first | whether, under Money draft 15, a holder of the assent alone can find a signed invoice serving it; then question 9 |
 | D8 | The remedy for a payee's public receipts | DubPay: a warning before publishing; a recipe may require its receipts sealed, Money unchanged | DubWeb: its own open books never show a sub-act's name, nor `answers` or `closes` holding one; a payee's own view is DubPay's | questions 9 and 10 |
 | D9 | A sub-act of a forked opener | DubLaw (notation §5): **not shown**, the verifier's word | DubWeb (case 9): **unchecked** on screen, the verifier's "not shown" beside it, since a resolve can change it | whether a verifier's "not shown" on a fork is final under §3.6; both rest on the NEW line for 5.12.3 |
-| D10 | What "case 4" names | DubLaw (case 1, layer question): "DubPay's case 4" is the end opened by Ben's receipt | DubPay: M4 is the payee's own receipt, "a sub-act only in name"; the end opened by Ben's receipt is M1's entry 1 | INFERRED: DubLaw's references mean M1's entry 1; DubLaw to confirm in writing |
+| D10 | What "case 4" names | DubLaw (case 1, layer question): "DubPay's case 4" is the end opened by Ben's receipt | DubPay: M4 is the payee's own receipt, "a sub-act only in name"; the end opened by Ben's receipt is M1's entry 1 | Settled by DubLaw in writing (`on-r.md`, PR 38, `8b94880`): DubLaw's mislabel; "case 4" in S means M1's entry 1. Not a difference. |
 | D11 | Guard (b) | DubLaw (S report, question 3): may be dropped if targets stay off the carrier's layer, closed maps then holding | DubWeb: refuses by (b) on screen; DubPay: closed maps stop its tries before (b) | the layer question's answer (targets) |
 | D12 | What "opener does not count" covers | DubLaw (notation §5): invalid, a tip of a fork, not at the stated where | DubPay (NEW 9): also an opener not valid or unchecked under the cMIP that reads it (a split) | question 5 |
 
@@ -870,6 +870,8 @@ DubLaw's reading: carrier in Terms only; opener any signed act the Terms name; t
 **For the report's own stranger read:** every line marked INFERRED; above all §4.1's reading of the matching as written, §4.4 as rewritten, §4.5's finding, and §3's line between refused and unchecked.
 
 *Nothing was signed, posted or paid; no core text and no other Dub's file was changed.*
+
+*End of the quotes. What follows is session R's.*
 
 ---
 
