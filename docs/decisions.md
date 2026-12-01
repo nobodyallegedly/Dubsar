@@ -45,3 +45,6 @@ To DubWeb, his words exactly: "Idea for the Dubsar apps: color coded dots that s
 Then, to the lead: "Also, MOR has separate acts, but when they interact with each other via agreements the apps could show it as one unique item that evolves"
 - *Arrived at (to check):* an idea for the apps, not built. The lead's reading (its own): the acts stay separate and none is updated; the app gathers the acts tied to one agreement (its Terms, assents, invoices, receipts, invoice ends, endings) into one item whose state it computes from them, and shows that it is assembled, from which acts, and what it cannot see.
 
+Then: "Of course, if the user wants to see the actual acts it can access them via a list screen"
+- *Arrived at (to check):* the evolving item has a list screen behind it, showing the actual acts it is built from.
+
