@@ -58,11 +58,11 @@ On top of DubWeb's shared checklist:
 ## 7. How DubPay's sessions run
 
 `common.md` gives the wave, where things go, what every prompt carries, questions and the rules. DubPay adds:
-- **Above every prompt:** an Environment line and a Model line; every prompt whole, in one code box; DubPay says how many prompts there are and in what order; no trailing spaces, keys, signing words, addresses, ports, access details or his personal name in any prompt.
+- **Above every prompt:** an Environment line and a Model line, the model chosen by `common.md`'s "Which model" (Opus 5.5 executes; Fable 5.2 where the spec does not exist yet; Fable 5.1 for the stranger's read, fresh, and for a text that extends an existing cMIP); every prompt whole, in one code box; DubPay says how many prompts there are and in what order; no trailing spaces, keys, signing words, addresses, ports, access details or his personal name in any prompt.
 - **In every cMIP prompt:** the payment-side exception's label where a cMIP sits in K1's parameters (section 3), Money's stand-ins cited by name from DubPay's file, and the checker: one short dependency-free script that reads the vectors and says first that it checks the text against them and is no verifier of the core.
 - **Hand-back lines:** only the session's own files; the reply ends with branch, paths and the pull request link, the report not pasted. Not pushed is not delivered.
 - **Checking:** DubPay reruns every checker and count on a fresh copy, flips at least one expected answer to see each checker fail, reads the diff for what must never enter, and reads a sample against its source. What cannot be rerun is not accepted.
-- **Where DubPay judges its own work** (a lean, a comparison, the catalogue), a session that has not seen its reasoning checks it first, as `common.md`'s "Final" asks of texts.
+- **Where DubPay judges its own work** (a lean, a comparison, the catalogue), a session that has not seen its reasoning checks it first, as `common.md`'s "Final" asks of texts: one stranger's read per deliverable, on Fable 5.1.
 - **Fewer prompts on his machine:** each job on the Mac (an edit, a message, its check) runs as one step.
 - **Relaying:** whenever DubPay needs the lead to do something, it gives him a message in a code box to pass on.
 
