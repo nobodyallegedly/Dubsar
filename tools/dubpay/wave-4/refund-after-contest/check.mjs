@@ -1,5 +1,5 @@
 // Refund after a contest, draft 1: the vectors' checker.
-// It checks that reports/dubsar/dubpay/wave-4/C/refund-after-contest/refund-after-contest-draft-1.md
+// It checks that reports/dubpay/wave-4/C/refund-after-contest/refund-after-contest-draft-1.md
 // and its vectors agree. It is NOT a verifier of the core, and not a verifier of Money: it applies
 // that text's rules (RC-1 to RC-13) as code, with the few grammar rules beneath them (Agreements
 // draft 26: 5.2.1, 5.6.4, 5.7.1, 5.7.2, 5.8.6, 5.14.1) written as shortcuts, and reads every Money,
@@ -12,7 +12,7 @@ import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const file = process.argv[2] || resolve(here,
-  '../../../../reports/dubsar/dubpay/wave-4/C/refund-after-contest/vectors/refund-after-contest.json');
+  '../../../../reports/dubpay/wave-4/C/refund-after-contest/vectors/refund-after-contest.json');
 const V = JSON.parse(readFileSync(file, 'utf8'));
 const RAC = V.cmip;
 const isFp = (x) => typeof x === 'string' && x.startsWith('fp:');

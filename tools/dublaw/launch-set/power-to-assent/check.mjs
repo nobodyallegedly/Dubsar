@@ -1,5 +1,5 @@
 // A power to assent, draft 1 (task K3, an entry of `powers` of sort `assent`): the vectors' checker.
-// It checks that reports/dubsar/dublaw/wave-4/I/power-to-assent-draft-1.md and its vectors agree.
+// It checks that reports/dublaw/wave-4/I/power-to-assent-draft-1.md and its vectors agree.
 // It is NOT a verifier of the core: it applies that text's rules (PA-1 to PA-6) as code, with
 // 5.6.1(b), 5.6.4, 5.10.7 and 5.13.3 beneath as shortcuts. It reads JSON, never bytes.
 // Each "pointer" case is answered twice: on the lean of question 9 of questions-mor-lead.md (the
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const file = process.argv[2] || resolve(here, '../../../../reports/dubsar/dublaw/wave-4/I/vectors/power-to-assent.json');
+const file = process.argv[2] || resolve(here, '../../../../reports/dublaw/wave-4/I/vectors/power-to-assent.json');
 const V = JSON.parse(readFileSync(file, 'utf8'));
 const THIS = V.cmip;
 const ans = (answer, rule, qualifiers = [], ground) => ({ answer, rule, qualifiers, ground });

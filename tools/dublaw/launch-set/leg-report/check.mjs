@@ -1,5 +1,5 @@
 // The leg report, draft 1: a checker of its vectors.
-// It checks that the text (reports/dubsar/dublaw/wave-4/H/leg-report-draft-1.md) and its
+// It checks that the text (reports/dublaw/wave-4/H/leg-report-draft-1.md) and its
 // vectors agree. It is NOT a verifier of the core: it applies this kind's rules (LR-1 to
 // LR-10) to acts written as JSON, with the other tasks' answers given. It reads the legs
 // of the Terms through the legs and calls part's checker, as the text says (LR-1).
@@ -72,7 +72,7 @@ export function evaluate(c) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const file = process.argv[2] || 'reports/dubsar/dublaw/wave-4/H/vectors/leg-report.json';
+  const file = process.argv[2] || 'reports/dublaw/wave-4/H/vectors/leg-report.json';
   const V = JSON.parse(readFileSync(file, 'utf8'));
   let ok = 0;
   for (const c of V.cases) {

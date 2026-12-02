@@ -1,5 +1,5 @@
 // Words of sale, draft 1: the vectors' checker.
-// It checks that reports/dubsar/dubpay/wave-4/F/words-of-sale/words-of-sale-draft-1.md and its vectors
+// It checks that reports/dubpay/wave-4/F/words-of-sale/words-of-sale-draft-1.md and its vectors
 // agree: it applies that text's rules (WS-1 to WS-13) as code, with the few grammar rules beneath them
 // (draft 26: 5.2.1, 5.8.5, 5.8.6, §6's "unchecked" without the cMIP) written as shortcuts.
 // It is NOT a verifier of the core or of Money: the payment cMIP's answers, the ending's answer and the
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const file = process.argv[2] || resolve(here, '../../../../reports/dubsar/dubpay/wave-4/F/words-of-sale/vectors/words-of-sale.json');
+const file = process.argv[2] || resolve(here, '../../../../reports/dubpay/wave-4/F/words-of-sale/vectors/words-of-sale.json');
 const V = JSON.parse(readFileSync(file, 'utf8'));
 const isFp = (x) => typeof x === 'string' && x.startsWith('fp:');
 const sameAmt = (a, b) => !!a && !!b && a.value === b.value && a.unit === b.unit;

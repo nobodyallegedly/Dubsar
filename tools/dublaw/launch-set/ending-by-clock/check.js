@@ -13,7 +13,7 @@ const path = require('path');
 
 const CMIP = 'cmip:test-ending-by-clock-draft-1';
 const file = process.argv[2] ||
-  path.join(__dirname, '../../../../reports/dubsar/dublaw/wave-4/C/vectors/ending-by-clock.json');
+  path.join(__dirname, '../../../../reports/dublaw/wave-4/C/vectors/ending-by-clock.json');
 
 const ans = (answer, rule, reason, qualifiers = [], extra = {}) =>
   Object.assign({ answer, rule, reason, qualifiers: qualifiers.slice().sort() }, extra);
