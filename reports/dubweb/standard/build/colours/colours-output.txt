@@ -1,0 +1,72 @@
+Constraint 1: contrast of the initial or symbol on its fill (threshold 4.5)
+  layer-identity     #0072B2 on white: 5.19
+  layer-text         #4D4D4D on white: 8.45
+  layer-envelopes    #E69F00 on black: 9.32
+  layer-money        #009E73 on black: 6.14
+  layer-agreements   #CC79A7 on black: 6.86
+  layer-development  #56B4E9 on black: 9.10
+  refused            #D55E00 on black: 5.43
+  notice             #F0E442 on black: 15.88
+
+Constraint 2 (normal, threshold 15) and 3 (three simulations, threshold 10): CIEDE2000 for each pair
+  pair                                      normal  protan  deutan  tritan
+  layer-identity / layer-text                24.36   25.37   24.42   25.61
+  layer-identity / layer-envelopes           55.35   55.65   62.68   51.35
+  layer-identity / layer-money               38.40   38.43   34.61   12.40
+  layer-identity / layer-agreements          41.10   12.25   25.25   56.17
+  layer-identity / layer-development         22.31   20.75   22.45   19.95
+  layer-identity / refused                   49.62   49.99   56.64   65.67
+  layer-identity / notice                    70.37   63.20   67.98   47.04
+  layer-text / layer-envelopes               46.89   43.53   48.06   44.43
+  layer-text / layer-money                   34.25   29.90   22.99   34.14
+  layer-text / layer-agreements              36.38   27.02   30.54   36.58
+  layer-text / layer-development             42.23   43.49   40.58   44.79
+  layer-text / refused                       34.46   27.58   35.41   33.84
+  layer-text / notice                        56.45   56.17   56.58   50.79
+  layer-envelopes / layer-money              42.86   17.91   26.50   55.46
+  layer-envelopes / layer-agreements         49.01   43.37   36.27   10.87
+  layer-envelopes / layer-development        53.62   50.54   54.26   53.63
+  layer-envelopes / refused                  22.24   18.17   12.51   15.53
+  layer-envelopes / notice                   21.72   15.17   11.61   18.83
+  layer-money / layer-agreements             63.44   27.86   15.89   55.41
+  layer-money / layer-development            34.69   35.91   32.07   12.09
+  layer-money / refused                      54.36   18.16   20.47   62.71
+  layer-money / notice                       38.04   28.05   33.90   43.57
+  layer-agreements / layer-development       45.50   14.04   15.70   65.41
+  layer-agreements / refused                 37.02   40.94   34.01   13.86
+  layer-agreements / notice                  62.54   49.86   40.33   25.26
+  layer-development / refused                52.26   52.10   52.76   62.59
+  layer-development / notice                 57.53   53.32   56.35   39.52
+  refused / notice                           43.71   32.76   23.76   32.94
+
+Smallest difference in each column:
+  normal        21.72  (layer-envelopes / notice)
+  protanopia    12.25  (layer-identity / layer-agreements)
+  deuteranopia  11.61  (layer-envelopes / notice)
+  tritanopia    10.87  (layer-envelopes / layer-agreements)
+
+8 ratios, 28 pairs; every default passes the three constraints
+
+Compared with reports/dubweb/standard/build/colours/read-2-colours-output.txt: 98 of 120 numbers the same at two decimals; differ:
+  layer-identity / layer-envelopes, column 4: ours 51.35, theirs 51.36
+  layer-identity / layer-agreements, column 1: ours 41.10, theirs 41.11
+  layer-identity / layer-agreements, column 4: ours 56.17, theirs 56.18
+  layer-identity / refused, column 3: ours 56.64, theirs 56.63
+  layer-envelopes / layer-money, column 1: ours 42.86, theirs 42.87
+  layer-envelopes / layer-money, column 2: ours 17.91, theirs 17.90
+  layer-envelopes / layer-development, column 1: ours 53.62, theirs 53.61
+  layer-envelopes / layer-development, column 4: ours 53.63, theirs 53.64
+  layer-envelopes / refused, column 4: ours 15.53, theirs 15.52
+  layer-money / layer-agreements, column 1: ours 63.44, theirs 63.45
+  layer-money / layer-development, column 2: ours 35.91, theirs 35.90
+  layer-money / refused, column 4: ours 62.71, theirs 62.72
+  layer-agreements / layer-development, column 1: ours 45.50, theirs 45.51
+  layer-agreements / layer-development, column 3: ours 15.70, theirs 15.69
+  layer-agreements / layer-development, column 4: ours 65.41, theirs 65.42
+  layer-agreements / notice, column 2: ours 49.86, theirs 49.85
+  layer-agreements / notice, column 3: ours 40.33, theirs 40.32
+  layer-development / refused, column 1: ours 52.26, theirs 52.27
+  layer-development / refused, column 2: ours 52.10, theirs 52.09
+  layer-development / refused, column 3: ours 52.76, theirs 52.75
+  layer-development / notice, column 4: ours 39.52, theirs 39.53
+  refused / notice, column 4: ours 32.94, theirs 32.93
