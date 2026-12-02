@@ -1,12 +1,18 @@
 # Spec C: the buyer's contest and the baker's contest, two K7 kinds
 
-*DubLaw, 2 December 2026, in its own window (Fable 5.2). Author: Nobody, allegedly. CC BY 4.0. A spec for a building session (Opus 5.5): build exactly this; where it cannot be built as written, stop and say so, never improvise. Every choice is DubLaw's proposal, marked INFERRED in the texts unless a rule is named. Not final until DubPay answers `seams.md` (B5 to B7).*
+*DubLaw, 2 December 2026, in its own window (Fable 5.2). Author: Nobody, allegedly. CC BY 4.0. A spec for a building session (Opus 5.5): build exactly this; where it cannot be built as written, stop and say so, never improvise. Every choice is DubLaw's proposal, marked INFERRED in the texts unless a rule is named. The lead settled (2 December, 14:12): build the two contest kinds now. DubPay's answers to `seams.md` B5 to B7 are pending: whatever rests on them (BC-4's reading of rules 12 and 13, the word `receipt`, BC-9) is kept in the stand-in files named, so an answer changes one file.*
 
 > **This version of agreements is not to be used bare. Big warning needs to be placed on it.** (Nobody, allegedly.)
 
 **Ground.** Agreements draft 26 at MOR `d631e7136c764c5d18f07546eb8cea05ff7e7556` (SHA-256 `f116472d…fbe75`, as PINS.md); Money draft 15 at `50dc49b6…` (`4f324c59…88f8`); the header draft 2 at `54e5566a…`. Form: `docs/dubs/cmip-form.md`, thirteen parts. Models to follow for shape: `reports/dublaw/wave-4/I/judge-draft-1.md`, `reports/dublaw/wave-4/E/buyer-spot-draft-1.md`.
 
 **What the pin already settles** (TRACED, §4.3): "A Statement of a K7 kind whose cMIP declares it a contest is read under 5.14.1's standing". So each kind below is a K7 cMIP that declares itself a contest. Finding C1 of `wave-4/I/line-14-contest.md` is answered; say so.
+
+**The MOR lead's answers of 2 December** (MOR main `76f1144a`, `docs/lead/notes/2026-12-02-answers-dubsar-two-reports.md`, read whole; the lead's, to check). Three bear on these texts, each to be cited where it applies:
+- "DubLaw A's 4": whoever pays a dissolved offer holds no filling and their contest does not count: a stated cost. A vector case, answered by BC-2 (**not shown** as an act of the agreement), and a line under "Friction and breaking" naming it a stated cost, not a finding.
+- 2.10, the seam inside 5.6.4: to be read "against the dissolution" (5.5.3) in Agreements' next pass. BC-8 and KC-8 cite 5.6.4 as pinned and note the coming reading in one line, labelled as coming.
+- Its finding 11: `serves` is anyone's to write; the header says "serves your assent", never "you agreed". BC-4 reads `serves` on an invoice signed by its payee (Money rule 7); part 9 (header lines) uses "serves your assent".
+- The guards' reasoning, kept by the MOR lead "for any cMIP whose answer feeds another's": inputs are signed acts named by fingerprint, never "the acts held". BC-3 and KC-3 are that rule here; say so.
 
 ## 1. The buyer's contest (`buyers-contest-draft-1.md`)
 
