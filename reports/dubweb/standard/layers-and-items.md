@@ -1,6 +1,6 @@
 # The shared standard: layer dots, the item, the list screen (spec, draft 2)
 
-*DubWeb's proposal, 2 December 2026, for the Dubsar apps' shared standard. Author: Nobody, allegedly. A spec, not a build. Draft 2: draft 1 (`layers-and-items-draft-1.md`, commit `4e60b31`) after its one stranger's read (`read.md`, branch `claude/dubweb-standard-read`, `cfdf0e7`, Dubsar PR 52), every point answered in writing in `answers-to-read.md`. Built on drafts, not a frozen core. Ground: `PINS.md` (Agreements draft 26 `d631e713`; the header draft 2 `54e5566a`; Money draft 15 `50dc49b6`), each file's SHA-256 checked. **Rechecked the same day against Money draft 15's third pass** (`31cdcbf0`, SHA-256 `36779977…`, `PINS.md` at Dubsar main `9770d9e`): every Money field named in §2.6 and §3.2 is in its tables under the same name and meaning (`payee`, `amount`, `to`, `serves`, `text`, `for`, `rail`, `rails`, `paid`, `answers`, `refund route`, `closes`, `settled by`, `previous`), and §3.3's words are its own ("closed", "settled", "not settled", "fork", "as shown"); one line added, a vault entry's unit. In this spec's own tables `for` names an agreement only and `under` is not read (MOR's ledger, "Only agreements are acted for; one field, `for`"); the header is implemented exactly as pinned, its A2 and the word "under" in C3 and A1 included, until `PINS.md` moves. Nothing here is built on the sub-act. DubWeb's wording unless quoted; every default marked "DubWeb's lean" is his to change (§8).*
+*DubWeb's proposal, 2 December 2026, for the Dubsar apps' shared standard. Author: Nobody, allegedly. A spec, not a build. Draft 2: draft 1 (`layers-and-items-draft-1.md`, commit `4e60b31`) after its one stranger's read (`read.md`, branch `claude/dubweb-standard-read`, `cfdf0e7`, Dubsar PR 52), every point answered in writing in `answers-to-read.md`. Built on drafts, not a frozen core. Ground: `PINS.md` (Agreements draft 26 `d631e713`; the header draft 2 `54e5566a`; Money draft 15 `50dc49b6`), each file's SHA-256 checked. **Rechecked the same day against Money draft 15's third pass** (`31cdcbf0`, SHA-256 `36779977…`, `PINS.md` at Dubsar main `9770d9e`): every Money field named in §2.6 and §3.2 is in its tables under the same name and meaning (`payee`, `amount`, `to`, `serves`, `text`, `for`, `rail`, `rails`, `paid`, `answers`, `refund route`, `closes`, `settled by`, `previous`), and §3.3's words are its own ("closed", "settled", "not settled", "fork", "as shown"); one line added, a vault entry's unit. **And against Agreements draft 26 after its pass of 2 December** (`bbcdb0a0`, SHA-256 `8f542923…`, `PINS.md` at Dubsar main `3a924d7`): `under` is gone from its tables and `for` holds "the root of the agreement the act is made for … never a signer", as this spec already read them; every other field of §2.6 and §3.2 stands by name and meaning; three lines changed: a power's sort that names another layer's act type (it names a Text act), `authors`, and order given as a cMIP's output (§3.5). In this spec's own tables `for` names an agreement only and `under` is not read (MOR's ledger, "Only agreements are acted for; one field, `for`"); the header is implemented exactly as pinned, its A2 and the word "under" in C3 and A1 included, until `PINS.md` moves. Nothing here is built on the sub-act. DubWeb's wording unless quoted; every default marked "DubWeb's lean" is his to change (§8).*
 
 > **This version of agreements is not to be used bare. Big warning needs to be placed on it.** (Nobody, allegedly.)
 
@@ -58,14 +58,14 @@ Where a default fails a constraint the build stops and reports it; it never pick
 
 | Field | Lights |
 |---|---|
-| `text`; the Text act in Terms' `body`; the unit in `amount` (Terms, invoice, receipt); the unit of a vault entry | Text |
+| `text`; the Text act in Terms' `body`; the unit in `amount` (Terms, invoice, receipt); the unit of a vault entry; in an entry of `powers` whose sort names another layer's act type, that layer's specification, "by its Text act id" | Text |
 | `serves`; `terms`; `closing_pointer`; `continues`; the entries of `resolves` that are tips; `payee` or `for` naming an agreement; a party named as an agreement | Agreements |
 | `answers`; `closes`; `settled by`; `settlement`; a receipt's `paid` naming a payee pointer | Money |
 | `envelope`; `envelope_at`; a key delivery's field 0 or field 2 naming a bake | Envelopes |
 | the socket in `body`; `completion`; each entry of `powers`; `condition`; the spot of each role in `parties`; the keepers' socket; a Statement's `kind` naming a cMIP; `spec` naming a cMIP; a bake's media module; a refund route's rail Module; a receipt's `rail`; each `rail` of a payee pointer's `rails`; a specification's predecessor; the rail Module or cMIP a vault, routing or custody declaration names | Development |
 | a vault, routing or custody declaration named by fingerprint | Identity |
 | `previous`; `prev` | nothing more: the act's own layer |
-| `signer`; `to`; a party named as a signer; a `payee` naming an identity; a keeper; a clock | nothing: an identifier, not an act |
+| `signer`; `to`; `authors` (positions among the parties); a party named as a signer; a `payee` naming an identity; a keeper; a clock | nothing: an identifier, not an act |
 | `relies_on`; `refs`; a Statement's `content` where it is a fingerprint; the entries of `resolves` beyond the tips; a key delivery's field 0 naming no bake; a receipt's `paid` naming no payee pointer (how it names a vault entry is the encoding's, open at the pin) | **unfixed:** the named act's own layer where the app holds it; nothing where it does not |
 
 **The signer never lights Identity:** every act has one, and a dot that is always lit says nothing.
@@ -79,7 +79,7 @@ Where a default fails a constraint the build stops and reports it; it never pick
 **3.2 Its acts, in three groups,** from bytes:
 
 1. **The agreement's acts** (draft 26's own set): the Terms act R; every Statement whose `terms` names R.
-2. **Acts standing on it:** every invoice whose `serves` names an act of group 1; every receipt whose `answers` names such an invoice; every invoice end whose `closes` names such an invoice; every act whose `for` names R; every Terms act or Statement of another agreement whose `closing_pointer` or `relies_on` names an act of group 1 (shown as another agreement's act, naming this one).
+2. **Acts standing on it:** every invoice whose `serves` names an act of group 1; every receipt whose `answers` names such an invoice; every invoice end whose `closes` names such an invoice; every act whose `for` names R (an act of another layer made for the agreement is "that layer's act, not one of the agreement's", draft 26, so it is here and never in group 1); every Terms act or Statement of another agreement whose `closing_pointer` or `relies_on` names an act of group 1 (shown as another agreement's act, naming this one).
 3. **Acts it names:** every act or specification named by fingerprint, in any field of §2.6's table but `previous` and `prev`, by an act of group 1 or 2, and not itself in group 1 or 2 (draft 26, 5.13.1: an act "is read against the acts it names, in any field that holds a fingerprint"). A receipt named only by a Statement's `settlement` is here. An agreement named (a party, `relies_on`, `closing_pointer`) is shown as a link to its own item, never folded in.
 
 Nothing else is in the item. An act of these groups that is named and not held is a **gap row** (§4.3). Identifiers (a keeper, a clock, an identity) are shown in the lines of the act that names them, never as rows.
@@ -112,6 +112,8 @@ assembled by <app> <version>, as far as I can see: <k> keepers read (<name>[ at 
 - **Proof, from the acts alone:** an act that names another, directly or through acts that name it, came after it (draft 26, 5.13.4). This is the only order the list is built on.
 - **Evidence, labelled as this reader's:** an act's anchoring to the clock the Terms name places it in time; any other anchoring, or a keeper's ordered record, is "evidence a reader may show, labelled as that reader's" (5.13.3). It is shown as a label on the row and never moves a row, unless the reader asks to sort by it, and then the line "sorted by <source>, this reader's evidence" stays on screen.
 
+Where a cMIP's output gives an order (draft 26, 5.13.3: "or a cMIP's output where it is one"), it is that cMIP's answer: shown on the row under the cMIP's name, by §7's words, and it moves no row either.
+
 The library reads no keeper and no clock itself: the app passes such evidence in, each piece with its source's name.
 
 **3.6 Open books.** An open book is a view published for people who do not hold the acts. It shows §3.3's rows as counts only, has no list screen, and shows no receipt, no signer of a receipt and no payer (principle 10; Money rule 11: a receipt may be signed by "the payer that paid"). A sum it shows is the app's own, labelled "summed by <app>", one sum per unit, never across units ("Money does no sums"). How a stranger checks an open book without the acts is the three Dubs' seam act on the payment hash, not this spec.
@@ -140,7 +142,7 @@ Terms alone; Terms with an empty ending socket; an open offer with three assents
 
 And the colour script of §2.5.
 
-**Recheck when `PINS.md` moves:** `layers.json` and §3.2 against Agreements' next pass (Money's third pass is done, above); the header's lines against its next draft.
+**Recheck when `PINS.md` moves again:** `layers.json` and §3.2 (both passes of 2 December are done, above); the header's lines against its next draft.
 
 ## 6. What this spec does not fix
 
