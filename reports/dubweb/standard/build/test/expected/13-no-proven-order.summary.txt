@@ -22,4 +22,4 @@ parties: 3; spots: 0, assents naming them: 0
 statements: assent 2, counter_signature 0, contest 0, resolve 0
 ending: not dissolved (Agreements', as shown)
 acts: 3 held: 3 checked, 0 unchecked, 0 refused; 1 named, not held
-assembled by <app> <version>, as far as I can see: 1 keepers read (K1)
+assembled by test-app 0.0.0, as far as I can see: 1 keeper read (K1)

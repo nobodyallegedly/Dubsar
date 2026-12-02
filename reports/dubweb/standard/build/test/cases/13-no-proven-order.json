@@ -1,16 +1,9 @@
-{"about": "Two acts with no proven order (§5): two assents, neither naming the other.", "outputs": ["summary", "list"], "root": "a0",
+{"about": "Two acts with no proven order (§5): two assents, neither naming the other.", "outputs": ["summary", "list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
  "acts": [
   {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}, {"signer": "12"}, {"signer": "13"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
   {"id": "a2", "signer": "13", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "previous": null},
   {"id": "a1", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "previous": null}
  ],
- "answers": {
-  "acts": {
-   "a0": {"signer": "checked", "answers": [{"answer": "shown"}]},
-   "a1": {"signer": "checked", "answers": [{"answer": "valid"}]},
-   "a2": {"signer": "checked", "answers": [{"answer": "valid"}]}
-  },
-  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}},
-  "invoices": {}
- },
- "keepersRead": [{"name": "K1"}], "evidence": []}
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "a1": {"signer": "checked", "answers": [{"answer": "valid"}]}, "a2": {"signer": "checked", "answers": [{"answer": "valid"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0", "a2", "a1"]}],
+ "evidence": []}

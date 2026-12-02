@@ -1,0 +1,8 @@
+{"about": "Gap 5 answered (§8.2): an act whose spec names a cMIP's act type, held and on the list; its kind is the cMIP's mspec, ', type ' and the number (a stand-in, DubWeb's).", "outputs": ["list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "relies_on": ["64"], "previous": null},
+  {"id": "64", "signer": "11", "spec": "f4", "type": 1}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "64": {"signer": "checked", "answers": [{"answer": "shown"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0", "64"]}],
+ "evidence": []}

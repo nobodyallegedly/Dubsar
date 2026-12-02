@@ -1,4 +1,4 @@
-1  layers: · T · · A ·  Agreements, Terms  {mact:a0}  signer {mid:11}, checked  checked: shown  tied by <field> to <row n>
+1  layers: · T · · A ·  Agreements, Terms  {mact:a0}  signer {mid:11}, checked  checked: shown
 2  layers: · · · M A ·  Agreements, Statement, assent  {mact:a1}  signer {mid:12}, checked  checked: valid  tied by terms to row 1
 3  layers: · T · M · D  Money, Receipt  {mact:c1}  signer {mid:15}, checked  checked: valid  tied by settlement to row 2  order not proven
-4  named by row 1, in body: <fingerprint>; not held, as far as I can see
+4  named by row 1, in body: {mact:e0}; not held, as far as I can see

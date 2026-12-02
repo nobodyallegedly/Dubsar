@@ -1,0 +1,10 @@
+{"about": "Gap 6 answered (§8.1, §8.4): the reader has pressed \"I have read this\"; the Terms are not bare, so the short form stands first, its counts from R's socket answers (body, completion, a power named; condition empty, by default).", "outputs": ["summary"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": true},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": {"cmip": "f0", "parameters": null}}, "completion": {"cmip": "f1", "parameters": null}, "powers": [{"sort": "assent", "socket": {"cmip": "f7", "parameters": null}}], "condition": null, "previous": null}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}},
+  "agreements": {"a0": {"completion": {"answer": "valid", "under": "f1"}, "ending": {"answer": "not dissolved"},
+   "sockets": [{"socket": "body", "cmip": "f0", "answer": "valid", "under": "f0"}, {"socket": "completion", "cmip": "f1", "answer": "valid", "under": "f1"}, {"socket": "powers", "cmip": "f7", "answer": "unchecked", "reason": "the cMIP is not held"}, {"socket": "condition", "answer": "valid", "byDefault": true}]}},
+  "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0"]}],
+ "evidence": []}

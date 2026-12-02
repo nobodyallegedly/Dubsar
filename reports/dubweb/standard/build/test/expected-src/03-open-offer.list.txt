@@ -1,4 +1,4 @@
-1  layers: · T · · A D  Agreements, Terms  {mact:a0}  signer {mid:11}, checked  checked: shown  tied by <field> to <row n>
+1  layers: · T · · A D  Agreements, Terms  {mact:a0}  signer {mid:11}, checked  checked: shown
 2  layers: · · · · A ·  Agreements, Statement, assent  {mact:a1}  signer {mid:12}, checked  checked: valid under {mspec:f3}  tied by terms to row 1  order not proven
 3  layers: · · · · A ·  Agreements, Statement, assent  {mact:a2}  signer {mid:13}, checked  checked: valid under {mspec:f3}  tied by terms to row 1  order not proven
 4  layers: · · · · A ·  Agreements, Statement, assent  {mact:a3}  signer {mid:14}, checked  checked: valid under {mspec:f3}  tied by terms to row 1  order not proven
@@ -8,8 +8,8 @@
 8  layers: · T · M · D  Money, Receipt  {mact:c1}  signer {mid:11}, checked  checked: valid  tied by answers to row 5  order not proven
 9  layers: · T · M · D  Money, Receipt  {mact:c2}  signer {mid:11}, checked  checked: valid  tied by answers to row 6  order not proven
 10  layers: · · · M · ·  Money, Invoice end  {mact:d1}  signer {mid:11}, checked  checked: shown  tied by closes to row 5  order not proven
-11  named by row 8, in paid: <fingerprint>; not held, as far as I can see
-12  named by row 1, in body: <fingerprint>; not held, as far as I can see
-13  named by row 5, in amount: <fingerprint>; not held, as far as I can see
-14  named by row 1, in parties: <fingerprint>; not held, as far as I can see
-15  named by row 8, in rail: <fingerprint>; not held, as far as I can see
+11  named by row 8, in paid: {mact:70}; not held, as far as I can see
+12  named by row 1, in body: {mact:e0}; not held, as far as I can see
+13  named by row 5, in amount: {mact:e9}; not held, as far as I can see
+14  named by row 1, in parties: {mspec:f3}; not held, as far as I can see
+15  named by row 8, in rail: {mspec:f5}; not held, as far as I can see

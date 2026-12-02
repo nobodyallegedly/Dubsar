@@ -21,4 +21,4 @@ Terms: mact15qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqrasd4p, signer m
 parties: 1; spots: 0, assents naming them: 0
 ending: not dissolved (Agreements', as shown)
 acts: 1 held: 1 checked, 0 unchecked, 0 refused; 1 named, not held
-assembled by <app> <version>, as far as I can see: 1 keepers read (K1)
+assembled by test-app 0.0.0, as far as I can see: 1 keeper read (K1)

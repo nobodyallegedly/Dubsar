@@ -1,14 +1,8 @@
-{"about": "An invoice made for an agreement with Money's answer shown and Agreements' lacking (§5: unchecked, both answers on the row).", "outputs": ["summary", "list"], "root": "a0",
+{"about": "An invoice made for an agreement with Money's answer shown and Agreements' lacking (§5: unchecked, both answers on the row).", "outputs": ["summary", "list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
  "acts": [
   {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
   {"id": "b1", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "a0", "amount": {"unit": "e9", "value": 50}, "serves": "a0", "for": "a0"}
  ],
- "answers": {
-  "acts": {
-   "a0": {"signer": "checked", "answers": [{"answer": "shown"}]},
-   "b1": {"signer": "checked", "answers": [{"layer": "Money", "answer": "shown"}, {"layer": "Agreements", "answer": "unchecked", "reason": "no power for an invoice in these Terms is held"}]}
-  },
-  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}},
-  "invoices": {"b1": "not settled"}
- },
- "keepersRead": [{"name": "K1"}], "evidence": []}
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "b1": {"signer": "checked", "answers": [{"layer": "Money", "answer": "shown"}, {"layer": "Agreements", "answer": "unchecked", "reason": "no power for an invoice in these Terms is held"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {"b1": "not settled"}},
+ "keepersRead": [{"name": "K1", "holds": ["a0", "b1"]}],
+ "evidence": []}

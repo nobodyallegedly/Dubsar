@@ -1,10 +1,7 @@
-{"about": "Terms alone (§5).", "outputs": ["summary", "list"], "root": "a0",
+{"about": "Terms alone (§5).", "outputs": ["summary", "list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
  "acts": [
   {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": {"cmip": "f0", "parameters": null}}, "completion": {"cmip": "f1", "parameters": null}, "condition": {"cmip": "f2", "parameters": null}, "previous": null}
  ],
- "answers": {
-  "acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}},
-  "agreements": {"a0": {"completion": {"answer": "valid", "under": "f1"}, "ending": {"answer": "not dissolved"}}},
-  "invoices": {}
- },
- "keepersRead": [{"name": "K1"}], "evidence": []}
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "under": "f1"}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0"]}],
+ "evidence": []}

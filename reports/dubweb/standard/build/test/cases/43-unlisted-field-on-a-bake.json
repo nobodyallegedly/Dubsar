@@ -1,0 +1,4 @@
+{"about": "§8.7: an unlisted field on an act of a layer whose draft is not pinned (Envelopes) lights nothing and stops nothing: case 09's bake with a field 4 no row lists.", "outputs": ["layers"],
+ "acts": [
+  {"id": "60", "signer": "11", "spec": "Envelopes", "type": "Bake", "0": "f8", "1": "77", "3": 1024, "4": "a field no pinned table gives"}
+ ]}

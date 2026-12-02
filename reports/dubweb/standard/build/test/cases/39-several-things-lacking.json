@@ -1,0 +1,11 @@
+{"about": "Gap 17 answered (§8.4): two not settled invoices whose receipts lack different things; each distinct reason once, in the list's order, joined by '; '.", "outputs": ["summary"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
+  {"id": "b1", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 50}, "serves": "a0"},
+  {"id": "b2", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 50}, "serves": "a0"},
+  {"id": "c1", "signer": "11", "spec": "Money", "type": "Receipt", "rail": "f5", "proof": "proof one", "amount": {"unit": "e9", "value": 50}, "paid": {"act": "70", "rail": 0}, "answers": "b1"},
+  {"id": "c2", "signer": "11", "spec": "Money", "type": "Receipt", "rail": "f5", "proof": "proof two", "amount": {"unit": "e9", "value": 50}, "paid": {"act": "70", "rail": 0}, "answers": "b2"}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "b1": {"signer": "checked", "answers": [{"answer": "not settled"}]}, "b2": {"signer": "checked", "answers": [{"answer": "not settled"}]}, "c1": {"signer": "checked", "answers": [{"answer": "unchecked", "reason": "rail Module not held"}]}, "c2": {"signer": "checked", "answers": [{"answer": "pending", "reason": "the rail has not answered yet"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {"b1": "not settled", "b2": "not settled"}},
+ "keepersRead": [{"name": "K1", "holds": ["a0", "b1", "b2", "c1", "c2"]}],
+ "evidence": []}

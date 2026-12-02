@@ -1,10 +1,7 @@
-{"about": "An answer §7's table does not hold (§5, the tests stop): \"approved\".", "outputs": ["stops:answer"], "root": "a0",
+{"about": "An answer §7's table does not hold (§5, the tests stop): \"approved\".", "outputs": ["stops:answer"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
  "acts": [
   {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null}
  ],
- "answers": {
-  "acts": {"a0": {"signer": "checked", "answers": [{"answer": "approved"}]}},
-  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}},
-  "invoices": {}
- },
- "keepersRead": [{"name": "K1"}], "evidence": []}
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "approved"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0"]}],
+ "evidence": []}

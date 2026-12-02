@@ -1,0 +1,10 @@
+{"about": "Gap 16 answered (§8.4): two Statements of K7 kinds, f7 before f4 on the list; the summary's parts stand in the order of the fingerprints' bytes.", "outputs": ["summary"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}, {"signer": "12"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
+  {"id": "a1", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "previous": null},
+  {"id": "a2", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": {"cmip": "f7", "parameters": null}, "previous": "a1"},
+  {"id": "a3", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": {"cmip": "f4", "parameters": null}, "previous": "a2"}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "a1": {"signer": "checked", "answers": [{"answer": "valid"}]}, "a2": {"signer": "checked", "answers": [{"answer": "shown"}]}, "a3": {"signer": "checked", "answers": [{"answer": "shown"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0", "a1", "a2", "a3"]}],
+ "evidence": []}

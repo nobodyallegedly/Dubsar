@@ -23,4 +23,4 @@ invoices: 1: settled 0, not settled 1 (Money's, as shown); of the not settled: c
 receipts: 1; answering no invoice held: 0
 ending: not dissolved (Agreements', as shown)
 acts: 4 held: 4 checked, 0 unchecked, 0 refused; 3 named, not held
-assembled by <app> <version>, as far as I can see: 1 keepers read (K1)
+assembled by test-app 0.0.0, as far as I can see: 1 keeper read (K1)

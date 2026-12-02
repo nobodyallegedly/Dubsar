@@ -1,20 +1,9 @@
-{"about": "Terms that name a clock, with two attempts to dissolve it orders (§5): 90 and 91 both name a0 in `closing_pointer`; the clock anchors 91 first.", "outputs": ["summary", "list"], "root": "a0",
+{"about": "Terms that name a clock, with two attempts to dissolve it orders (§5): 90 and 91 both name a0 in `closing_pointer`; the clock anchors 91 first. The anchorings carry the clock's order (stand-ins.md, 3): the library reads nothing into `time` (§8.2).", "outputs": ["summary", "list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
  "acts": [
   {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}, {"signer": "12"}], "authors": [0], "body": {"text": "e0", "socket": null}, "clock": "KC", "previous": null},
   {"id": "90", "signer": "12", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "12"}], "authors": [0], "body": {"text": "e5", "socket": null}, "closing_pointer": ["a0"], "previous": null},
   {"id": "91", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e6", "socket": null}, "closing_pointer": ["a0"], "previous": null}
  ],
- "answers": {
-  "acts": {
-   "a0": {"signer": "checked", "answers": [{"answer": "shown"}]},
-   "90": {"signer": "checked", "answers": [{"answer": "shown"}]},
-   "91": {"signer": "checked", "answers": [{"answer": "shown"}]}
-  },
-  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}},
-  "invoices": {}
- },
- "keepersRead": [{"name": "K1"}],
- "evidence": [
-  {"source": "KC", "termsClock": true, "kind": "anchoring", "act": "90", "time": "2026-12-02 10:00"},
-  {"source": "KC", "termsClock": true, "kind": "anchoring", "act": "91", "time": "2026-12-02 09:00"}
- ]}
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "90": {"signer": "checked", "answers": [{"answer": "shown"}]}, "91": {"signer": "checked", "answers": [{"answer": "shown"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0", "90", "91"]}],
+ "evidence": [{"source": "KC", "termsClock": true, "kind": "anchoring", "act": "90", "time": "2026-12-02 10:00", "clockOrder": "second"}, {"source": "KC", "termsClock": true, "kind": "anchoring", "act": "91", "time": "2026-12-02 09:00", "clockOrder": "first"}]}
