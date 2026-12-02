@@ -1,0 +1,2708 @@
+{
+ "cmip": "engagement",
+ "title": "Engagement, draft 1 (K7)",
+ "built_on": "Agreements draft 26 at MOR bbcdb0a0 (PR 292, P18), SHA-256 8f54292397f8d93c811a17e4a6c83e2faac96cc76a9544d18c03a59cbe157d7a: a draft, not a frozen core. Agreements is not to be used bare (draft 26, section 0). His words: \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\"",
+ "no_bytes": "No bytes. Acts are written in draft 26's field names (section 4), with only the fields these rules or the grammar beneath them read. `prev` is Envelopes' line field, read as a knot (5.13.1). `for` holds a root, written as a label; an identifier in it is written {\"signer\": ...}, E11's form 0, to show the fault. A cMIP is named by its working name, never a spec hash (stand-ins/kinds.md). No case depends on a key.",
+ "identities": "Every identity is a made-up test name (test-m1, test-venue, test-manager ...), standing for an identity hash (stand-ins/test-identities.md); roots and act ids are labels (B, V, E ...). No real identity, key, relay or clock.",
+ "given": "What the cMIP is given and does not compute: complete[Terms] (K2 or 5.4.1; absent: valid); power[act] (the K3 answer of the power whose sort is the act's kind; absent: not held); at_where[act] (5.8.2, K9; absent: valid); kind_ends[K7] (would dissolve or not); dissolved[root] and k1[root] (the stand-in, stand-ins/dissolved-answer.md); placed[act] (5.6.4's placement against a dissolution); fillings (K5, valid); anchor[act] and clock_orders (the clock's answers, 5.8.5).",
+ "ask": "{engagement: act}: does this Statement count as an engagement (EG-1 to EG-6)? {kind_output: act}: what does it state (EG-3 to EG-5)? {ended: root}: do the acts held meet this agreement's ending condition? {dissolved: root}: the stand-in's 5.5.3 answer.",
+ "cases": [
+  {
+   "id": "EG-01",
+   "rules": [
+    "EG-1",
+    "EG-2",
+    "EG-6"
+   ],
+   "about": "A manager who is no party (test-manager) makes the engagement for B under the power B gives for this kind (scenario 8.42); the K3 cMIP (stand-ins/who-may-sign.md) answers valid.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "engagement",
+    "qualifier": "as shown",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-02",
+   "rules": [
+    "EG-1",
+    "EG-2",
+    "EG-6"
+   ],
+   "about": "B gives no power for this kind: every member signs the same act, its for naming B (5.1.2, one signing).",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E-m1",
+     "act": "Statement",
+     "signer": "test-m1",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": "B",
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    },
+    {
+     "id": "E-m2",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": "a-m2-B",
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    },
+    {
+     "id": "E-m3",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": "a-m3-B",
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "ask": {
+    "engagement": "E-m1"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "engagement",
+    "qualifier": "as shown",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-03",
+   "rules": [
+    "EG-2"
+   ],
+   "about": "A power lacking and one member missing: m1 and m2 sign, m3 does not (yet).",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E-m1",
+     "act": "Statement",
+     "signer": "test-m1",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": "B",
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    },
+    {
+     "id": "E-m2",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": "a-m2-B",
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "ask": {
+    "engagement": "E-m1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "engagement",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-04",
+   "rules": [
+    "EG-2"
+   ],
+   "about": "No for: m1 makes it in its own name.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E-own",
+     "act": "Statement",
+     "signer": "test-m1",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "ask": {
+    "engagement": "E-own"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "engagement",
+    "rule": "EG-2",
+    "shown_as": "its signer's act"
+   }
+  },
+  {
+   "id": "EG-05",
+   "rules": [
+    "EG-2"
+   ],
+   "about": "for holds a signer's identifier (written as E11's form 0, {signer}): not an Agreements act (4.1; 4.3; scenario 8.43).",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": {
+      "signer": "test-m1"
+     },
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not an Agreements act",
+    "checked_under": "engagement",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-06",
+   "rules": [
+    "EG-2"
+   ],
+   "about": "under present beside for: a field draft 26 no longer gives (section 1; 4.1): not an Agreements act.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V"
+     ],
+     "under": "B"
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not an Agreements act",
+    "checked_under": "engagement",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-07",
+   "rules": [
+    "EG-1"
+   ],
+   "about": "Two acts named in relies_on.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "V2",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V2",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V",
+      "V2"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "engagement",
+    "rule": "EG-1"
+   }
+  },
+  {
+   "id": "EG-08",
+   "rules": [
+    "EG-1"
+   ],
+   "about": "The Terms act named does not name B among its parties.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "Vx",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "test-other-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "Vx"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "engagement",
+    "rule": "EG-1"
+   }
+  },
+  {
+   "id": "EG-09",
+   "rules": [
+    "EG-1"
+   ],
+   "about": "The Terms act named is not held.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V-not-held"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "engagement",
+    "rule": "EG-1"
+   }
+  },
+  {
+   "id": "EG-10",
+   "rules": [
+    "EG-1"
+   ],
+   "about": "No relies_on: no deal named.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B"
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "engagement",
+    "rule": "EG-1"
+   }
+  },
+  {
+   "id": "EG-11",
+   "rules": [
+    "EG-2"
+   ],
+   "about": "The power's K3 cMIP answers not valid (the signer is not the holder it names).",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-stranger",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "not valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "engagement",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-12",
+   "rules": [
+    "EG-2"
+   ],
+   "about": "The power's K3 answer is not held.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "engagement",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-13",
+   "rules": [
+    "EG-2"
+   ],
+   "about": "B gives no power for this kind; the manager, none of B's signers, signs for B: not B's signature (5.1.2, one level).",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "engagement",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-14",
+   "rules": [
+    "EG-6"
+   ],
+   "about": "An engagement made after B is dissolved: B dissolved (given, 5.5.3), the engagement shown after the acts that dissolve it (5.6.4, given).",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    },
+    "dissolved": {
+     "B": "dissolved"
+    },
+    "placed": {
+     "E": "after"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "engagement",
+    "rule": "EG-6"
+   }
+  },
+  {
+   "id": "EG-15",
+   "rules": [
+    "EG-6"
+   ],
+   "about": "Not at the where B's Terms state (test-keeper-1 does not hold it; 5.8.2, K9 given).",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    },
+    "at_where": {
+     "E": "not valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "engagement",
+    "rule": "EG-6"
+   }
+  },
+  {
+   "id": "EG-16",
+   "rules": [
+    "EG-2"
+   ],
+   "about": "for names another agreement (V), not B.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "V",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "engagement",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-17",
+   "rules": [
+    "EG-2"
+   ],
+   "about": "B's Terms not shown as complete: B cannot sign yet (5.1.2; 5.4.1).",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    },
+    "complete": {
+     "B": "not shown"
+    }
+   },
+   "ask": {
+    "engagement": "E"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "engagement",
+    "rule": "EG-2"
+   }
+  },
+  {
+   "id": "EG-18",
+   "rules": [
+    "EG-3",
+    "EG-4",
+    "EG-5"
+   ],
+   "about": "What a counting engagement states, for a reader (K7's row): B engaged under V from E on, until V is dissolved; no contest, would not dissolve B, gives no power; readers read V by fingerprint; it opens, meets or moves no obligation and says nothing of V's state.",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      },
+      {
+       "sort": "kind:test-engagement",
+       "cmip": "test-who-may-sign",
+       "params": {
+        "holder": "test-manager"
+       }
+      }
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E",
+     "act": "Statement",
+     "signer": "test-manager",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": null,
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "given": {
+    "power": {
+     "E": "valid"
+    }
+   },
+   "ask": {
+    "kind_output": "E"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "EG-3",
+    "states": {
+     "engaged": "B",
+     "under": "V",
+     "from": "E",
+     "until": "V is dissolved"
+    },
+    "is_contest": false,
+    "would_dissolve": false,
+    "gives_power": false,
+    "readers_read": [
+     "V"
+    ],
+    "obligations": "none opened, met or moved",
+    "deal_state": "not said"
+   }
+  },
+  {
+   "id": "EG-19",
+   "rules": [
+    "EG-3",
+    "EG-5"
+   ],
+   "about": "The same, V being dissolved: the engagement still says nothing of the deal's own state (EG-5); a reader asks the deal (NE-3).",
+   "acts": [
+    {
+     "id": "B",
+     "act": "Terms",
+     "signer": "test-m1",
+     "parties": [
+      {
+       "signer": "test-m1"
+      },
+      {
+       "signer": "test-m2"
+      },
+      {
+       "signer": "test-m3"
+      }
+     ],
+     "authors": [
+      0,
+      1,
+      2
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-not-while-engaged",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2,
+       "engagement": "kind:test-engagement"
+      }
+     },
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-m2-B",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-m3-B",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "V",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "B"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-V",
+      "cmip": "party-agreement-payouts"
+     },
+     "completion": {
+      "cmip": "test-completion-with-engagement",
+      "params": {}
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "E-m1",
+     "act": "Statement",
+     "signer": "test-m1",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": "B",
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    },
+    {
+     "id": "E-m2",
+     "act": "Statement",
+     "signer": "test-m2",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": "a-m2-B",
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    },
+    {
+     "id": "E-m3",
+     "act": "Statement",
+     "signer": "test-m3",
+     "terms": "B",
+     "kind": {
+      "cmip": "kind:test-engagement"
+     },
+     "previous": "a-m3-B",
+     "for": "B",
+     "relies_on": [
+      "V"
+     ]
+    }
+   ],
+   "given": {
+    "dissolved": {
+     "V": "dissolved"
+    }
+   },
+   "ask": {
+    "kind_output": "E-m2"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "EG-3",
+    "states": {
+     "engaged": "B",
+     "under": "V",
+     "from": "E-m2",
+     "until": "V is dissolved"
+    },
+    "deal_state": "not said"
+   }
+  }
+ ]
+}
