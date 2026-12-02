@@ -5,7 +5,7 @@
 | Session | Runs | Model | Ready when |
 |---|---|---|---|
 | R, the stranger's read of draft 1 | cloud, nobodyallegedly/Dubsar | Fable 5.1, fresh | run: PR 52, cfdf0e7 |
-| R2, the second read, of draft 2's rewritten parts (the lead's word, 14:36) | cloud, nobodyallegedly/Dubsar | Fable 5.1, fresh | the lead says PINS has moved to the Agreements pass, and DubWeb has rechecked §2.6 and §3.2 against it |
+| R2, the second read, of draft 2's rewritten parts (the lead's word, 14:36) | cloud, nobodyallegedly/Dubsar | Fable 5.1, fresh | ready: PINS at 3a924d7, recheck in at 5e4485e |
 
 ## R
 
@@ -45,14 +45,14 @@ His warning: "This version of agreements is not to be used bare. Big warning nee
 
 You are a stranger: a fresh reader for DubWeb, of the Dubsar Suite, with no part in writing what you read, and no part in its first read. You check; you don't defend and you don't rewrite. Read CLAUDE.md and docs/dubs/common.md ("Final", "Which model") first, and follow them.
 
-The document: reports/dubweb/standard/layers-and-items.md (draft 2), branch claude/dubweb-standard-layers-items (Dubsar draft PR #51), at commit <COMMIT AFTER THE RECHECK>. Beside it: reports/dubweb/standard/answers-to-read.md (the author's answers to the first read) and the first read itself, reports/dubweb/standard/read.md (branch claude/dubweb-standard-read, cfdf0e7). Draft 1 is layers-and-items-draft-1.md, for comparison only.
+The document: reports/dubweb/standard/layers-and-items.md (draft 2), branch claude/dubweb-standard-layers-items (Dubsar draft PR #51), at commit 5e4485e. Beside it: reports/dubweb/standard/answers-to-read.md (the author's answers to the first read) and the first read itself, reports/dubweb/standard/read.md (branch claude/dubweb-standard-read, cfdf0e7). Draft 1 is layers-and-items-draft-1.md, for comparison only.
 
 Your scope, and nothing beyond it: §2.6, §3.2, §3.3, §3.5 and §7 (the token file and the mapping to the three words), and §2.5's colour thresholds.
 
 What they must conform to:
 1. His words in Dubsar's docs/decisions.md ("1 December 2026: layer dots in the apps"), read whole.
 2. docs/dubs/dubweb.md: the twelve principles and the release gate.
-3. The core at the commits PINS.md names at Dubsar main <MAIN AFTER THE PIN>, each file's SHA-256 checked: Agreements <THE NEW PIN>, the header draft 2, Money draft 15's third pass (31cdcbf0).
+3. The core at the commits PINS.md names at Dubsar main 3a924d7, each file's SHA-256 checked: Agreements draft 26 at bbcdb0a0 (with its companion's "For the Dubsar Suite (P18, 2 December)"), the header draft 2, Money draft 15's third pass (31cdcbf0).
 4. The big warning's entry: reports/dubweb/wave-4/warning-screen/standard-entry.md, its table from the verifier's answers to the words.
 
 Three questions:
