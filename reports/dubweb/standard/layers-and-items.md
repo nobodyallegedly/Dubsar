@@ -221,6 +221,8 @@ No warning: nothing of Agreements is shown. The list has no rows.
 
 **8.10 Still not built, by design:** the drawn dots and an act's own screen belong to each app; "new since you last looked" needs what the app stored.
 
+**8.11 Rechecked against the day's last pins** (`PINS.md` at Dubsar main `c32283c`: Agreements draft 26 at `d6bc1337`, Money draft 15 at `dd767d96`, each SHA-256 checked): the field tables of both give the same fields under the same names as at `bbcdb0a0` and `31cdcbf0`; nothing in §2.6 or §3.2 changes. "Met" and "not met", coming as answer words, are already in §7's table.
+
 ## 9. His to choose, each with the default used here
 
 1. The colours (§2.5, §7): default, the table, with checked uncoloured.
