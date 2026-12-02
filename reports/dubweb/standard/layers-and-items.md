@@ -118,7 +118,7 @@ A library every Dubsar app uses, with no screen of its own: `layersOf(act)`, `it
 
 ## 6. His to choose, each with the default used here
 
-1. The six colours (§2.5): default, the table.
+1. The colours: the six layers' (§2.5) and the statuses' (§7); default, the two tables, with checked uncoloured.
 2. Whether a signer lights Identity (§2.6): default, no.
 3. Whether a payment tied to no agreement forms an item (§3.1): default, no.
 
@@ -126,4 +126,13 @@ A library every Dubsar app uses, with no screen of its own: `layersOf(act)`, `it
 
 *Corrected on 2 December, after DubWeb looked for the files:* the standard's earlier parts were never written as files. DubWeb's wave-1 constitution draft 1 (§2, "One standard, five apps") only lists them: the glossary, the message catalogue, the token file (each status's word, text mark, symbol and colour role), the command, help and error shapes, the exit codes, the version line, the release checklist. Its ground, `one-feel.md`, is in this repository (`reports/dubweb/before-wave-4/research/`). The only entry written is the big warning's (`reports/dubweb/wave-4/warning-screen/standard-entry.md`), which names the roles `notice` and `refused`.
 
-So §2.5's check against the status roles needs the **token file** first: the three words, each with its text mark, symbol and colour role, and `notice`. It is the next part of the standard to specify, before any build of the dots.
+So §2.5's check against the status roles needs the **token file**, given here as its first draft, DubWeb's lean:
+
+| Token | Text mark, first on the line | Symbol (never without the word) | Colour role | Default |
+|---|---|---|---|---|
+| checked | `[checked]` | ✓ U+2713 | `checked` | none: the text's own ink |
+| unchecked | `[unchecked]` | ? U+003F | `unchecked` | none: the text's own ink, dimmed |
+| refused | `[refused]` | ✗ U+2717 | `refused` | `#D55E00` |
+| notice | `[notice]` | ⚠ U+26A0 | `notice` | `#F0E442`, black text |
+
+Each of the three words is followed by what it names or why (principle 2). **Checked takes no colour:** a green tick reads as "this is good", which is a verdict the app does not give (principle 1); checked says only what the app could check. That also keeps every status role apart from the six layer colours. The other parts the constitution draft listed (glossary, message catalogue, command and error shapes, exit codes, version line, release checklist) are still to specify, each as its own entry.
