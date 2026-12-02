@@ -31,3 +31,5 @@
 **Also done in draft 3, from the MOR lead's answers of 16:16** (`on-C2-J2-BV.md`): the header's new pin; "not shown" for an act not at the one keeper named.
 
 **Does this change the text deeply?** DubLaw's reading: no rule's meaning changes but KC-1's check of `work` (10) and BC-5's first contest (4); the rest is words, marks, vectors and the checker. Whether a second read is needed is the Dubsar Suite lead's (`docs/dubs/common.md`, "Final"); by default it is not.
+
+**The lead's word (2 December, 17:36):** no second read of draft 3 by default. One condition: if the pass reports an item it could not place as the spec has it, a fresh Opus reads those items only. The lead reruns the checker before merging.
