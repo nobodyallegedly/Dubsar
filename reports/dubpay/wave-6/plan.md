@@ -111,3 +111,12 @@ Read at source by DubPay. What it changes in the two specs above:
 - **Rule 7:** an invoice whose `payee` is an agreement's root and whose `for` names it "is not invalid for its signer"; Money answers it **shown**, and its standing is Agreements'. The split's S12 (a payee that is an agreement G) reads so; its F3 waits for the Agreements pass (K3 asked of a Money act).
 - **Rule 9:** the rail Module's answer already "states the amount the payment moved"; the lead says it will also state the entry a payment reached. The refund's R2 and R3 (item 3) and the routing cMIP's own rule on the entry read both from that answer, never from a receipt's field. Written to now, labelled as coming where it is not yet in the pinned text.
 - **Rule 4, last paragraph:** an agreement "has no vault, no routing declaration and no rotation"; who writes its first pointer, and a fork of its pointers, are Agreements'. For session C (payouts to a party that is an agreement).
+
+## Agreements pinned (2 December, 15:23; PINS.md at Dubsar main 3a924d7; draft 26 at MOR bbcdb0a0, SHA-256 8f542923…, checked)
+
+Read at source by DubPay: the companion's "For the Dubsar Suite (P18, 2 December)". What it adds to the two specs:
+- **The split's F3 is answered.** A power's sort may name another layer's act type, as a pair (that layer's specification by its Text act id, and the act type); K3 may be asked of such an act; what the power reaches is the cMIP's, "nothing by default". So in draft 4: a payout invoice whose `payee` is an agreement G carries `for` G alone, is **shown** by Money (rule 7), and counts in G's name only where G's Terms give a power whose sort names Money's invoice and that power's K3 cMIP answers **valid**, and only at the where G's Terms state (5.8.2). Without G's Terms or that cMIP held: **unchecked**. The cases that rested on F3 are rewritten to this, each listed.
+- **In whose name:** such an act counts in the agreement's name and its known parties', never the signer's own (5.6.1(b), 5.6.3).
+- **No act is made for a person,** a filling's holder included. The refund's releases are the holder's own Statements under a power of the Terms; the waiver is its signer's own (5.6.1(a)).
+- **The price held once** (5.9.2): any other act that carries it counts only where the cMIP that judges that act finds it equal.
+- **Coming, written to now and labelled so:** a known party's fork will not reach a filling (5.10.6).
