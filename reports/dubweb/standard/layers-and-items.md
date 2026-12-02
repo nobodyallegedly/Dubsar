@@ -122,6 +122,8 @@ A library every Dubsar app uses, with no screen of its own: `layersOf(act)`, `it
 2. Whether a signer lights Identity (§2.6): default, no.
 3. Whether a payment tied to no agreement forms an item (§3.1): default, no.
 
-## 7. Not in Dubsar yet
+## 7. What the standard still lacks
 
-The standard's earlier parts (the glossary, the status words, the command and error shapes, the version line: DubWeb's wave-1 draft) are on his machine, not in this repository: the move's step 2 brought DubWeb's research (`reports/dubweb/before-wave-4/research/`, main `7448e7d`), not the standard's draft. This spec names its status roles from the big warning's entry, which is here. They should come over with the move; until then a build cannot check §2.5 against them.
+*Corrected on 2 December, after DubWeb looked for the files:* the standard's earlier parts were never written as files. DubWeb's wave-1 constitution draft 1 (§2, "One standard, five apps") only lists them: the glossary, the message catalogue, the token file (each status's word, text mark, symbol and colour role), the command, help and error shapes, the exit codes, the version line, the release checklist. Its ground, `one-feel.md`, is in this repository (`reports/dubweb/before-wave-4/research/`). The only entry written is the big warning's (`reports/dubweb/wave-4/warning-screen/standard-entry.md`), which names the roles `notice` and `refused`.
+
+So §2.5's check against the status roles needs the **token file** first: the three words, each with its text mark, symbol and colour role, and `notice`. It is the next part of the standard to specify, before any build of the dots.
