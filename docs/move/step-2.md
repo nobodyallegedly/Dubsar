@@ -43,7 +43,7 @@ A file present on several branches was taken once (the branches stack on each ot
 ## What did not come in this step
 
 - Code: the cMIP and Module crates, the relay program, the browser build's cMIP half (step 3); the clients, CI, releases and the site (step 4).
-- The Dubs' older branches in MOR (waves one to three, and earlier), whose work sits under MOR's `docs/` and `clients/`, not under `reports/dubsar/` or `tools/`: 37 branches. Whether their texts (catalogues, research, constitutions) move as text now or with step 4 is asked of the MOR lead.
+- From the Dubs' older branches (below): what is code under MOR's `clients/` (83 files on `dublaw-w3-clients-draft25`: the collective, desk and arbiter clients on draft 25), which waits for step 4.
 
 ## Checks
 
@@ -52,3 +52,50 @@ Every file was copied byte for byte from the MOR blob named by its branch. The w
 ## In MOR
 
 Nothing is removed there until the closing pull request. The Dubs' wave-four draft pull requests in MOR can now be closed with a pointer to this repository: DubLaw 453, 454, 457, 462, 463, 464, 476, 477, 478, 484; DubPay 456, 465, 466, 467, 468, 469, 471; DubWeb 458, 459, 460, 461, 481.
+
+## Step 2, second part (2 December, on the MOR lead's word of 14:10): the Dubs' older texts
+
+"Their texts (catalogues, research, constitutions) move now, as text, like step 2; what is code under clients/ waits for step 4. The same record and the same search before it lands."
+
+81 files from 32 older Dub branches in MOR (waves one to three, the checks, DubPay's constitution drafts), none on MOR's main, byte for byte:
+
+- `docs/dublaw/…` in MOR is `reports/dublaw/before-wave-4/…` here; `docs/dubpay/…` is `reports/dubpay/before-wave-4/…`; DubWeb's `out/research/…` is `reports/dubweb/before-wave-4/research/…`.
+- One path held different content on two branches (`docs/dublaw/check/cold-check-draft-1.md`): both are kept, the second with its branch in its name.
+- The five `dubsar-*` branches hold no text of a Dub (four add nothing that is not on MOR's main; one carries old spec and core files, MOR's own): nothing taken.
+
+| MOR branch | Head read | Files taken |
+|---|---|---|
+| `claude/dublaw-k1-cold-check-f9llj2` | `03a5923c` | 1 |
+| `claude/dublaw-k1-cold-check-fijwmg` | `72169631` | 1 |
+| `claude/dublaw-research-l1-keepers-52zhpb` | `94a0ac96` | 1 |
+| `claude/dublaw-research-l2-code-mc0bn7` | `c5abedc2` | 1 |
+| `claude/dublaw-research-l3-xsqdfw` | `55920ccd` | 1 |
+| `claude/dublaw-research-l4-collectives-gc7r7t` | `aeb5dbca` | 1 |
+| `claude/dublaw-research-l5-ma5bfm` | `c903f53a` | 1 |
+| `claude/dublaw-w2-catalogue` | `2f63b7c8` | 15 |
+| `claude/dublaw-w3-catalogue` | `a2a034cc` | 3 |
+| `claude/dublaw-w3-check` | `031d9e4b` | 11 |
+| `claude/dublaw-w3-clients-draft25` | `2bce1fd9` | 2 |
+| `claude/dubpay-c-records-and-way-out` | `6ef70a87` | 1 |
+| `claude/dubpay-check-c3` | `bbb1ce9e` | 1 |
+| `claude/dubpay-check-p4` | `1f557bd5` | 1 |
+| `claude/dubpay-check-p4-clean` | `a077f770` | 0 |
+| `claude/dubpay-check-w3c` | `a7992e60` | 3 |
+| `claude/dubpay-check-w3f` | `5ffcfb6a` | 1 |
+| `claude/dubpay-constitution-draft-2` | `c7102fac` | 1 |
+| `claude/dubpay-constitution-draft-4` | `3fa8c384` | 4 |
+| `claude/dubpay-fix-report-key` | `9c463d6a` | 3 |
+| `claude/dubpay-payment-failures-pj3w1a` | `835992ab` | 1 |
+| `claude/dubpay-research-money-testing` | `2c0ca677` | 1 |
+| `claude/dubpay-research-spec-process` | `dbbb909a` | 1 |
+| `claude/dubpay-w2-features` | `631976ed` | 3 |
+| `claude/dubpay-w2-listing` | `776bf4b8` | 4 |
+| `claude/dubpay-w3-catalogue` | `bd9008ea` | 4 |
+| `claude/dubpay-w3-catalogue-v2` | `e5a019b8` | 5 |
+| `claude/dubpay-w3-slice` | `666a19b6` | 5 |
+| `claude/dubweb-feed-discovery-catalogue-1172au` | `90e1eb02` | 1 |
+| `claude/dubweb-open-books-migration-wb6xoj` | `63103f28` | 1 |
+| `claude/dubweb-trust-safety-research-z4ah95` | `7d4335f4` | 1 |
+| `claude/dubweb-unified-design-y5w2ha` | `d539ec53` | 1 |
+
+**The same search:** his personal name, keys, signing words, onion and server addresses, ports of running services: none. Numbers that look like ports in the catalogue listings are positions in a feed's order, read in their lines. The listings (`listing-*.json`, `catalogue-*.json`, `apps-inventory.json`) are the catalogue scripts' output over the round's acts: act ids, positions, identities and window names, as already public on MOR's branches; no act's content, no key.
