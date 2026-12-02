@@ -66,3 +66,8 @@ His guide, quoted whole:
 The lead noted that DubPay's stranger's reads so far (the four Money cMIPs, the open-offer report) ran on Opus, before the guide, and leaned not to rerun them. He: "Yes, only for new material."
 - *Arrived at (to check):* the guide applies to new material; nothing already read is rerun for it.
 
+## 2 December 2026: the model guide, revised
+
+In MOR's ledger, "Fable dreams and verifies; Opus does the work" (17:18–17:19, MOR PR 548), read whole there. He: "We need to find out where opus can replace fable, at this speed we win’s last 3 days" The MOR lead set out where Opus can take over and that the number of passes costs more than the model. Asked whether to write it into the guide: "Yes, I rather have fable dream and verify and opus do the work"
+- *Arrived at (to check):* Fable dreams and verifies; Opus does the work. The MOR lead's reading and its working practice (one pass per text per day; reports and questions, not acknowledgements) are in `docs/dubs/common.md`, "Which model", labelled as the lead's.
+
