@@ -1,6 +1,6 @@
-# The shared standard: layer dots, the item, the list screen (spec, draft 3)
+# The shared standard: layer dots, the item, the list screen (spec, draft 4)
 
-*DubWeb's proposal, 2 December 2026, for the Dubsar apps' shared standard. Author: Nobody, allegedly. A spec, not a build. Draft 3: draft 2 (commit `5e4485e`) after its second read (`read-2.md`, branch `claude/dubweb-standard-read-2`, `933f285`), its seventeen points answered in `answers-to-read-2.md`; no third read, by the Dubsar Suite lead's word. Draft 2 was draft 1 (`layers-and-items-draft-1.md`, commit `4e60b31`) after its one stranger's read (`read.md`, branch `claude/dubweb-standard-read`, `cfdf0e7`, Dubsar PR 52), every point answered in writing in `answers-to-read.md`. Built on drafts, not a frozen core. Ground: `PINS.md` (Agreements draft 26 `d631e713`; the header draft 2 `54e5566a`; Money draft 15 `50dc49b6`), each file's SHA-256 checked. **Rechecked the same day against Money draft 15's third pass** (`31cdcbf0`, SHA-256 `36779977…`, `PINS.md` at Dubsar main `9770d9e`): every Money field named in §2.6 and §3.2 is in its tables under the same name and meaning (`payee`, `amount`, `to`, `serves`, `text`, `for`, `rail`, `rails`, `paid`, `answers`, `refund route`, `closes`, `settled by`, `previous`), and §3.3's words are its own ("closed", "settled", "not settled", "fork", "as shown"); one line added, a vault entry's unit. **And against Agreements draft 26 after its pass of 2 December** (`bbcdb0a0`, SHA-256 `8f542923…`, `PINS.md` at Dubsar main `3a924d7`): `under` is gone from its tables and `for` holds "the root of the agreement the act is made for … never a signer", as this spec already read them; every other field of §2.6 and §3.2 stands by name and meaning; three lines changed: a power's sort that names another layer's act type (it names a Text act), `authors`, and order given as a cMIP's output (§3.5). In this spec's own tables `for` names an agreement only and `under` is not read (MOR's ledger, "Only agreements are acted for; one field, `for`"); the header is implemented exactly as pinned (since 2 December, 16:20: `833b5755`, A2 on `for` alone; the word "under" stays in C3, A1, A3 and A7, for cMIPs). Nothing here is built on the sub-act. DubWeb's wording unless quoted; every default marked "DubWeb's lean" is his to change (§8).*
+*DubWeb's proposal, 2 December 2026, for the Dubsar apps' shared standard. Author: Nobody, allegedly. A spec, not a build. Draft 3: draft 2 (commit `5e4485e`) after its second read (`read-2.md`, branch `claude/dubweb-standard-read-2`, `933f285`), its seventeen points answered in `answers-to-read-2.md`; no third read, by the Dubsar Suite lead's word. Draft 2 was draft 1 (`layers-and-items-draft-1.md`, commit `4e60b31`) after its one stranger's read (`read.md`, branch `claude/dubweb-standard-read`, `cfdf0e7`, Dubsar PR 52), every point answered in writing in `answers-to-read.md`. Built on drafts, not a frozen core. Ground: `PINS.md` (Agreements draft 26 `d631e713`; the header draft 2 `54e5566a`; Money draft 15 `50dc49b6`), each file's SHA-256 checked. **Rechecked the same day against Money draft 15's third pass** (`31cdcbf0`, SHA-256 `36779977…`, `PINS.md` at Dubsar main `9770d9e`): every Money field named in §2.6 and §3.2 is in its tables under the same name and meaning (`payee`, `amount`, `to`, `serves`, `text`, `for`, `rail`, `rails`, `paid`, `answers`, `refund route`, `closes`, `settled by`, `previous`), and §3.3's words are its own ("closed", "settled", "not settled", "fork", "as shown"); one line added, a vault entry's unit. **And against Agreements draft 26 after its pass of 2 December** (`bbcdb0a0`, SHA-256 `8f542923…`, `PINS.md` at Dubsar main `3a924d7`): `under` is gone from its tables and `for` holds "the root of the agreement the act is made for … never a signer", as this spec already read them; every other field of §2.6 and §3.2 stands by name and meaning; three lines changed: a power's sort that names another layer's act type (it names a Text act), `authors`, and order given as a cMIP's output (§3.5). In this spec's own tables `for` names an agreement only and `under` is not read (MOR's ledger, "Only agreements are acted for; one field, `for`"); the header is implemented exactly as pinned (since 2 December, 16:20: `833b5755`, A2 on `for` alone; the word "under" stays in C3, A1, A3 and A7, for cMIPs). Nothing here is built on the sub-act. DubWeb's wording unless quoted; every default marked "DubWeb's lean" is his to change (§9).*
 
 > **This version of agreements is not to be used bare. Big warning needs to be placed on it.** (Nobody, allegedly.)
 
@@ -177,7 +177,51 @@ A receipt's `amount` that differs from the Terms' is **not** refused: whether th
 
 The standard's other parts (glossary, message catalogue, command and error shapes, exit codes, version line, release checklist) are still to specify, each as its own entry.
 
-## 8. His to choose, each with the default used here
+## 8. After the build: the gaps answered (draft 4)
+
+*Added 2 December 2026. The build (`reports/dubweb/standard/build/`, branch `claude/dubweb-standard-build-bmkjc1`, `4408f30`, Dubsar PR 65) chose nothing and listed 22 gaps and 14 readings (`build/gaps.md`). Each is answered here. Where this section and an earlier one differ, this section governs.*
+
+**8.1 What comes in** (replacing §5's signatures): `layersOf(act, actsHeld?)`; `itemOf(root, actsHeld, answers, keepersRead, evidence)`; `summaryText(item, app, reader)`; `listRows(item)`; `openBook(item, app)`. `app` is the app's name and version. `reader` says whether this reader has pressed "I have read this". `answers` also carries, for the Terms act R, one answer per socket, as the warning's entry lists them. Each keeper in `keepersRead` comes with the ids of the acts it holds.
+
+**8.2 The list row,** whole:
+
+```
+<n>  <layers, in §2.3's text form>  <kind>  <mact>  signer <mid>, <checked | unchecked: why>  <word>: <answers>[  tied by <field> to row <m>][  order not proven][  text: none: no route | no header in its text][  <time>, per clock][  first, per clock | second, per clock][  held here only][  this reader's evidence, <source>: <what it says>]
+```
+
+- `<kind>`: for an act that carries header lines, its C3. For an act of Identity or Text, the same form, written by the app from the act's inside field 0: the layer's name, `, `, and the type's name as its MIR names it (both from `layers.json`'s first table). For an act whose `spec` names a cMIP's act type, the cMIP's `mspec`, `, type ` and the number: **a stand-in**, DubWeb's, until the header gives C3's form there (sent to the MOR lead).
+- `<answers>`: one answer is `<the answer>[ under <mspec> | by default][, <qualifier>][: <reason>]`. Where the answer is the word itself, it is not said twice: `unchecked: rail Module not held`. Two answers (§7): `Money's: <answer>; Agreements': <answer>`.
+- `tied by` is left out on the root's row, which is tied to nothing.
+- `<time>` and an evidence label's two parts are strings the app passes in; the library prints them and reads nothing into them. Two attempts to dissolve that the Terms' clock orders stand in that order where naming proves none between them.
+- `held here only` is the app's note, not an answer: on a row whose act no keeper read holds. The word still comes from the verifier's answer.
+- The word stands bare before its colon on a row, as in §4.4; the text mark `[checked]` is for a line that begins with it.
+
+**8.3 Other rows of the list.** A gap row: `<n>  named by row <m>, in <field>: <the fingerprint, in the form its field's row gives in layers.json: mact for an act, mspec for a cMIP or Module>; not held, as far as I can see`. An agreement named (a party; an entry of `closing_pointer`; an entry of `relies_on` that names held Terms): `<n>  layers: · · · · A ·  agreement <mact>: its own item  named by row <m>, in <field>`; it is counted neither as held nor as named and not held.
+
+**8.4 The summary.** A row is left out only where every count on it is 0 (not its first count alone). `<k> keepers read` is `1 keeper read` for one, and `0 keepers read` with no brackets for none. Several K7 cMIPs stand in the order of their fingerprints' bytes. Several things lacking: each distinct reason once, in the list's order, joined by `; `. The warning's short form, after "I have read this", takes its counts from R's socket answers.
+
+**8.5 The empty page** (a root asked for, no act held), whole:
+
+```
+layers: · · · · · ·
+nothing held for <mact>, as far as I can see
+acts: 0 held; 0 named, not held
+assembled by <app> <version>, as far as I can see: <k> keepers read (…)
+```
+
+No warning: nothing of Agreements is shown. The list has no rows.
+
+**8.6 The open book,** whole: the warning's full form; `layers`; the `Terms` row; `parties`; `statements`; `invoices`; `receipts: <r>`; for each unit, `received: <value> <unit's mact>, in <r> receipts, summed by <app> <version>`; `ending`; `assembled`. No `acts` row, no list, nothing else.
+
+**8.7 `layers.json`.** Added rows: a power's sort that is one of the words, nothing; a power's sort that is a K7 fingerprint, Development; a specification's fields 2 and 7 and a bake's field 9, nothing. The rule that an unlisted field stops the tests holds for acts of Agreements and Money, whose drafts are pinned; on acts of the other layers an unlisted field lights nothing and stops nothing, until their drafts are pinned.
+
+**8.8 The colour script** computes the sRGB matrix from the primaries and the D65 white (IEC 61966-2-1) and types none; two scripts agree where no number differs by more than 0.01.
+
+**8.9 The build's readings,** confirmed as it made them: 1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 14. Corrected: 4 (the word is not said twice, §8.2); 8 (§8.4's first sentence); 13 (the singular, §8.4).
+
+**8.10 Still not built, by design:** the drawn dots and an act's own screen belong to each app; "new since you last looked" needs what the app stored.
+
+## 9. His to choose, each with the default used here
 
 1. The colours (§2.5, §7): default, the table, with checked uncoloured.
 2. Whether a signer lights Identity (§2.6): default, no.

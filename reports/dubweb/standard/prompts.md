@@ -6,7 +6,8 @@
 |---|---|---|---|
 | R, the stranger's read of draft 1 | cloud, nobodyallegedly/Dubsar | Fable 5.1, fresh | run: PR 52, cfdf0e7 |
 | R2, the second read, of draft 2's rewritten parts (the lead's word, 14:36) | cloud, nobodyallegedly/Dubsar | Fable 5.1, fresh | run: 933f285 |
-| Build, the library of §5 (the lead's word, 2 December 16:17) | cloud, nobodyallegedly/Dubsar | Opus 5.5 | ready: the spec is on main, fde7847 |
+| Build, the library of §5 (the lead's word, 2 December 16:17) | cloud, nobodyallegedly/Dubsar | Opus 5.5 | run: PR 65, 4408f30; 92 pass, 22 gaps |
+| Build 2, §8's answers carried out | cloud, nobodyallegedly/Dubsar | Opus 5.5 | ready: draft 4 on claude/dubweb-standard-after-build |
 
 ## R
 
@@ -95,4 +96,26 @@ Rules:
 Produce on branch claude/dubweb-standard-build from main: the code, layers.json, tokens.json, the tests, stand-ins.md, gaps.md, results.md (plain language first; how to run: one command). Check the diff as CLAUDE.md says, push, open a draft PR; never merge.
 
 Last lines of your reply: the branch, the paths, the PR number and link, how many tests pass and how many gaps, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
+
+## Build 2
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+
+You are a build session of DubWeb, of the Dubsar Suite, continuing the standard's library. Read CLAUDE.md, docs/dubs/common.md and docs/dubs/dubweb.md first, and follow them.
+
+The library: reports/dubweb/standard/build/, branch claude/dubweb-standard-build-bmkjc1 (Dubsar draft PR 65), commit 4408f30: its results.md, gaps.md and stand-ins.md, read whole. The spec: reports/dubweb/standard/layers-and-items.md, draft 4, on branch claude/dubweb-standard-after-build (or main, once merged); name the commit you read. Its new §8 answers each of the 22 gaps and the 14 readings; where §8 and an earlier section differ, §8 governs. The core at the commits PINS.md names, each SHA-256 checked.
+
+Task: carry §8 out, exactly, choosing nothing.
+1. For each gap 1 to 22: first write, by hand from §8, the expected text for its case (and for cases 19, 20, 21, 22 and 29, which had none), in a commit of its own before any code changes. Then change the code until each matches. A gap test that failed on purpose is replaced by a test that passes on the answer; say in results.md which.
+2. For readings 4, 8 and 13, which §8.9 corrects: change the expected texts they touch by hand first, in that same first commit, listing each file changed and why; then the code.
+3. The new inputs of §8.1 (`app`, `reader`, R's socket answers, each keeper's act ids) go in stand-ins.md where they are stand-ins.
+4. Where §8 still does not say what to do, do not choose: a failing test named for the gap, and a line in gaps.md. Say plainly how many gaps remain.
+5. Rerun everything; in results.md: what was run, what passed, what was only built. Used is not checked.
+
+Commit on the same branch, claude/dubweb-standard-build-bmkjc1 (PR 65 follows it). Check the diff as CLAUDE.md says, push; never merge.
+
+Last lines of your reply: the branch, the commit, how many tests pass, how many gaps remain, and one line for Nobody, allegedly, to pass on to DubWeb.
 ~~~
