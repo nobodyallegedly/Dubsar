@@ -60,3 +60,13 @@ Held until Money's third pass and Agreements' pass land: it acts for an agreemen
 1. Now: this plan; the seam with DubLaw.
 2. When today's two passes are pinned: session A (the split, draft 4), then its one stranger's read.
 3. After DubLaw's answer: session B. After the passes: session C.
+
+## The MOR lead's answers to the two reports (2 December, MOR PR 539), as they bear on this plan
+
+The MOR lead's, to check; read whole in MOR's `docs/lead/notes/2026-12-02-answers-dubsar-two-reports.md`. For the split's draft 4:
+- **A payout's invoice is the payee's own** (answer 8); `for` only on a receipt the agreement's side brings in. Draft 3's S12 already reads so; draft 4 keeps it and drops `under`.
+- **The price is held once, in the Terms** (answer 5): another act that carries it counts only where the cMIP judging that act finds it equal ("copy and check").
+- **Open invoices after an ending are a stated cost** (answer 4): an invoice K1 reads no open obligation for. So O1 stays as written: lines and undivided receipts are obligations; a bare open invoice is not.
+- **K goes into Agreements' next pass** (answers 1 and 2), with `for` alone: the split's F3 (70 of 105 cases) is rewritten once that pass is pinned, in the same draft 4.
+- **No scoped key** (answer 11): whoever acts for an agreement signs with their own key.
+- **The sub-act is not taken up:** nothing in draft 4 rests on it.
