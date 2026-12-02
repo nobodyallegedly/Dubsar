@@ -189,7 +189,7 @@ The standard's other parts (glossary, message catalogue, command and error shape
 <n>  <layers, in §2.3's text form>  <kind>  <mact>  signer <mid>, <checked | unchecked: why>  <word>: <answers>[  tied by <field> to row <m>][  order not proven][  text: none: no route | no header in its text][  <time>, per clock][  first, per clock | second, per clock][  held here only][  this reader's evidence, <source>: <what it says>]
 ```
 
-- `<kind>`: for an act that carries header lines, its C3. For an act of Identity or Text, the same form, written by the app from the act's inside field 0: the layer's name, `, `, and the type's name as its MIR names it (both from `layers.json`'s first table). For an act whose `spec` names a cMIP's act type, the cMIP's `mspec`, `, type ` and the number: **a stand-in**, DubWeb's, until the header gives C3's form there (sent to the MOR lead).
+- `<kind>`: for an act that carries header lines, its C3. For an act of Identity or Text, the same form, written by the app from the act's inside field 0: the layer's name, `, `, and the type's name as its MIR names it (both from `layers.json`'s first table). For an act whose `spec` names a cMIP's act type, the cMIP's `mspec`, `, ` and the type by the name the cMIP's own specification gives it, or `type ` and its number where it gives none, or where the app does not hold that specification (the MOR lead's answer of 2 December, 17:48, for the header's next pass; the last clause is DubWeb's, to check against that pass). The kind of an act of Identity or Text, above, is by the same answer the wording the header will state.
 - `<answers>`: one answer is `<the answer>[ under <mspec> | by default][, <qualifier>][: <reason>]`. Where the answer is the word itself, it is not said twice: `unchecked: rail Module not held`. Two answers (§7): `Money's: <answer>; Agreements': <answer>`.
 - `tied by` is left out on the root's row, which is tied to nothing.
 - `<time>` and an evidence label's two parts are strings the app passes in; the library prints them and reads nothing into them. Two attempts to dissolve that the Terms' clock orders stand in that order where naming proves none between them.
@@ -222,6 +222,8 @@ No warning: nothing of Agreements is shown. The list has no rows.
 **8.10 Still not built, by design:** the drawn dots and an act's own screen belong to each app; "new since you last looked" needs what the app stored.
 
 **8.11 Rechecked against the day's last pins** (`PINS.md` at Dubsar main `c32283c`: Agreements draft 26 at `d6bc1337`, Money draft 15 at `dd767d96`, each SHA-256 checked): the field tables of both give the same fields under the same names as at `bbcdb0a0` and `31cdcbf0`; nothing in §2.6 or §3.2 changes. "Met" and "not met", coming as answer words, are already in §7's table.
+
+**8.12 To add after the next pin, not before:** a summary row for obligations, met or not met, as the body's cMIP (K1) answers. By the MOR lead's answer to DubPay (2 December), an obligation may be answered met on a valid receipt with no invoice end, while Money still answers its invoice not settled: the two rows will then stand side by side, each its layer's, and a reader must not take "not settled" for "not met". The words come in Agreements' next pass.
 
 ## 9. His to choose, each with the default used here
 
