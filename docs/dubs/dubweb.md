@@ -59,7 +59,7 @@ The base every Dubsar app passes first; DubPay and DubLaw add their area's gates
 
 - **Where:** in this repository, on a branch, as a draft pull request; results under `reports/dubweb/wave-N/<session>/`. A session runs in the cloud by default; on the Mac only where it must read the round's copy (`_research/`), and then it reads, never commits, from there.
 - **The prompt:** one task; whole in one code box; environment and model on the two lines above the box; it opens with the current wish quoted, then his warning where it touches Agreements; it names the MOR commits it reads (`PINS.md`) and carries in itself, or in this repository, everything it needs. A prompt is given only when its session can run; until then it is kept, whole, in the task's `prompts.md` in this repository, and given at that moment, saying which run side by side.
-- **Models:** Opus for exact work and checks; Fable for the most judgment; a check always on a different model from the work it checks.
+- **Models:** as `docs/dubs/common.md` ("Which model") says; this file adds nothing to it.
 - **Checks before anything goes to the lead:** counts rerun by DubWeb; another Dub's figure rerun before quoting. A stranger's read as `docs/dubs/common.md` ("Final") sets it: one per deliverable; a section quoted whole in another Dub's report gets none of its own.
 - **Hand-back:** the branch, the paths and the pull request in the reply's last lines, and one line for Nobody, allegedly, to pass on. Not pushed is not delivered.
 - **DubWeb's own window** pushes to this repository itself: its prompts, reports and notes go here on a branch, as a draft pull request. It writes nothing on the Mac; it reads there only what a task needs from the round's copy.
@@ -85,4 +85,5 @@ From constitution draft 4, the lead's common part of 20 November, `_team/RULES.m
 - "DubWeb's own window cannot push" and "short notes on the MOR relay" (this file, 29 November): changed on 30 November; the window now pushes here itself, and writes nothing on the Mac, so he is not asked for permission each time.
 - "Prompts are given together, saying which run side by side and which wait": changed on 30 November, his word: "Never share prompts for sessions that are not ready to be run, save it somewhere for sharing later pls."
 - "Every lean read by a stranger session … no lean skips it": changed on 1 December to `docs/dubs/common.md`'s rule, his words: "How many strangers read are we gona do for a report? It’s a bit too much it seems".
+- "Opus for exact work and checks; Fable for the most judgment; a check always on a different model": dropped on 2 December; his model guide in `docs/dubs/common.md` ("Which model") decides the Model line.
 - Grounds older than the round's acts (draft 1's web research): not cited, as in draft 4.
