@@ -1,0 +1,2068 @@
+{
+ "title": "The baker's contest, draft 1: vectors",
+ "text": "bakers-contest-draft-1.md",
+ "kind": "kind:test-bakers-contest",
+ "author": "Nobody, allegedly",
+ "licence": "CC BY 4.0",
+ "built_on": "Agreements draft 26 (MOR d631e7136c764c5d18f07546eb8cea05ff7e7556, docs/agreements-from-scratch/draft-26.md, SHA-256 f116472df7d9aa6d6e961ae95dccd3ccb74a06ff47785e785ef36fc1223fbe75) and Money draft 15 (MOR 50dc49b65ee0509e0ca1ae42801fb0ced7359274, SHA-256 4f324c59efac43cc9d77650bce91d04b3233578c21df1af58e7ba6e5e80b88f8): drafts, not a frozen core. Agreements is not to be used bare.",
+ "warning": "This version of agreements is not to be used bare. Big warning needs to be placed on it. (Nobody, allegedly)",
+ "no_bytes": "No bytes: acts are written in draft 26 section 4 field names (Terms, Statement) and Money draft 15 field names (Invoice, Receipt) as JSON, not in encoding 3; encoding 3 is not pinned here. `id`, `type` and `signer` stand for what the core gives every act (its act id, its layer and act type, who signed it); they are not fields of section 4.",
+ "identities": "Every identity, clock, kind, cMIP and fingerprint here is a made-up test name (*.test, fp:*, kind:test-*, clock:test-*, stand-in:*): stand-ins/test-identities.md.",
+ "env_note": "env holds what the verifier holds beside the acts: which cMIPs it holds (kinds_held, cmips_held), the spot cMIPs' answers (k5, by cMIP then signer), anchorings to the Terms' clock (anchor, by act id, given by hand: stand-ins/test-identities.md), and the dissolution (dissolved.by, the acts that met the ending condition, given by hand as a stand-in for K4 and K1). env entries are not acts.",
+ "questions": "counts: does the contest count as an act of the agreement (BC-2/KC-2/KC-5, 5.14.1)? matter: what the kind answers about what it states (BC-1, BC-3 to BC-5; KC-1, KC-3, KC-4). reaches: whom it reaches (BC-6/KC-6). readers: which cMIPs may read it (BC-10/KC-9). decision: does a decision count through Terms dissolved (5.6.4)? obligation: the obligation part's reading (BC-9, stand-ins/obligation-part.md; KC-9).",
+ "stand_ins": "kinds: stand-ins/kinds.md; the claimants' spot (stand-in:claimant-spot): stand-ins/claimant-spot.md; the declaration: stand-ins/declaration-form.md; names: stand-ins/test-identities.md. `what: bake` on an Envelopes act is a test label, not Envelopes' field.",
+ "env_defaults": {
+  "kinds_held": [
+   "kind:test-bakers-contest",
+   "kind:test-decision"
+  ],
+  "cmips_held": [
+   "stand-in:claimant-spot"
+  ],
+  "k5": {},
+  "anchor": {},
+  "dissolved": null
+ },
+ "cases": [
+  {
+   "id": "k-known-party",
+   "says": "The baker is a known party of the copier's Terms and contests them, naming his own bake B1.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-2",
+     "qualifiers": []
+    },
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-4",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-claimant-filling",
+   "says": "The copier's Terms name a claimants' spot; the baker fills it (on the stand-in) and contests.",
+   "env": {
+    "k5": {
+     "stand-in:claimant-spot": {
+      "baker.test": "valid"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "role": {
+        "cmip": "stand-in:claimant-spot",
+        "params": {}
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "role": 1
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-5",
+     "qualifiers": []
+    },
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-4",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-claimant-cmip-lacking",
+   "says": "The claimants' spot's cMIP is not held.",
+   "env": {
+    "cmips_held": []
+   },
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "role": {
+        "cmip": "stand-in:claimant-spot",
+        "params": {}
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "role": 1
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "unchecked",
+     "rule": "KC-2",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-no-standing",
+   "says": "A rights holder who is no known party and holds no filling contests: shown as his act only.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": null,
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "not shown",
+     "rule": "KC-5",
+     "qualifiers": []
+    },
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-4",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-relies-another",
+   "says": "relies_on names the copier's bake, not the baker's own act.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B2"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "not valid",
+     "rule": "KC-3",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-relies-two",
+   "says": "relies_on names two acts.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1",
+      "W1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "not valid",
+     "rule": "KC-3",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-relies-not-text-env",
+   "says": "relies_on names the baker's own assent: no Text or Envelopes act.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "not valid",
+     "rule": "KC-3",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-claim-not-held",
+   "says": "The act the claim rests on is not held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "unchecked",
+     "rule": "KC-3",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-content-no-work",
+   "says": "content lacks work.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-2",
+     "qualifiers": []
+    },
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "not valid",
+     "rule": "KC-1",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-content-work-not-fp",
+   "says": "work is not a fingerprint.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": 7,
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-2",
+     "qualifiers": []
+    },
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "not valid",
+     "rule": "KC-1",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-content-bad-asks",
+   "says": "asks is a word the kind does not give.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "refund"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-2",
+     "qualifiers": []
+    },
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "not valid",
+     "rule": "KC-1",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-content-extra-field",
+   "says": "content carries a field the kind does not give.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "share",
+      "ground": "other"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-2",
+     "qualifiers": []
+    },
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "not valid",
+     "rule": "KC-1",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-content-words-not-fp",
+   "says": "words is not a fingerprint.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "share",
+      "words": false
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-2",
+     "qualifiers": []
+    },
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "not valid",
+     "rule": "KC-1",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-content-share-words",
+   "says": "asks share, with words by fingerprint: in form.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "share",
+      "words": "W8"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    },
+    {
+     "id": "W8",
+     "type": "Text",
+     "signer": "baker.test"
+    }
+   ],
+   "expect": [
+    {
+     "question": "matter",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-4",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-reaches",
+   "says": "Whom the baker's contest reaches.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "reaches",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-6",
+     "qualifiers": [],
+     "reaches": [
+      "party 0: copier.test",
+      "party 1: baker.test",
+      "the judge under powers entry 0 (fp:judge-draft-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-after-dissolution",
+   "says": "The copier's Terms are dissolved (given by hand); the baker, a known party, contests after.",
+   "env": {
+    "dissolved": {
+     "by": [
+      "E1"
+     ]
+    }
+   },
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-8",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-readers",
+   "says": "Which cMIPs may read a baker's contest.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "readers",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-9",
+     "qualifiers": [],
+     "readers": [
+      "a judge (K3, a decision kind)",
+      "a release kind (DubPay's)",
+      "an ending condition (K4)",
+      "the body's obligation part (K1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-no-obligation",
+   "says": "The baker's kind opens no obligation.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "obligation",
+     "act": "K1",
+     "answer": "not shown",
+     "rule": "KC-9",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-decides-nothing",
+   "says": "The baker asks stop: the contest itself stops nothing.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "decides",
+     "act": "K1",
+     "answer": "not shown",
+     "rule": "KC-7",
+     "qualifiers": []
+    }
+   ]
+  },
+  {
+   "id": "k-fork",
+   "says": "The baker signs two contests naming the same previous.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "baker.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "envelope": "B2",
+     "envelope_at": "B2",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    },
+    {
+     "id": "K2",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "kind:test-bakers-contest",
+     "content": {
+      "work": "B2",
+      "asks": "share"
+     },
+     "previous": "A1",
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "fork",
+     "rule": "5.7.2",
+     "qualifiers": [
+      "as shown"
+     ]
+    }
+   ]
+  }
+ ]
+}
