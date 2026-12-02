@@ -24,3 +24,15 @@ Each report read whole. C2: thirteen items of thirteen done; no draft-1 case cha
 **For the MOR lead's batch, gathered** (none for him): K4 asking whether another agreement is dissolved (BV 1; DubPay cites it); 5.5.3 against 5.14.1 for a contest after the dissolution (C2 1); the header's C5 for a K7 contest kind, and A2 and C3 after P18 (C2 3, J2 1); K7's and K3's "Accepts" naming the acts their fields name (C2 4, J2 3); 5.8.3's answer word with one keeper (J2 2).
 
 **Next.** The contest kinds' one stranger's read (Fable 5.1), on C2 at `f942163`. The judge's read follows it, since the judge reads the contest kinds; BV's draft 2, then its read.
+
+## The MOR lead's answers (MOR main `7ae27b9c`, `docs/lead/notes/2026-12-02-answers-dubsar-wave-5.md`, read whole; the lead's, to check)
+
+As DubLaw leaned on 1 to 4 and on BV's second question; against the lean on 5. What each changes in DubLaw's texts, to be done once, with the stranger's read's answers:
+
+- **5, one keeper, the act not there: not shown** (his words: "As far as I can see is the honest answer"), not "not valid by default". The judge's draft 2 built the other reading (its F9 and the case of a decision not at the stated where): that case's answer changes to **not shown**, naming how many keepers were asked, and F9 leaves. The contest kinds and BV are reread for the same word.
+- **1, K4 may ask whether another agreement is dissolved**, in K4's row and K1's: BV's `stand-ins/dissolved-answer.md` stays, labelled as waiting for the pass after P19, until the pin moves; then NE-3 is TRACED and the stand-in goes.
+- **2, a contest after the dissolution:** 5.5.3 gains "but as 5.14.1 says": F1 and KF4 leave the contest kinds when the pin moves.
+- **3, the header:** draft 2 is now at `833b5755` (PINS.md, Dubsar main `cad1756`), A2 on `for` alone; C5's `contested` for a K7 contest kind comes in its next pass. Part 9 of each text cites the new pin at its next change.
+- **4, "Accepts":** K7's and K3's rows will name "and the acts its fields name, by fingerprint".
+- **A payment's place on the clock** is through the Statement that names its receipt in `settlement`, anchored (5.8.5). The buyer's contest is such a Statement; BC-9's window stays from the assent's anchoring, which that answer does not disturb.
+- **Met and not met** are the words for the obligations part; **valid** for every other check. BC-9 and the stand-in already say "not met".
