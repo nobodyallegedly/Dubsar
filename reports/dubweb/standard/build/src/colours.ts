@@ -1,6 +1,7 @@
-// The colour script of §2.5 (reports/dubweb/standard/layers-and-items.md, draft 3, Dubsar main 5deb41c).
+// The colour script of §2.5 (reports/dubweb/standard/layers-and-items.md; draft 4, commit 2c55288, §8.8).
 // Run from the repository's root:  node reports/dubweb/standard/build/src/colours.ts
 // With --compare FILE: compares, number for number at two decimals, with the output of read-2-colours.py saved in FILE.
+// §8.8: "two scripts agree where no number differs by more than 0.01"; the script exits with 1 only where one does.
 //
 // Its three constraints (the numbers are DubWeb's lean, §2.5):
 //  1. the initial or symbol on its fill: contrast 4.5 to 1 or more (WCAG's relative-luminance formula);
@@ -143,20 +144,27 @@ if (at > 0) {
   // read-2-colours.py's lines: "  <role> <hex> on <ink>: <ratio>" and "  <a> / <b>  <normal> <protan> <deutan> <tritan>".
   const text = readFileSync(process.argv[at + 1], "utf8").split("\n");
   let same = 0;
-  const differ: string[] = [];
+  const near: string[] = [];
+  const far: string[] = [];
+  // Compared in hundredths, as printed at two decimals, so that no floating-point remainder decides.
+  const compare = (label: string, ours: string, theirs: string) => {
+    if (ours === theirs) { same++; return; }
+    const d = Number.isFinite(Number(theirs)) ? Math.abs(Math.round(Number(ours) * 100) - Math.round(Number(theirs) * 100)) : Infinity;
+    (d <= 1 ? near : far).push(`${label}: ours ${ours}, theirs ${theirs}`);
+  };
   for (const r of ratios) {
     const line = text.find((l) => new RegExp(`^\\s+${r.role}\\s+${r.hex} on`).test(l));
-    const theirs = line ? line.split(":").pop()!.trim() : "missing";
-    if (theirs === f2(r.ratio)) same++;
-    else differ.push(`${r.role}: ours ${f2(r.ratio)}, theirs ${theirs}`);
+    compare(r.role, f2(r.ratio), line ? line.split(":").pop()!.trim() : "missing");
   }
   for (const p of pairs) {
     const line = text.find((l) => l.trim().startsWith(`${p.a} / ${p.b} `));
-    const theirs = line ? line.trim().split(/\s+/).slice(-4) : ["missing"];
-    const ours = [p.normal, p.protanopia, p.deuteranopia, p.tritanopia].map(f2);
-    ours.forEach((o, k) => (o === theirs[k] ? same++ : differ.push(`${p.a} / ${p.b}, column ${k + 1}: ours ${o}, theirs ${theirs[k]}`)));
+    const theirs = line ? line.trim().split(/\s+/).slice(-4) : ["missing", "missing", "missing", "missing"];
+    [p.normal, p.protanopia, p.deuteranopia, p.tritanopia].map(f2).forEach((o, k) => compare(`${p.a} / ${p.b}, column ${k + 1}`, o, theirs[k]));
   }
-  console.log(`\nCompared with ${process.argv[at + 1]}: ${same} of ${ratios.length + pairs.length * 4} numbers the same at two decimals${differ.length ? "; differ:\n  " + differ.join("\n  ") : ""}`);
-  if (differ.length) process.exitCode = 1;
+  const total = ratios.length + pairs.length * 4;
+  console.log(`\nCompared with ${process.argv[at + 1]}: ${same} of ${total} numbers the same at two decimals; ${near.length} differ by 0.01; ${far.length} by more` +
+    `${near.length ? "\n  by 0.01:\n    " + near.join("\n    ") : ""}${far.length ? "\n  by more:\n    " + far.join("\n    ") : ""}`);
+  console.log(far.length === 0 ? "The two scripts agree (§8.8: no number differs by more than 0.01)." : "The two scripts do not agree (§8.8).");
+  if (far.length) process.exitCode = 1;
 }
 if (failures.length) process.exitCode = 1;

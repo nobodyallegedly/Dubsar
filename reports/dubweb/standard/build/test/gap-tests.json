@@ -1,4 +1,4 @@
-{"about": "What §8 of the spec (draft 4) still does not say: one failing test per gap (gaps.md, 23 to 30). Each fails on purpose: the build does not choose. The gaps of the build at 4408f30 (1 to 22) are answered: answers.json.",
+{"about": "What §8 of the spec (draft 4) still does not say: one failing test per gap (gaps.md, 23 to 31). Each fails on purpose: the build does not choose. The gaps of the build at 4408f30 (1 to 22) are answered: answers.json.",
  "tests": [
   {"name": "gap-answer-is-the-word-with-more", "case": "13-no-proven-order", "answerPatch": {"a1": {"signer": "checked", "answers": [{"answer": "unchecked", "under": "f6", "reason": "the keeper was not reached"}]}}, "output": "list"},
   {"name": "gap-several-labels-on-a-row", "case": "13-no-proven-order", "evidence": [{"source": "K1", "termsClock": false, "kind": "record", "act": "a1", "says": "position 7"}, {"source": "K2", "termsClock": false, "kind": "record", "act": "a1", "says": "position 9"}], "output": "list"},
@@ -20,5 +20,6 @@
     "acts": [{"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
      {"id": "e0", "signer": "11", "spec": "Text", "type": "a Text act type (the tests' own name: no pinned draft gives one)"}],
     "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "e0": {"signer": "checked", "answers": [{"answer": "shown"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
-    "keepersRead": [{"name": "K1", "holds": ["a0", "e0"]}], "evidence": []}, "output": "list"}
+    "keepersRead": [{"name": "K1", "holds": ["a0", "e0"]}], "evidence": []}, "output": "list"},
+  {"name": "gap-open-book-of-an-empty-page", "case": "20-empty-page", "output": "openBook"}
  ]}

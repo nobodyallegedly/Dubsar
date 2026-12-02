@@ -1,11 +1,14 @@
-// The test set of §5. Run from the repository's root:  node reports/dubweb/standard/build/test/run.ts
+// The test set of §5, and of §8 (draft 4). Run from the repository's root:  node reports/dubweb/standard/build/test/run.ts
 // Each case (cases/*.json) is compared with the texts written by hand before the code (expected-src/, expanded by
-// expand.py into expected/), in both dot forms. Each gap test (gap-tests.json) fails on purpose: see gaps.md.
+// expand.py into expected/), in both dot forms. Each answer test (answers.json) names the texts that carry §8's answer
+// to one of the build's 22 gaps; each gap test (gap-tests.json) fails on purpose, where §8 still says nothing: see gaps.md.
 // In the case files, a string of exactly two lowercase hexadecimal characters stands for that byte followed by
 // 31 zero bytes (64 hexadecimal characters): a shorthand of the test files only, expanded here before any call,
-// in the acts, the answers, the root and each piece of evidence's act; never in a keeper's name or position.
+// in the acts, the answers, the root, each keeper's act ids and each piece of evidence's act; never in a keeper's name
+// or position, nor in the app's name and version.
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { layersOf, itemOf, summaryText, listRows, openBook, dotsText, Gap, StopUnlistedField, StopUnlistedAnswer } from "../src/standard.ts";
@@ -27,6 +30,7 @@ const expand = (c: any): any => {
       root: c.root === undefined ? undefined : pad(c.root),
       acts: expandAll(c.acts),
       answers: expandAll(c.answers),
+      keepersRead: (c.keepersRead ?? []).map((k: any) => ({ ...k, holds: Array.isArray(k.holds) ? k.holds.map(pad) : k.holds })),
       evidence: (c.evidence ?? []).map((e: any) => ({ ...e, act: pad(e.act) })),
     };
   }
@@ -54,9 +58,9 @@ function render(c: any, output: string, ascii: boolean): string {
     const x = expand(JSON.parse(JSON.stringify(c))) as any;
     if (output === "layers") return x.acts.map((a: any) => dotsText(layersOf(a), ascii)).join("\n") + "\n";
     const item = itemOf(x.root, x.acts, x.answers, x.keepersRead, x.evidence);
-    if (output === "summary") return summaryText(item, ascii);
-    if (output === "list") return listRows(item, ascii).join("\n") + "\n";
-    if (output === "openBook") return openBook(item);
+    if (output === "summary") return summaryText(item, x.app, x.reader, ascii);
+    if (output === "list") return listRows(item, ascii).map((row) => row + "\n").join("");
+    if (output === "openBook") return openBook(item, x.app, ascii);
     throw new Error(`unknown output ${output}`);
   };
   const a = once();
@@ -106,37 +110,50 @@ for (const file of readdirSync(casesDir).filter((f) => f.endsWith(".json")).sort
   }
 }
 
-// 2. The gap tests: each fails while its gap stands.
-const gapTests = JSON.parse(readFileSync(join(here, "gap-tests.json"), "utf8")).tests as any[];
-for (const t of gapTests) {
-  const label = `${t.name}`;
-  if (t.noInput) { record(label, false, t.noInput); continue; }
-  if (t.layersOf) {
-    try { layersOf(expand(t.layersOf) as any); record(label, true); } catch (e) { record(label, false, why(e)); }
+// 2. The answer tests: each of the build's 22 gaps, answered by §8, passes where the texts that carry its answer match.
+const byName = new Map(results.map((r) => [r.name, r]));
+const answerTests = JSON.parse(readFileSync(join(here, "answers.json"), "utf8")).tests as any[];
+const answerResults: Result[] = [];
+for (const t of answerTests) {
+  if (t.colours) {
+    // §8.8: two scripts agree where no number differs by more than 0.01.
+    const run = spawnSync(process.execPath, [join(here, "..", "src", "colours.ts"), "--compare", join(here, "..", t.colours)], { encoding: "utf8" });
+    const last = (run.stdout ?? "").trim().split("\n").filter((l) => l.startsWith("Compared with")).pop() ?? (run.stderr ?? "").trim();
+    answerResults.push({ name: t.name, pass: run.status === 0, note: last.replace(/^Compared with \S+: /, "") });
     continue;
   }
+  const labels = (t.texts as [string, string][]).flatMap(([c, o]) => [`${c} ${o}`, `${c} ${o} --ascii`]);
+  const missing = labels.filter((l) => !byName.has(l));
+  const failing = labels.filter((l) => byName.has(l) && !byName.get(l)!.pass);
+  answerResults.push({ name: t.name, pass: missing.length === 0 && failing.length === 0, note: missing.length ? `no such text test: ${missing.join(", ")}` : failing.length ? `failing: ${failing.join(", ")}` : labels.filter((l) => !l.endsWith("--ascii")).join("; ") });
+}
+
+// 3. The gap tests: each fails while its gap stands (gaps.md, 23 on).
+const gapTests = JSON.parse(readFileSync(join(here, "gap-tests.json"), "utf8")).tests as any[];
+const gapResults: Result[] = [];
+for (const t of gapTests) {
+  if (t.noInput) { gapResults.push({ name: t.name, pass: false, note: t.noInput }); continue; }
   const base = t.inline ?? cases.get(t.case);
   const c = JSON.parse(JSON.stringify(base));
   if (t.keepersRead) c.keepersRead = t.keepersRead;
   if (t.evidence) c.evidence = t.evidence;
   if (t.answerPatch) Object.assign(c.answers.acts, t.answerPatch);
   try {
-    const text = render(c, t.output, false);
-    if (t.mustNotContain && text.includes(t.mustNotContain)) record(label, false, `the spec's slot ${JSON.stringify(t.mustNotContain)} is left unfilled`);
-    else record(label, true);
+    render(c, t.output, false);
+    gapResults.push({ name: t.name, pass: true, note: "rendered: the gap may be closed" });
   } catch (e) {
-    record(label, false, why(e));
+    gapResults.push({ name: t.name, pass: false, note: why(e) });
   }
 }
 
 // Report.
-const gapNames = new Set(gapTests.map((t) => t.name));
-const caseResults = results.filter((r) => !gapNames.has(r.name));
-const gapResults = results.filter((r) => gapNames.has(r.name));
-for (const r of caseResults) console.log(`${r.pass ? "pass" : "FAIL"}  ${r.name}${r.note && !r.pass ? `\n      ${r.note}` : r.note ? `  (${r.note})` : ""}`);
+for (const r of results) console.log(`${r.pass ? "pass" : "FAIL"}  ${r.name}${r.note && !r.pass ? `\n      ${r.note}` : r.note ? `  (${r.note})` : ""}`);
+console.log("");
+for (const r of answerResults) console.log(`${r.pass ? "pass" : "FAIL"}  ${r.name}\n      ${r.note}`);
 console.log("");
 for (const r of gapResults) console.log(`${r.pass ? "pass (gap closed?)" : "gap "}  ${r.name}\n      ${r.note}`);
-const passed = caseResults.filter((r) => r.pass).length;
+const passed = results.filter((r) => r.pass).length;
+const answered = answerResults.filter((r) => r.pass).length;
 const gapsOpen = gapResults.filter((r) => !r.pass).length;
-console.log(`\ncase tests: ${passed} of ${caseResults.length} pass; gap tests: ${gapsOpen} of ${gapResults.length} fail, as gaps.md lists`);
-process.exitCode = passed === caseResults.length ? 0 : 1;
+console.log(`\ncase tests: ${passed} of ${results.length} pass; answer tests: ${answered} of ${answerResults.length} pass; gap tests: ${gapsOpen} of ${gapResults.length} fail, as gaps.md lists`);
+process.exitCode = passed === results.length && answered === answerResults.length ? 0 : 1;
