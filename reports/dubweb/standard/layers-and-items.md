@@ -124,4 +124,4 @@ A library every Dubsar app uses, with no screen of its own: `layersOf(act)`, `it
 
 ## 7. Not in Dubsar yet
 
-The standard's earlier parts (the glossary, the status words, the command and error shapes, the version line: DubWeb's wave-1 draft) are on his machine, not in this repository. This spec names its status roles from the big warning's entry, which is here. They should come over with the move; until then a build cannot check §2.5 against them.
+The standard's earlier parts (the glossary, the status words, the command and error shapes, the version line: DubWeb's wave-1 draft) are on his machine, not in this repository: the move's step 2 brought DubWeb's research (`reports/dubweb/before-wave-4/research/`, main `7448e7d`), not the standard's draft. This spec names its status roles from the big warning's entry, which is here. They should come over with the move; until then a build cannot check §2.5 against them.
