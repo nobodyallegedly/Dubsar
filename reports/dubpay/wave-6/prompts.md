@@ -109,3 +109,51 @@ HAND-BACK
 - Before every push, read your diff: no key, no signing words, no address or port, no personal name.
 - End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
 ```
+
+
+## W6-A-read: a stranger's read of the split cMIP, draft 4 (added 2 December, after DubPay's check of a48d7a9; one word mended at 630632d)
+
+Environment: a Code session in the cloud, on nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach; started fresh.
+Model: Fable 5.1 (a stranger's read).
+
+```
+DubPay session W6-A-read: a stranger's read of the split cMIP, draft 4.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+His line on endings, as MOR's ledger has it ("Obligations end, agreements dissolve"; read the entry whole): "where di i say it could? obligations are either met or not met, if openobligations are not met, agreement cannot be disolved."
+
+Who asks: DubPay, the Money window of the Dubsar Suite. What follows "His" is quoted; everything else is DubPay's wording.
+
+YOU ARE A STRANGER. You have not seen this text being written and you owe it nothing. You are an implementer who must build a verifier from it, with only the text, its stand-in files and the two core drafts it is built on. Your job is to find where it fails, not to confirm that it works.
+
+WHAT YOU READ, AND NOTHING ELSE
+- In nobodyallegedly/Dubsar, branch claude/dubpay-w6-a-split-draft-4 at 630632d: reports/dubpay/wave-5/B/split-draft-4.md, the files it names under reports/dubpay/wave-5/B/stand-ins/, and reports/dubpay/wave-5/B/vectors-draft-4.json. Do not read the session's report, the spec, the checker's source, the earlier drafts or any earlier read, before you have written your findings; you may run the checker.
+- In nobodyallegedly/MOR: Agreements draft 26 at bbcdb0a0 (docs/agreements-from-scratch/draft-26.md) and Money draft 15, third pass, at 31cdcbf0 (docs/money-redraft/MIR-money-draft-15.md). Check each SHA-256 against Dubsar's PINS.md on main and say so.
+- Dubsar main: docs/dubs/common.md and docs/dubs/cmip-form.md (the thirteen parts).
+
+THE TASK (DubPay's wording)
+1. Read the text cold, once, and write down each place where you had to guess: a word used before it is defined, a rule that needs another rule you were not pointed to, a field whose value you could not fill.
+2. Read O1 to O6 against draft 26's 5.5.3, word for word. Say, for each, whether a verifier that follows the rule gives 5.5.3 the answer it asks of K1 ("for each obligation, met or not met, with its ground"), and name any state of a line or of a receipt for which the text gives no answer, or two.
+3. Read S3 and S12 against draft 26's §4.2, 5.1.2, 5.6.1, 5.6.4 and 5.8.2, and every use of the receipt, the invoice and the invoice end against Money draft 15's rules 4, 7 to 16. Name each sentence that the pinned text does not carry.
+4. Work by hand, from the text alone, without the checker: three divisions (one with a remainder to place, one with a line held below `hold_below`, one where a later split asks for more than is left), one release (O4) and one case of your own making that you think the text gets wrong. Then compare with the vectors; where a case is missing, say which.
+5. Try to break it: build three situations, in words, where two honest verifiers holding the same acts would answer differently, or where someone is owed and the text answers met. For each, say whether the text refuses it and by which rule.
+6. Run the checker (node tools/dubpay/wave-5/split/check-draft-4.mjs) and report its result as COUNTED. Flip one expected answer and one named rule of your own choosing in a scratch copy of the vectors (never in the repository's file) and say whether each fails.
+7. Is it final, by docs/dubs/common.md's "Final"? Answer yes or no, with the findings that stand in the way, each marked blocking or not, most serious first.
+
+WHAT YOU WRITE
+- reports/dubpay/wave-5/B/read-draft-4.md, under 1,200 words: the findings, each with the rule's number, the sentence quoted, what is wrong, and what would mend it (your lean, marked INFERRED); the hand-worked cases; the checker's count; the yes or no. No praise, no summary of the text.
+- Change no other file. Do not mend the text.
+
+RULES
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name.
+- Licence (README.md): texts CC BY 4.0.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from claude/dubpay-w6-a-split-draft-4 at 630632d: claude/dubpay-w6-a-read. Commit only read-draft-4.md.
+- Open a draft pull request into claude/dubpay-w6-a-split-draft-4 titled "DubPay W6-A-read: a stranger's read of the split cMIP, draft 4", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file path and the pull request link. Do not paste the read. Not pushed is not delivered.
+```
