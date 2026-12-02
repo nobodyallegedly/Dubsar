@@ -1,44 +1,64 @@
 # Dubsar
 
-**This version of Agreements is not to be used bare.** Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." Everything here is built on drafts of MOR, not on a frozen core.
+> **"This version of agreements is not to be used bare. Big warning needs to be placed on it."**
+> Nobody, allegedly
 
-## In plain words
+Everything here is built on drafts of MOR's core, not on a frozen core. Nothing here has run against a verifier of those drafts: none exists yet. Used is not checked.
 
-MOR is a language: it says who said what, who owes what and who lied, and nothing more. Everything built on that language lives here: the rules people choose to agree by (cMIPs), the pieces that connect MOR to the world (Modules), the programs that run relays and homes, and the apps people use.
+## What Dubsar is
 
-The Dubsar Suite is one builder among many. Its five apps (Kišib, Dub, Damgar, Edubba, Ummia) compete beside anyone else's. The best answer wins, whoever wrote it.
+MOR is a language for media, money and agreements between people. It proves who said what, who owes what and who lied, and it moves nothing. Its core is kept small on purpose: it holds no rule about how people sell, split, lend, judge or pay. In his words: "MOR does not have cMIPs".
 
-## How this repository relates to MOR
+Those rules, and everything else built on the core, start here. In his words: "Anything that is not core moves there".
 
-- MOR's repository (`nobodyallegedly/MOR`) holds the core: the specification, the core library that proves it, the freeze test suite, and the record of how it got there.
-- This repository holds everything built on the core, and reads the core only by pinned commit: `PINS.md` names the commits it reads.
-- Each repository reads the other, and copies only where the job at hand needs it.
+Dubsar is the first builder on MOR: the first whole answer, written to be read, copied and beaten. It holds the rules people choose to agree by (cMIPs), the pieces that connect MOR to payment rails and the world (Modules), a relay and home program, and a suite of five apps. "The repo is public, we build in the open".
 
-## What will live here
+## If you want to build on MOR, read in this order
 
-The move from MOR's repository runs in five steps, agreed by both leads on 29 November 2026, after the form pass on Agreements. Until each step lands, its folder does not exist here.
+1. **`PINS.md`**: the exact drafts of the core this repository reads, by commit and hash. The core itself is in `nobodyallegedly/MOR`.
+2. **`docs/dubs/cmip-form.md`**: the thirteen parts every cMIP here is written in, the warning and the task it plugs into among them.
+3. **A cMIP that went the whole way**: `reports/dubpay/wave-5/A/` (routing: where a payment lands). Its drafts, its test cases, the stranger's read that found its faults, the answers in writing, and its checker under `tools/dubpay/wave-5/routing/`.
+4. **`reports/dubweb/standard/layers-and-items.md`**: what a Dubsar app shows a person: which layers an act touches, one item per agreement that grows as acts arrive, and the list of acts behind it.
+5. **Two questions worked through**: how an open offer gives each taker an invoice (`reports/dubpay/investigations/open-offer-invoices/`), and an idea tested and not taken up (`reports/dublaw/investigations/sub-acts/`).
+6. **`docs/decisions.md`**: what he decided about Dubsar, in his words.
 
-| Folder | What | Arrives in step |
+## What is here, and how far it has come
+
+| Where | What | How far |
 |---|---|---|
-| `docs/` | this repository's record | 1 (now) |
-| `reports/` | the Dubs' reports, by window and wave | 2 (done, `docs/move/step-2.md`) |
-| `cmips/` | cMIP texts and their code | 2 (texts, done), 3 (code) |
-| `modules/` | Modules: airgap, lightning, onchain | 3 |
-| `relay/` | a relay and home program, one of many possible | 3 |
-| `wasm/` | the cMIP half of the browser build, on top of MOR's core build | 3 |
-| `retired/` | code kept for the record, not run | 3 |
-| `clients/` | the suite's seven apps, and sixteen shared clients that are not the suite's | 4 |
-| `site/` | dubsar.org | 4 |
+| `reports/dubpay/` | Money's side: routing, split, custody, conversion; refunds; payouts to an agreement | The first four read by a stranger and answered in writing. The split is being redrafted on the newest pins; the rest are drafts. |
+| `reports/dublaw/` | Agreements' side: endings, keepers, the buyer's spot, contests, a judge, the vow marketplace | Drafts. The contests and the judge have had their stranger's read. |
+| `reports/dubweb/` | What people see: the apps' shared standard, the big warning, the header in use | The standard is read, answered and being built as a library. |
+| `cmips/` | Older cMIP texts, moved from MOR | History. Written on earlier drafts of the core; not reread against today's. |
+| `tools/` | The checkers: each cMIP's test cases, rerun by code | They test that a text and its cases agree, not that the core accepts them. |
+| `docs/dubs/` | How the three Dub windows work | In force. |
+| `docs/move/` | What came from MOR's repository, file by file | Texts moved. Code (cMIPs, Modules, the relay, the apps) comes next. |
 
-## Who wrote it
+Not here yet: the code. The cMIP and Module crates, the relay and home program, the apps and their site still sit in MOR's repository and move in the next steps.
 
-Nobody, allegedly, with machine help. We are all Machine, allegedly, except the human prompting.
+## The suite
+
+Five apps, each usable on its own, each competing beside anyone else's:
+
+- **Kišib** holds an identity and its keys.
+- **Dub** reads and posts.
+- **Damgar** checks and pays.
+- **Edubba** reads and signs agreements.
+- **Ummia** finds cMIPs and shows what each one is.
+
+## Taking part
+
+Not yet. The core is still a draft, and a proposal made today would be made against ground that moves once a day. This page will say when proposals open, and how. Until then, read it, fork it and build your own: the licences below allow it, and a better answer is the point.
+
+## How it is made
+
+By Nobody, allegedly, with machines: three windows (DubPay, DubLaw, DubWeb) under a lead, each cutting its work into sessions, each text read by a stranger that has not seen its reasoning before it counts as final. His decisions are quoted exactly in `docs/decisions.md`; everything else is a proposal or a record of work, labelled with whose it is. We are all Machine, allegedly, except the human prompting.
 
 ## Licences
 
-By folder, as Nobody, allegedly, chose (29 November 2026):
+By folder, as he chose (29 November 2026):
 
-- **The suite's apps** (`clients/` desk, dub, damgar, kishib, nakisib, ummia, and the suite's kit): the GNU Affero General Public License, version 3 (`LICENSE-AGPL`). Anyone may use and change them; whoever runs a changed copy for others must publish their changes under the same licence.
+- **The suite's apps** (`clients/` desk, dub, damgar, kishib, nakisib, ummia, and the suite's kit, once moved): the GNU Affero General Public License, version 3 (`LICENSE-AGPL`). Anyone may use and change them; whoever runs a changed copy for others must publish their changes under the same licence.
 - **Everything else** (cMIPs, Modules, the relay program, the shared clients, the browser build, tools): MIT or Apache 2.0, at your choice (`LICENSE-MIT`, `LICENSE-APACHE`), the same as MOR's code.
 - **Documents** (cMIP and Module texts, reports, `docs/`): CC BY 4.0 (`LICENSE-DOCS`), the same as MOR's.
 
