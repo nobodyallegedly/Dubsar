@@ -225,6 +225,18 @@ No warning: nothing of Agreements is shown. The list has no rows.
 
 **8.12 To add after the next pin, not before:** a summary row for obligations, met or not met, as the body's cMIP (K1) answers. By the MOR lead's answer to DubPay (2 December), an obligation may be answered met on a valid receipt with no invoice end, while Money still answers its invoice not settled: the two rows will then stand side by side, each its layer's, and a reader must not take "not settled" for "not met". The words come in Agreements' next pass.
 
+**8.13 The second build's nine** (`build/gaps.md` at `e65e4bd`, gaps 23 to 31), answered:
+
+- *23, an answer that is the word itself.* After the word's colon come the parts that remain, in §8.2's order, the first one's leading separator dropped: `unchecked: under <mspec>, as shown: <reason>`. An answer of `unchecked` or `refused` that comes in with no reason is an error of the input, not a gap: the library throws, naming the act (principle 2: each with its reason).
+- *24, several labels.* Each has its own part on the row, two spaces apart: the Terms' clock's anchorings first, then this reader's evidence, each group in the order the app passed them.
+- *25, the clock's order.* It moves rows only among acts of one section between which naming proves no order: those acts stand in the clock's order, however many, each labelled `first, per clock`, `second, per clock`, and so on by number words. It never crosses a section and never puts an act before one it names: there, naming and the section stand, and the label alone is shown.
+- *26, "no header in its text".* The app, which reads the text, passes for each act whether its text carries a header; the library prints the part where it says none, and nothing where it says nothing.
+- *27, and every like case.* Wherever several things of one kind stand on one line or in one list and no order is given, they stand in the order of their fingerprints' bytes.
+- *28, a root not held while acts naming it are.* The summary, whole: the warning; `layers`; `Terms: <mact>: not held, as far as I can see`; the rows whose counts are not 0; `ending: unchecked: the Terms are not held`; `acts`; `assembled`. The list's first row is a gap row for R, named by the first held act that names it.
+- *29, nothing given as lacking.* For Money's `pending` and `unknown`, what is lacking is the answer itself: `the rail's answer is pending`, `the rail's answer is unknown`. For `unchecked` with no reason, the input error of 23.
+- *30, the kind of a Text act, or of an act of Identity that is no declaration.* No pinned draft names their types. Stand-ins, labelled in `layers.json`, until those MIRs are pinned: `Text, text`; `Identity, type <n>`.
+- *31, an open book where no act is held.* The empty page of §8.5, as it stands.
+
 ## 9. His to choose, each with the default used here
 
 1. The colours (§2.5, §7): default, the table, with checked uncoloured.

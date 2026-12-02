@@ -7,7 +7,8 @@
 | R, the stranger's read of draft 1 | cloud, nobodyallegedly/Dubsar | Fable 5.1, fresh | run: PR 52, cfdf0e7 |
 | R2, the second read, of draft 2's rewritten parts (the lead's word, 14:36) | cloud, nobodyallegedly/Dubsar | Fable 5.1, fresh | run: 933f285 |
 | Build, the library of §5 (the lead's word, 2 December 16:17) | cloud, nobodyallegedly/Dubsar | Opus 5.5 | run: PR 65, 4408f30; 92 pass, 22 gaps |
-| Build 2, §8's answers carried out | cloud, nobodyallegedly/Dubsar | Opus 5.5 | ready: draft 4 on claude/dubweb-standard-after-build |
+| Build 2, §8's answers carried out | cloud, nobodyallegedly/Dubsar | Opus 5.5 | run: PR 65, e65e4bd; 22 answered, 9 new gaps |
+| Build 3, §8.13, the kind's new wording and the obligations row | cloud, nobodyallegedly/Dubsar | Opus 5.5 | tomorrow's pin, and §8.12's row written from it |
 
 ## R
 
@@ -116,6 +117,23 @@ Task: carry §8 out, exactly, choosing nothing.
 5. Rerun everything; in results.md: what was run, what passed, what was only built. Used is not checked.
 
 Commit on the same branch, claude/dubweb-standard-build-bmkjc1 (PR 65 follows it). Check the diff as CLAUDE.md says, push; never merge.
+
+Last lines of your reply: the branch, the commit, how many tests pass, how many gaps remain, and one line for Nobody, allegedly, to pass on to DubWeb.
+~~~
+
+## Build 3
+
+~~~
+The wish, in his words: "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+
+You are a build session of DubWeb, of the Dubsar Suite, continuing the standard's library. Read CLAUDE.md, docs/dubs/common.md and docs/dubs/dubweb.md first, and follow them.
+
+The library: reports/dubweb/standard/build/, branch claude/dubweb-standard-build-bmkjc1 (Dubsar draft PR 65), commit e65e4bd: results.md, gaps.md, stand-ins.md, read whole. The spec: reports/dubweb/standard/layers-and-items.md at <COMMIT>; its §8.13 answers gaps 23 to 31; §8.2's kind of an act whose `spec` names a cMIP is reworded (the type's name from the cMIP's specification, else "type <n>"); <THE OBLIGATIONS ROW, §8.12, AS WRITTEN AFTER THE PIN>. The core at the commits PINS.md names at <MAIN>, each SHA-256 checked.
+
+Task: carry those out, exactly, choosing nothing, as the two passes before did: the expected texts by hand first, in a commit of their own; then the code; each failing gap test replaced by a test that passes on its answer. Where the spec still does not say, a failing test named for the gap and a line in gaps.md; say plainly how many remain. Rerun everything; results.md says what was run, what passed, what was only built.
+
+Commit on the same branch (PR 65 follows it). Check the diff as CLAUDE.md says, push; never merge.
 
 Last lines of your reply: the branch, the commit, how many tests pass, how many gaps remain, and one line for Nobody, allegedly, to pass on to DubWeb.
 ~~~
