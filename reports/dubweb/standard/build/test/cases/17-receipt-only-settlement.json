@@ -1,0 +1,16 @@
+{"about": "A receipt named only by `settlement` (§5): the assent a1 names c1, a receipt the payer brought in, answering no invoice.", "outputs": ["summary", "list"], "root": "a0",
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
+  {"id": "a1", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "settlement": "c1", "previous": null},
+  {"id": "c1", "signer": "15", "spec": "Money", "type": "Receipt", "rail": "f5", "proof": "proof one", "amount": {"unit": "e9", "value": 50}, "paid": {"act": "70", "rail": 0}, "text": "e3"}
+ ],
+ "answers": {
+  "acts": {
+   "a0": {"signer": "checked", "answers": [{"answer": "shown"}]},
+   "a1": {"signer": "checked", "answers": [{"answer": "valid"}]},
+   "c1": {"signer": "checked", "answers": [{"answer": "valid"}]}
+  },
+  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}},
+  "invoices": {}
+ },
+ "keepersRead": [{"name": "K1"}], "evidence": []}

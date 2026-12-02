@@ -1,0 +1,4 @@
+{"about": "A field layers.json does not list (§5, the tests stop): `under`, gone from draft 26's tables.", "outputs": ["stops:field"],
+ "acts": [
+  {"id": "a1", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "under": "a0", "previous": null}
+ ]}

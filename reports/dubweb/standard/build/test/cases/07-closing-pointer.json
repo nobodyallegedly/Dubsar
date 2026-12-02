@@ -1,0 +1,14 @@
+{"about": "A closing pointer from other Terms (§5): 90 names a0 in `closing_pointer`.", "outputs": ["summary", "list"], "root": "a0",
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
+  {"id": "90", "signer": "12", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "12"}], "authors": [0], "body": {"text": "e5", "socket": null}, "closing_pointer": ["a0"], "previous": null}
+ ],
+ "answers": {
+  "acts": {
+   "a0": {"signer": "checked", "answers": [{"answer": "shown"}]},
+   "90": {"signer": "checked", "answers": [{"answer": "shown"}]}
+  },
+  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}},
+  "invoices": {}
+ },
+ "keepersRead": [{"name": "K1"}], "evidence": []}

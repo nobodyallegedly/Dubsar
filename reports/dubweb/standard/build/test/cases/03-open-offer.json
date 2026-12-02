@@ -1,0 +1,30 @@
+{"about": "An open offer with three assents, an invoice each, two receipts, one invoice end (§5).", "outputs": ["summary", "list"], "root": "a0",
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}, {"role": {"cmip": "f3", "parameters": null}}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
+  {"id": "a1", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "role": 1, "previous": null},
+  {"id": "a2", "signer": "13", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "role": 1, "previous": null},
+  {"id": "a3", "signer": "14", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "role": 1, "previous": null},
+  {"id": "b1", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 100}, "serves": "a1"},
+  {"id": "b2", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 100}, "serves": "a2"},
+  {"id": "b3", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 100}, "serves": "a3"},
+  {"id": "c1", "signer": "11", "spec": "Money", "type": "Receipt", "rail": "f5", "proof": "proof one", "amount": {"unit": "e9", "value": 100}, "paid": {"act": "70", "rail": 0}, "answers": "b1"},
+  {"id": "c2", "signer": "11", "spec": "Money", "type": "Receipt", "rail": "f5", "proof": "proof two", "amount": {"unit": "e9", "value": 100}, "paid": {"act": "70", "rail": 0}, "answers": "b2"},
+  {"id": "d1", "signer": "11", "spec": "Money", "type": "Invoice end", "closes": "b1", "settled by": "c1"}
+ ],
+ "answers": {
+  "acts": {
+   "a0": {"signer": "checked", "answers": [{"answer": "shown"}]},
+   "a1": {"signer": "checked", "answers": [{"answer": "valid", "under": "f3"}]},
+   "a2": {"signer": "checked", "answers": [{"answer": "valid", "under": "f3"}]},
+   "a3": {"signer": "checked", "answers": [{"answer": "valid", "under": "f3"}]},
+   "b1": {"signer": "checked", "answers": [{"answer": "settled"}]},
+   "b2": {"signer": "checked", "answers": [{"answer": "not settled"}]},
+   "b3": {"signer": "checked", "answers": [{"answer": "not settled"}]},
+   "c1": {"signer": "checked", "answers": [{"answer": "valid"}]},
+   "c2": {"signer": "checked", "answers": [{"answer": "valid"}]},
+   "d1": {"signer": "checked", "answers": [{"answer": "shown"}]}
+  },
+  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}},
+  "invoices": {"b1": "settled", "b2": "not settled", "b3": "not settled"}
+ },
+ "keepersRead": [{"name": "K1", "position": "40"}], "evidence": []}

@@ -1,0 +1,6 @@
+1  layers: · T · · A ·  Agreements, Terms  {mact:a0}  signer {mid:11}, checked  checked: shown  tied by <field> to <row n>
+2  layers: · · · · A ·  Agreements, Statement, assent  {mact:a1}  signer {mid:12}, checked  checked: valid  tied by terms to row 1
+3  layers: · · · · A ·  Agreements, Statement, contest  {mact:a2}  signer {mid:12}, checked  checked: shown  tied by terms to row 1  order not proven
+4  layers: · · · · A ·  Agreements, Statement, counter_signature  {mact:a3}  signer {mid:12}, checked  checked: a tip set aside by a resolve  tied by terms to row 1  order not proven
+5  layers: · · · · A ·  Agreements, Statement, resolve  {mact:a4}  signer {mid:12}, checked  checked: shown  tied by terms to row 1
+6  named by row 1, in body: <fingerprint>; not held, as far as I can see

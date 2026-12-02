@@ -1,0 +1,14 @@
+{"about": "A bake with no route to a text (§5): the Terms rely on bake 60, which is held.", "outputs": ["summary", "list"], "root": "a0",
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "relies_on": ["60"], "previous": null},
+  {"id": "60", "signer": "11", "spec": "Envelopes", "type": "Bake", "0": "f8", "1": "77", "3": 1024}
+ ],
+ "answers": {
+  "acts": {
+   "a0": {"signer": "checked", "answers": [{"answer": "shown"}]},
+   "60": {"signer": "checked", "answers": [{"answer": "shown"}]}
+  },
+  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}},
+  "invoices": {}
+ },
+ "keepersRead": [{"name": "K1"}], "evidence": []}

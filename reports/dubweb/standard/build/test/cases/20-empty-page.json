@@ -1,0 +1,4 @@
+{"about": "An empty page (§5): a root asked for, no act held: \"nothing held, as far as I can see\", never \"no agreement\".", "outputs": ["summary", "list"], "root": "a0",
+ "acts": [],
+ "answers": {"acts": {}, "agreements": {}, "invoices": {}},
+ "keepersRead": [{"name": "K1"}], "evidence": []}

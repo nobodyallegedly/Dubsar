@@ -1,0 +1,15 @@
+1  layers: · T · · A D  Agreements, Terms  mact15qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqrasd4p  signer mid1zyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqh9vwsq, checked  checked: shown  tied by <field> to <row n>
+2  layers: · · · · A ·  Agreements, Statement, assent  mact15yqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9mqm07  signer mid1zgqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqa04ahg, checked  checked: valid under mspec17vqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqutm9fp  tied by terms to row 1  order not proven
+3  layers: · · · · A ·  Agreements, Statement, assent  mact15gqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq03eggk  signer mid1zvqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqmf9tdh, checked  checked: valid under mspec17vqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqutm9fp  tied by terms to row 1  order not proven
+4  layers: · · · · A ·  Agreements, Statement, assent  mact15vqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqfhf7jf  signer mid1zsqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqfmwjec, checked  checked: valid under mspec17vqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqutm9fp  tied by terms to row 1  order not proven
+5  layers: · T · M A ·  Money, Invoice  mact1kyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgq7q6p  signer mid1zyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqh9vwsq, checked  checked: settled  tied by serves to row 2  order not proven
+6  layers: · T · M A ·  Money, Invoice  mact1kgqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqz28naf  signer mid1zyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqh9vwsq, checked  checked: not settled  tied by serves to row 3  order not proven
+7  layers: · T · M A ·  Money, Invoice  mact1kvqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqyvh98k  signer mid1zyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqh9vwsq, checked  checked: not settled  tied by serves to row 4  order not proven
+8  layers: · T · M · D  Money, Receipt  mact1cyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqznkn2w  signer mid1zyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqh9vwsq, checked  checked: valid  tied by answers to row 5  order not proven
+9  layers: · T · M · D  Money, Receipt  mact1cgqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqge0qdx  signer mid1zyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqh9vwsq, checked  checked: valid  tied by answers to row 6  order not proven
+10  layers: · · · M · ·  Money, Invoice end  mact16yqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq0gggl3  signer mid1zyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqh9vwsq, checked  checked: shown  tied by closes to row 5  order not proven
+11  named by row 8, in paid: <fingerprint>; not held, as far as I can see
+12  named by row 1, in body: <fingerprint>; not held, as far as I can see
+13  named by row 5, in amount: <fingerprint>; not held, as far as I can see
+14  named by row 1, in parties: <fingerprint>; not held, as far as I can see
+15  named by row 8, in rail: <fingerprint>; not held, as far as I can see

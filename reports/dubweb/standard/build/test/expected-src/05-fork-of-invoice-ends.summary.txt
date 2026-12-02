@@ -1,0 +1,8 @@
+{WB}
+layers: · T · M A ·
+Terms: {mact:a0}, signer {mid:11}; completion: valid, by default (Agreements', as shown)
+parties: 1; spots: 0, assents naming them: 0
+invoices: 1: settled 0, not settled 1 (Money's, as shown); of the not settled: closed 1, with no invoice end 0; forks 1
+ending: not dissolved (Agreements', as shown)
+acts: 4 held: 2 checked, 2 unchecked, 0 refused; 2 named, not held
+assembled by <app> <version>, as far as I can see: 1 keepers read (K1)

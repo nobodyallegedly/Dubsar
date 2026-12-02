@@ -1,0 +1,7 @@
+{WB}
+layers: · T · · A ·
+Terms: {mact:a0}, signer {mid:11}; completion: valid, by default (Agreements', as shown)
+parties: 2; spots: 0, assents naming them: 0
+ending: not dissolved (Agreements', per clock)
+acts: 3 held: 3 checked, 0 unchecked, 0 refused; 3 named, not held
+assembled by <app> <version>, as far as I can see: 1 keepers read (K1)

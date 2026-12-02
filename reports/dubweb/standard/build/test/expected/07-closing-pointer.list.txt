@@ -1,0 +1,4 @@
+1  layers: · T · · A ·  Agreements, Terms  mact15qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqrasd4p  signer mid1zyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqh9vwsq, checked  checked: shown  tied by <field> to <row n>
+2  layers: · T · · A ·  Agreements, Terms  mact1jqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq5emfrf  signer mid1zgqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqa04ahg, checked  checked: shown  tied by closing_pointer to row 1
+3  named by row 1, in body: <fingerprint>; not held, as far as I can see
+4  named by row 2, in body: <fingerprint>; not held, as far as I can see

@@ -1,0 +1,4 @@
+{"about": "An invoice with no `serves` (§5, no item): shown as an act, with its dots.", "outputs": ["layers"],
+ "acts": [
+  {"id": "b1", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 50}, "text": "e5"}
+ ]}

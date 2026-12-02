@@ -1,0 +1,18 @@
+{"about": "A receipt whose `paid` names a vault declaration, held (§5).", "outputs": ["summary", "list"], "root": "a0",
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
+  {"id": "b1", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 50}, "serves": "a0"},
+  {"id": "c1", "signer": "11", "spec": "Money", "type": "Receipt", "rail": "f5", "proof": "proof one", "amount": {"unit": "e9", "value": 50}, "paid": {"act": "71", "entry": 0}, "answers": "b1"},
+  {"id": "71", "signer": "11", "spec": "Identity", "type": "Vault", "entries": [{"unit": "e9", "module": "f5", "source": "source one"}]}
+ ],
+ "answers": {
+  "acts": {
+   "a0": {"signer": "checked", "answers": [{"answer": "shown"}]},
+   "b1": {"signer": "checked", "answers": [{"answer": "not settled"}]},
+   "c1": {"signer": "checked", "answers": [{"answer": "valid"}]},
+   "71": {"signer": "checked", "answers": [{"answer": "shown"}]}
+  },
+  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}},
+  "invoices": {"b1": "not settled"}
+ },
+ "keepersRead": [{"name": "K1"}], "evidence": []}

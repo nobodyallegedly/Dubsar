@@ -1,0 +1,4 @@
+{"about": "An act of Identity alone (§5): an encryption key, Envelopes type 4, read as Identity's.", "outputs": ["layers"],
+ "acts": [
+  {"id": "61", "signer": "11", "spec": "Envelopes", "type": "Encryption key"}
+ ]}

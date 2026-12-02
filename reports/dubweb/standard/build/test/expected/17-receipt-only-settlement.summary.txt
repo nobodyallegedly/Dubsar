@@ -1,0 +1,26 @@
+[notice] ⚠ Agreements is not to be used bare.
+
+"This version of agreements is not to be used bare."
+  Nobody, allegedly, 26 November 2026
+"If agreements it’s always a cMIP"
+  Nobody, allegedly, 28 November 2026
+
+In plain words (DubWeb):
+- Agreements gives the parts that rule books are written from. It is not one way of agreeing.
+- What an agreement does is always decided by the rule books, called cMIPs, that its Terms name.
+- Look next: which rule books these Terms name, and whether this app checked each one.
+- This notice is the same on every agreement. It is not a verdict on this one.
+These Terms name no rule book of their own for completing, ending or acting in the parties' names. Only the draft's defaults apply.
+
+Built on a draft (Agreements, draft 26), not a frozen core.
+
+[I have read this]  [Go to the act]
+(agreements-not-bare)
+layers: · T · M A D
+Terms: mact15qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqrasd4p, signer mid1zyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqh9vwsq; completion: valid, by default (Agreements', as shown)
+parties: 1; spots: 0, assents naming them: 0
+statements: assent 1, counter_signature 0, contest 0, resolve 0
+receipts: 1; answering no invoice held: 1
+ending: not dissolved (Agreements', as shown)
+acts: 3 held: 3 checked, 0 unchecked, 0 refused; 1 named, not held
+assembled by <app> <version>, as far as I can see: 1 keepers read (K1)
