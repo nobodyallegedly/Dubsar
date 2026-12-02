@@ -47,9 +47,41 @@ Draft 4 changes draft 3 in three places only. Everything else stays word for wor
 
 **Model:** Fable 5.1 (a text extending an existing cMIP). Then one stranger's read, Fable 5.1, fresh.
 
-## Session B: refund after a contest (wave four's C), on Money draft 15
+## Session B: refund after a contest, draft 2. The spec
 
-Waits for the seam with DubLaw: the contests are DubLaw's, and its judge and contest cMIPs come first. DubPay's half, under 5.5.3: what is owed back after a contest is an open obligation of the agreement, met by a receipt to the payer's refund route (Money rule 16) or by the payer's release; held money is an obligation of its holder until released. The spec is written after DubLaw's answer.
+Written on DubLaw's contest kinds as built (Dubsar PR 53, d15e688: buyers-contest-draft-1.md, BC-1 to BC-10; bakers-contest-draft-1.md, KC-1 to KC-9; stand-ins/obligation-part.md), Money draft 15 and 5.5.3. Draft 1 is `reports/dubpay/wave-4/C/refund-after-contest/` on main (RC-1 to RC-13). Draft 2 keeps draft 1's shape (a K3 power whose Statements are the holder's releases) and changes only what follows. The session runs once the Agreements pass is pinned, since a release is made under a power and its wording changes with `for` alone.
+
+**1. Money's words.** The Money act is a **receipt** everywhere; no claim, no "settlement" except draft 26's field (BC-3). Amounts moved are read as the rail Module answers them (Money rule 9), never from a receipt's own field.
+
+**2. Who is owed, in this order (replaces RC-9's "to its payer … through the route the payer's claim names").**
+- (a) Where the receipt the contest names in `settlement` was brought in by its payer and names a `refund route` (Money rule 16): owed to that route, and to no one else.
+- (b) Otherwise: owed to the signer of the assent the contest names (DubPay's answer B5), at an invoice of their own or, failing one, at their payee pointer (Money rule 5).
+
+**3. How a refund is shown paid (replaces RC-11).** One of three, and no other:
+- **R1, by invoice** (only under 2b): the one owed signs an invoice of their own (Money rule 7) whose `serves` names the assent the contest names and whose amount is the amount decided; it is **settled** (rule 15).
+- **R2, to the refund route** (only under 2a): a valid receipt whose payment went to that route and moved at least the amount decided.
+- **R3, to the pointer** (under 2b, no invoice): a valid receipt to the assent signer's payee pointer that moved at least the amount decided.
+- For R2 and R3 nothing in Money ties the receipt to the contest, so the tie is the holder's: the release Statement (RC-4) names that receipt in its `settlement` and the contest in `relies_on`. A receipt no release names shows nothing paid. One receipt is named by one release only; a second naming it is **not valid**.
+- Any bound on a payment to a refund route is the routing cMIP's (rule 16), cited, never restated.
+
+**4. The amount (RC-9, narrowed).** The decision's amount where the judge's outcome gives one (DubLaw's judge, J-5; a partial amount for the buyer's contest only), else what the contested receipt moved; never above what it moved (a decision asking more: **not valid**).
+
+**5. Let go (a choice, so signed).** The contest's signer MAY sign a release of what is owed back: a Statement of this cMIP's kind with outcome `waived`, naming the contest. Signed by anyone else: **not valid**. Under 2a the money is another's to receive, and the contest's signer may still let the contest go; the session says plainly what that leaves the payer, as friction.
+
+**6. The obligation part (replaces RC-13), a part of the body's K1 cMIP, in its own stand-in file** beside DubLaw's `obligation-part.md`, which cites it. DubPay's table, word for word from `reports/dubpay/wave-6/seam-dublaw.md` B7:
+- decided against the contest: **met**, ground the decision;
+- decided for it, in whole or part: **not met** until R1, R2 or R3 shows the amount paid, or item 5's release; ground that receipt or release;
+- undecided past `decide_by`: as `on_silence` says, per clock;
+- undecided inside the window, and the two cautions (standing; a window needs a clock): DubLaw's, cited from BC-9, with the window running from the anchoring of the assent the contest names (DubLaw's coming draft 2).
+Under 5.5.3 the agreement is **not dissolved** while any of these is not met. With no holder apart from the payee, the refund is the payee's own obligation, read the same way.
+
+**7. The baker's contest opens no obligation** (KC-9); RC-12 stays.
+
+**8. Unchanged:** RC-1 to RC-3, RC-5 to RC-8, RC-10, RC-12 in substance; RC-2 above all ("the judge is not the vault"). Each is reread for `for` alone and for DubLaw's rule ids (BC, KC, J), nothing else.
+
+**Vectors and checker.** Draft 1's 47 cases keep their answers except where items 1 to 6 change them, each change listed. New cases, at least: 2a and 2b; R1, R2, R3 each paid and each short; a receipt named by two releases; a receipt no release names; a waiver by the signer and by another; each row of item 6; a decision above what moved. The checker runs mutants, and a case matches only where its named rule decided it.
+
+**Model:** Fable 5.1 (a text extending an existing cMIP). Then one stranger's read, Fable 5.1, fresh, of draft 2.
 
 ## Session C: payouts to a party that is an agreement (wave four's D)
 
@@ -59,7 +91,7 @@ Held until Money's third pass and Agreements' pass land: it acts for an agreemen
 
 1. Now: this plan; the seam with DubLaw.
 2. When today's two passes are pinned: session A (the split, draft 4), then its one stranger's read.
-3. After DubLaw's answer: session B. After the passes: session C.
+3. When the Agreements pass is pinned: session B (the refund, draft 2, spec above), then its one stranger's read; then session C.
 
 ## The MOR lead's answers to the two reports (2 December, MOR PR 539), as they bear on this plan
 
