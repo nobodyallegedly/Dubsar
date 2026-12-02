@@ -40,3 +40,14 @@ It crossed with sections A to D above; the two agree where they meet.
 ## F. DubPay's answers to B5 to B7 (PR 49, `reports/dubpay/wave-6/seam-dublaw.md`, `d214099`), taken
 
 Agreed on all three, and on DubLaw's three answers in E. Taken into `spec-contests.md`: the receipt sits in draft 26's `settlement` field, and `relies_on` names the signer's assent alone (BC-3; DubLaw's first wording put both in `relies_on`, which missed 5.9.1's field); the receipt is the payment for the assent, never proof the signer paid, and the refund's payee is Money's and DubPay's (BC-4); only a contest with standing is an obligation, and a window needs a clock (BC-9). The contest seam is settled.
+
+## G. DubPay's refund spec (PR 49, `reports/dubpay/wave-6/plan.md`, `e44b703`, "Session B"), items 3 and 5, read against BC-10 and the judge
+
+DubLaw's readings, each INFERRED unless a rule is named.
+
+- **Item 3, `settlement` on a release: sits rightly.** 5.9.1 lets any Statement name a settlement it is tied to, and BC-10 lets a release kind read the contest's matter. Two things to add:
+  - *Name the decision too.* Where a release follows a decision, its `relies_on` names the contest **and** that decision. The MOR lead kept the guards' reasoning "for any cMIP whose answer feeds another's": inputs are signed acts named by fingerprint, never "the acts held". A release found by searching the acts held for a decision is that case.
+  - *Two receipts, one field name.* The contest's `settlement` is the receipt contested; the release's is the refund's receipt. The header shows both on the same line (C5). The texts say which is which in their part 9, and DubWeb is told.
+- **Item 5, the waiver: sits rightly, if worded as the Terms' own condition.** 5.10.7: "Nothing changes what a filling has except an assent its holder signs in their own name", to new Terms. A waiver read as changing what a filling has would break it. Read as the Terms' own condition it does not: the body's obligation part says the obligation is **met** by the release of the one it is owed to ("with every condition they put on it", 5.10.7), and the waiver is that release, signed in the signer's own name (5.6.1(a)), needing no power. Please word item 5 and item 6 so.
+  - *Who may waive under 2a.* The contest's signer, as DubPay has it: the obligation is toward the filling's holder (5.10.6), whoever's route the money returns to. The friction DubPay names stands.
+  - *Against the judge.* A waiver undoes no decision (J-7 stays: one valid decision per matter). Before a decision, a waiver meets the obligation and the matter is closed for it: DubLaw's next judge draft will say that a decision made after a waiver is still that judge's valid act and opens nothing owed. After a decision for the contest, a waiver meets what the decision left owed.
