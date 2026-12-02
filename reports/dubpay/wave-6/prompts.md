@@ -157,3 +157,52 @@ HAND-BACK
 - Before every push, read your diff: no key, no signing words, no address or port, no personal name.
 - End your reply with the branch, the commit, the file path and the pull request link. Do not paste the read. Not pushed is not delivered.
 ```
+
+
+## W6-B-read: a stranger's read of refund after a contest, draft 2 (added 2 December, after DubPay's check of c0c64bc and its reread against DubLaw's C2 and J2, at 150f90c)
+
+Environment: a Code session in the cloud, on nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach; started fresh.
+Model: Fable 5.1 (a stranger's read).
+
+```
+DubPay session W6-B-read: a stranger's read of refund after a contest, draft 2.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+His line on endings, as MOR's ledger has it ("Obligations end, agreements dissolve"; read the entry whole): "where di i say it could? obligations are either met or not met, if openobligations are not met, agreement cannot be disolved."
+
+Who asks: DubPay, the Money window of the Dubsar Suite. What follows "His" is quoted; everything else is DubPay's wording.
+
+YOU ARE A STRANGER. You have not seen this text being written and you owe it nothing. You are an implementer who must build a verifier from it, with only the text, its stand-in files, the texts it reads and the two core drafts it is built on. Your job is to find where it fails, not to confirm that it works.
+
+WHAT YOU READ, AND NOTHING ELSE
+- In nobodyallegedly/Dubsar, branch claude/dubpay-w6-b-refund-draft-2-1s6yns at 150f90c: reports/dubpay/wave-4/C/refund-after-contest/refund-after-contest-draft-2.md, the files it names under stand-ins/ there, and vectors-draft-2.json beside it. Do not read the session's report, the spec, the checker's source, draft 1 or any earlier read, before you have written your findings; you may run the checker.
+- What it reads of DubLaw's, as built: the two contest kinds, branch claude/dublaw-w5-c2-contests-h7ejg0 at f942163 (reports/dublaw/wave-5/C2/buyers-contest-draft-2.md, bakers-contest-draft-2.md); the judge, branch claude/dublaw-w5-j2-judge at 11429d2 (reports/dublaw/wave-5/J2/judge-draft-2.md). The routing cMIP on main (reports/dubpay/wave-5/A/routing-draft-2.md), for its R10 only.
+- In nobodyallegedly/MOR: Agreements draft 26 at bbcdb0a0 (docs/agreements-from-scratch/draft-26.md) and Money draft 15, third pass, at 31cdcbf0 (docs/money-redraft/MIR-money-draft-15.md). Check each SHA-256 against Dubsar's PINS.md on main and say so.
+- Dubsar main: docs/dubs/common.md and docs/dubs/cmip-form.md (the thirteen parts).
+
+THE TASK (DubPay's wording)
+1. Read the text cold, once, and write down each place where you had to guess: a word used before it is defined, a rule that needs another rule you were not pointed to, a field whose value you could not fill.
+2. Follow the money, in words, for four people: a buyer who paid and brought in her own receipt with a refund route; a buyer whose payee brought in the receipt; someone who paid an invoice that serves another's assent; a baker. For each, say from the text alone who is owed, how much, by whom, what shows it paid, and who may let it go. Name every point where the text gives no answer, or two.
+3. Read every rule that names the receipt, the invoice, the invoice end or the refund route against Money draft 15's rules 4, 7 to 16, and RC-18 with its stand-in against draft 26's 5.5.3, 5.6.4, 5.10.6 and 5.14.1, word for word. Name each sentence the pinned text does not carry.
+4. Read every DubLaw rule id the text names (BC, KC, J) against DubLaw's two texts at the commits above. Name each that says something other than what this text takes from it.
+5. Try to break it: build four situations, in words, where the holder keeps money that is owed back and the text answers met or shown paid; where one refund is counted twice or one receipt serves two contests; where two honest verifiers holding the same acts answer differently; where a waiver gives away money that is not its signer's. For each, say whether the text refuses it and by which rule.
+6. Run the checker (node tools/dubpay/wave-4/refund-after-contest/check-draft-2.mjs) and report its result as COUNTED. Flip one expected answer and one named rule of your own choosing in a scratch copy of the vectors (never in the repository's file) and say whether each fails. Name three cases you looked for and did not find.
+7. Is it final, by docs/dubs/common.md's "Final"? Answer yes or no, with the findings that stand in the way, each marked blocking or not, most serious first.
+
+WHAT YOU WRITE
+- reports/dubpay/wave-4/C/refund-after-contest/read-draft-2.md, under 1,200 words: the findings, each with the rule's number, the sentence quoted, what is wrong, and what would mend it (your lean, marked INFERRED); the four people; the checker's count; the yes or no. No praise, no summary of the text.
+- Change no other file. Do not mend the text.
+
+RULES
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name.
+- Licence (README.md): texts CC BY 4.0.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from claude/dubpay-w6-b-refund-draft-2-1s6yns at 150f90c: claude/dubpay-w6-b-read. Commit only read-draft-2.md.
+- Open a draft pull request into claude/dubpay-w6-b-refund-draft-2-1s6yns titled "DubPay W6-B-read: a stranger's read of refund after a contest, draft 2", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file path and the pull request link. Do not paste the read. Not pushed is not delivered.
+```
