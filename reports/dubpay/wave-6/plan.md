@@ -102,3 +102,11 @@ The MOR lead's, to check; read whole in MOR's `docs/lead/notes/2026-12-02-answer
 - **K goes into Agreements' next pass** (answers 1 and 2), with `for` alone: the split's F3 (70 of 105 cases) is rewritten once that pass is pinned, in the same draft 4.
 - **No scoped key** (answer 11): whoever acts for an agreement signs with their own key.
 - **The sub-act is not taken up:** nothing in draft 4 rests on it.
+
+## Money draft 15, third pass, pinned (2 December, 14:33; PINS.md at Dubsar main 9770d9e; MOR 31cdcbf0, SHA-256 36779977…, checked)
+
+Read at source by DubPay. What it changes in the two specs above:
+- **`under` is gone** (0 uses in the text). Rule 4: an act made for an agreement carries `for` "and nothing more of the agreement". Both specs write `for` alone.
+- **Rule 7:** an invoice whose `payee` is an agreement's root and whose `for` names it "is not invalid for its signer"; Money answers it **shown**, and its standing is Agreements'. The split's S12 (a payee that is an agreement G) reads so; its F3 waits for the Agreements pass (K3 asked of a Money act).
+- **Rule 9:** the rail Module's answer already "states the amount the payment moved"; the lead says it will also state the entry a payment reached. The refund's R2 and R3 (item 3) and the routing cMIP's own rule on the entry read both from that answer, never from a receipt's field. Written to now, labelled as coming where it is not yet in the pinned text.
+- **Rule 4, last paragraph:** an agreement "has no vault, no routing declaration and no rotation"; who writes its first pointer, and a fork of its pointers, are Agreements'. For session C (payouts to a party that is an agreement).
