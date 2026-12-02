@@ -1,0 +1,20 @@
+# Stand-in: what the body's obligation part reads of a contest, a decision and a release, cited for 5.6.4 at the seam
+
+*DubLaw, wave 5, session J2, 2 December 2026. Author: Nobody, allegedly. CC BY 4.0. A stand-in, not part of the cMIP's text; swapped when what it waits for is written. Built on Agreements draft 26 at MOR `bbcdb0a0`, a draft, not a frozen core.*
+
+> **This version of agreements is not to be used bare. Big warning needs to be placed on it.** (Nobody, allegedly)
+
+**Label:** stand-in: the obligation part, a part of the body's K1 cMIP, as DubLaw's C and DubPay's refund spec give it; the judge writes none of it. **The rules it waits for:** draft 26, §7, fourth line, "How a cMIP names a part (§6, K1) … Development's"; DubLaw's C, `reports/dublaw/wave-5/C/stand-ins/obligation-part.md` (Dubsar `d15e688`), as spec C2 changes it (item 2: the window from the assent's anchoring; item 10: DubPay's states); DubPay's refund cMIP, draft 2 (`reports/dubpay/wave-6/plan.md` at `77a2c53`, "Session B", items 5 and 6), not yet written. TRACED (the rules waited for); what the checker reads of it, INFERRED.
+
+**Why the judge needs it.** 5.6.4, as pinned, places a decision against "acts enough for the agreement to be dissolved (5.5.3)", and 5.5.3 says "If open obligations are not met, the agreement cannot be dissolved, whatever its ending condition says". So whether a decision shown after the ending condition's acts counts turns on the body's part: where it reads an undecided contest as **not met**, there are no acts enough, and the decision's power still counts (the judge's text, part 6, "The dissolution"; draft 1's F2, answered at the seam, spec J2's item 8). This is the verifier's reading beneath the judge, not a rule of the judge.
+
+**What the checker reads, for a buyer's-kind contest only** (BC-9's shape; the baker's kind opens no obligation, KC-9; a contest of kind `contest` is read by no part, so it is no obligation):
+
+1. Only a contest with standing (5.14.1) and a matter (BC-3: a receipt in `settlement`) is an obligation.
+2. A contest made after the dissolution (shown after acts enough for it) keeps nothing open: "Nothing made within an agreement after it is dissolved counts under it" (5.5.3; scenario 8.45).
+3. Decided (a valid decision on its matter, anchored before the point asked): the states after a decision are DubPay's part, cited and not written here: "decided against the contest: **met**, ground the decision; decided for it, in whole or part: **not met** until R1, R2 or R3 shows the amount paid, or item 5's release; undecided past `decide_by`: as `on_silence` says, per clock" (DubPay's spec, item 6, quoted). The checker reads none of them: a decided matter is not what keeps the agreement open here, and J-7 answers a second decision.
+4. Released by the one owed (DubPay's kind, outcome `waived`, in the contest signer's own name, naming the contest; item 5): "the obligation is met by the release of the one it is owed to"; nothing is owed, and the contest keeps nothing open. A decision made after it is still valid (J-13).
+5. **With a window.** `contest_window`, in the body's K1 `params` (as C's vectors write it), runs from the anchoring of the assent the contest names in `relies_on` (spec C2, item 2; 5.8.5, a Statement anchored to the Terms' clock), not from the receipt. The contest anchored at or after the assent and no later than the assent's anchoring plus `contest_window`, and undecided: **not met**, and the agreement **not dissolved** (5.5.3), **as shown**, **per clock**. Outside it, or either not anchored: no obligation is read from it.
+6. **No clock, no window.** Terms that name no clock have no window: an undecided contest with standing is **not met** until a decision or the signer's own release (C's F4, a stated cost). The judge's Terms always name a clock (5.8.6), so this line is not reached in its vectors.
+
+**In the vectors:** `j-open-contest-not-dissolved`, `j-contest-outside-window-dissolved`, `j-contest-after-dissolution`, `j-after-ending` (a contest of kind `contest`: no part reads it), `j-after-release`, `j-release-after-decision`.

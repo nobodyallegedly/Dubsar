@@ -1,0 +1,8629 @@
+{
+ "title": "A judge, draft 2: vectors",
+ "built_on": "Agreements draft 26 at MOR bbcdb0a0 (docs/agreements-from-scratch/draft-26.md, SHA-256 8f54292397f8d93c811a17e4a6c83e2faac96cc76a9544d18c03a59cbe157d7a) and Money draft 15, third pass, at MOR 31cdcbf0 (docs/money-redraft/MIR-money-draft-15.md, SHA-256 36779977bb6a741fd99b8ce068256df5dfab044733fb21af6d105f194605170d): drafts, not a frozen core. Agreements is not to be used bare.",
+ "text": "judge-draft-2.md",
+ "cmip": "fp:judge-draft-2",
+ "author": "Nobody, allegedly",
+ "no_bytes": "No bytes: acts are written in draft 26 section 4 field names (Terms, Statement) and Money draft 15 field names (Receipt, Invoice) as JSON, not in encoding 3. `id`, `type` and `signer` stand for what the core gives every act; they are not fields of section 4. A decision carries `for`, the root, alone: `under` is no field of draft 26 (section 1), and a decision that carries it is not an Agreements act (section 4.1; case j-under-present).",
+ "identities": "Every identity, clock, kind, cMIP and fingerprint here is a made-up test name (*.test, fp:*, clock:test-*, kind:test-*, keeper:test-*). Identities end in .test; act ids are short names (T1, C1, D1, A1, R1, X1).",
+ "stand_ins": "The decision kind (kind:test-decision), the two contest kinds (kind:test-buyers-contest, kind:test-bakers-contest, DubLaw's C, read here as they declare themselves contests) and the release kind (kind:test-release, DubPay's refund cMIP, its draft 2 not yet written) are stand-ins/kinds.md; the clock and anchorings are stand-ins/clock-and-anchoring.md; the amount form is stand-ins/money-amount.md; the obligation part the checker reads for a buyer's-kind contest is stand-ins/obligation-part.md. env entries are what the verifier holds beside the acts, not acts: env.ended stands for the ending condition's valid answer (K4) and the order shown by knots against it (after: acts shown after acts enough for the dissolution; none: no order shown); env.not_at_where lists acts fetched at the where the Terms state and not there; env.contest_kinds lists the K7 kinds whose cMIP declares them a contest.",
+ "env_defaults": {
+  "clock_now": 200,
+  "anchor": {
+   "T1": 10,
+   "C1": 100
+  },
+  "clock_answers_held": true,
+  "kinds_held": [
+   "kind:test-decision",
+   "kind:test-buyers-contest",
+   "kind:test-bakers-contest",
+   "kind:test-release"
+  ],
+  "k5": {
+   "buyer.test": {
+    "answer": "valid",
+    "class": "unknown party"
+   }
+  },
+  "forks": [],
+  "ended": {},
+  "contest_kinds": [
+   "kind:test-buyers-contest",
+   "kind:test-bakers-contest"
+  ],
+  "release_kind": "kind:test-release",
+  "not_at_where": []
+ },
+ "cases": [
+  {
+   "id": "j-decide-in-turn",
+   "rule": "J-3",
+   "says": "Tom contests at 100; the first judge has 30 points; it decides at 110.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "judge": "judge1.test",
+     "outcome": "upheld",
+     "favours": 1
+    }
+   }
+  },
+  {
+   "id": "j-decide-late",
+   "rule": "J-3",
+   "says": "The first judge decides at 135, after its period: it counts for nothing.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 135
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-decide-at-edge",
+   "rule": "J-3",
+   "says": "At 130, the first point after the period (INFERRED: the end is not inside it).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 130
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-second-in-turn",
+   "rule": "J-8",
+   "says": "The first judge is silent; the second decides at 140, in its turn (130 to 150).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D2",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge2.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D2": 140
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D2"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "judge": "judge2.test"
+    }
+   }
+  },
+  {
+   "id": "j-second-early",
+   "rule": "J-3",
+   "says": "The second judge decides at 120, in the first one's turn.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D2",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge2.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D2": 120
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D2"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-second-after-chain",
+   "rule": "J-8",
+   "says": "The second judge decides at 150, after the chain's last period.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D2",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge2.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D2": 150
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D2"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-decline",
+   "rule": "J-9",
+   "says": "The first judge signs a decline at 105.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "declined"
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 105
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-9",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "declined_by": "judge1.test",
+     "at": 105
+    }
+   }
+  },
+  {
+   "id": "j-decline-passes-on",
+   "rule": "J-9",
+   "says": "After the first judge's decline at 105, the second decides at 110: its turn began at the decline.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "declined"
+     }
+    },
+    {
+     "id": "D2",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge2.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 105,
+     "D2": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D2"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "judge": "judge2.test"
+    }
+   }
+  },
+  {
+   "id": "j-decline-then-decide",
+   "rule": "J-9",
+   "says": "The first judge declines at 105, then decides at 110: its turn ended at its decline.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "declined"
+     }
+    },
+    {
+     "id": "D1b",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": "D1",
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 105,
+     "D1b": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1b"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-stranger-judge",
+   "rule": "J-3",
+   "says": "Eve, named in no link of the chain, signs a decision at 110.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "eve.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-decision-not-anchored",
+   "rule": "J-3",
+   "says": "The decision is not anchored: its place against the period is not shown.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-contest-not-anchored",
+   "rule": "J-3",
+   "says": "The contest is not anchored: no period has started.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-own-contest",
+   "rule": "J-4",
+   "says": "Tom is the first judge and the contester: a judge does not decide its own contest.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "tom.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "tom.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-4"
+   }
+  },
+  {
+   "id": "j-outcome-not-given",
+   "rule": "J-5",
+   "says": "Outcome \"refund\", which the parameters do not give.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "refund",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-5"
+   }
+  },
+  {
+   "id": "j-favours-no-party",
+   "rule": "J-5",
+   "says": "It favours position 7: no party of these Terms.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 7
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-5"
+   }
+  },
+  {
+   "id": "j-unclear-for-author",
+   "rule": "J-6",
+   "says": "Grounds \"words unclear\", in favour of Lena, the author.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words_unclear",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-6"
+   }
+  },
+  {
+   "id": "j-unclear-for-other",
+   "rule": "J-6",
+   "says": "Grounds \"words unclear\", in favour of Tom, no author.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words_unclear",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-clear-for-author",
+   "rule": "J-6",
+   "says": "Grounds \"words\", in favour of Lena: the authors bear only unclear words.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-unclear-first-author",
+   "rule": "J-6",
+   "says": "`authors` names Tom only; Lena signed the Terms, so she is their first author (5.3.1): unclear words in her favour are not valid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words_unclear",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-6"
+   }
+  },
+  {
+   "id": "j-second-decision",
+   "rule": "J-7",
+   "says": "The first judge decides at 110, then again at 120 (its next act, no fork): the matter is already decided.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    },
+    {
+     "id": "D1b",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": "D1",
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110,
+     "D1b": 120
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1b"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-7",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "already": "D1"
+    }
+   }
+  },
+  {
+   "id": "j-fork",
+   "rule": "beneath",
+   "says": "Two decisions by the first judge naming the same `previous`: a fork of its line, before this cMIP is asked (5.7.2).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    },
+    {
+     "id": "D1b",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110,
+     "D1b": 112
+    },
+    "forks": [
+     "D1",
+     "D1b"
+    ]
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1b"
+   },
+   "expect": {
+    "answer": "fork",
+    "rule": "5.7.2",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "j-contest-not-held",
+   "rule": "J-2",
+   "says": "The contest it names is not held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "J-2"
+   }
+  },
+  {
+   "id": "j-not-a-contest",
+   "rule": "J-1",
+   "says": "It names Tom's assent, not a contest.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-1"
+   }
+  },
+  {
+   "id": "j-wrong-fields",
+   "rule": "J-1",
+   "says": "No `for`: made in the judge's own name only (5.6.3), not for the agreement.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-1"
+   }
+  },
+  {
+   "id": "j-contest-stranger",
+   "rule": "J-2",
+   "says": "The contest is Zed's, who is no party, holds no filling, and whose contest carries no `for` naming a known party agreement (5.14.1).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "zed.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-2"
+   }
+  },
+  {
+   "id": "j-contest-holder",
+   "rule": "J-2",
+   "says": "The contest is the buyer's, whose filling the spot's cMIP answers valid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-contest-standing-unchecked",
+   "rule": "J-2",
+   "says": "The buyer's contest; the spot's cMIP is not held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    },
+    "k5": {
+     "buyer.test": {
+      "answer": "unchecked"
+     }
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "J-2"
+   }
+  },
+  {
+   "id": "j-no-clock",
+   "rule": "J-0",
+   "says": "Terms naming this judge and no clock: a period needs one (5.8.6).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "invalid",
+    "rule": "5.8.6"
+   }
+  },
+  {
+   "id": "j-clock-not-held",
+   "rule": "J-8",
+   "says": "The verifier holds no answer of the clock.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    },
+    "clock_answers_held": false
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "5.8.5"
+   }
+  },
+  {
+   "id": "j-kind-not-held",
+   "rule": "beneath",
+   "says": "The decision kind's K7 cMIP is not held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    },
+    "kinds_held": []
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "§3.6"
+   }
+  },
+  {
+   "id": "j-params-zero",
+   "rule": "J-0",
+   "says": "A link whose period is 0: parameters out of form (on the lean of question 11).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 0
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-0"
+   }
+  },
+  {
+   "id": "j-no-power",
+   "rule": "beneath",
+   "says": "The Terms give no power for the decision kind.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": []
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.1(b)"
+   }
+  },
+  {
+   "id": "j-after-ending",
+   "rule": "beneath",
+   "says": "The lease is dissolved; the decision is shown after acts enough for the dissolution (5.6.4, as pinned). Tom's contest is of kind `contest`: no part of the body reads it as an obligation, so nothing kept the agreement from dissolving. Answer kept from draft 1 (spec item 8). Compare j-open-contest-not-dissolved.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    },
+    "ended": {
+     "after": [
+      "D1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.4",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "j-ending-no-order",
+   "rule": "beneath",
+   "says": "The lease is dissolved; nothing shows the order between the decision and acts enough for the dissolution (5.6.4).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    },
+    "ended": {
+     "none": [
+      "D1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "5.6.4",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "m-decided",
+   "rule": "J-7",
+   "says": "The matter: decided by the first judge at 110.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "J-7",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "decided_by": "D1",
+     "outcome": "upheld"
+    }
+   }
+  },
+  {
+   "id": "m-pending-first",
+   "rule": "J-8",
+   "says": "No decision; the clock says 120: with the first judge until 130.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100
+    },
+    "clock_now": 120
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "J-8",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "pending_with": "judge1.test",
+     "until": 130
+    }
+   }
+  },
+  {
+   "id": "m-pending-second",
+   "rule": "J-8",
+   "says": "No decision; the clock says 140: with the second judge until 150.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100
+    },
+    "clock_now": 140
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "J-8",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "pending_with": "judge2.test",
+     "until": 150
+    }
+   }
+  },
+  {
+   "id": "m-silent",
+   "rule": "J-8",
+   "says": "No decision; the clock says 200: the chain was silent. No outcome follows, for either side.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100
+    }
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "J-8",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "silent": true,
+     "since": 150
+    }
+   }
+  },
+  {
+   "id": "m-late-is-silent",
+   "rule": "J-8",
+   "says": "A decision at 160, after the chain's last period: still silent.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D2",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge2.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D2": 160
+    }
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "J-8",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "silent": true
+    }
+   }
+  },
+  {
+   "id": "m-decline-moves-turn",
+   "rule": "J-9",
+   "says": "The first judge declines at 105; the clock says 120: with the second judge until 125.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "declined"
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 105
+    },
+    "clock_now": 120
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "J-8",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "pending_with": "judge2.test",
+     "until": 125
+    }
+   }
+  },
+  {
+   "id": "m-decline-not-decision",
+   "rule": "J-9",
+   "says": "The first judge declines at 105, the second is silent; the clock says 200: silent since 125.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "declined"
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 105
+    }
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "J-8",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "silent": true,
+     "since": 125
+    }
+   }
+  },
+  {
+   "id": "m-contest-stranger",
+   "rule": "J-2",
+   "says": "Zed's contest is no matter for the judge (5.14.1).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "zed.test",
+     "terms": "T1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100
+    }
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "5.14.1"
+   }
+  },
+  {
+   "id": "m-contest-not-anchored",
+   "rule": "J-8",
+   "says": "The contest is not anchored: no period has started, and none runs out.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10
+    }
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "J-8",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "m-clock-not-held",
+   "rule": "J-8",
+   "says": "No clock answer held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100
+    },
+    "clock_answers_held": false
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "5.8.5"
+   }
+  },
+  {
+   "id": "m-standing-unchecked",
+   "rule": "J-2",
+   "says": "The buyer's contest; the spot's cMIP is not held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100
+    },
+    "k5": {
+     "buyer.test": {
+      "answer": "unchecked"
+     }
+    }
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "5.14.1"
+   }
+  },
+  {
+   "id": "r-known-party",
+   "rule": "J-10",
+   "says": "A valid decision on Tom's contest: does it reach Tom, a known party? It counts in the agreement's name and its known parties' (5.1.2, 5.6.1(b)), never in the judge's own (5.6.3).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "reaches",
+    "act": "D1",
+    "signer": "tom.test"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-10"
+   }
+  },
+  {
+   "id": "r-holder",
+   "rule": "J-10",
+   "says": "A valid decision on the buyer's contest, against her: no act is made for a person, a filling's holder included; it reaches nothing of her filling (5.10.7). Her side is reached only through what the known parties owe her (5.10.6).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "reaches",
+    "act": "D1",
+    "signer": "buyer.test"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.10.7"
+   }
+  },
+  {
+   "id": "r-late",
+   "rule": "J-10",
+   "says": "A decision out of turn reaches no one.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 140
+    }
+   },
+   "question": {
+    "ask": "reaches",
+    "act": "D1",
+    "signer": "tom.test"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-3"
+   }
+  },
+  {
+   "id": "j-under-present",
+   "rule": "§4.1",
+   "says": "The decision carries `under`, a field draft 26 no longer gives (section 1): not an Agreements act, before any grammar rule or this cMIP is asked (spec item 2).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     },
+     "under": "T1"
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not an Agreements act",
+    "rule": "§4.1"
+   }
+  },
+  {
+   "id": "j-for-names-signer",
+   "rule": "§4.1",
+   "says": "`for` names Tom, a signer: a field holding another kind than its own (section 4.3: \"never a signer\"; scenario 8.43). Not an Agreements act.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "tom.test",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not an Agreements act",
+    "rule": "§4.1"
+   }
+  },
+  {
+   "id": "j-for-other-agreement",
+   "rule": "J-1",
+   "says": "`for` names T2, another agreement's root: not made for this agreement, so no decision under its power.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T2",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-1"
+   }
+  },
+  {
+   "id": "j-judge-no-party",
+   "rule": "J-3",
+   "says": "The chain names Ada, who is no party of T1 and holds no filling: who holds a power is the cMIP's, and no holder need be a party (the companion, \"For the Dubsar Suite (P18)\"; scenario 8.42). Her decision in turn is valid, and counts in the known parties' names, never her own (5.6.3).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "ada.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "ada.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "judge": "ada.test"
+    }
+   }
+  },
+  {
+   "id": "j-contest-for-agreement",
+   "rule": "J-2",
+   "says": "T1 names the agreement B1 as a party; a contest made for B1 under its power (`for` B1's root, signed by its manager) has standing by 5.14.1 (\"its signer or the agreement its `for` names\"). The judge decides it in turn.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "agreement": "B1"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "gia.test",
+     "terms": "T1",
+     "previous": null,
+     "for": "B1"
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "judge": "judge1.test",
+     "favours": 1
+    }
+   }
+  },
+  {
+   "id": "j-buyers-contest",
+   "rule": "J-2",
+   "says": "The contest is of the buyer's kind (DubLaw's C, BC-2: it declares itself a contest, section 4.3), by the buyer whose filling the spot's cMIP answers valid; it names her assent and the receipt. The judge decides it for the seller, no amount.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "D1": 70
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "outcome": "dismissed",
+     "favours": 0
+    }
+   }
+  },
+  {
+   "id": "j-buyers-contest-kind-not-held",
+   "rule": "J-2",
+   "says": "The buyer's contest kind's cMIP is not held: whether what the decision names is a contest is not read (section 4.3, section 6).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "D1": 70
+    },
+    "kinds_held": [
+     "kind:test-decision"
+    ]
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "J-2"
+   }
+  },
+  {
+   "id": "j-buyers-contest-no-receipt",
+   "rule": "J-2",
+   "says": "A buyer's-kind contest naming no receipt in `settlement`: its kind gives it no matter (BC-3, \"what is contested is not named\"), so there is nothing to decide.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "D1": 70
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-2"
+   }
+  },
+  {
+   "id": "j-buyers-amount",
+   "rule": "J-12",
+   "says": "A decision on the buyer's-kind contest, favouring her side (position 2, the role her assent fills), with an amount in Money's form: allowed. Whether 400 is above what the receipt moved is DubPay's refund cMIP's (its item 4), not the judge's.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 2,
+      "amount": {
+       "unit": "fp:unit-test-sat",
+       "value": 400
+      }
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "D1": 70
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "favours": 2,
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 400
+     }
+    }
+   }
+  },
+  {
+   "id": "j-buyers-amount-above-moved",
+   "rule": "J-12",
+   "says": "The amount, 5000, is above the 1000 the receipt moved. The judge does not check it: DubPay's refund cMIP answers it (item 4 of its spec). Valid here.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 2,
+      "amount": {
+       "unit": "fp:unit-test-sat",
+       "value": 5000
+      }
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "D1": 70
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 5000
+     }
+    }
+   }
+  },
+  {
+   "id": "j-amount-against-buyer",
+   "rule": "J-12",
+   "says": "An amount on a decision of the buyer's-kind contest that favours the seller (position 0), not the contest signer's side: not valid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0,
+      "amount": {
+       "unit": "fp:unit-test-sat",
+       "value": 400
+      }
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "D1": 70
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-12"
+   }
+  },
+  {
+   "id": "j-bakers-amount",
+   "rule": "J-12",
+   "says": "Tom, a known party, contests as a baker (DubLaw's C, KC-2; his claim rests on his Text act W2). A decision with an amount on a baker's-kind contest: not valid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "W2",
+     "type": "Text",
+     "signer": "tom.test"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-bakers-contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null,
+     "relies_on": [
+      "W2"
+     ],
+     "content": {
+      "work": "B1",
+      "asks": "stop"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1,
+      "amount": {
+       "unit": "fp:unit-test-sat",
+       "value": 400
+      }
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-12"
+   }
+  },
+  {
+   "id": "j-bakers-contest",
+   "rule": "J-2",
+   "says": "The same baker's-kind contest, decided with no amount: valid. Its matter is the contest itself (its kind gives no rule of one matter per receipt).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "W2",
+     "type": "Text",
+     "signer": "tom.test"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-bakers-contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null,
+     "relies_on": [
+      "W2"
+     ],
+     "content": {
+      "work": "B1",
+      "asks": "stop"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-amount-bare-contest",
+   "rule": "J-12",
+   "says": "An amount on a decision of a contest of kind `contest`: not valid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1,
+      "amount": {
+       "unit": "fp:unit-test-sat",
+       "value": 400
+      }
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-12"
+   }
+  },
+  {
+   "id": "j-amount-out-of-form",
+   "rule": "J-5",
+   "says": "An amount written as a bare number, not in Money's amount form (unit and value): content out of form.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 2,
+      "amount": 400
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "D1": 70
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-5"
+   }
+  },
+  {
+   "id": "j-content-extra-key",
+   "rule": "J-5",
+   "says": "A key the decision kind does not give (`note`): content is closed to outcome, favours, grounds and amount.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1,
+      "note": "x"
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-5"
+   }
+  },
+  {
+   "id": "j-decline-with-favours",
+   "rule": "J-5",
+   "says": "A decline that names whom it favours: favours is absent for declined.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "declined",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 105
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-5"
+   }
+  },
+  {
+   "id": "j-same-receipt-decided-once",
+   "rule": "J-7",
+   "says": "The buyer contests her receipt R1 twice (C1 at 60, C2 at 62, another ground): one matter per signer and receipt (BC-5). The judge decides C1 at 70; its decision on C2 at 75, in its turn for C2, is a second decision on the same matter: not valid, naming the first.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "C2",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "C1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_as_agreed",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    },
+    {
+     "id": "D2",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C2"
+     ],
+     "previous": "D1",
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 2
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "C2": 62,
+     "D1": 70,
+     "D2": 75
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D2"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-7",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "already": "D1"
+    }
+   }
+  },
+  {
+   "id": "j-after-release",
+   "rule": "J-13",
+   "says": "Tom releases his contest at 105 (DubPay's release kind, outcome `waived`, in his own name, naming C1); the judge decides at 110, in its turn. The release undoes no decision and stops none: the decision is valid; nothing is owed where the one owed released it, and what is owed is the obligation part's to answer.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-release",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": "C1",
+     "relies_on": [
+      "C1"
+     ],
+     "content": {
+      "outcome": "waived"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "X1": 105,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-13",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "judge": "judge1.test",
+     "released_by": "X1"
+    }
+   }
+  },
+  {
+   "id": "j-release-after-decision",
+   "rule": "J-7",
+   "says": "The judge decides at 110; Tom releases at 115. The release undoes nothing: the matter is shown decided by D1 (J-7 stands); what the release meets of what the decision left owed is the obligation part's.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-release",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": "C1",
+     "relies_on": [
+      "C1",
+      "D1"
+     ],
+     "content": {
+      "outcome": "waived"
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110,
+     "X1": 115
+    }
+   },
+   "question": {
+    "ask": "matter",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "J-7",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "decided_by": "D1"
+    }
+   }
+  },
+  {
+   "id": "j-not-at-where",
+   "rule": "5.8.2",
+   "says": "T1 names a keeper; the decision is fetched there and is not there. A decision counts only at the where the Terms state: by default, every keeper named (5.8.3); not valid, and no act of the agreement (5.8.2).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "keeper": [
+      "keeper:test-1"
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    },
+    "not_at_where": [
+     "D1"
+    ]
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.8.2"
+   }
+  },
+  {
+   "id": "j-contest-not-at-where",
+   "rule": "J-2",
+   "says": "T1 names a keeper; the contest is not there: no act of the agreement (5.8.2), so no matter.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "keeper": [
+      "keeper:test-1"
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    },
+    "not_at_where": [
+     "C1"
+    ]
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "J-2"
+   }
+  },
+  {
+   "id": "j-at-where",
+   "rule": "5.8.2",
+   "says": "T1 names a keeper; both acts are there: the decision counts in turn.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "keeper": [
+      "keeper:test-1"
+     ]
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "contest",
+     "signer": "tom.test",
+     "terms": "T1",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 1
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "C1": 100,
+     "D1": 110
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "j-open-contest-not-dissolved",
+   "rule": "5.6.4",
+   "says": "The ending condition answers valid, and the decision is shown after those acts; but the buyer's-kind contest, with standing, inside contest_window (50) of her assent's anchoring (20), is undecided: an obligation not met (BC-9), so the agreement is not dissolved (5.5.3) and the decision's power still counts (5.6.4, as pinned). Draft 1's F2, answered at the seam (spec item 8).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "D1": 70
+    },
+    "ended": {
+     "after": [
+      "D1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "J-3",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "outcome": "dismissed"
+    }
+   }
+  },
+  {
+   "id": "j-contest-outside-window-dissolved",
+   "rule": "5.6.4",
+   "says": "The same, but the buyer's contest is anchored at 90, outside contest_window of her assent (20 to 70): no obligation is read from it, the dissolution stands, and the decision shown after it does not count.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "dismissed",
+      "favours": 0
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 90,
+     "D1": 100
+    },
+    "ended": {
+     "after": [
+      "D1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.4",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "j-contest-after-dissolution",
+   "rule": "5.6.4",
+   "says": "A buyer's-kind contest made after the dissolution (shown after acts enough for it): it is shown (5.14.1), but nothing made within the agreement after it is dissolved counts under it (5.5.3; scenario 8.45), so it keeps nothing open and no decision under the dissolved Terms counts. Draft 1's F2, kept as a stated cost.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "clock": "clock:test-blocks",
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-2",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "judge2.test",
+          "within": 20
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     }
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "role": 2,
+     "previous": null
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "kind": "kind:test-buyers-contest",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1",
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1",
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     }
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "kind": "kind:test-decision",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "for": "T1",
+     "relies_on": [
+      "C1"
+     ],
+     "previous": null,
+     "content": {
+      "grounds": "words",
+      "outcome": "upheld",
+      "favours": 2
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "A1": 20,
+     "R1": 30,
+     "C1": 60,
+     "D1": 70
+    },
+    "ended": {
+     "after": [
+      "C1",
+      "D1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "decision",
+    "act": "D1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.4",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  }
+ ],
+ "warning": "This version of agreements is not to be used bare. Big warning needs to be placed on it. (Nobody, allegedly)",
+ "licence": "CC BY 4.0",
+ "questions": "decision: does this decision count under the power (J-0 to J-7, J-9, J-12, J-13, and the grammar beneath)? matter: the state of a matter, per clock (J-7, J-8, J-9). reaches: whom a valid decision reaches (J-10, 5.10.7)."
+}
