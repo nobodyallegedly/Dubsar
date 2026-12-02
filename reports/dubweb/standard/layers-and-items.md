@@ -1,6 +1,6 @@
 # The shared standard: layer dots, the item, the list screen (spec, draft 2)
 
-*DubWeb's proposal, 2 December 2026, for the Dubsar apps' shared standard. Author: Nobody, allegedly. A spec, not a build. Draft 2: draft 1 (`layers-and-items-draft-1.md`, commit `4e60b31`) after its one stranger's read (`read.md`, branch `claude/dubweb-standard-read`, `cfdf0e7`, Dubsar PR 52), every point answered in writing in `answers-to-read.md`. Built on drafts, not a frozen core. Ground: `PINS.md` (Agreements draft 26 `d631e713`; the header draft 2 `54e5566a`; Money draft 15 `50dc49b6`), each file's SHA-256 checked. In this spec's own tables `for` names an agreement only and `under` is not read (MOR's ledger, "Only agreements are acted for; one field, `for`"); the header is implemented exactly as pinned, its A2 and the word "under" in C3 and A1 included, until `PINS.md` moves. Nothing here is built on the sub-act. DubWeb's wording unless quoted; every default marked "DubWeb's lean" is his to change (§8).*
+*DubWeb's proposal, 2 December 2026, for the Dubsar apps' shared standard. Author: Nobody, allegedly. A spec, not a build. Draft 2: draft 1 (`layers-and-items-draft-1.md`, commit `4e60b31`) after its one stranger's read (`read.md`, branch `claude/dubweb-standard-read`, `cfdf0e7`, Dubsar PR 52), every point answered in writing in `answers-to-read.md`. Built on drafts, not a frozen core. Ground: `PINS.md` (Agreements draft 26 `d631e713`; the header draft 2 `54e5566a`; Money draft 15 `50dc49b6`), each file's SHA-256 checked. **Rechecked the same day against Money draft 15's third pass** (`31cdcbf0`, SHA-256 `36779977…`, `PINS.md` at Dubsar main `9770d9e`): every Money field named in §2.6 and §3.2 is in its tables under the same name and meaning (`payee`, `amount`, `to`, `serves`, `text`, `for`, `rail`, `rails`, `paid`, `answers`, `refund route`, `closes`, `settled by`, `previous`), and §3.3's words are its own ("closed", "settled", "not settled", "fork", "as shown"); one line added, a vault entry's unit. In this spec's own tables `for` names an agreement only and `under` is not read (MOR's ledger, "Only agreements are acted for; one field, `for`"); the header is implemented exactly as pinned, its A2 and the word "under" in C3 and A1 included, until `PINS.md` moves. Nothing here is built on the sub-act. DubWeb's wording unless quoted; every default marked "DubWeb's lean" is his to change (§8).*
 
 > **This version of agreements is not to be used bare. Big warning needs to be placed on it.** (Nobody, allegedly.)
 
@@ -58,7 +58,7 @@ Where a default fails a constraint the build stops and reports it; it never pick
 
 | Field | Lights |
 |---|---|
-| `text`; the Text act in Terms' `body`; the unit in `amount` (Terms, invoice, receipt) | Text |
+| `text`; the Text act in Terms' `body`; the unit in `amount` (Terms, invoice, receipt); the unit of a vault entry | Text |
 | `serves`; `terms`; `closing_pointer`; `continues`; the entries of `resolves` that are tips; `payee` or `for` naming an agreement; a party named as an agreement | Agreements |
 | `answers`; `closes`; `settled by`; `settlement`; a receipt's `paid` naming a payee pointer | Money |
 | `envelope`; `envelope_at`; a key delivery's field 0 or field 2 naming a bake | Envelopes |
@@ -140,7 +140,7 @@ Terms alone; Terms with an empty ending socket; an open offer with three assents
 
 And the colour script of §2.5.
 
-**Recheck when `PINS.md` moves:** `layers.json` and §3.2 against Money's and Agreements' new passes; the header's lines against its next draft.
+**Recheck when `PINS.md` moves:** `layers.json` and §3.2 against Agreements' next pass (Money's third pass is done, above); the header's lines against its next draft.
 
 ## 6. What this spec does not fix
 
