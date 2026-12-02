@@ -71,3 +71,8 @@ The lead noted that DubPay's stranger's reads so far (the four Money cMIPs, the 
 In MOR's ledger, "Fable dreams and verifies; Opus does the work" (17:18–17:19, MOR PR 548), read whole there. He: "We need to find out where opus can replace fable, at this speed we win’s last 3 days" The MOR lead set out where Opus can take over and that the number of passes costs more than the model. Asked whether to write it into the guide: "Yes, I rather have fable dream and verify and opus do the work"
 - *Arrived at (to check):* Fable dreams and verifies; Opus does the work. The MOR lead's reading and its working practice (one pass per text per day; reports and questions, not acknowledgements) are in `docs/dubs/common.md`, "Which model", labelled as the lead's.
 
+## 2 December 2026, evening: until the freeze, Dubsar works where MOR needs it
+
+Relayed by the MOR lead (19:39), in the MOR lead's words, not his; his own words are for MOR's ledger: "his direction, relayed: until the core is frozen, the tokens go to MOR, and Dubsar works where MOR needs it; after the freeze, Dubsar has the lot."
+- *Arrived at (to check, against MOR's ledger once it carries his words):* from 3 December, no new drafts, sessions or strangers' reads on Dubsar's side unless the MOR lead asks; the runs planned for 3 December are held. One thing asked, without sessions: each Dub lists every stand-in its drafts still rest on (`reports/<dub>/stand-ins.md`). The Dubs are called again for the MICS and Development drafts, the freeze test suite's scenarios, and the rest of the move.
+
