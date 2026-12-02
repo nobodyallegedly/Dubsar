@@ -206,3 +206,53 @@ HAND-BACK
 - Before every push, read your diff: no key, no signing words, no address or port, no personal name.
 - End your reply with the branch, the commit, the file path and the pull request link. Do not paste the read. Not pushed is not delivered.
 ```
+
+
+## W6-C: payouts to a party that is an agreement, draft 2 (added 2 December; the spec at b7e9fd9)
+
+Environment: a Code session in the cloud, on nobodyallegedly/Dubsar, reading nobodyallegedly/MOR; not linked to the Mac; no files to attach.
+Model: Fable 5.1 (a text extending an existing cMIP).
+
+```
+DubPay session W6-C: payouts to a party that is an agreement, draft 2: the band is paid as the band, and the deal stays open while it is owed.
+
+The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
+His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP".
+His line on endings, as MOR's ledger has it ("Obligations end, agreements dissolve"; read the entry whole): "where di i say it could? obligations are either met or not met, if openobligations are not met, agreement cannot be disolved."
+
+Who asks: DubPay, the Money window of the Dubsar Suite. What follows "His" is quoted; everything else is DubPay's wording, or a lead's or another Dub's, labelled so.
+
+THE GROUND (check each SHA-256 against Dubsar's PINS.md on main, and name it in your report)
+- In nobodyallegedly/MOR: Agreements draft 26 at bbcdb0a0 (docs/agreements-from-scratch/draft-26.md, SHA-256 8f542923…; its companion at the same commit, "For the Dubsar Suite (P18, 2 December)" and scenarios 8.41 to 8.45, 8.42 above all); Money draft 15, third pass, at 31cdcbf0 (docs/money-redraft/MIR-money-draft-15.md, SHA-256 36779977…); the header and the freeze test suite as PINS.md names them; MOR's docs/lead/principles.md, docs/lead/what-stands-now.md and docs/lead/notes/2026-12-02-answers-dubsar-two-reports.md at the latest main, cited by commit.
+- In nobodyallegedly/Dubsar, main: PINS.md, docs/dubs/common.md, docs/dubs/cmip-form.md (the thirteen parts: follow it), docs/dubs/dubpay.md, README.md (licences).
+- `under` is gone from both drafts: an act made for an agreement carries `for`, the root, alone. No act is made for a person. Never "credit" or "debt"; the Money act is a receipt.
+
+WHAT YOU READ
+- The spec, which you execute and do not improvise on: nobodyallegedly/Dubsar, branch claude/dubpay-w6-plan at b7e9fd9, reports/dubpay/wave-6/plan.md: "Session C: payouts to a party that is an agreement, draft 2 (wave four's D). The spec" (items 1 to 7, the vectors, the friction), and the plan's three later sections on how each pass bears on it. Where the spec and a pinned text disagree, the pinned text wins, and you say so as friction. Where the spec is silent, stop at that point, say so, and do not fill it.
+- Draft 1, on Dubsar main: reports/dubpay/wave-4/D/party-agreement-payouts/ (party-agreement-payouts-draft-1.md, PA-R1 to PA-R14; stand-ins/; vectors/) and tools/dubpay/wave-4/party-agreement-payouts/.
+- The split cMIP, draft 4: branch claude/dubpay-w6-a-split-draft-4 at 630632d, reports/dubpay/wave-5/B/split-draft-4.md: S3 and S12 (an invoice and a pointer made for an agreement), cited, never restated; its F26.
+- DubLaw's band and venue, as built: branch claude/dublaw-w5-bv-band-venue-puz41q at 3f7d82c, reports/dublaw/wave-5/BV/ (engagement-draft-1.md, EG-1 to EG-6; ending-not-while-engaged-draft-1.md, NE-1 to NE-6; band-and-venue-we-offer.md; stand-ins/dissolved-answer.md, completion-with-engagement.md, who-may-sign.md; the walked vectors W-01 to W-05). Its draft 2 is coming and keeps these numbers; DubLaw's answers for it: branch claude/dublaw-w5-endings at a2b0bbb, reports/dublaw/wave-5/on-C2-J2-BV.md. DubLaw's seams: reports/dublaw/wave-5/seams.md on that branch, sections C, E and G.
+
+THE TASK (DubPay's wording)
+1. party-agreement-payouts-draft-2.md, a new file beside draft 1 (draft 1 unchanged), in the thirteen parts of docs/dubs/cmip-form.md: the spec's items 1 to 7 made, each new or changed rule numbered on from PA-R14 or marked as replacing the rule it replaces. A short "What changed from draft 1" at the top, rule by rule. Part 3 says this text is one part of V's K1 body.
+2. Stand-ins, each in a file of its own under stand-ins/, labelled with the rule it waits for: the parts of a K1 body (Development's); DubLaw's dissolved answer and completion, cited where they are and not copied; anything else the pinned texts do not yet give.
+3. Friction, said plainly, never worked around: the spec's list, at least; each with the rule's number and your lean, marked INFERRED.
+4. vectors-draft-2.json and tools/dubpay/wave-4/party-agreement-payouts/check-draft-2.mjs (draft 1's files unchanged): draft 1's 44 cases keep their answers except where the spec's items change them, each change listed with its reason; the new cases the spec names, at least. The checker runs every case again with each rule removed or changed, and a case matches only where its answer is expected and its named rule decided it. Rerun; flip one expected answer and one named rule, and show both fail.
+5. report-draft-2.md (under 1,000 words): what changed and why, at which pins; the cases' count, the mutants and the checker's result (COUNTED, with the command); DubLaw's W-01 to W-05 read from Money's side, agreeing or not; each freeze-suite step that names a payment to an agreement, pass or fail; the friction; questions for the MOR lead in one batch (none for Nobody, allegedly, unless MOR's docs/lead/principles.md cannot answer it, naming the line it fails on). DubLaw's question on K4 ("may K4 ask whether another agreement is dissolved") is cited, never asked again.
+
+HOW IT WILL BE CHECKED: DubPay reruns the checker and its mutants, flips an answer and a rule, walks the band and the venue by hand from the first Terms to both dissolutions, and reads PA-R15 to PA-R18 against 5.5.3 and DubLaw's ids against 3f7d82c; then one stranger's read, fresh.
+
+RULES
+- No code but the checker; no app; no change to any core text, nor to any earlier draft's files, nor to DubLaw's.
+- Marks: TRACED, COUNTED, INFERRED. Used is not checked.
+- Never ask for or paste a private key, signing words or a key file. Sign nothing, post nothing, pay nothing. Test identities only; regtest or signet only; no real money.
+- No server address, onion address or port anywhere you write. The author is "Nobody, allegedly", never another name.
+- Act ids in prose: first eight characters and an ellipsis.
+- Licences (README.md): texts CC BY 4.0; the checker MIT or Apache 2.0.
+
+HAND-BACK
+- Push to nobodyallegedly/Dubsar, on a new branch cut from the current main (fetch it first): claude/dubpay-w6-c-payouts-draft-2. Commit only your files: party-agreement-payouts-draft-2.md, vectors-draft-2.json, report-draft-2.md and any new stand-in under reports/dubpay/wave-4/D/party-agreement-payouts/; check-draft-2.mjs under tools/dubpay/wave-4/party-agreement-payouts/.
+- Open a draft pull request into main titled "DubPay W6-C: payouts to a party that is an agreement, draft 2", and name the branch, the commit and the pull request in your reply. Never merge, never push to main, never touch another branch.
+- Before every push, read your diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the commit, the file paths and the pull request link. Do not paste the report. Not pushed is not delivered.
+```
