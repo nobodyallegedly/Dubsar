@@ -63,3 +63,6 @@ His guide, quoted whole:
 
 - *Arrived at (to check):* every Dub session prompt names its model by this guide (`docs/dubs/common.md`, "Which model"). The lead's reading of how it maps onto Dubsar's sessions is labelled as the lead's there.
 
+The lead noted that DubPay's stranger's reads so far (the four Money cMIPs, the open-offer report) ran on Opus, before the guide, and leaned not to rerun them. He: "Yes, only for new material."
+- *Arrived at (to check):* the guide applies to new material; nothing already read is rerun for it.
+
