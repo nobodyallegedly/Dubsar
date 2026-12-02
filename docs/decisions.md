@@ -48,3 +48,18 @@ Then, to the lead: "Also, MOR has separate acts, but when they interact with eac
 Then: "Of course, if the user wants to see the actual acts it can access them via a list screen"
 - *Arrived at (to check):* the evolving item has a list screen behind it, showing the actual acts it is built from.
 
+## 2 December 2026: which model for which work
+
+His guide, quoted whole:
+
+> Model selection guide — MOR / Dubsar
+>
+> Default: Opus 5.5 executes. Everything below is an exception you request explicitly.
+>
+> 	•	Fable 5.2 — leads and problem-solvers (MOR Lead, Codemeister, Dubsar Lead, DubLaw, DubPay, DubWeb). Use for architecture, hard reasoning, multi-step technical problems, and anything where the spec doesn't exist yet. Output of a 5.2 role is a spec precise enough that Opus can execute it without improvising.
+> 	•	Fable 5.1 — MOR Research, and the adversarial reviewer. Use when the task is to argue back, find the hole, or read a structure someone else built and say where it fails. The reviewer must not have produced the work it reviews; request it fresh.
+> 	•	Scribe — Fable 5.1 for any text that extends an existing constitution or MIP (voice continuity). Fable 5.2 may be tried on a fresh document; compare before adopting.
+> 	•	"A stranger should read this" — that is the reviewer role, not a different Scribe. Request Fable 5.1 with no prior context, and give it the document, the constitution it must conform to, and the question to answer.
+
+- *Arrived at (to check):* every Dub session prompt names its model by this guide (`docs/dubs/common.md`, "Which model"). The lead's reading of how it maps onto Dubsar's sessions is labelled as the lead's there.
+

@@ -43,6 +43,12 @@ It stands on its own. It carries:
 - how the result will be checked;
 - the rules that never bend (below), and the licence of what it writes (`README.md`).
 
+**Which model.** His guide (2 December 2026, in `docs/decisions.md`) decides the Model line above every prompt:
+- Opus 5.5 executes, by default: building to a spec, counting, checking vectors, carrying files.
+- Fable 5.2 for the leads' and the Dubs' own problem-solving (architecture, hard reasoning, multi-step problems, anything where the spec does not exist yet); its output is a spec precise enough for Opus to execute without improvising.
+- Fable 5.1 for the adversarial reviewer: the stranger's read is always Fable 5.1, fresh, with no prior context, given the document, the text it must conform to and the question to answer. It never reviews work it produced.
+- A text extending an existing constitution, cMIP or MIR: Fable 5.1, for continuity of voice.
+
 Texts a session needs are in its prompt, in this repository or in MOR's; never only in the project.
 
 ## Questions
@@ -57,7 +63,7 @@ Where two Dubs' work meets, they settle it by a seam act before anything is buil
 
 - **Used is not checked.** A count of uses says a text was applied, never that it works. Say so beside every count. Counts come from code that can be rerun, never from reading.
 - **The way out.** Leaving an identity, a home or a relay needs no one's permission; leaving an agreement follows the agreement, since agreements exist so that what was agreed is not left. A Dub's text says which of the two it is about.
-- **Final.** A deliverable is final only after a session that has not seen the Dubs' reasoning has read it against its vectors and the acts, and every disagreement is answered in writing. **One stranger's read per deliverable, no more:** a cMIP gets one when its draft is put forward as final; a report gets one, of the whole report, and the sections it quotes get none of their own. If the answers change the text deeply, the lead decides whether a second read is needed; by default it is not. His words (1 December 2026): "How many strangers read are we gona do for a report? It’s a bit too much it seems". Nothing is released as media without his word.
+- **Final.** A deliverable is final only after a session that has not seen the Dubs' reasoning has read it against its vectors and the acts, and every disagreement is answered in writing. **One stranger's read per deliverable, no more** (Fable 5.1, fresh, as "Which model" says): a cMIP gets one when its draft is put forward as final; a report gets one, of the whole report, and the sections it quotes get none of their own. If the answers change the text deeply, the lead decides whether a second read is needed; by default it is not. His words (1 December 2026): "How many strangers read are we gona do for a report? It’s a bit too much it seems". Nothing is released as media without his word.
 - **Built on a draft.** Every cMIP says it is built on a draft, not a frozen core, states the task it plugs into, and keeps every stand-in in a file of its own, labelled, never folded into its text.
 - **The core is the MOR lead's.** A Dub never changes a MIR. A flaw found while building is named plainly and sent to the MOR lead as a finding.
 - **His words** are quoted exactly, typos kept, and kept apart from any Dub's suggestion. A Dub's lean is labelled as its own.
