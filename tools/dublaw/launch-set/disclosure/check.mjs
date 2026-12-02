@@ -1,5 +1,5 @@
 // Disclosure, draft 1: a checker of its vectors.
-// It checks that the text (reports/dubsar/dublaw/wave-4/H/disclosure-draft-1.md) and its
+// It checks that the text (reports/dublaw/wave-4/H/disclosure-draft-1.md) and its
 // vectors agree. It is NOT a verifier of the core: it applies this cMIP's rules (DS-1 to
 // DS-9) to acts written as JSON, with the other tasks' answers given. It answers consent
 // only; whether a reader may in fact read a report is the MICS's (stand-ins/data-path-gate.md).
@@ -79,7 +79,7 @@ export function evaluate(c) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const file = process.argv[2] || 'reports/dubsar/dublaw/wave-4/H/vectors/disclosure.json';
+  const file = process.argv[2] || 'reports/dublaw/wave-4/H/vectors/disclosure.json';
   const V = JSON.parse(readFileSync(file, 'utf8'));
   let ok = 0;
   for (const c of V.cases) {

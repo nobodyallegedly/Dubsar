@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const file = process.argv[2] ?? resolve(here, '../../../../reports/dubsar/dublaw/wave-4/D/vectors/keeper-service-ordered-record.json');
+const file = process.argv[2] ?? resolve(here, '../../../../reports/dublaw/wave-4/D/vectors/keeper-service-ordered-record.json');
 const doc = JSON.parse(readFileSync(file, 'utf8'));
 const FIELDS = ['previous', 'terms', 'under', 'relies_on', 'resolves', 'continues', 'settlement'];
 const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);

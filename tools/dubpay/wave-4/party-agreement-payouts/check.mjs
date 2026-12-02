@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 
 const CMIP = 'party-agreement-payouts';
-const VECTORS = 'reports/dubsar/dubpay/wave-4/D/party-agreement-payouts/vectors/party-agreement-payouts.json';
+const VECTORS = 'reports/dubpay/wave-4/D/party-agreement-payouts/vectors/party-agreement-payouts.json';
 const path = process.argv[2] || VECTORS;
 const doc = JSON.parse(readFileSync(path, 'utf8'));
 

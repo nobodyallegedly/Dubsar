@@ -1,5 +1,5 @@
 // A judge, draft 1 (task K3, an entry of `powers` whose sort is a decision's K7 kind): the vectors' checker.
-// It checks that reports/dubsar/dublaw/wave-4/I/judge-draft-1.md and its vectors agree.
+// It checks that reports/dublaw/wave-4/I/judge-draft-1.md and its vectors agree.
 // It is NOT a verifier of the core: it applies that text's rules (J-0 to J-10) as code, with
 // 5.1.2, 5.6.4, 5.7.2, 5.8.5, 5.8.6, 5.10.7, 5.13.3 and 5.14.1 beneath as shortcuts. It reads JSON, never bytes.
 // Built on Agreements draft 26, a draft, not a frozen core. Agreements is not to be used bare.
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const file = process.argv[2] || resolve(here, '../../../../reports/dubsar/dublaw/wave-4/I/vectors/judge.json');
+const file = process.argv[2] || resolve(here, '../../../../reports/dublaw/wave-4/I/vectors/judge.json');
 const V = JSON.parse(readFileSync(file, 'utf8'));
 const THIS = V.cmip;
 const ans = (answer, rule, qualifiers = [], ground) => ({ answer, rule, qualifiers, ground });

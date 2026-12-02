@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const file = process.argv[2] ?? resolve(here, '../../../../reports/dubsar/dublaw/wave-4/D/vectors/keepers-k-of-n.json');
+const file = process.argv[2] ?? resolve(here, '../../../../reports/dublaw/wave-4/D/vectors/keepers-k-of-n.json');
 const doc = JSON.parse(readFileSync(file, 'utf8'));
 const SELF = doc.cmip;
 const DEFAULT = 'the default of 5.8.3, by default';

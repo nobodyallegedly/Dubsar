@@ -1,5 +1,5 @@
 // The open-obligation part, draft 1 (a part of a K1 cMIP's output): the vectors' checker.
-// It checks that reports/dubsar/dublaw/wave-4/E/open-obligation-part-draft-1.md and its vectors agree.
+// It checks that reports/dublaw/wave-4/E/open-obligation-part-draft-1.md and its vectors agree.
 // It is NOT a verifier of the core: it applies that text's rules (OO-1 to OO-9) as code, with the
 // dissolution of 5.5.3 and a few grammar rules beneath (5.8.5, 5.8.6, 5.10.6, 5.12.3) as shortcuts.
 // Built on Agreements draft 26, a draft, not a frozen core. Not to be used bare.
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const file = process.argv[2] || resolve(here, '../../../../reports/dubsar/dublaw/wave-4/E/vectors/open-obligation.json');
+const file = process.argv[2] || resolve(here, '../../../../reports/dublaw/wave-4/E/vectors/open-obligation.json');
 const V = JSON.parse(readFileSync(file, 'utf8'));
 const ans = (answer, rule, qualifiers = [], ground) => ({ answer, rule, qualifiers, ground });
 

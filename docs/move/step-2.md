@@ -99,3 +99,8 @@ Nothing is removed there until the closing pull request. The Dubs' wave-four dra
 | `claude/dubweb-unified-design-y5w2ha` | `d539ec53` | 1 |
 
 **The same search:** his personal name, keys, signing words, onion and server addresses, ports of running services: none. Numbers that look like ports in the catalogue listings are positions in a feed's order, read in their lines. The listings (`listing-*.json`, `catalogue-*.json`, `apps-inventory.json`) are the catalogue scripts' output over the round's acts: act ids, positions, identities and window names, as already public on MOR's branches; no act's content, no key.
+
+## A mend, 2 December, 16:15
+
+The move kept every file byte for byte, so the 24 checkers under `tools/dublaw/launch-set/` and `tools/dubpay/wave-4/` still looked for their vectors under MOR's `reports/dubsar/…`, which is `reports/…` here: each ran only when handed its file. Found by DubPay. Mended by the lead: in those 24 files, `reports/dubsar/` now reads `reports/`, and nothing else is changed; every one then runs from the repository's root with no argument and exits clean (24 of 24). The texts under `reports/` still name MOR's paths where they did, as records of where they were written.
+

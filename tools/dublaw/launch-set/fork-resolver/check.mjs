@@ -3,7 +3,7 @@
 //
 // THIS IS NOT A VERIFIER OF THE CORE. It does not check Agreements draft 26,
 // reads no bytes and checks no signature. It checks that the cMIP's text
-// (reports/dubsar/dublaw/wave-4/F/fork-resolver-draft-1.md) and its vectors
+// (reports/dublaw/wave-4/F/fork-resolver-draft-1.md) and its vectors
 // agree: it applies the cMIP's rules FR-1 to FR-9 as code, inside a small frame
 // of draft 26's fork rules (5.4.5, 5.5.5, 5.6.1(b), 5.6.4, 5.7.1, 5.7.2,
 // 5.12.3 to 5.12.8, 5.13.3) as this session reads them, to made-up acts written
@@ -21,7 +21,7 @@ import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FILE = process.argv[2] ||
-  resolve(here, '../../../../reports/dubsar/dublaw/wave-4/F/vectors/fork-resolver-vectors.json');
+  resolve(here, '../../../../reports/dublaw/wave-4/F/vectors/fork-resolver-vectors.json');
 const CMIP = 'test:fork-resolver-d1';
 const NAME = 'fork resolver, draft 1';
 const KOFN = 'stand-in:ending-k-of-known';

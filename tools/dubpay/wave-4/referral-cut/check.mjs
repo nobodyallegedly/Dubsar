@@ -10,7 +10,7 @@
 import { readFileSync } from "node:fs";
 
 const NAME = "stand-in: referrer's cut";
-const path = process.argv[2] ?? "reports/dubsar/dubpay/wave-4/E/referral-cut/vectors.json";
+const path = process.argv[2] ?? "reports/dubpay/wave-4/E/referral-cut/vectors.json";
 const file = JSON.parse(readFileSync(path, "utf8"));
 
 // ---- building a case: the base acts, with the case's own changes ----

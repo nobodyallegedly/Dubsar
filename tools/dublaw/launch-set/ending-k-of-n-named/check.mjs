@@ -7,5 +7,5 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { run } from '../_shared/endings-by-signatures.mjs';
 
-const file = process.argv[2] ?? fileURLToPath(new URL('../../../../reports/dubsar/dublaw/wave-4/B/vectors/ending-k-of-n-named.json', import.meta.url));
+const file = process.argv[2] ?? fileURLToPath(new URL('../../../../reports/dublaw/wave-4/B/vectors/ending-k-of-n-named.json', import.meta.url));
 process.exit(run(file, JSON.parse(readFileSync(file, 'utf8'))) ? 0 : 1);

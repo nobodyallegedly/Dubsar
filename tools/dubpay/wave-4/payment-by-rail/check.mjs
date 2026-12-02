@@ -1,5 +1,5 @@
 // Payment by rail, draft 1: the vectors' checker.
-// It checks that reports/dubsar/dubpay/wave-4/F/payment-by-rail/payment-by-rail-draft-1.md and its
+// It checks that reports/dubpay/wave-4/F/payment-by-rail/payment-by-rail-draft-1.md and its
 // vectors agree: it applies that text's rules (PR-1 to PR-10) as code and compares each case's answer.
 // It is NOT a verifier of the core, of Money or of any rail: the rail's answers, the payee's pointer
 // and the sameness of two records are given in each case as stand-ins.
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const file = process.argv[2] || resolve(here, '../../../../reports/dubsar/dubpay/wave-4/F/payment-by-rail/vectors/payment-by-rail.json');
+const file = process.argv[2] || resolve(here, '../../../../reports/dubpay/wave-4/F/payment-by-rail/vectors/payment-by-rail.json');
 const V = JSON.parse(readFileSync(file, 'utf8'));
 const SELF = 'fp:payment-by-rail-draft-1';
 const ans = (answer, rule, qualifiers = [], extra = {}) => ({ answer, rule, qualifiers, ...extra });

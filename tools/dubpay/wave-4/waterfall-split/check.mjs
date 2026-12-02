@@ -1,6 +1,6 @@
 // Checker for "Waterfall split, draft 1" (DubPay W4-B).
 // It checks that the text and its vectors agree: it applies the text's rules W1 to W14 as code
-// to each case of reports/dubsar/dubpay/wave-4/B/waterfall-split/vectors.json and prints each
+// to each case of reports/dubpay/wave-4/B/waterfall-split/vectors.json and prints each
 // answer and whether it matches the expected one. It is NOT a verifier of the core, of Agreements
 // draft 26 or of Money: the grammar's answers beneath (5.5.3, 5.7.1, 5.7.2, 5.12.6) are modelled
 // only as far as the vectors need them. No dependency. Run: node check.mjs [vectors.json]
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const file = process.argv[2] || resolve(here, '../../../../reports/dubsar/dubpay/wave-4/B/waterfall-split/vectors.json');
+const file = process.argv[2] || resolve(here, '../../../../reports/dubpay/wave-4/B/waterfall-split/vectors.json');
 const V = JSON.parse(readFileSync(file, 'utf8'));
 const M = 1000000n;
 const big = (x) => BigInt(x);

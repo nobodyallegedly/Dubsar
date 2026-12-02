@@ -1,5 +1,5 @@
 // The buyer's spot, draft 1: the vectors' checker.
-// It checks that reports/dubsar/dublaw/wave-4/E/buyer-spot-draft-1.md and its vectors agree.
+// It checks that reports/dublaw/wave-4/E/buyer-spot-draft-1.md and its vectors agree.
 // It is NOT a verifier of the core: it applies that text's rules (BS-1 to BS-11) as code, with the
 // few grammar rules beneath them (draft 26: 5.2.1, 5.7.1, 5.7.2, 5.8.5, 5.8.6, 5.10.6, 5.14.1, 5.5.2(e))
 // written as shortcuts. Built on Agreements draft 26, a draft, not a frozen core. Not to be used bare.
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const file = process.argv[2] || resolve(here, '../../../../reports/dubsar/dublaw/wave-4/E/vectors/buyer-spot.json');
+const file = process.argv[2] || resolve(here, '../../../../reports/dublaw/wave-4/E/vectors/buyer-spot.json');
 const V = JSON.parse(readFileSync(file, 'utf8'));
 const SPOT = 'fp:buyer-spot-draft-1';
 const isFp = (x) => typeof x === 'string' && x.startsWith('fp:');
