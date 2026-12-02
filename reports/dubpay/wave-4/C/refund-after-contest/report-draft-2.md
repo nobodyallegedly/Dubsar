@@ -22,7 +22,7 @@ Draft 1's shape stands: a K3 power whose Statements are the holder's releases. T
 
 - **92 cases: 92 match, 0 do not.** Draft 1's 47 all carried: 26 keep answer, rule and qualifiers; 21 change, each case's `change` field saying why; 45 new (the spec's list, and more: the entry not stated, a release naming no decision, a release after the dissolution).
 - **62 mutants over 24 rules; none that no case tells apart.** A case matches only where its answer is expected and a mutant of its named rule changes it; a stricter reading bites only on cases the text passes.
-- **The flips** (COUNTED): `owed-upheld`'s expected answer set to `not shown`: 91 match, 1 does not, exit 1. `release-wrong-amount`'s named rule set to `RC-5`: 91 match, 1 does not ("named RC-5: DID NOT decide it"), exit 1. Draft 1's checker still gives 47 of 47 on its unchanged files.
+- **The flips** (COUNTED): `owed-upheld`'s expected answer set to `not shown`: 91 match, 1 does not, exit 1. `release-wrong-amount`'s named rule set to `RC-5`: 91 match, 1 does not, exit 1. Draft 1's checker still gives 47 of 47 on its unchanged files.
 
 **The four changes of answer** among the 21: `release-after-ending` (not valid → valid: 5.5.3 holds the agreement open); `owed-not-own-settlement` (not valid → not shown: BC-4's answer, an input); `owed-no-holder` (to the refund rail → to the assent's signer: a payee-brought route counts for nothing, rule 16); `paid-vault-bound` (not shown → shown: no sums; R10). The other 17 are renumberings, the owed answer's form, Money's words, or a named rule corrected (`owed-no-power`, `baker-spot-upheld`).
 
@@ -41,7 +41,7 @@ F1: under 2a the contest's signer may waive money that would return to another p
 3. **A Statement made for its own agreement.** A holder's release is a Statement within T1 whose `for` names T1's root, under T1's power (5.1.2, 5.6.1(b)). Is that the intended form?
 4. **5.6.4 against the dissolution.** Draft 2 reads 5.6.4 as placed by 5.5.3 (the lead's note, 2.10). Does the pinned sentence suffice?
 
-Each passes the gate: his lines answer the principle ("Protect the unknown parties"; "if openobligations are not met, agreement cannot be disolved"); what is left is the lead's reading of a rule.
+Each passes the gate: his lines answer the principle ("Protect the unknown parties"; "if openobligations are not met, agreement cannot be disolved"); what is left is the lead's reading.
 
 ## The hand-back
 
