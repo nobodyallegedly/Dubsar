@@ -1,0 +1,62 @@
+# DubPay, wave 6: money and endings, the plan and the spec
+
+*DubPay's plan and spec, 2 December 2026, under the Dubsar Suite lead's note of 14:06 (endings unheld; 5.5.3 written at the pin). Written in DubPay's window (Fable 5.2), as his model guide asks: a spec precise enough for a session to execute without improvising. A proposal, DubPay's; nothing here is decided. No prompt is given until its ground has landed.*
+
+*The wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings". His warning: "This version of agreements is not to be used bare. Big warning needs to be placed on it." His line on endings, as MOR's ledger has it: "where di i say it could? obligations are either met or not met, if openobligations are not met, agreement cannot be disolved."*
+
+## The ground
+
+- Agreements draft 26 at d631e713 (PINS.md): 5.5.3 "Dissolved or not dissolved", 5.5.5, 5.10.6, and K1's row in §6: K1 gives, "for each obligation, met or not met, with its ground, on the clock its Terms name".
+- Money draft 15 at 50dc49b6. Its third pass lands today (`under` removed; an invoice made for a payee agreement accepted), then Agreements' pass (`for` alone; a power whose sort names another layer's act). Anything acting for an agreement stays held until both land.
+- DubPay's wave-four files, now on Dubsar main (1d0cc6a), and the split cMIP, draft 3, on main.
+
+## What 5.5.3 already settles (DubPay's reading, INFERRED)
+
+Wave four found four cases of "money after the end". 5.5.3 removes the premise: an agreement is not dissolved while an open obligation under it is not met, so while money is owed, acts under it still count.
+
+| Wave-four item | Under 5.5.3 |
+|---|---|
+| B, WF5: a late payment cannot be split | The split still counts: the agreement is not dissolved while a line is owed or a receipt is undivided. |
+| C, F2 and RC-13: a release after the end counts for nothing; a seller ends the Terms and freezes held money | Held money owed back is an open obligation: no dissolution while it is not met. The release counts. |
+| D, points 3 and 4: money owed to a band that has ended | The venue's agreement B cannot dissolve while B's line to the band is owed. Whether the band's agreement A may dissolve while B owes it is **not** settled by 5.5.3 (it reads obligations "under it"): a finding, for the seam with DubLaw. |
+| E, F-E5: a cut never paid holds the agreement open for good | True by the rule. The way out is the holder's own release, or a lapse the plan states (O4, O5 below). |
+
+What 5.5.3 does **not** give by itself: K1 must answer met or not met. The split cMIP sits in K1's socket and today gives no such part (its S18 says "Endings: held"). That is the work.
+
+## Session A: the split cMIP, draft 4. The spec
+
+Draft 4 changes draft 3 in three places only. Everything else stays word for word.
+
+**1. S18 is replaced by the obligations part (rules O1 to O6).**
+
+- **O1. What an obligation is, for this cMIP.** Two kinds, and no other:
+  - (a) each line of a valid split whose due is above zero, owed to its holder;
+  - (b) under `waterfall`, each valid receipt at the agreement's pointer that no valid split names in `settlement`: the obligation to divide it.
+  The incoming price is not this cMIP's obligation: a taker's payment is K5's and the words'.
+- **O2. Met.** A line is **met** where S14 answers it settled; its ground is the latest receipt that settles one of its payout invoices, at the point the Terms' clock gives that receipt. An undivided receipt (O1 b) is met where a valid split names it; its ground is that split.
+- **O3. Not met.** A line that is owed, in part or whole; a line with a payout pending or unknown on its rail; a line whose parts fork (S13); an undivided receipt: each **not met**, with the reason.
+- **O4. Released (a choice, so signed).** A line is met where its holder signed a release: a Statement of the kind the plan names in a NEW parameter `release_kind`, naming the split and the line, signed by the line's holder alone. Its ground is that Statement. Where the plan names no `release_kind`, only payment meets a line. A release by anyone else: **not valid**. A release is never computed and never implied by silence.
+- **O5. Lapse (only on a clock).** The plan MAY state, in a NEW parameter `lapse`, a span on the Terms' clock after which an unpaid line lapses, and in `lapse_to` the one line of the plan its due then joins. On lapse the line is met, its ground the clock point; its due is added to the `lapse_to` line of the same split, which is then owed that much more. A `lapse_to` line never lapses itself (no chains). Terms that name no clock: `lapse` is **not valid**. The session weighs whether O5 can be made exact; if it cannot, it says so and leaves O5 out, as a finding.
+- **O6. What cannot be told.** Where a line's answer is **unchecked** (a payee that is an agreement, the split's F3), this cMIP does not answer met: the obligation is given as unchecked, and 5.5.3's verifier then answers the dissolution **not shown**, "never a yes".
+
+**2. After a dissolution.** One sentence, citing 5.5.3 ("Nothing made within an agreement after it is dissolved counts under it"): a split, a payout invoice or a receipt made after the dissolution stands is not read by this cMIP; a receipt that arrives then answers nothing under the agreement, and what is owed back is the payer's own refund route (Money rule 16). S20 is unchanged: it reads no ending (5.10.6).
+
+**3. `for` and `under`.** Written to Money's third pass and Agreements' pass once they are pinned: `under` goes, `for` alone. This is why the session waits for both passes: one draft, not two.
+
+**Vectors and checker.** Draft 3's 105 cases keep their answers, except those that named S18. New cases, at least: one per rule O1 to O6; a line met by payment, by release, by lapse; a release by the wrong signer; a lapse with no clock; a `lapse_to` line asked to lapse; an undivided receipt; an unchecked line; a split after dissolution. The checker runs mutants, as draft 3's does, and a case matches only where its named rule decided it.
+
+**Model:** Fable 5.1 (a text extending an existing cMIP). Then one stranger's read, Fable 5.1, fresh.
+
+## Session B: refund after a contest (wave four's C), on Money draft 15
+
+Waits for the seam with DubLaw: the contests are DubLaw's, and its judge and contest cMIPs come first. DubPay's half, under 5.5.3: what is owed back after a contest is an open obligation of the agreement, met by a receipt to the payer's refund route (Money rule 16) or by the payer's release; held money is an obligation of its holder until released. The spec is written after DubLaw's answer.
+
+## Session C: payouts to a party that is an agreement (wave four's D)
+
+Held until Money's third pass and Agreements' pass land: it acts for an agreement. One finding goes to the seam now: 5.5.3 stops the venue's agreement dissolving while it owes the band, but not the band's agreement dissolving while it is owed.
+
+## Order
+
+1. Now: this plan; the seam with DubLaw.
+2. When today's two passes are pinned: session A (the split, draft 4), then its one stranger's read.
+3. After DubLaw's answer: session B. After the passes: session C.
