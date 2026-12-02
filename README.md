@@ -21,8 +21,8 @@ The move from MOR's repository runs in five steps, agreed by both leads on 29 No
 | Folder | What | Arrives in step |
 |---|---|---|
 | `docs/` | this repository's record | 1 (now) |
-| `reports/` | the Dubs' reports, by window and wave | 2 |
-| `cmips/` | cMIP texts and their code | 2 (texts), 3 (code) |
+| `reports/` | the Dubs' reports, by window and wave | 2 (done, `docs/move/step-2.md`) |
+| `cmips/` | cMIP texts and their code | 2 (texts, done), 3 (code) |
 | `modules/` | Modules: airgap, lightning, onchain | 3 |
 | `relay/` | a relay and home program, one of many possible | 3 |
 | `wasm/` | the cMIP half of the browser build, on top of MOR's core build | 3 |
