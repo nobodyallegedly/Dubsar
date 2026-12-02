@@ -1,6 +1,8 @@
 # Prompt C3: the two contest kinds, draft 3, after the stranger's read
 
-*DubLaw, 2 December 2026. Ready. Environment: a cloud Code session on nobodyallegedly/Dubsar (reading nobodyallegedly/MOR, public, at the commits named only); it pushes its own branch and opens a draft pull request; it never merges. Model: Fable 5.1 (a text extending an existing cMIP).*
+*Held until 3 December (the MOR lead to every window, 2 December, 17:21: one pass per text per day, answers gathered in between; his words, MOR's ledger: "Yes, I rather have fable dream and verify and opus do the work"). To be run once, with the answers and pins gathered by then; its Model line is then Opus 5.5, since it places answers already given.*
+
+*DubLaw, 2 December 2026. Was ready at 17:20. Environment: a cloud Code session on nobodyallegedly/Dubsar (reading nobodyallegedly/MOR, public, at the commits named only); it pushes its own branch and opens a draft pull request; it never merges. Model: Fable 5.1 (a text extending an existing cMIP).*
 
 ```
 The stint's wish (Nobody, allegedly, 26 November 2026): "We need to change the current wish to updating the core after the findings"
