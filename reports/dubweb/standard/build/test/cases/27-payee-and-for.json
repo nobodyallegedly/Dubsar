@@ -1,0 +1,5 @@
+{"about": "A `payee` with and without a matching `for` (§5): b1's `payee` holds the same bytes as its `for`; b2's names an identity.", "outputs": ["layers"],
+ "acts": [
+  {"id": "b1", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "a0", "amount": {"unit": "e9", "value": 50}, "text": "e5", "for": "a0"},
+  {"id": "b2", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 50}, "text": "e5"}
+ ]}

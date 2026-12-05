@@ -1,0 +1,5 @@
+{"about": "A specification beside an ordinary bake (§5): 62's media module is Development's media spec; 60's is not.", "outputs": ["layers"],
+ "acts": [
+  {"id": "62", "signer": "11", "spec": "Envelopes", "type": "Bake", "0": "Development media spec", "1": "78", "3": 2048, "8": "63"},
+  {"id": "60", "signer": "11", "spec": "Envelopes", "type": "Bake", "0": "f8", "1": "77", "3": 1024}
+ ]}

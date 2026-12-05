@@ -1,0 +1,11 @@
+{"about": "A receipt answering no invoice held (§5): the receipt is on the list because an invoice end names it in `settled by`; the invoice it answers, b9, is not held.", "outputs": ["summary", "list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
+  {"id": "a1", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "previous": null},
+  {"id": "b1", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 50}, "serves": "a1"},
+  {"id": "d1", "signer": "11", "spec": "Money", "type": "Invoice end", "closes": "b1", "settled by": "c1"},
+  {"id": "c1", "signer": "11", "spec": "Money", "type": "Receipt", "rail": "f5", "proof": "proof one", "amount": {"unit": "e9", "value": 50}, "paid": {"act": "70", "rail": 0}, "answers": "b9"}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "a1": {"signer": "checked", "answers": [{"answer": "valid"}]}, "b1": {"signer": "checked", "answers": [{"answer": "not settled"}]}, "d1": {"signer": "checked", "answers": [{"answer": "shown"}]}, "c1": {"signer": "checked", "answers": [{"answer": "valid"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {"b1": "not settled"}},
+ "keepersRead": [{"name": "K1", "holds": ["a0", "a1", "b1", "d1", "c1"]}],
+ "evidence": []}

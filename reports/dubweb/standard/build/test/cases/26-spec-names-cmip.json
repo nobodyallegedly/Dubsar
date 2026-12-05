@@ -1,0 +1,4 @@
+{"about": "An act whose `spec` names a cMIP (§5): no own layer among the six; `spec` lights Development.", "outputs": ["layers"],
+ "acts": [
+  {"id": "64", "signer": "11", "spec": "f4", "type": 1}
+ ]}

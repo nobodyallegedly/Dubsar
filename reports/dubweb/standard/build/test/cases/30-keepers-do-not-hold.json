@@ -1,0 +1,8 @@
+{"about": "An act the keepers answer they do not hold (§5, §4.4): the assent a1 is not at the keeper K1, so K1, the one keeper read, does not hold it (§8.2: held here only).", "outputs": ["summary", "list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}, {"signer": "12"}], "authors": [0], "body": {"text": "e0", "socket": null}, "keeper": {"keepers": ["K1"], "socket": {"cmip": "f6", "parameters": null}}, "previous": null},
+  {"id": "a1", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "previous": null}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "a1": {"signer": "checked", "answers": [{"answer": "not valid", "under": "f6", "reason": "not at K1"}]}}, "agreements": {"a0": {"completion": {"answer": "not valid", "byDefault": true, "reason": "the assent in the name of party 2 is not at the keepers"}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0"]}],
+ "evidence": []}

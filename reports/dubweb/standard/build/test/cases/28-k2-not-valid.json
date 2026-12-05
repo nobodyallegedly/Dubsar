@@ -1,0 +1,7 @@
+{"about": "A K2 cMIP answering not valid (§5).", "outputs": ["summary", "list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}, {"signer": "12"}], "authors": [0], "body": {"text": "e0", "socket": null}, "completion": {"cmip": "f1", "parameters": null}, "previous": null}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}}, "agreements": {"a0": {"completion": {"answer": "not valid", "under": "f1"}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0"]}],
+ "evidence": []}

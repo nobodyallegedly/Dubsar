@@ -1,0 +1,10 @@
+{"about": "Gap 6 answered, the warning's entry (§3: \"Shows in full ... every time on bare Terms\"): case 02's bare Terms after \"I have read this\": the full form stays.", "outputs": ["summary"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": true},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "condition": null, "previous": null}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}},
+  "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"},
+   "sockets": [{"socket": "body", "answer": "valid", "byDefault": true}, {"socket": "completion", "answer": "valid", "byDefault": true}, {"socket": "condition", "answer": "valid", "byDefault": true}]}},
+  "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0"]}],
+ "evidence": []}

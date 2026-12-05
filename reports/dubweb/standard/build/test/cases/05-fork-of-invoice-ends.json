@@ -1,0 +1,10 @@
+{"about": "A fork of two invoice ends (§5): d1 and d2 both close b1.", "outputs": ["summary", "list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
+  {"id": "b1", "signer": "11", "spec": "Money", "type": "Invoice", "payee": "11", "amount": {"unit": "e9", "value": 50}, "serves": "a0"},
+  {"id": "d1", "signer": "11", "spec": "Money", "type": "Invoice end", "closes": "b1"},
+  {"id": "d2", "signer": "11", "spec": "Money", "type": "Invoice end", "closes": "b1"}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "b1": {"signer": "checked", "answers": [{"answer": "not settled"}]}, "d1": {"signer": "checked", "answers": [{"answer": "fork"}]}, "d2": {"signer": "checked", "answers": [{"answer": "fork"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {"b1": "not settled"}},
+ "keepersRead": [{"name": "K1", "holds": ["a0", "b1", "d1", "d2"]}],
+ "evidence": []}

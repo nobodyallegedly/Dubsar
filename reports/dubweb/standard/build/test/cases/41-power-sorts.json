@@ -1,0 +1,5 @@
+{"about": "Gaps 20 and 21 answered (§8.7): a power whose sort is one of the words lights nothing; one whose sort is a K7 fingerprint lights Development. Both sockets are left empty, so that only the sort can light.", "outputs": ["layers"],
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "powers": [{"sort": "assent", "socket": null}], "previous": null},
+  {"id": "a5", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}], "authors": [0], "body": {"text": "e0", "socket": null}, "powers": [{"sort": {"kind": "f4"}, "socket": null}], "previous": null}
+ ]}

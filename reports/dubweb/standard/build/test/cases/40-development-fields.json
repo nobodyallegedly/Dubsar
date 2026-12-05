@@ -1,0 +1,5 @@
+{"about": "Gaps 18 and 19 answered (§8.7): a specification carrying fields 2 and 7, and one carrying field 9: they light nothing.", "outputs": ["layers"],
+ "acts": [
+  {"id": "62", "signer": "11", "spec": "Envelopes", "type": "Bake", "0": "Development media spec", "1": "78", "2": ["Agreements K4"], "7": null, "8": "63"},
+  {"id": "65", "signer": "11", "spec": "Envelopes", "type": "Bake", "0": "Development media spec", "1": "79", "9": "the specification's text"}
+ ]}

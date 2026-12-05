@@ -1,0 +1,8 @@
+{"about": "An act signed and never sent (§5, \"held here only\"; §8.2): a1 is held here, and the one keeper read, K1, does not hold it. The word comes from the verifier's answer.", "outputs": ["list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}, {"signer": "12"}], "authors": [0], "body": {"text": "e0", "socket": null}, "previous": null},
+  {"id": "a1", "signer": "12", "spec": "Agreements", "type": "Statement", "terms": "a0", "kind": "assent", "previous": null}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}, "a1": {"signer": "checked", "answers": [{"answer": "valid"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0"]}],
+ "evidence": []}

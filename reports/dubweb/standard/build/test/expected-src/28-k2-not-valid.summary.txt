@@ -1,0 +1,7 @@
+{W}
+layers: · T · · A D
+Terms: {mact:a0}, signer {mid:11}; completion: not valid, under {mspec:f1} (Agreements', as shown)
+parties: 2; spots: 0, assents naming them: 0
+ending: not dissolved (Agreements', as shown)
+acts: 1 held: 1 checked, 0 unchecked, 0 refused; 2 named, not held
+assembled by test-app 0.0.0, as far as I can see: 1 keeper read (K1)

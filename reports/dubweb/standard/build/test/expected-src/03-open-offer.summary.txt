@@ -1,0 +1,10 @@
+{WB}
+layers: · T · M A D
+Terms: {mact:a0}, signer {mid:11}; completion: valid, by default (Agreements', as shown)
+parties: 2; spots: 1, assents naming them: 3
+statements: assent 3, counter_signature 0, contest 0, resolve 0
+invoices: 3: settled 1, not settled 2 (Money's, as shown); of the not settled: closed 0, with no invoice end 2; forks 0
+receipts: 2; answering no invoice held: 0
+ending: not dissolved (Agreements', as shown)
+acts: 10 held: 10 checked, 0 unchecked, 0 refused; 5 named, not held
+assembled by test-app 0.0.0, as far as I can see: 1 keeper read (K1 at 40)

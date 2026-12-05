@@ -1,0 +1,5 @@
+1  layers: · T · · A ·  Agreements, Terms  {mact:a0}  signer {mid:11}, checked  checked: shown
+2  layers: · · · · A ·  Agreements, Statement, assent  {mact:a1}  signer {mid:12}, checked  checked: valid  tied by terms to row 1
+3  layers: · · · · A D  Agreements, Statement, under {mspec:f4}  {mact:a2}  signer {mid:12}, checked  checked: shown  tied by terms to row 1
+4  named by row 1, in body: {mact:e0}; not held, as far as I can see
+5  named by row 3, in kind: {mspec:f4}; not held, as far as I can see

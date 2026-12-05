@@ -1,0 +1,8 @@
+{"about": "Gap 15 answered (§8.3): the Terms name three agreements: a9 as a party, a8 (held Terms) in relies_on, a7 in closing_pointer; each is a link row, counted neither as held nor as named and not held.", "outputs": ["summary", "list"], "root": "a0", "app": {"name": "test-app", "version": "0.0.0"}, "reader": {"hasRead": false},
+ "acts": [
+  {"id": "a0", "signer": "11", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "11"}, {"agreement": "a9"}], "authors": [0], "body": {"text": "e0", "socket": null}, "relies_on": ["a8"], "closing_pointer": ["a7"], "previous": null},
+  {"id": "a8", "signer": "12", "spec": "Agreements", "type": "Terms", "parties": [{"signer": "12"}], "authors": [0], "body": {"text": "e8", "socket": null}, "previous": null}
+ ],
+ "answers": {"acts": {"a0": {"signer": "checked", "answers": [{"answer": "shown"}]}}, "agreements": {"a0": {"completion": {"answer": "valid", "byDefault": true}, "ending": {"answer": "not dissolved"}}}, "invoices": {}},
+ "keepersRead": [{"name": "K1", "holds": ["a0", "a8"]}],
+ "evidence": []}
