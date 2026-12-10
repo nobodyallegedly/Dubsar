@@ -76,3 +76,12 @@ In MOR's ledger, "Fable dreams and verifies; Opus does the work" (17:18–17:19,
 Relayed by the MOR lead (19:39), in the MOR lead's words, not his; his own words are for MOR's ledger: "his direction, relayed: until the core is frozen, the tokens go to MOR, and Dubsar works where MOR needs it; after the freeze, Dubsar has the lot."
 - *Arrived at (to check, against MOR's ledger once it carries his words):* from 3 December, no new drafts, sessions or strangers' reads on Dubsar's side unless the MOR lead asks; the runs planned for 3 December are held. One thing asked, without sessions: each Dub lists every stand-in its drafts still rest on (`reports/<dub>/stand-ins.md`). The Dubs are called again for the MICS and Development drafts, the freeze test suite's scenarios, and the rest of the move.
 
+## 10 December 2026: two things for when Dubsar is called
+
+Relayed by the MOR lead; Dubsar stays paused, no sessions asked.
+
+1. His words, as the MOR lead quotes them: "I think it's worth encouraging Dubsar to look into "self hosted aggregating relays for the user's needs"". The MOR lead's gloss, not his: a relay a user runs or chooses for themselves, which gathers what they follow and serves their devices, so a device keeps few connections open.
+2. Background, the MOR lead's reading, not his words: the Nostr outbox research (MOR pull request 566, `docs/research/nostr-outbox-model-first-phase.md`) is Dubsar's to read. The first hop from an identity to its home is not the core's; the app's way of sharing an identity with a pointer to its home is the right direction, and its form is a cMIP's. Indexers, where someone wants them, are built on top, and being listed is by a user's own agreement.
+
+- *Arrived at (to check):* both are kept for the first wave after Dubsar is called. The lead's note on where they land (its own): the aggregating relay is a relay and home program's shape, with DubWeb's "finding and reading" and "homes and the way out"; the pointer's form is a cMIP, DubWeb's with DubLaw where being listed is an agreement.
+
