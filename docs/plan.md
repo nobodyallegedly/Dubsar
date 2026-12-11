@@ -6,6 +6,8 @@ Dubsar is paused until the core is frozen. Nothing here is started; one line eac
 
 ## For the release
 
+*Early, by his word (11 December, 22:30): "I’d like to regain access to dub fairly early in the process." Dub working again on the new MIR comes before the rest; what that takes is the lead's to set out.*
+
 1. Example agreements, each tied to real cMIPs and showing the rationale.
 2. A long-form reader in the apps: Dub, then Ummia.
 3. Navigating the MIR's branches and forks in Ummia, by cMIPs and the app.
