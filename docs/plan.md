@@ -13,7 +13,7 @@ Dubsar is paused until the core is frozen. Nothing here is started; one line eac
 5. The apps' standard in the apps: layer dots, the evolving item, the list screen.
 6. The release site.
 7. Every feature the new MIR leaves out, rebuilt as a cMIP, from the list the MOR lead keeps (MOR, `docs/lead/removed-from-the-core.md`; 36 rows when first read, 11 December, at MOR `2f367466`; a running list). His words (11 December, 21:28): "One of the keys steps for me is to rebuild all the lost features via cMIPs I’ll ask Mor lead to keep a list." A second source, his words (21:29): "The apps will also inform this, the features are there on the gui but the mechanic behind them is broken"
-8. A long-form cMIP with versions. His words (11 December, 21:51): "We need a cMIP for long form. A way to keep that act but stop its decryption if a new version is published in the same chain." Asked whether for sealed documents only (21:52): "Yes, as long as the key is a separate delivery (automatic) it works. All that needs to be done is to swap the key and the pointer when a new version is published."
+8. A long-form cMIP with versions. His words (11 December, 21:51): "We need a cMIP for long form. A way to keep that act but stop its decryption if a new version is published in the same chain." Asked whether for sealed documents only (21:52): "Yes, as long as the key is a separate delivery (automatic) it works. All that needs to be done is to swap the key and the pointer when a new version is published." And (21:54): "The key is delivered by a bot on request, it’s not Mor that updates anything, it’s the bot"
 
 ## Carried from before the pause
 
