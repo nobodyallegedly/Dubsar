@@ -12,13 +12,14 @@ Dubsar is paused until the core is frozen. Nothing here is started; one line eac
 4. The big warning on agreements, in every app.
 5. The apps' standard in the apps: layer dots, the evolving item, the list screen.
 6. The release site.
+7. Every feature the new MIR leaves out, rebuilt as a cMIP, from the list the MOR lead keeps. His words (11 December, 21:28): "One of the keys steps for me is to rebuild all the lost features via cMIPs I’ll ask Mor lead to keep a list."
 
 ## Carried from before the pause
 
-7. The held drafts: DubPay (split, refund, Session C), DubLaw (contests, the judge, band and venue, the vow marketplace), DubWeb (Build 3).
-8. The move from MOR, steps 3 to 5: Rust, clients and CI, MOR's closing pull request.
-9. Self-hosted aggregating relays for the user's needs.
-10. The pointer to a home, as a cMIP (the outbox research).
-11. The rail Modules' proof and privacy costs.
-12. Building on and breaking the new MIR, and the freeze test suite's scenarios, when called.
-13. `PINS.md` moved to the new MIR.
+8. The held drafts: DubPay (split, refund, Session C), DubLaw (contests, the judge, band and venue, the vow marketplace), DubWeb (Build 3).
+9. The move from MOR, steps 3 to 5: Rust, clients and CI, MOR's closing pull request.
+10. Self-hosted aggregating relays for the user's needs.
+11. The pointer to a home, as a cMIP (the outbox research).
+12. The rail Modules' proof and privacy costs.
+13. Building on and breaking the new MIR, and the freeze test suite's scenarios, when called.
+14. `PINS.md` moved to the new MIR.
