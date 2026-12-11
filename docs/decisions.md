@@ -106,3 +106,13 @@ Asked whether to write the MOR lead a note on what a branch must name: "No need 
 
 - *Arrived at (to check):* three things for Dubsar by the release, none started: (1) example agreements, each tied to real cMIPs and showing the rationale, the set not yet settled; (2) a long-form reader in the apps, Dub first, then Ummia; (3) in Ummia, a way to navigate the branches and forks of the MIR, by cMIPs and the app, with no picture of the tree, answering his four questions. For (3) Dubsar builds on Envelopes as it sees fit and asks the MOR lead for nothing.
 - *The lead's, not his:* the order (the reader first, since it rests on Text alone; the examples after the new Agreements part); Edubba as a third place for the reader; that "how many" can only mean as many as the relays asked know of.
+
+## 11 December 2026, later: Dubsar's part in showing what MOR can do
+
+The same evening (21:28–22:01), as items were added to `docs/plan.md`, where his lines on each item are quoted. On the state of the MIR: "Money and agreement have been drafted, you contributed, they now only need the trim. Development needs a couple of additions but it was always the cleanest layer in the specs." "A few things that were in other layers got moved into agreement too" Then:
+
+"So Dubsar become key in demonstrating what MOR can do, because even the basics I had in mind now need to be built above, and can be done so in multiple ways.
+
+MOR aims to become a battleground for ideologies"
+
+- *Arrived at (to check):* nothing decided beyond the plan's items; his words are kept here as the frame Dubsar works in.
