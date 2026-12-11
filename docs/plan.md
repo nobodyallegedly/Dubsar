@@ -25,3 +25,7 @@ Dubsar is paused until the core is frozen. Nothing here is started; one line eac
 14. The rail Modules' proof and privacy costs.
 15. Building on and breaking the new MIR, and the freeze test suite's scenarios, when called.
 16. `PINS.md` moved to the new MIR.
+
+## Not required by the suite at the moment
+
+17. A trust score for sellers and customers of vows, the narrowest need, building on what other protocols have done. His words (11 December, 22:23): "I think we should concentrate on the simplest narrowest need of defining trust instead of demonstrating grand things. Nothing in the suite requires it at the moment. A whole lot of work has been done on other protocols and I don’t want to reinvent the wheel." "We will build vows, so build a trust score for vows sellers and customers makes sense. The gig economy needs it." This replaces trust as a model to set against a rival in item 9; his earlier lines on trust stay there as background.
