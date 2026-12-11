@@ -13,13 +13,14 @@ Dubsar is paused until the core is frozen. Nothing here is started; one line eac
 5. The apps' standard in the apps: layer dots, the evolving item, the list screen.
 6. The release site.
 7. Every feature the new MIR leaves out, rebuilt as a cMIP, from the list the MOR lead keeps (MOR, `docs/lead/removed-from-the-core.md`; 36 rows when first read, 11 December, at MOR `2f367466`; a running list). His words (11 December, 21:28): "One of the keys steps for me is to rebuild all the lost features via cMIPs I’ll ask Mor lead to keep a list." A second source, his words (21:29): "The apps will also inform this, the features are there on the gui but the mechanic behind them is broken"
+8. A long-form cMIP with versions. His words (11 December, 21:51): "We need a cMIP for long form. A way to keep that act but stop its decryption if a new version is published in the same chain."
 
 ## Carried from before the pause
 
-8. The held drafts: DubPay (split, refund, Session C), DubLaw (contests, the judge, band and venue, the vow marketplace), DubWeb (Build 3).
-9. The move from MOR, steps 3 to 5: Rust, clients and CI, MOR's closing pull request.
-10. Self-hosted aggregating relays for the user's needs.
-11. The pointer to a home, as a cMIP (the outbox research).
-12. The rail Modules' proof and privacy costs.
-13. Building on and breaking the new MIR, and the freeze test suite's scenarios, when called.
-14. `PINS.md` moved to the new MIR.
+9. The held drafts: DubPay (split, refund, Session C), DubLaw (contests, the judge, band and venue, the vow marketplace), DubWeb (Build 3).
+10. The move from MOR, steps 3 to 5: Rust, clients and CI, MOR's closing pull request.
+11. Self-hosted aggregating relays for the user's needs.
+12. The pointer to a home, as a cMIP (the outbox research).
+13. The rail Modules' proof and privacy costs.
+14. Building on and breaking the new MIR, and the freeze test suite's scenarios, when called.
+15. `PINS.md` moved to the new MIR.
