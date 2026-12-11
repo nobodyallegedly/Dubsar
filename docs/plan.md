@@ -12,7 +12,7 @@ Dubsar is paused until the core is frozen. Nothing here is started; one line eac
 4. The big warning on agreements, in every app.
 5. The apps' standard in the apps: layer dots, the evolving item, the list screen.
 6. The release site.
-7. Every feature the new MIR leaves out, rebuilt as a cMIP, from the list the MOR lead keeps. His words (11 December, 21:28): "One of the keys steps for me is to rebuild all the lost features via cMIPs I’ll ask Mor lead to keep a list."
+7. Every feature the new MIR leaves out, rebuilt as a cMIP, from the list the MOR lead keeps. His words (11 December, 21:28): "One of the keys steps for me is to rebuild all the lost features via cMIPs I’ll ask Mor lead to keep a list." A second source, his words (21:29): "The apps will also inform this, the features are there on the gui but the mechanic behind them is broken"
 
 ## Carried from before the pause
 
