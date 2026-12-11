@@ -85,3 +85,24 @@ Relayed by the MOR lead; Dubsar stays paused, no sessions asked.
 
 - *Arrived at (to check):* both are kept for the first wave after Dubsar is called. The lead's note on where they land (its own): the aggregating relay is a relay and home program's shape, with DubWeb's "finding and reading" and "homes and the way out"; the pointer's form is a cMIP, DubWeb's with DubLaw where being listed is an agreement.
 
+
+## 11 December 2026: what Dubsar needs by the release
+
+One exchange (19:44–19:59), read whole; Dubsar stays paused, nothing here starts a session. The lead had offered a pick of things to work on.
+
+He: "Interesting options. Now, reassess thinking about the release. What Dubsar needs to have by then… with all of agreements needing cMIPs I think it would be key to draft a few documents are the key ones we include in the suite. It’s a set of examples of how agreement can be used tied to real cMIPs but exposing the rationale."
+
+The lead proposed five examples (a sale to anyone; a shared work; a group that decides; a sale gone wrong; selling for someone else) and asked whether five is the right set. He did not answer that; he went on:
+
+"We don’t have a good long form reader yet now that I think about it." "There is a begining of it on the website, but none in the apps. Dub is the right place, and then also in Ummia."
+
+"Maybe give it a look now, either you, a dub or a session. See what was already built for the website." "Also, the repo needs an interface… MOR already provides the branching but we need a simple way to navigate it for devs."
+
+The lead looked (MOR `clients/longform`, `clients/reader`; read, not run) and asked which navigating he meant. He: "Yes, let”s focus on the planning. FYI we’re at Envelopes of the final draft, still money, agreements and development to draft. We’re not editing, we are truly writing new drafts using all we have learned the past few months." "For Ummia, I meant navigating the branches and forks. The final document is rebranded as MIR, one document that contains everything, the overarching specs, and the layers one by one. MOR2 will build from that document, hopefully from a community, branches of sections of the document, forks of full documents… MOR repo. What it needs in Ummia is a way of navigating the development and track the tree."
+
+The lead proposed a tree view and a note to the MOR lead. He: "I don’t think we need to see the tree. We need to be able to navigate it. The best way to do so is to control via cMIPs and a well made app how people interact with the core document. Who forked it? How many people? Where can I read their fork? Was their fork forked too?"
+
+Asked whether to write the MOR lead a note on what a branch must name: "No need for the Mor lead. You can use envelopes the way you wish."
+
+- *Arrived at (to check):* three things for Dubsar by the release, none started: (1) example agreements, each tied to real cMIPs and showing the rationale, the set not yet settled; (2) a long-form reader in the apps, Dub first, then Ummia; (3) in Ummia, a way to navigate the branches and forks of the MIR, by cMIPs and the app, with no picture of the tree, answering his four questions. For (3) Dubsar builds on Envelopes as it sees fit and asks the MOR lead for nothing.
+- *The lead's, not his:* the order (the reader first, since it rests on Text alone; the examples after the new Agreements part); Edubba as a third place for the reader; that "how many" can only mean as many as the relays asked know of.
