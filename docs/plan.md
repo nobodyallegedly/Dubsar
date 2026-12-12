@@ -22,7 +22,7 @@ Dubsar is paused until the core is frozen. Nothing here is started; one line eac
 ## Carried from before the pause
 
 11. The held drafts: DubPay (split, refund, Session C), DubLaw (contests, the judge, band and venue, the vow marketplace), DubWeb (Build 3).
-12. The move from MOR, steps 3 to 5: Rust, clients and CI, MOR's closing pull request.
+12. The move from MOR, steps 3 to 5: Rust, clients and CI, MOR's closing pull request. Steps 3 and 4 done on 12 December (`docs/move/step-3.md`, `step-4.md`); step 5 is MOR's, on his word.
 13. Self-hosted aggregating relays for the user's needs.
 14. The pointer to a home, as a cMIP (the outbox research).
 15. The rail Modules' proof and privacy costs.
