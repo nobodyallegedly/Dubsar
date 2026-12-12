@@ -9,7 +9,7 @@ license.workspace = true
 btcd = ["dep:reqwest", "dep:serde_json", "dep:tokio"]
 
 [dependencies]
-mor-core = { git = "https://github.com/nobodyallegedly/MOR.git", rev = "1b9776242118dbbe368f9700e48461d80e878997" }
+mor-core = { path = "../../core" }
 mor-payment = { path = "../../cmips/payment" }
 # The batch tree the Bitcoin clock reads batch anchors with (step 14a).
 mor-anchoring = { path = "../../cmips/anchoring" }

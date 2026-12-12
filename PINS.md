@@ -17,10 +17,9 @@
 
 | What | Where in MOR | Commit | Check |
 |---|---|---|---|
-| `mor-core`, the core library every crate here depends on | main, `core/` | `1b9776242118dbbe368f9700e48461d80e878997` | named as `rev` in each crate's `Cargo.toml`, and in `Cargo.lock` |
-| The shared test helper, copied to `core/tests/common/mod.rs` here | main, `core/tests/common/mod.rs` | the same | the same git blob as MOR's at that commit |
+| MOR's core library (`core/`), its texts (`spec/`) and one document a test reads | main | `1b9776242118dbbe368f9700e48461d80e878997`, written in the file `MOR-REV` | placed beside this repository's files by `scripts/place-mor.sh`, which refuses any other commit than the one `MOR-REV` names; never committed here |
 
-The code that moved in step 3 (`docs/move/step-3.md`) was written for the core as it stands at that commit, before the MIR. The texts above it in this file are the ground the Dubs' drafts were written on; the MIR's whole draft is not pinned yet.
+The code that moved in steps 3 and 4 (`docs/move/`) was written for the core as it stands at that commit, before the MIR. The texts above it in this file are the ground the Dubs' drafts were written on; the MIR's whole draft is not pinned yet.
 
 If a branch moves, work here does not follow it until the Dubsar Suite lead says so.
 

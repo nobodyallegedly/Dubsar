@@ -1,10 +1,12 @@
-# Dubsar's Rust workspace: what moved from MOR's repository in step 3 of the
-# move (docs/move/step-3.md). MOR's workspace, without the core (MOR's, taken
-# by git at the commit PINS.md names) and without the harness (retired/, kept
-# for the record, not built).
+# Dubsar's Rust workspace: what moved from MOR's repository (docs/move/).
+# MOR's workspace as it was, without the harness (retired/, kept for the
+# record, not built). The core is MOR's and is not committed here: it is
+# placed at core/ by scripts/place-mor.sh, at the commit MOR-REV names, so
+# that every crate names it by the path it always did. Kišib's two crates
+# (clients/kishib/airgap, clients/nakisib) are workspaces of their own.
 [workspace]
-members = ["cmips/anchoring", "cmips/control", "cmips/conversion", "cmips/payment", "cmips/split", "modules/airgap", "modules/lightning", "modules/onchain", "relay", "wasm"]
-exclude = ["retired"]
+members = ["core", "cmips/anchoring", "cmips/control", "cmips/conversion", "cmips/payment", "cmips/split", "modules/airgap", "modules/lightning", "modules/onchain", "relay", "wasm"]
+exclude = ["retired", "clients"]
 resolver = "2"
 
 [workspace.package]
