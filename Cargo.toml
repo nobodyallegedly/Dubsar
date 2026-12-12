@@ -1,0 +1,22 @@
+# Dubsar's Rust workspace: what moved from MOR's repository in step 3 of the
+# move (docs/move/step-3.md). MOR's workspace, without the core (MOR's, taken
+# by git at the commit PINS.md names) and without the harness (retired/, kept
+# for the record, not built).
+[workspace]
+members = ["cmips/anchoring", "cmips/control", "cmips/conversion", "cmips/payment", "cmips/split", "modules/airgap", "modules/lightning", "modules/onchain", "relay", "wasm"]
+exclude = ["retired"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+# SLH-DSA is slow unoptimised; the tests sign and verify many rotations.
+[profile.dev.package.fips205]
+opt-level = 3
+[profile.dev.package.slh-dsa]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.k256]
+opt-level = 3
