@@ -1,0 +1,6168 @@
+{
+ "what": "DubWeb A2: each payment of I1 (57e48f3) given its payer’s role in the Terms its invoice is tied to, and A’s rows (954d941) restated by that role, answering C (e97e9ad) section 8 item 1. Rerun: node reports/dubweb/investigations/open-offer-invoices/A/payer-role.mjs",
+ "used_is_not_checked": "Every number is a COUNT of what the acts and logs hold, except where marked CHECK (two byte strings compared). A count never says a text, a rule or an app works.",
+ "reuse": {
+  "a_count": {
+   "commit": "954d941d043d7ae779209fcdfd1578472c34c049",
+   "rerun": {
+    "kind": "CHECK",
+    "committed_counts_json_sha256": "b7c22b35b4f3cb364601097a4b69d5be495410f8078fea46d748f0df69dbb918",
+    "rerun_counts_json_sha256": "b7c22b35b4f3cb364601097a4b69d5be495410f8078fea46d748f0df69dbb918",
+    "byte_identical": true
+   }
+  },
+  "c_check": {
+   "commit": "e97e9ad",
+   "reused": "payerRole and termsOfPayment from C/check.mjs, copied"
+  }
+ },
+ "roles": {
+  "receiver": "payout: the payer is the tied Terms’ receiver (key 10)",
+  "author": "payout: the payer is an author of the tied Terms (key 3), not its receiver",
+  "party": "another party: the payer is a party of the tied Terms (key 2), neither receiver nor author",
+  "taker": "taker: the payer is no party of the tied Terms, as far as the acts show",
+  "untied": "taker: no Terms tied to the invoice, so no party to be; a taker as far as the acts show"
+ },
+ "role_order": "receiver, then author, then another party, then no party (first that applies); for \"one of N\", the Terms of every candidate",
+ "payments_done_on_lightning": 395,
+ "by_direction": {
+  "taker": {
+   "count": 334,
+   "invoice_known": 105,
+   "kind": "COUNT"
+  },
+  "payout": {
+   "count": 55,
+   "invoice_known": 15,
+   "kind": "COUNT"
+  },
+  "another party": {
+   "count": 6,
+   "invoice_known": 2,
+   "kind": "COUNT"
+  }
+ },
+ "by_pattern_and_role": {
+  "manual": {
+   "payments": 197,
+   "invoice_known": 91,
+   "by_role": {
+    "receiver": {
+     "what": "payout: the payer is the tied Terms’ receiver (key 10)",
+     "count": 18,
+     "invoice_known": 12
+    },
+    "author": {
+     "what": "payout: the payer is an author of the tied Terms (key 3), not its receiver",
+     "count": 2,
+     "invoice_known": 2
+    },
+    "party": {
+     "what": "another party: the payer is a party of the tied Terms (key 2), neither receiver nor author",
+     "count": 4,
+     "invoice_known": 0
+    },
+    "taker": {
+     "what": "taker: the payer is no party of the tied Terms, as far as the acts show",
+     "count": 107,
+     "invoice_known": 35
+    },
+    "untied": {
+     "what": "taker: no Terms tied to the invoice, so no party to be; a taker as far as the acts show",
+     "count": 66,
+     "invoice_known": 42
+    }
+   },
+   "kind": "COUNT"
+  },
+  "batch": {
+   "payments": 7,
+   "invoice_known": 5,
+   "by_role": {
+    "receiver": {
+     "what": "payout: the payer is the tied Terms’ receiver (key 10)",
+     "count": 0,
+     "invoice_known": 0
+    },
+    "author": {
+     "what": "payout: the payer is an author of the tied Terms (key 3), not its receiver",
+     "count": 0,
+     "invoice_known": 0
+    },
+    "party": {
+     "what": "another party: the payer is a party of the tied Terms (key 2), neither receiver nor author",
+     "count": 0,
+     "invoice_known": 0
+    },
+    "taker": {
+     "what": "taker: the payer is no party of the tied Terms, as far as the acts show",
+     "count": 4,
+     "invoice_known": 4
+    },
+    "untied": {
+     "what": "taker: no Terms tied to the invoice, so no party to be; a taker as far as the acts show",
+     "count": 3,
+     "invoice_known": 1
+    }
+   },
+   "kind": "COUNT"
+  },
+  "answerer": {
+   "payments": 1,
+   "invoice_known": 1,
+   "by_role": {
+    "receiver": {
+     "what": "payout: the payer is the tied Terms’ receiver (key 10)",
+     "count": 0,
+     "invoice_known": 0
+    },
+    "author": {
+     "what": "payout: the payer is an author of the tied Terms (key 3), not its receiver",
+     "count": 0,
+     "invoice_known": 0
+    },
+    "party": {
+     "what": "another party: the payer is a party of the tied Terms (key 2), neither receiver nor author",
+     "count": 0,
+     "invoice_known": 0
+    },
+    "taker": {
+     "what": "taker: the payer is no party of the tied Terms, as far as the acts show",
+     "count": 0,
+     "invoice_known": 0
+    },
+    "untied": {
+     "what": "taker: no Terms tied to the invoice, so no party to be; a taker as far as the acts show",
+     "count": 1,
+     "invoice_known": 1
+    }
+   },
+   "kind": "COUNT"
+  },
+  "other": {
+   "payments": 152,
+   "invoice_known": 25,
+   "by_role": {
+    "receiver": {
+     "what": "payout: the payer is the tied Terms’ receiver (key 10)",
+     "count": 23,
+     "invoice_known": 0
+    },
+    "author": {
+     "what": "payout: the payer is an author of the tied Terms (key 3), not its receiver",
+     "count": 1,
+     "invoice_known": 1
+    },
+    "party": {
+     "what": "another party: the payer is a party of the tied Terms (key 2), neither receiver nor author",
+     "count": 2,
+     "invoice_known": 2
+    },
+    "taker": {
+     "what": "taker: the payer is no party of the tied Terms, as far as the acts show",
+     "count": 1,
+     "invoice_known": 1
+    },
+    "untied": {
+     "what": "taker: no Terms tied to the invoice, so no party to be; a taker as far as the acts show",
+     "count": 125,
+     "invoice_known": 21
+    }
+   },
+   "kind": "COUNT"
+  },
+  "several": {
+   "payments": 38,
+   "invoice_known": 0,
+   "by_role": {
+    "receiver": {
+     "what": "payout: the payer is the tied Terms’ receiver (key 10)",
+     "count": 11,
+     "invoice_known": 0
+    },
+    "author": {
+     "what": "payout: the payer is an author of the tied Terms (key 3), not its receiver",
+     "count": 0,
+     "invoice_known": 0
+    },
+    "party": {
+     "what": "another party: the payer is a party of the tied Terms (key 2), neither receiver nor author",
+     "count": 0,
+     "invoice_known": 0
+    },
+    "taker": {
+     "what": "taker: the payer is no party of the tied Terms, as far as the acts show",
+     "count": 24,
+     "invoice_known": 0
+    },
+    "untied": {
+     "what": "taker: no Terms tied to the invoice, so no party to be; a taker as far as the acts show",
+     "count": 3,
+     "invoice_known": 0
+    }
+   },
+   "kind": "COUNT"
+  }
+ },
+ "same_identity_paying_and_paid": {
+  "kind": "COUNT",
+  "where": "payer and payee both known identities (every done Lightning payment)",
+  "count": 0,
+  "ids": []
+ },
+ "same_window_both_sides": {
+  "kind": "COUNT",
+  "note": "invoice known; the payer’s tray is the invoice issuer’s tray. A window played many people: this is no sign of one person.",
+  "by_direction": {
+   "taker": 46,
+   "payout": 0,
+   "another party": 0
+  }
+ },
+ "went_wrong_payments_by_direction": {
+  "manual": {
+   "a payment that matched no single invoice (one of N in I1)": {
+    "all": 106,
+    "taker": {
+     "count": 96,
+     "ids": [
+      "20261115172056795-001-bankpay-b7c5",
+      "20261115172440911-001-bankpay-df6f",
+      "20261115172440959-001-bankpay-b9c3",
+      "20261115172444753-001-bankpay-957a",
+      "20261115172444799-001-bankpay-1f0f",
+      "20261115172533090-001-bankpay-fe4b",
+      "20261115172533140-001-bankpay-f4da",
+      "20261115211203956-001-bankpay-237c",
+      "20261115211655826-001-bankpay-2750",
+      "20261115211655891-001-bankpay-8c02",
+      "20261115211656008-001-bankpay-4d11",
+      "20261115211842359-001-bankpay-7990",
+      "20261115211918070-001-bankpay-29e4",
+      "20261116081117307-001-bankpay-8585",
+      "20261116081117382-001-bankpay-eeb1",
+      "20261116084609902-001-bankpay-76b4",
+      "20261116084609957-001-bankpay-9a51",
+      "20261116084630351-001-bankpay-557f",
+      "20261116084632249-001-bankpay-997c",
+      "20261116084638567-001-bankpay-b43a",
+      "20261116174846687-001-bankpay-ad72",
+      "20261116174846787-001-bankpay-142d",
+      "20261116212001293-001-bankpay-4c70",
+      "20261116212001390-001-bankpay-a1bc",
+      "20261117085238752-001-bankpay-3d53",
+      "20261117085238872-001-bankpay-0d8c",
+      "20261117085238984-001-bankpay-0b05",
+      "20261117085239092-001-bankpay-5ac1",
+      "20261117085242649-001-bankpay-dd21",
+      "20261117123833306-001-bankpay-254e",
+      "20261117123833484-001-bankpay-a76c",
+      "20261117123833632-001-bankpay-51df",
+      "20261117123833775-001-bankpay-d106",
+      "20261117130445884-001-bankpay-0e36",
+      "20261117130445955-001-bankpay-1227",
+      "20261117130446020-001-bankpay-3abf",
+      "20261117130446088-001-bankpay-9031",
+      "20261117130446159-001-bankpay-2fa0",
+      "20261117130446233-001-bankpay-5b2e",
+      "20261117130446299-001-bankpay-21a9",
+      "20261117130446376-001-bankpay-2ad3",
+      "20261117130446445-001-bankpay-07dc",
+      "20261117130506852-001-bankpay-f23b",
+      "20261117130506957-001-bankpay-38c6",
+      "20261117130507066-001-bankpay-7a58",
+      "20261117130507180-001-bankpay-c250",
+      "20261117130515188-001-bankpay-6eaf",
+      "20261117130515255-001-bankpay-ef15",
+      "20261117130515330-001-bankpay-8bfd",
+      "20261117131733492-001-bankpay-e2eb",
+      "20261117131733596-001-bankpay-4a44",
+      "20261117131733700-001-bankpay-f4ca",
+      "20261117131733805-001-bankpay-fdb9",
+      "20261117131733907-001-bankpay-e312",
+      "20261117131734011-001-bankpay-fb9a",
+      "20261117131734114-001-bankpay-c075",
+      "20261117131734221-001-bankpay-2651",
+      "20261117131734329-001-bankpay-7c39",
+      "20261117131734437-001-bankpay-2a37",
+      "20261117131742113-001-bankpay-9f26",
+      "20261117131742212-001-bankpay-6733",
+      "20261117131742418-001-bankpay-15a8",
+      "20261117173454664-001-bankpay-ca5f",
+      "20261117173454804-001-bankpay-5522",
+      "20261117173454957-001-bankpay-46b6",
+      "20261118112100340-001-bankpay-5f0b",
+      "20261118112100510-001-bankpay-d794",
+      "20261118112100661-001-bankpay-4c8d",
+      "20261118112100814-001-bankpay-585b",
+      "20261118112100970-001-bankpay-b9eb",
+      "20261118112101126-001-bankpay-f725",
+      "20261118112101295-001-bankpay-c44f",
+      "20261118112737875-001-bankpay-6c23",
+      "20261118112737991-001-bankpay-0aa9",
+      "20261118113123702-001-bankpay-9946",
+      "20261118133630666-001-bankpay-1a93",
+      "20261118133630724-001-bankpay-c77a",
+      "20261120074144218-001-bankpay-4014",
+      "20261120074144357-001-bankpay-93ef",
+      "20261120074144496-001-bankpay-c63f",
+      "20261120074610936-001-bankpay-0f58",
+      "20261120074611028-001-bankpay-74d8",
+      "20261120074611123-001-bankpay-3612",
+      "20261120074611249-001-bankpay-007b",
+      "20261120130551048-001-bankpay-6ff6",
+      "20261120130551245-001-bankpay-a103",
+      "20261120130551423-001-bankpay-c9c8",
+      "20261120130953260-001-bankpay-a54f",
+      "20261120130953461-001-bankpay-096f",
+      "20261120130953685-001-bankpay-7231",
+      "20261120130953866-001-bankpay-db69",
+      "20261120130954046-001-bankpay-8bf0",
+      "20261120130954245-001-bankpay-b49f",
+      "20261120210154029-001-bankpay-43e2",
+      "20261120210154268-001-bankpay-4d1f",
+      "20261120210154529-001-bankpay-f713"
+     ]
+    },
+    "payout": {
+     "count": 6,
+     "ids": [
+      "20261116212105335-001-bankpay-3a04",
+      "20261116212111506-001-bankpay-8103",
+      "20261116212132376-001-bankpay-b799",
+      "20261116212138534-001-bankpay-89af",
+      "20261116212159423-001-bankpay-62d3",
+      "20261116212205579-001-bankpay-34c6"
+     ]
+    },
+    "another party": {
+     "count": 4,
+     "ids": [
+      "20261120073746828-001-bankpay-c2a3",
+      "20261120073748698-001-bankpay-46fb",
+      "20261120073750499-001-bankpay-91c6",
+      "20261120073752127-001-bankpay-db7d"
+     ]
+    },
+    "kind": "COUNT"
+   },
+   "of those: the payee is another party the same Terms name (key 2), not their receiver": {
+    "all": 4,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 4,
+     "ids": [
+      "20261117173333426-001-bankpay-bb68",
+      "20261117173333495-001-bankpay-d73a",
+      "20261117173333563-001-bankpay-b9c8",
+      "20261118115738122-001-bankpay-3cea"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "one payer paid the same payee the same amount more than once for the same Terms or request (could be honest)": {
+    "all": 4,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 4,
+     "ids": [
+      "20261118133135114-001-bankpay-29f6",
+      "20261118133224388-001-bankpay-8bc6",
+      "20261120080303887-001-bankpay-d3ff",
+      "20261120080354207-001-bankpay-0638"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "paid a payee other than the receiver its Terms name (key 10; Terms tied by field or memo)": {
+    "all": 4,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 4,
+     "ids": [
+      "20261117173333426-001-bankpay-bb68",
+      "20261117173333495-001-bankpay-d73a",
+      "20261117173333563-001-bankpay-b9c8",
+      "20261118115738122-001-bankpay-3cea"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "paid a payee other than the receiver of Terms an act carrying the invoice names in its words only (weak tie)": {
+    "all": 14,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 14,
+     "ids": [
+      "20261116085042099-001-bankpay-780f",
+      "20261116172049498-001-bankpay-cbb6",
+      "20261116212105335-001-bankpay-3a04",
+      "20261116212111506-001-bankpay-8103",
+      "20261116212132376-001-bankpay-b799",
+      "20261116212138534-001-bankpay-89af",
+      "20261116212159423-001-bankpay-62d3",
+      "20261116212205579-001-bankpay-34c6",
+      "20261117180250645-001-bankpay-dbf5",
+      "20261117180251758-001-bankpay-d0af",
+      "20261118133135114-001-bankpay-29f6",
+      "20261118133224388-001-bankpay-8bc6",
+      "20261120080303887-001-bankpay-d3ff",
+      "20261120080354207-001-bankpay-0638"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "paid a payee who signed none of the acts that showed the invoice": {
+    "all": 1,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 1,
+     "ids": [
+      "20261117180251758-001-bankpay-d0af"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "paid with nothing shown: no carrier and no Terms lodged before, as far as I can see (9 keepers)": {
+    "all": 31,
+    "taker": {
+     "count": 31,
+     "ids": [
+      "20261115123853528-001-bankpay-a0df",
+      "20261116085024441-001-bankpay-49c9",
+      "20261117123327706-001-bankpay-7923",
+      "20261117123846528-001-bankpay-3d0e",
+      "20261117123846593-001-bankpay-8f4a",
+      "20261118095039926-001-bankpay-f2b0",
+      "20261118095039985-001-bankpay-b9af",
+      "20261118095040040-001-bankpay-ea59",
+      "20261120073626951-001-bankpay-4fa4",
+      "20261120074144218-001-bankpay-4014",
+      "20261120074144357-001-bankpay-93ef",
+      "20261120074144496-001-bankpay-c63f",
+      "20261120074144613-001-bankpay-75c9",
+      "20261120074610936-001-bankpay-0f58",
+      "20261120074611028-001-bankpay-74d8",
+      "20261120074611123-001-bankpay-3612",
+      "20261120074611249-001-bankpay-007b",
+      "20261120074737941-001-bankpay-1606",
+      "20261120130953260-001-bankpay-a54f",
+      "20261120130953461-001-bankpay-096f",
+      "20261120130953685-001-bankpay-7231",
+      "20261120130953866-001-bankpay-db69",
+      "20261120130954046-001-bankpay-8bf0",
+      "20261120130954245-001-bankpay-b49f",
+      "20261120131331457-001-bankpay-c2e7",
+      "20261120131332871-001-bankpay-30cb",
+      "20261120131334286-001-bankpay-c38f",
+      "20261120131335683-001-bankpay-29ec",
+      "20261120131337070-001-bankpay-4373",
+      "20261120131338457-001-bankpay-0c73",
+      "20261120203738465-001-bankpay-376c"
+     ]
+    },
+    "payout": {
+     "count": 0,
+     "ids": []
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+    "all": 29,
+    "taker": {
+     "count": 21,
+     "ids": [
+      "20261115211918130-001-bankpay-e715",
+      "20261116121804676-001-bankpay-aee1",
+      "20261116124657842-001-bankpay-5970",
+      "20261116130215459-001-bankpay-bbb7",
+      "20261116130252352-001-bankpay-fff3",
+      "20261116171754196-001-bankpay-c603",
+      "20261117080823488-001-bankpay-b904",
+      "20261117083243020-001-bankpay-8798",
+      "20261117084516278-001-bankpay-1497",
+      "20261117084516334-001-bankpay-5dff",
+      "20261117085043354-001-bankpay-3ec4",
+      "20261117123417185-001-bankpay-027b",
+      "20261117130136022-001-bankpay-eaf9",
+      "20261117130507280-001-bankpay-c7f6",
+      "20261118094955796-001-bankpay-4142",
+      "20261118112101655-001-bankpay-7c69",
+      "20261120073737291-001-bankpay-9345",
+      "20261120081841578-001-bankpay-2c76",
+      "20261120131443973-001-bankpay-a09b",
+      "20261120133057620-001-bankpay-bf7f",
+      "20261120211724414-001-bankpay-b541"
+     ]
+    },
+    "payout": {
+     "count": 8,
+     "ids": [
+      "20261116172049498-001-bankpay-cbb6",
+      "20261117173333426-001-bankpay-bb68",
+      "20261117173333495-001-bankpay-d73a",
+      "20261117173333563-001-bankpay-b9c8",
+      "20261117180250645-001-bankpay-dbf5",
+      "20261117180251758-001-bankpay-d0af",
+      "20261118115738122-001-bankpay-3cea",
+      "20261120080227382-001-bankpay-947d"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   }
+  },
+  "batch": {
+   "a payment that matched no single invoice (one of N in I1)": {
+    "all": 2,
+    "taker": {
+     "count": 2,
+     "ids": [
+      "20261118130220316-001-bankpay-f340",
+      "20261118130220402-001-bankpay-50e3"
+     ]
+    },
+    "payout": {
+     "count": 0,
+     "ids": []
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+    "all": 4,
+    "taker": {
+     "count": 4,
+     "ids": [
+      "20261116212001487-001-bankpay-e40a",
+      "20261116212001584-001-bankpay-b241",
+      "20261117080604275-001-bankpay-c3bf",
+      "20261117083527845-001-bankpay-c059"
+     ]
+    },
+    "payout": {
+     "count": 0,
+     "ids": []
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   }
+  },
+  "answerer": {
+   "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+    "all": 1,
+    "taker": {
+     "count": 1,
+     "ids": [
+      "20261120210552119-001-bankpay-1ed7"
+     ]
+    },
+    "payout": {
+     "count": 0,
+     "ids": []
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   }
+  },
+  "other": {
+   "a payment that matched no single invoice (one of N in I1)": {
+    "all": 127,
+    "taker": {
+     "count": 104,
+     "ids": [
+      "20261115170544721-001-bankpay-5165",
+      "20261115170608906-001-bankpay-f579",
+      "20261115171250833-001-bankpay-f46d",
+      "20261115171352238-001-bankpay-07a6",
+      "20261115171404967-001-bankpay-d6a2",
+      "20261115210751504-001-bankpay-a6ba",
+      "20261115210808845-001-bankpay-2832",
+      "20261115210927643-001-bankpay-5a5a",
+      "20261115210934922-001-bankpay-73d2",
+      "20261115210941895-001-bankpay-10e8",
+      "20261116080213041-001-bankpay-6909",
+      "20261116080216203-001-bankpay-b4f0",
+      "20261116080557393-001-bankpay-7b1b",
+      "20261116080600633-001-bankpay-1ed1",
+      "20261116080603501-001-bankpay-c456",
+      "20261116080606895-001-bankpay-3db4",
+      "20261116080606961-001-bankpay-2a85",
+      "20261116121604858-001-bankpay-371a",
+      "20261116121608210-001-bankpay-2505",
+      "20261116121641453-001-bankpay-9d7e",
+      "20261116121721957-001-bankpay-bae5",
+      "20261116122139188-001-bankpay-ef72",
+      "20261116122236176-001-bankpay-b2ba",
+      "20261116171605169-001-bankpay-f562",
+      "20261116171635294-001-bankpay-ddcd",
+      "20261116171734834-001-bankpay-99a4",
+      "20261116171747766-001-bankpay-2c9b",
+      "20261116171749694-001-bankpay-6f22",
+      "20261117080041286-001-bankpay-92c7",
+      "20261117080118467-001-bankpay-70e5",
+      "20261117080131163-001-bankpay-8c1f",
+      "20261117080314791-001-bankpay-87d8",
+      "20261117080746583-001-bankpay-931c",
+      "20261117080751323-001-bankpay-8e15",
+      "20261117083521711-001-bankpay-1e9d",
+      "20261117123107192-001-bankpay-81fe",
+      "20261117123115921-001-bankpay-5304",
+      "20261117123219419-001-bankpay-4a03",
+      "20261117123219684-001-bankpay-085d",
+      "20261117123222573-001-bankpay-333a",
+      "20261117123229649-001-bankpay-1c99",
+      "20261117130218085-001-bankpay-41ce",
+      "20261117130218138-001-bankpay-32f8",
+      "20261117130218191-001-bankpay-e412",
+      "20261117130218245-001-bankpay-cb5d",
+      "20261117130218298-001-bankpay-bf3c",
+      "20261117173213743-001-bankpay-7c40",
+      "20261117173220607-001-bankpay-d268",
+      "20261117173222683-001-bankpay-96d3",
+      "20261117173226160-001-bankpay-c684",
+      "20261117180123806-001-bankpay-749b",
+      "20261117180239820-001-bankpay-8466",
+      "20261118094606193-001-bankpay-ac9c",
+      "20261118094608528-001-bankpay-c610",
+      "20261118094725981-001-bankpay-9fdd",
+      "20261118094730838-001-bankpay-2217",
+      "20261118094734140-001-bankpay-d517",
+      "20261118094911241-001-bankpay-d792",
+      "20261118111649426-001-bankpay-a285",
+      "20261118111747024-001-bankpay-a871",
+      "20261118111749984-001-bankpay-ee5e",
+      "20261118111801955-001-bankpay-42cb",
+      "20261118111902437-001-bankpay-e671",
+      "20261118120123629-001-bankpay-45dc",
+      "20261118124603166-001-bankpay-fb3b",
+      "20261118124731195-001-bankpay-d32b",
+      "20261118124805756-001-bankpay-d484",
+      "20261118124810899-001-bankpay-acef",
+      "20261118124814691-001-bankpay-cf30",
+      "20261118124903020-001-bankpay-786c",
+      "20261118124937999-001-bankpay-f46d",
+      "20261118124938095-001-bankpay-4614",
+      "20261118124938200-001-bankpay-84b7",
+      "20261118124938298-001-bankpay-44bc",
+      "20261118124938407-001-bankpay-92eb",
+      "20261120073240494-001-bankpay-204a",
+      "20261120073307153-001-bankpay-a7e8",
+      "20261120073433557-001-bankpay-ca64",
+      "20261120073525967-001-bankpay-cfdb",
+      "20261120074515186-001-bankpay-dfa3",
+      "20261120074649686-001-bankpay-cb7f",
+      "20261120130330479-001-bankpay-3dc2",
+      "20261120130400504-001-bankpay-2e3b",
+      "20261120130504920-001-bankpay-696c",
+      "20261120130540038-001-bankpay-6d99",
+      "20261120130543558-001-bankpay-5409",
+      "20261120130556433-001-bankpay-014a",
+      "20261120132232613-001-bankpay-0989",
+      "20261120132232749-001-bankpay-9e21",
+      "20261120133138116-001-bankpay-6bbe",
+      "20261120133138290-001-bankpay-f9eb",
+      "20261120133138498-001-bankpay-cff4",
+      "20261120133138721-001-bankpay-44fc",
+      "20261120203055343-001-bankpay-c354",
+      "20261120203400192-001-bankpay-9dfa",
+      "20261120203419038-001-bankpay-252d",
+      "20261120203436147-001-bankpay-8d72",
+      "20261120203501896-001-bankpay-2138",
+      "20261120205455282-001-bankpay-72bc",
+      "20261120205455426-001-bankpay-19c5",
+      "20261120210035001-001-bankpay-c81f",
+      "20261120210448395-001-bankpay-a540",
+      "20261120210448573-001-bankpay-4bc8",
+      "20261120210448751-001-bankpay-1f97"
+     ]
+    },
+    "payout": {
+     "count": 23,
+     "ids": [
+      "20261116212050076-001-bankpay-cf92",
+      "20261116212058212-001-bankpay-c9b4",
+      "20261116212119046-001-bankpay-dedf",
+      "20261116212125212-001-bankpay-383f",
+      "20261116212146075-001-bankpay-4b33",
+      "20261116212152244-001-bankpay-0bf4",
+      "20261117083338051-001-bankpay-2d2d",
+      "20261117083342574-001-bankpay-1c18",
+      "20261117085124263-001-bankpay-d733",
+      "20261117085139045-001-bankpay-f9ba",
+      "20261117131702880-001-bankpay-4709",
+      "20261117131702934-001-bankpay-b889",
+      "20261117131702988-001-bankpay-36b6",
+      "20261117131703040-001-bankpay-ece2",
+      "20261117180448316-001-bankpay-5ca1",
+      "20261117180455991-001-bankpay-8f5c",
+      "20261117180504580-001-bankpay-d039",
+      "20261117180513174-001-bankpay-4251",
+      "20261120080303980-001-bankpay-8203",
+      "20261120080329091-001-bankpay-3a48",
+      "20261120080529361-001-bankpay-1866",
+      "20261120080529419-001-bankpay-4197",
+      "20261120211800055-001-bankpay-f798"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "of those: the payee is another party the same Terms name (key 2), not their receiver": {
+    "all": 4,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 4,
+     "ids": [
+      "20261117131702880-001-bankpay-4709",
+      "20261117131702934-001-bankpay-b889",
+      "20261117131702988-001-bankpay-36b6",
+      "20261117131703040-001-bankpay-ece2"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "paid a payee other than the receiver its Terms name (key 10; Terms tied by field or memo)": {
+    "all": 11,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 11,
+     "ids": [
+      "20261116212058212-001-bankpay-c9b4",
+      "20261116212125212-001-bankpay-383f",
+      "20261116212152244-001-bankpay-0bf4",
+      "20261117131702880-001-bankpay-4709",
+      "20261117131702934-001-bankpay-b889",
+      "20261117131702988-001-bankpay-36b6",
+      "20261117131703040-001-bankpay-ece2",
+      "20261117180448316-001-bankpay-5ca1",
+      "20261117180455991-001-bankpay-8f5c",
+      "20261117180504580-001-bankpay-d039",
+      "20261117180513174-001-bankpay-4251"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "paid a payee other than the receiver of Terms an act carrying the invoice names in its words only (weak tie)": {
+    "all": 9,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 9,
+     "ids": [
+      "20261116212050076-001-bankpay-cf92",
+      "20261116212119046-001-bankpay-dedf",
+      "20261116212146075-001-bankpay-4b33",
+      "20261117083338051-001-bankpay-2d2d",
+      "20261117083342574-001-bankpay-1c18",
+      "20261117085124263-001-bankpay-d733",
+      "20261117085139045-001-bankpay-f9ba",
+      "20261120080303980-001-bankpay-8203",
+      "20261120080329091-001-bankpay-3a48"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "paid a payee who signed none of the acts that showed the invoice": {
+    "all": 2,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 2,
+     "ids": [
+      "20261117131702988-001-bankpay-36b6",
+      "20261117131703040-001-bankpay-ece2"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "paid with nothing shown: no carrier and no Terms lodged before, as far as I can see (9 keepers)": {
+    "all": 112,
+    "taker": {
+     "count": 112,
+     "ids": [
+      "20261115170255170-001-bankpay-0fba",
+      "20261115170544721-001-bankpay-5165",
+      "20261115170608906-001-bankpay-f579",
+      "20261115171120787-001-bankpay-8a5e",
+      "20261115171250833-001-bankpay-f46d",
+      "20261115171352238-001-bankpay-07a6",
+      "20261115171404967-001-bankpay-d6a2",
+      "20261115210751504-001-bankpay-a6ba",
+      "20261115210808845-001-bankpay-2832",
+      "20261115210927643-001-bankpay-5a5a",
+      "20261115210934922-001-bankpay-73d2",
+      "20261115210941895-001-bankpay-10e8",
+      "20261116080213041-001-bankpay-6909",
+      "20261116080216203-001-bankpay-b4f0",
+      "20261116080557393-001-bankpay-7b1b",
+      "20261116080600633-001-bankpay-1ed1",
+      "20261116080603501-001-bankpay-c456",
+      "20261116080606895-001-bankpay-3db4",
+      "20261116080606961-001-bankpay-2a85",
+      "20261116121604858-001-bankpay-371a",
+      "20261116121608210-001-bankpay-2505",
+      "20261116121641453-001-bankpay-9d7e",
+      "20261116121721957-001-bankpay-bae5",
+      "20261116122139188-001-bankpay-ef72",
+      "20261116122236176-001-bankpay-b2ba",
+      "20261116122315712-001-bankpay-9e0b",
+      "20261116124634572-001-bankpay-fd28",
+      "20261116171605169-001-bankpay-f562",
+      "20261116171635294-001-bankpay-ddcd",
+      "20261116171734834-001-bankpay-99a4",
+      "20261116171747766-001-bankpay-2c9b",
+      "20261116171749694-001-bankpay-6f22",
+      "20261117080041286-001-bankpay-92c7",
+      "20261117080118467-001-bankpay-70e5",
+      "20261117080131163-001-bankpay-8c1f",
+      "20261117080314791-001-bankpay-87d8",
+      "20261117080746583-001-bankpay-931c",
+      "20261117080751323-001-bankpay-8e15",
+      "20261117083521711-001-bankpay-1e9d",
+      "20261117084633307-001-bankpay-e16b",
+      "20261117123107192-001-bankpay-81fe",
+      "20261117123115921-001-bankpay-5304",
+      "20261117123219419-001-bankpay-4a03",
+      "20261117123219684-001-bankpay-085d",
+      "20261117123222573-001-bankpay-333a",
+      "20261117123229649-001-bankpay-1c99",
+      "20261117173213743-001-bankpay-7c40",
+      "20261117173220607-001-bankpay-d268",
+      "20261117173222683-001-bankpay-96d3",
+      "20261117173226160-001-bankpay-c684",
+      "20261117180123806-001-bankpay-749b",
+      "20261117180239820-001-bankpay-8466",
+      "20261118094606193-001-bankpay-ac9c",
+      "20261118094608528-001-bankpay-c610",
+      "20261118094725981-001-bankpay-9fdd",
+      "20261118094730838-001-bankpay-2217",
+      "20261118094734140-001-bankpay-d517",
+      "20261118094911241-001-bankpay-d792",
+      "20261118095531040-001-bankpay-9667",
+      "20261118111649426-001-bankpay-a285",
+      "20261118111747024-001-bankpay-a871",
+      "20261118111749984-001-bankpay-ee5e",
+      "20261118111801955-001-bankpay-42cb",
+      "20261118111902437-001-bankpay-e671",
+      "20261118120123629-001-bankpay-45dc",
+      "20261118124603166-001-bankpay-fb3b",
+      "20261118124731195-001-bankpay-d32b",
+      "20261118124805756-001-bankpay-d484",
+      "20261118124810899-001-bankpay-acef",
+      "20261118124814691-001-bankpay-cf30",
+      "20261118124903020-001-bankpay-786c",
+      "20261118124937999-001-bankpay-f46d",
+      "20261118124938095-001-bankpay-4614",
+      "20261118124938200-001-bankpay-84b7",
+      "20261118124938298-001-bankpay-44bc",
+      "20261118124938407-001-bankpay-92eb",
+      "20261118125741466-001-bankpay-7b5b",
+      "20261120073240494-001-bankpay-204a",
+      "20261120073307153-001-bankpay-a7e8",
+      "20261120073433557-001-bankpay-ca64",
+      "20261120073525967-001-bankpay-cfdb",
+      "20261120074515186-001-bankpay-dfa3",
+      "20261120074649686-001-bankpay-cb7f",
+      "20261120080121707-001-bankpay-0f56",
+      "20261120080554605-001-bankpay-0bc7",
+      "20261120130330479-001-bankpay-3dc2",
+      "20261120130400504-001-bankpay-2e3b",
+      "20261120130504920-001-bankpay-696c",
+      "20261120130540038-001-bankpay-6d99",
+      "20261120130543558-001-bankpay-5409",
+      "20261120130556433-001-bankpay-014a",
+      "20261120131008873-001-bankpay-d1a3",
+      "20261120131011237-001-bankpay-f1cd",
+      "20261120131013703-001-bankpay-e321",
+      "20261120131016146-001-bankpay-43b3",
+      "20261120132232613-001-bankpay-0989",
+      "20261120132232749-001-bankpay-9e21",
+      "20261120133138116-001-bankpay-6bbe",
+      "20261120133138290-001-bankpay-f9eb",
+      "20261120133138498-001-bankpay-cff4",
+      "20261120133138721-001-bankpay-44fc",
+      "20261120203055343-001-bankpay-c354",
+      "20261120203400192-001-bankpay-9dfa",
+      "20261120203419038-001-bankpay-252d",
+      "20261120203436147-001-bankpay-8d72",
+      "20261120203501896-001-bankpay-2138",
+      "20261120205455282-001-bankpay-72bc",
+      "20261120205455426-001-bankpay-19c5",
+      "20261120210035001-001-bankpay-c81f",
+      "20261120210448395-001-bankpay-a540",
+      "20261120210448573-001-bankpay-4bc8",
+      "20261120210448751-001-bankpay-1f97"
+     ]
+    },
+    "payout": {
+     "count": 0,
+     "ids": []
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+    "all": 1,
+    "taker": {
+     "count": 1,
+     "ids": [
+      "20261120074000292-001-bankpay-19ca"
+     ]
+    },
+    "payout": {
+     "count": 0,
+     "ids": []
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   }
+  },
+  "several": {
+   "a payment that matched no single invoice (one of N in I1)": {
+    "all": 38,
+    "taker": {
+     "count": 27,
+     "ids": [
+      "20261118131701117-001-bankpay-ed24",
+      "20261118131701177-001-bankpay-7e73",
+      "20261118131701236-001-bankpay-94f6",
+      "20261118131701297-001-bankpay-e06c",
+      "20261118131701354-001-bankpay-b5c3",
+      "20261118131701414-001-bankpay-c84d",
+      "20261120073737220-001-bankpay-86ca",
+      "20261120082338856-001-bankpay-5840",
+      "20261120082338922-001-bankpay-d253",
+      "20261120134731504-001-bankpay-56de",
+      "20261120134739683-001-bankpay-de21",
+      "20261120134837533-001-bankpay-a4b9",
+      "20261120134838908-001-bankpay-c159",
+      "20261120134840337-001-bankpay-1631",
+      "20261120134901772-001-bankpay-9a40",
+      "20261120134903149-001-bankpay-a086",
+      "20261120134904567-001-bankpay-3b3e",
+      "20261120134920840-001-bankpay-979f",
+      "20261120134922248-001-bankpay-71db",
+      "20261120134923640-001-bankpay-8553",
+      "20261120134940094-001-bankpay-9745",
+      "20261120134941434-001-bankpay-9feb",
+      "20261120134942832-001-bankpay-390e",
+      "20261120204719103-001-bankpay-cef1",
+      "20261120204719163-001-bankpay-c38b",
+      "20261120210339032-001-bankpay-6ba8",
+      "20261120210416263-001-bankpay-0499"
+     ]
+    },
+    "payout": {
+     "count": 11,
+     "ids": [
+      "20261117080606787-001-bankpay-ba90",
+      "20261117080643945-001-bankpay-58c5",
+      "20261117085131425-001-bankpay-24d6",
+      "20261117085147210-001-bankpay-0c3c",
+      "20261118094917973-001-bankpay-01e0",
+      "20261118094921617-001-bankpay-9f65",
+      "20261118094930192-001-bankpay-d938",
+      "20261118094939001-001-bankpay-785f",
+      "20261118094955648-001-bankpay-8d23",
+      "20261120210303585-001-bankpay-55cb",
+      "20261120210451089-001-bankpay-ab1e"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   },
+   "paid a payee other than the receiver of Terms an act carrying the invoice names in its words only (weak tie)": {
+    "all": 4,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 4,
+     "ids": [
+      "20261117080606787-001-bankpay-ba90",
+      "20261117080643945-001-bankpay-58c5",
+      "20261117085131425-001-bankpay-24d6",
+      "20261117085147210-001-bankpay-0c3c"
+     ]
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "kind": "COUNT"
+   }
+  },
+  "no invoice": {
+   "a pay order that paid nothing (refused or failed by the bank)": {
+    "all": 15,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 0,
+     "ids": []
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "no role: no invoice": {
+     "count": 15,
+     "ids": [
+      "20261115211918190-001-bankpay-53c8",
+      "20261117083153934-001-bankpay-9c45",
+      "20261117130446516-001-bankpay-f43b",
+      "20261117173052150-001-bankpay-14dc",
+      "20261117180351159-001-bankpay-04fe",
+      "20261117180359349-001-bankpay-fc79",
+      "20261117180407545-001-bankpay-82d8",
+      "20261117180415734-001-bankpay-1216",
+      "20261118111555472-001-bankpay-e68b",
+      "20261118125344920-001-bankpay-5ad6",
+      "20261118125404055-001-bankpay-187c",
+      "20261118125404171-001-bankpay-73c3",
+      "20261118133135041-001-bankpay-31ef",
+      "20261120073839109-001-bankpay-fdef",
+      "20261120074705166-001-bankpay-bcc8"
+     ]
+    },
+    "kind": "COUNT"
+   },
+   "an on-chain send the log ties to no address and no invoice": {
+    "all": 28,
+    "taker": {
+     "count": 0,
+     "ids": []
+    },
+    "payout": {
+     "count": 0,
+     "ids": []
+    },
+    "another party": {
+     "count": 0,
+     "ids": []
+    },
+    "no role: no invoice": {
+     "count": 28,
+     "ids": [
+      "20261115170956492-001-banksend-a0ba",
+      "20261115171328343-001-banksend-fde9",
+      "20261115172149899-001-banksend-856c",
+      "20261115211138710-001-banksend-1b47",
+      "20261115211555715-001-banksend-6c4d",
+      "20261116080803416-001-banksend-19da",
+      "20261116083436278-001-banksend-9fa7",
+      "20261116122211248-001-banksend-e60b",
+      "20261116130233313-001-banksend-9c45",
+      "20261116172135880-001-banksend-557e",
+      "20261116180156839-001-banksend-a808",
+      "20261117084636930-001-banksend-9b1d",
+      "20261117084736426-001-banksend-8902",
+      "20261117123208182-001-banksend-06ca",
+      "20261117180402294-001-banksend-c398",
+      "20261118094926246-001-banksend-1ab1",
+      "20261118103212886-001-banksend-06c7",
+      "20261118111930494-001-banksend-9ce7",
+      "20261118120232114-001-banksend-6f81",
+      "20261118130410663-001-banksend-f78a",
+      "20261118131625804-001-banksend-9202",
+      "20261120075115387-001-banksend-eacf",
+      "20261120075136332-001-banksend-0a45",
+      "20261120131549674-001-banksend-c125",
+      "20261120133615131-001-banksend-09a2",
+      "20261120135111069-001-banksend-eea5",
+      "20261120203539756-001-banksend-99fc",
+      "20261120210449474-001-banksend-b69d"
+     ]
+    },
+    "kind": "COUNT"
+   }
+  }
+ },
+ "nothing_shown_before_by_direction": {
+  "manual": {
+   "all": 31,
+   "taker": {
+    "count": 31,
+    "ids": [
+     "20261115123853528-001-bankpay-a0df",
+     "20261116085024441-001-bankpay-49c9",
+     "20261117123327706-001-bankpay-7923",
+     "20261117123846528-001-bankpay-3d0e",
+     "20261117123846593-001-bankpay-8f4a",
+     "20261118095039926-001-bankpay-f2b0",
+     "20261118095039985-001-bankpay-b9af",
+     "20261118095040040-001-bankpay-ea59",
+     "20261120073626951-001-bankpay-4fa4",
+     "20261120074144218-001-bankpay-4014",
+     "20261120074144357-001-bankpay-93ef",
+     "20261120074144496-001-bankpay-c63f",
+     "20261120074144613-001-bankpay-75c9",
+     "20261120074610936-001-bankpay-0f58",
+     "20261120074611028-001-bankpay-74d8",
+     "20261120074611123-001-bankpay-3612",
+     "20261120074611249-001-bankpay-007b",
+     "20261120074737941-001-bankpay-1606",
+     "20261120130953260-001-bankpay-a54f",
+     "20261120130953461-001-bankpay-096f",
+     "20261120130953685-001-bankpay-7231",
+     "20261120130953866-001-bankpay-db69",
+     "20261120130954046-001-bankpay-8bf0",
+     "20261120130954245-001-bankpay-b49f",
+     "20261120131331457-001-bankpay-c2e7",
+     "20261120131332871-001-bankpay-30cb",
+     "20261120131334286-001-bankpay-c38f",
+     "20261120131335683-001-bankpay-29ec",
+     "20261120131337070-001-bankpay-4373",
+     "20261120131338457-001-bankpay-0c73",
+     "20261120203738465-001-bankpay-376c"
+    ]
+   },
+   "payout": {
+    "count": 0,
+    "ids": []
+   },
+   "another party": {
+    "count": 0,
+    "ids": []
+   },
+   "kind": "COUNT"
+  },
+  "other": {
+   "all": 112,
+   "taker": {
+    "count": 112,
+    "ids": [
+     "20261115170255170-001-bankpay-0fba",
+     "20261115170544721-001-bankpay-5165",
+     "20261115170608906-001-bankpay-f579",
+     "20261115171120787-001-bankpay-8a5e",
+     "20261115171250833-001-bankpay-f46d",
+     "20261115171352238-001-bankpay-07a6",
+     "20261115171404967-001-bankpay-d6a2",
+     "20261115210751504-001-bankpay-a6ba",
+     "20261115210808845-001-bankpay-2832",
+     "20261115210927643-001-bankpay-5a5a",
+     "20261115210934922-001-bankpay-73d2",
+     "20261115210941895-001-bankpay-10e8",
+     "20261116080213041-001-bankpay-6909",
+     "20261116080216203-001-bankpay-b4f0",
+     "20261116080557393-001-bankpay-7b1b",
+     "20261116080600633-001-bankpay-1ed1",
+     "20261116080603501-001-bankpay-c456",
+     "20261116080606895-001-bankpay-3db4",
+     "20261116080606961-001-bankpay-2a85",
+     "20261116121604858-001-bankpay-371a",
+     "20261116121608210-001-bankpay-2505",
+     "20261116121641453-001-bankpay-9d7e",
+     "20261116121721957-001-bankpay-bae5",
+     "20261116122139188-001-bankpay-ef72",
+     "20261116122236176-001-bankpay-b2ba",
+     "20261116122315712-001-bankpay-9e0b",
+     "20261116124634572-001-bankpay-fd28",
+     "20261116171605169-001-bankpay-f562",
+     "20261116171635294-001-bankpay-ddcd",
+     "20261116171734834-001-bankpay-99a4",
+     "20261116171747766-001-bankpay-2c9b",
+     "20261116171749694-001-bankpay-6f22",
+     "20261117080041286-001-bankpay-92c7",
+     "20261117080118467-001-bankpay-70e5",
+     "20261117080131163-001-bankpay-8c1f",
+     "20261117080314791-001-bankpay-87d8",
+     "20261117080746583-001-bankpay-931c",
+     "20261117080751323-001-bankpay-8e15",
+     "20261117083521711-001-bankpay-1e9d",
+     "20261117084633307-001-bankpay-e16b",
+     "20261117123107192-001-bankpay-81fe",
+     "20261117123115921-001-bankpay-5304",
+     "20261117123219419-001-bankpay-4a03",
+     "20261117123219684-001-bankpay-085d",
+     "20261117123222573-001-bankpay-333a",
+     "20261117123229649-001-bankpay-1c99",
+     "20261117173213743-001-bankpay-7c40",
+     "20261117173220607-001-bankpay-d268",
+     "20261117173222683-001-bankpay-96d3",
+     "20261117173226160-001-bankpay-c684",
+     "20261117180123806-001-bankpay-749b",
+     "20261117180239820-001-bankpay-8466",
+     "20261118094606193-001-bankpay-ac9c",
+     "20261118094608528-001-bankpay-c610",
+     "20261118094725981-001-bankpay-9fdd",
+     "20261118094730838-001-bankpay-2217",
+     "20261118094734140-001-bankpay-d517",
+     "20261118094911241-001-bankpay-d792",
+     "20261118095531040-001-bankpay-9667",
+     "20261118111649426-001-bankpay-a285",
+     "20261118111747024-001-bankpay-a871",
+     "20261118111749984-001-bankpay-ee5e",
+     "20261118111801955-001-bankpay-42cb",
+     "20261118111902437-001-bankpay-e671",
+     "20261118120123629-001-bankpay-45dc",
+     "20261118124603166-001-bankpay-fb3b",
+     "20261118124731195-001-bankpay-d32b",
+     "20261118124805756-001-bankpay-d484",
+     "20261118124810899-001-bankpay-acef",
+     "20261118124814691-001-bankpay-cf30",
+     "20261118124903020-001-bankpay-786c",
+     "20261118124937999-001-bankpay-f46d",
+     "20261118124938095-001-bankpay-4614",
+     "20261118124938200-001-bankpay-84b7",
+     "20261118124938298-001-bankpay-44bc",
+     "20261118124938407-001-bankpay-92eb",
+     "20261118125741466-001-bankpay-7b5b",
+     "20261120073240494-001-bankpay-204a",
+     "20261120073307153-001-bankpay-a7e8",
+     "20261120073433557-001-bankpay-ca64",
+     "20261120073525967-001-bankpay-cfdb",
+     "20261120074515186-001-bankpay-dfa3",
+     "20261120074649686-001-bankpay-cb7f",
+     "20261120080121707-001-bankpay-0f56",
+     "20261120080554605-001-bankpay-0bc7",
+     "20261120130330479-001-bankpay-3dc2",
+     "20261120130400504-001-bankpay-2e3b",
+     "20261120130504920-001-bankpay-696c",
+     "20261120130540038-001-bankpay-6d99",
+     "20261120130543558-001-bankpay-5409",
+     "20261120130556433-001-bankpay-014a",
+     "20261120131008873-001-bankpay-d1a3",
+     "20261120131011237-001-bankpay-f1cd",
+     "20261120131013703-001-bankpay-e321",
+     "20261120131016146-001-bankpay-43b3",
+     "20261120132232613-001-bankpay-0989",
+     "20261120132232749-001-bankpay-9e21",
+     "20261120133138116-001-bankpay-6bbe",
+     "20261120133138290-001-bankpay-f9eb",
+     "20261120133138498-001-bankpay-cff4",
+     "20261120133138721-001-bankpay-44fc",
+     "20261120203055343-001-bankpay-c354",
+     "20261120203400192-001-bankpay-9dfa",
+     "20261120203419038-001-bankpay-252d",
+     "20261120203436147-001-bankpay-8d72",
+     "20261120203501896-001-bankpay-2138",
+     "20261120205455282-001-bankpay-72bc",
+     "20261120205455426-001-bankpay-19c5",
+     "20261120210035001-001-bankpay-c81f",
+     "20261120210448395-001-bankpay-a540",
+     "20261120210448573-001-bankpay-4bc8",
+     "20261120210448751-001-bankpay-1f97"
+    ]
+   },
+   "payout": {
+    "count": 0,
+    "ids": []
+   },
+   "another party": {
+    "count": 0,
+    "ids": []
+   },
+   "kind": "COUNT"
+  }
+ },
+ "nothing_shown_before_takers_by_i1_rule": {
+  "kind": "COUNT",
+  "by_pattern": {
+   "manual": {
+    "its invoice: manual (no Terms tied)": 18,
+    "one of N, candidates: manual (no Terms tied)": 13
+   },
+   "other": {
+    "its invoice: rent (no Terms tied)": 1,
+    "its invoice: unseen (no Terms tied)": 12,
+    "one of N, candidates: ahead for one known taker (no Terms tied)": 8,
+    "one of N, candidates: ahead for one known taker+unseen (no Terms tied)": 4,
+    "one of N, candidates: rent (no Terms tied)": 83,
+    "one of N, candidates: unseen+unseen, several (no Terms tied)": 1,
+    "one of N, candidates: unseen, several (no Terms tied)": 3
+   }
+  }
+ },
+ "elegance_by_direction": {
+  "manual": {
+   "taker": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 77,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 2,
+     "min": 0,
+     "max": 6,
+     "by_count": {
+      "0": 16,
+      "1": 17,
+      "2": 30,
+      "3": 7,
+      "4": 2,
+      "5": 3,
+      "6": 2
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 1,
+     "min": 0,
+     "max": 4,
+     "by_count": {
+      "0": 16,
+      "1": 37,
+      "2": 18,
+      "3": 5,
+      "4": 1
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 41
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 55
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 16
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 2
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 77
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 77
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 23
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 54
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 339,
+      "min": 11,
+      "max": 159278
+     },
+     "seconds_request_to_invoice": {
+      "median": 942,
+      "seen": 23
+     }
+    },
+    "ids": [
+     "20261115123853528-001-bankpay-a0df",
+     "20261115172034132-001-bankpay-2751",
+     "20261115172732454-001-bankpay-83dc",
+     "20261115173515300-001-bankpay-e9e5",
+     "20261115173515345-001-bankpay-ee89",
+     "20261115211202876-001-bankpay-9b5d",
+     "20261115211655950-001-bankpay-f061",
+     "20261115211918130-001-bankpay-e715",
+     "20261115213736311-001-bankpay-7952",
+     "20261116080536750-001-bankpay-d1de",
+     "20261116080913898-001-bankpay-cb6b",
+     "20261116083922692-001-bankpay-412a",
+     "20261116084227900-001-bankpay-9ad1",
+     "20261116084615076-001-bankpay-e19c",
+     "20261116084632434-001-bankpay-84ba",
+     "20261116084632628-001-bankpay-83cf",
+     "20261116085024441-001-bankpay-49c9",
+     "20261116121804676-001-bankpay-aee1",
+     "20261116124657842-001-bankpay-5970",
+     "20261116130215459-001-bankpay-bbb7",
+     "20261116130222641-001-bankpay-ed36",
+     "20261116130252352-001-bankpay-fff3",
+     "20261116130302495-001-bankpay-e396",
+     "20261116171754196-001-bankpay-c603",
+     "20261117080823488-001-bankpay-b904",
+     "20261117083243020-001-bankpay-8798",
+     "20261117084516278-001-bankpay-1497",
+     "20261117084516334-001-bankpay-5dff",
+     "20261117085043354-001-bankpay-3ec4",
+     "20261117123327706-001-bankpay-7923",
+     "20261117123415612-001-bankpay-aad8",
+     "20261117123415911-001-bankpay-58fd",
+     "20261117123416207-001-bankpay-58a5",
+     "20261117123416535-001-bankpay-67f0",
+     "20261117123416848-001-bankpay-a5b6",
+     "20261117123417185-001-bankpay-027b",
+     "20261117123417537-001-bankpay-73ee",
+     "20261117123417860-001-bankpay-c140",
+     "20261117123846528-001-bankpay-3d0e",
+     "20261117123846593-001-bankpay-8f4a",
+     "20261117130136022-001-bankpay-eaf9",
+     "20261117130507280-001-bankpay-c7f6",
+     "20261117131742316-001-bankpay-437a",
+     "20261117180159314-001-bankpay-f540",
+     "20261118094955796-001-bankpay-4142",
+     "20261118095039926-001-bankpay-f2b0",
+     "20261118095039985-001-bankpay-b9af",
+     "20261118095040040-001-bankpay-ea59",
+     "20261118100729949-001-bankpay-02cb",
+     "20261118100730005-001-bankpay-bf56",
+     "20261118112101483-001-bankpay-bef4",
+     "20261118112101655-001-bankpay-7c69",
+     "20261118112721404-001-bankpay-f640",
+     "20261118114725101-001-bankpay-9420",
+     "20261118124855592-001-bankpay-b482",
+     "20261118124855840-001-bankpay-e59d",
+     "20261120073626951-001-bankpay-4fa4",
+     "20261120073737291-001-bankpay-9345",
+     "20261120074144613-001-bankpay-75c9",
+     "20261120074737941-001-bankpay-1606",
+     "20261120081841578-001-bankpay-2c76",
+     "20261120130510194-001-bankpay-c598",
+     "20261120130510259-001-bankpay-b14c",
+     "20261120130607922-001-bankpay-7f1b",
+     "20261120130608001-001-bankpay-8389",
+     "20261120131331457-001-bankpay-c2e7",
+     "20261120131332871-001-bankpay-30cb",
+     "20261120131334286-001-bankpay-c38f",
+     "20261120131335683-001-bankpay-29ec",
+     "20261120131337070-001-bankpay-4373",
+     "20261120131338457-001-bankpay-0c73",
+     "20261120131443973-001-bankpay-a09b",
+     "20261120132201380-001-bankpay-fd1f",
+     "20261120132201515-001-bankpay-830b",
+     "20261120133057620-001-bankpay-bf7f",
+     "20261120203738465-001-bankpay-376c",
+     "20261120211724414-001-bankpay-b541"
+    ]
+   },
+   "payout": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 14,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 3,
+     "min": 2,
+     "max": 4,
+     "by_count": {
+      "2": 4,
+      "3": 9,
+      "4": 1
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 2,
+     "min": 1,
+     "max": 3,
+     "by_count": {
+      "1": 1,
+      "2": 12,
+      "3": 1
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 14
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 13
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 6
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 1
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 14
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 14
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 5
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 9
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 1739,
+      "min": 175,
+      "max": 15345
+     },
+     "seconds_request_to_invoice": {
+      "median": 15667,
+      "seen": 5
+     }
+    },
+    "ids": [
+     "20261116085042099-001-bankpay-780f",
+     "20261116172049498-001-bankpay-cbb6",
+     "20261117173333426-001-bankpay-bb68",
+     "20261117173333495-001-bankpay-d73a",
+     "20261117173333563-001-bankpay-b9c8",
+     "20261117180250645-001-bankpay-dbf5",
+     "20261117180251758-001-bankpay-d0af",
+     "20261118115738122-001-bankpay-3cea",
+     "20261118133135114-001-bankpay-29f6",
+     "20261118133224388-001-bankpay-8bc6",
+     "20261120080227382-001-bankpay-947d",
+     "20261120080303887-001-bankpay-d3ff",
+     "20261120080354207-001-bankpay-0638",
+     "20261120081747070-001-bankpay-52a0"
+    ]
+   }
+  },
+  "batch": {
+   "taker": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 5,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 4,
+     "min": 1,
+     "max": 4,
+     "by_count": {
+      "1": 1,
+      "4": 4
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 2,
+     "min": 1,
+     "max": 2,
+     "by_count": {
+      "1": 1,
+      "2": 4
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 4
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 5
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 4
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 1
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 5
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 5
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 0
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 5
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 62,
+      "min": 45,
+      "max": 38827
+     },
+     "seconds_request_to_invoice": {
+      "median": null,
+      "seen": 0
+     }
+    },
+    "ids": [
+     "20261116212001487-001-bankpay-e40a",
+     "20261116212001584-001-bankpay-b241",
+     "20261117080604275-001-bankpay-c3bf",
+     "20261117083527845-001-bankpay-c059",
+     "20261118131753148-001-bankpay-1d5f"
+    ]
+   }
+  },
+  "answerer": {
+   "taker": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 1,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "by_count": {
+      "3": 1
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "by_count": {
+      "2": 1
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 1
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 1
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 0
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 0
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 1
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 1
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 1
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 0
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 1662,
+      "min": 1662,
+      "max": 1662
+     },
+     "seconds_request_to_invoice": {
+      "median": 159,
+      "seen": 1
+     }
+    },
+    "ids": [
+     "20261120210552119-001-bankpay-1ed7"
+    ]
+   }
+  },
+  "other": {
+   "taker": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 22,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 0,
+     "min": 0,
+     "max": 2,
+     "by_count": {
+      "0": 13,
+      "1": 6,
+      "2": 3
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 0,
+     "min": 0,
+     "max": 2,
+     "by_count": {
+      "0": 13,
+      "1": 6,
+      "2": 3
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 7
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 8
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 0
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 2
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 22
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 22
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 3
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 19
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 50,
+      "min": 16,
+      "max": 58527
+     },
+     "seconds_request_to_invoice": {
+      "median": 1632,
+      "seen": 3
+     }
+    },
+    "ids": [
+     "20261115170255170-001-bankpay-0fba",
+     "20261115171120787-001-bankpay-8a5e",
+     "20261115212616342-001-bankpay-b23f",
+     "20261116122315712-001-bankpay-9e0b",
+     "20261116124634572-001-bankpay-fd28",
+     "20261117084633307-001-bankpay-e16b",
+     "20261118095531040-001-bankpay-9667",
+     "20261118101759515-001-bankpay-1717",
+     "20261118101759600-001-bankpay-a845",
+     "20261118125403928-001-bankpay-3bd2",
+     "20261118125741466-001-bankpay-7b5b",
+     "20261120074000292-001-bankpay-19ca",
+     "20261120074322773-001-bankpay-0229",
+     "20261120080121707-001-bankpay-0f56",
+     "20261120080554605-001-bankpay-0bc7",
+     "20261120131008873-001-bankpay-d1a3",
+     "20261120131011237-001-bankpay-f1cd",
+     "20261120131013703-001-bankpay-e321",
+     "20261120131016146-001-bankpay-43b3",
+     "20261120203540260-001-bankpay-044d",
+     "20261120211833955-001-bankpay-a64d",
+     "20261120211908737-001-bankpay-d29a"
+    ]
+   },
+   "payout": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 1,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "by_count": {
+      "1": 1
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "by_count": {
+      "1": 1
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 0
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 1
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 0
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 0
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 1
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 1
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 0
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 1
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 1501,
+      "min": 1501,
+      "max": 1501
+     },
+     "seconds_request_to_invoice": {
+      "median": null,
+      "seen": 0
+     }
+    },
+    "ids": [
+     "20261116083234227-001-bankpay-7760"
+    ]
+   },
+   "another party": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 2,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "by_count": {
+      "1": 2
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "by_count": {
+      "1": 2
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 0
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 2
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 0
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 0
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 2
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 2
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 0
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 2
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 887,
+      "min": 887,
+      "max": 13096
+     },
+     "seconds_request_to_invoice": {
+      "median": null,
+      "seen": 0
+     }
+    },
+    "ids": [
+     "20261115210901258-001-bankpay-9259",
+     "20261115213114249-001-bankpay-540c"
+    ]
+   }
+  }
+ },
+ "payments": [
+  {
+   "row": "20261115123853528-001-bankpay-a0df",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115170255170-001-bankpay-0fba",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115170544721-001-bankpay-5165",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115170608906-001-bankpay-f579",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115171120787-001-bankpay-8a5e",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115171250833-001-bankpay-f46d",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115171352238-001-bankpay-07a6",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115171404967-001-bankpay-d6a2",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115172034132-001-bankpay-2751",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261115172056795-001-bankpay-b7c5",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115172440911-001-bankpay-df6f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261115172440959-001-bankpay-b9c3",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115172444753-001-bankpay-957a",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261115172444799-001-bankpay-1f0f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261115172533090-001-bankpay-fe4b",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261115172533140-001-bankpay-f4da",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115172732454-001-bankpay-83dc",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115173515300-001-bankpay-e9e5",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115173515345-001-bankpay-ee89",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115210751504-001-bankpay-a6ba",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115210808845-001-bankpay-2832",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115210901258-001-bankpay-9259",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "party",
+   "direction": "another party",
+   "terms": [
+    "2b30f67e1b7baf1ca1acea4d3cf301d2f116697880b114c11ec778e60950c64f"
+   ]
+  },
+  {
+   "row": "20261115210927643-001-bankpay-5a5a",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115210934922-001-bankpay-73d2",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115210941895-001-bankpay-10e8",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115211202876-001-bankpay-9b5d",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261115211203956-001-bankpay-237c",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261115211655826-001-bankpay-2750",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115211655891-001-bankpay-8c02",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115211655950-001-bankpay-f061",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115211656008-001-bankpay-4d11",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115211842359-001-bankpay-7990",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115211918070-001-bankpay-29e4",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115211918130-001-bankpay-e715",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "8321fbce8bc876ec6962ff57f455fd33b3cc7d16c55d733c9ef166629d770175"
+   ]
+  },
+  {
+   "row": "20261115212616342-001-bankpay-b23f",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261115213114249-001-bankpay-540c",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "party",
+   "direction": "another party",
+   "terms": [
+    "c2df01df0b5a8c7637a7492ad5eeb0e5d75e305e10d68cb81f91f5a3cdca33d1"
+   ]
+  },
+  {
+   "row": "20261115213736311-001-bankpay-7952",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116080213041-001-bankpay-6909",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116080216203-001-bankpay-b4f0",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116080536750-001-bankpay-d1de",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116080557393-001-bankpay-7b1b",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116080600633-001-bankpay-1ed1",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116080603501-001-bankpay-c456",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116080606895-001-bankpay-3db4",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116080606961-001-bankpay-2a85",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116080913898-001-bankpay-cb6b",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "9bdea95dbe0b0118549e78a584a66fb766bd2f2c5be994ae1b73904bf0b8be5d"
+   ]
+  },
+  {
+   "row": "20261116081117307-001-bankpay-8585",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "05e291a09fce43096711e24bed99c43825acdfd6f9c2c82a002f3518950b7df1"
+   ]
+  },
+  {
+   "row": "20261116081117382-001-bankpay-eeb1",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "05e291a09fce43096711e24bed99c43825acdfd6f9c2c82a002f3518950b7df1"
+   ]
+  },
+  {
+   "row": "20261116083234227-001-bankpay-7760",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "author",
+   "direction": "payout",
+   "terms": [
+    "40dcb4ccd1f6293e31a92ad1c5f779e3cce2cd489fedd80231c8f074f5bd5937"
+   ]
+  },
+  {
+   "row": "20261116083922692-001-bankpay-412a",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "6e37f9a5532c994a2dfb3d64c2eaf069a54b5d97aa5ffdafb6a1df9268a76212"
+   ]
+  },
+  {
+   "row": "20261116084227900-001-bankpay-9ad1",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116084609902-001-bankpay-76b4",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261116084609957-001-bankpay-9a51",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261116084615076-001-bankpay-e19c",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261116084630351-001-bankpay-557f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a"
+   ]
+  },
+  {
+   "row": "20261116084632249-001-bankpay-997c",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "379737e70c3214a9cc29db29b2b946ddeca18ddc524346f66d954d0442207ae2"
+   ]
+  },
+  {
+   "row": "20261116084632434-001-bankpay-84ba",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116084632628-001-bankpay-83cf",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116084638567-001-bankpay-b43a",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a"
+   ]
+  },
+  {
+   "row": "20261116085024441-001-bankpay-49c9",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116085042099-001-bankpay-780f",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a"
+   ]
+  },
+  {
+   "row": "20261116121604858-001-bankpay-371a",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116121608210-001-bankpay-2505",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116121641453-001-bankpay-9d7e",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116121721957-001-bankpay-bae5",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116121804676-001-bankpay-aee1",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "efb3c3ce912e78b59adc7cc44f7c6670eba80709bdc980e623592fc0ef39d3cf"
+   ]
+  },
+  {
+   "row": "20261116122139188-001-bankpay-ef72",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116122236176-001-bankpay-b2ba",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116122315712-001-bankpay-9e0b",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116124634572-001-bankpay-fd28",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116124657842-001-bankpay-5970",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f4c00b82187df88334cbb8f1381280cb42116aebdb0149d6120f7cfa219aaf96"
+   ]
+  },
+  {
+   "row": "20261116130215459-001-bankpay-bbb7",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116130222641-001-bankpay-ed36",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "243186a6aeca5e8580faa871d378bc31efecddbbf0708d6ac0ed640552f32743"
+   ]
+  },
+  {
+   "row": "20261116130252352-001-bankpay-fff3",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116130302495-001-bankpay-e396",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116171605169-001-bankpay-f562",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116171635294-001-bankpay-ddcd",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116171734834-001-bankpay-99a4",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116171747766-001-bankpay-2c9b",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116171749694-001-bankpay-6f22",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261116171754196-001-bankpay-c603",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "243186a6aeca5e8580faa871d378bc31efecddbbf0708d6ac0ed640552f32743"
+   ]
+  },
+  {
+   "row": "20261116172049498-001-bankpay-cbb6",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "243186a6aeca5e8580faa871d378bc31efecddbbf0708d6ac0ed640552f32743"
+   ]
+  },
+  {
+   "row": "20261116174846687-001-bankpay-ad72",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "379737e70c3214a9cc29db29b2b946ddeca18ddc524346f66d954d0442207ae2"
+   ]
+  },
+  {
+   "row": "20261116174846787-001-bankpay-142d",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "379737e70c3214a9cc29db29b2b946ddeca18ddc524346f66d954d0442207ae2"
+   ]
+  },
+  {
+   "row": "20261116212001293-001-bankpay-4c70",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212001390-001-bankpay-a1bc",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212001487-001-bankpay-e40a",
+   "pattern": "batch",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212001584-001-bankpay-b241",
+   "pattern": "batch",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212050076-001-bankpay-cf92",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212058212-001-bankpay-c9b4",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212105335-001-bankpay-3a04",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261116212111506-001-bankpay-8103",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261116212119046-001-bankpay-dedf",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212125212-001-bankpay-383f",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212132376-001-bankpay-b799",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261116212138534-001-bankpay-89af",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261116212146075-001-bankpay-4b33",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212152244-001-bankpay-0bf4",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261116212159423-001-bankpay-62d3",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261116212205579-001-bankpay-34c6",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261117080041286-001-bankpay-92c7",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117080118467-001-bankpay-70e5",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117080131163-001-bankpay-8c1f",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117080314791-001-bankpay-87d8",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117080604275-001-bankpay-c3bf",
+   "pattern": "batch",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117080606787-001-bankpay-ba90",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261117080643945-001-bankpay-58c5",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261117080746583-001-bankpay-931c",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117080751323-001-bankpay-8e15",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117080823488-001-bankpay-b904",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117083243020-001-bankpay-8798",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117083338051-001-bankpay-2d2d",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117083342574-001-bankpay-1c18",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117083521711-001-bankpay-1e9d",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117083527845-001-bankpay-c059",
+   "pattern": "batch",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117084516278-001-bankpay-1497",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117084516334-001-bankpay-5dff",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117084633307-001-bankpay-e16b",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117085043354-001-bankpay-3ec4",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117085124263-001-bankpay-d733",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117085131425-001-bankpay-24d6",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261117085139045-001-bankpay-f9ba",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117085147210-001-bankpay-0c3c",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261117085238752-001-bankpay-3d53",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce"
+   ]
+  },
+  {
+   "row": "20261117085238872-001-bankpay-0d8c",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce"
+   ]
+  },
+  {
+   "row": "20261117085238984-001-bankpay-0b05",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce"
+   ]
+  },
+  {
+   "row": "20261117085239092-001-bankpay-5ac1",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce"
+   ]
+  },
+  {
+   "row": "20261117085242649-001-bankpay-dd21",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce"
+   ]
+  },
+  {
+   "row": "20261117123107192-001-bankpay-81fe",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117123115921-001-bankpay-5304",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117123219419-001-bankpay-4a03",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117123219684-001-bankpay-085d",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117123222573-001-bankpay-333a",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117123229649-001-bankpay-1c99",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117123327706-001-bankpay-7923",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117123415612-001-bankpay-aad8",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "6b788b752ad00d8a2f564b6005d49aa97c01d122607d443f62f23aabcf5ba995"
+   ]
+  },
+  {
+   "row": "20261117123415911-001-bankpay-58fd",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "fe255cf848871cf25f297a97c2f135b91407e46ef6268598d4f61dfcacf9b028"
+   ]
+  },
+  {
+   "row": "20261117123416207-001-bankpay-58a5",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "e2958e3ef1fdc330a78b4920f4a8da661e84b1bd65d35081fc8033a9dac7b854"
+   ]
+  },
+  {
+   "row": "20261117123416535-001-bankpay-67f0",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f5f4fb83de144bbf84da42286ce7d5de7db31d08d219e15cbe9b36c09a45dacf"
+   ]
+  },
+  {
+   "row": "20261117123416848-001-bankpay-a5b6",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "e9e67d9492c7c2cecfa170236affb1f46aec8f61a4192895ec05f6d1d564ae65"
+   ]
+  },
+  {
+   "row": "20261117123417185-001-bankpay-027b",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "79812c2f5f699e7a4a140bf0fe6e887f2fc873638fd44a869c754b5c6b4adf41"
+   ]
+  },
+  {
+   "row": "20261117123417537-001-bankpay-73ee",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "f3b3b39aaa97f2361320a66f6de3ba443f10a14946fe3b786e3af9b7054c8600"
+   ]
+  },
+  {
+   "row": "20261117123417860-001-bankpay-c140",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "10d4ced280cdf1148eaa019af283d1275ecec5f24a359408d51d1eda87f93cd5"
+   ]
+  },
+  {
+   "row": "20261117123833306-001-bankpay-254e",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117123833484-001-bankpay-a76c",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117123833632-001-bankpay-51df",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117123833775-001-bankpay-d106",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117123846528-001-bankpay-3d0e",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117123846593-001-bankpay-8f4a",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117130136022-001-bankpay-eaf9",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261117130218085-001-bankpay-41ce",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117130218138-001-bankpay-32f8",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117130218191-001-bankpay-e412",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117130218245-001-bankpay-cb5d",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117130218298-001-bankpay-bf3c",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117130445884-001-bankpay-0e36",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130445955-001-bankpay-1227",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130446020-001-bankpay-3abf",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130446088-001-bankpay-9031",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130446159-001-bankpay-2fa0",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130446233-001-bankpay-5b2e",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130446299-001-bankpay-21a9",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130446376-001-bankpay-2ad3",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130446445-001-bankpay-07dc",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130506852-001-bankpay-f23b",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130506957-001-bankpay-38c6",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130507066-001-bankpay-7a58",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130507180-001-bankpay-c250",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130507280-001-bankpay-c7f6",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261117130515188-001-bankpay-6eaf",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130515255-001-bankpay-ef15",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117130515330-001-bankpay-8bfd",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131702880-001-bankpay-4709",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261117131702934-001-bankpay-b889",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261117131702988-001-bankpay-36b6",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261117131703040-001-bankpay-ece2",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261117131733492-001-bankpay-e2eb",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131733596-001-bankpay-4a44",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131733700-001-bankpay-f4ca",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131733805-001-bankpay-fdb9",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131733907-001-bankpay-e312",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131734011-001-bankpay-fb9a",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131734114-001-bankpay-c075",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131734221-001-bankpay-2651",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131734329-001-bankpay-7c39",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131734437-001-bankpay-2a37",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131742113-001-bankpay-9f26",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131742212-001-bankpay-6733",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117131742316-001-bankpay-437a",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117131742418-001-bankpay-15a8",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117173213743-001-bankpay-7c40",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117173220607-001-bankpay-d268",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117173222683-001-bankpay-96d3",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117173226160-001-bankpay-c684",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117173333426-001-bankpay-bb68",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa"
+   ]
+  },
+  {
+   "row": "20261117173333495-001-bankpay-d73a",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247"
+   ]
+  },
+  {
+   "row": "20261117173333563-001-bankpay-b9c8",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb"
+   ]
+  },
+  {
+   "row": "20261117173454664-001-bankpay-ca5f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117173454804-001-bankpay-5522",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117173454957-001-bankpay-46b6",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "01898ee9aab15e114f4abde4480ae9c06bf9c4976949f962211704ee4dd1395a",
+    "5ae20eab6abb0dd76f497b318aa1339663adfde94c9176affc529addd1690c11",
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247",
+    "83638fb6b86fb0bafd87c405444d456b7637b621dcf49d8aa05c966a7de1e31f",
+    "970e86b815ea34638983e3fa029f377813b43d0481da690fad9881cb3c5a92aa",
+    "a353578a314e4a9528b6dc174bd4fe164420314e6126f8633686f7aa6f30a1ce",
+    "b9a4e5784685b0460bcbc5036b6cecd21caa1d9d06b2c55113026ffa973f7dbb",
+    "f463bb08762dee5bf267075cb77d3ac295fd6a4371d592420fdaf404b20c1bd3"
+   ]
+  },
+  {
+   "row": "20261117180123806-001-bankpay-749b",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117180159314-001-bankpay-f540",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117180239820-001-bankpay-8466",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261117180250645-001-bankpay-dbf5",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "243186a6aeca5e8580faa871d378bc31efecddbbf0708d6ac0ed640552f32743"
+   ]
+  },
+  {
+   "row": "20261117180251758-001-bankpay-d0af",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "243186a6aeca5e8580faa871d378bc31efecddbbf0708d6ac0ed640552f32743"
+   ]
+  },
+  {
+   "row": "20261117180448316-001-bankpay-5ca1",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117180455991-001-bankpay-8f5c",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117180504580-001-bankpay-d039",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261117180513174-001-bankpay-4251",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e"
+   ]
+  },
+  {
+   "row": "20261118094606193-001-bankpay-ac9c",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118094608528-001-bankpay-c610",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118094725981-001-bankpay-9fdd",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118094730838-001-bankpay-2217",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118094734140-001-bankpay-d517",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118094911241-001-bankpay-d792",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118094917973-001-bankpay-01e0",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118094921617-001-bankpay-9f65",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118094930192-001-bankpay-d938",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118094939001-001-bankpay-785f",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118094955648-001-bankpay-8d23",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118094955796-001-bankpay-4142",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118095039926-001-bankpay-f2b0",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118095039985-001-bankpay-b9af",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118095040040-001-bankpay-ea59",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118095531040-001-bankpay-9667",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118100729949-001-bankpay-02cb",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118100730005-001-bankpay-bf56",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118101759515-001-bankpay-1717",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118101759600-001-bankpay-a845",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118111649426-001-bankpay-a285",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118111747024-001-bankpay-a871",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118111749984-001-bankpay-ee5e",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118111801955-001-bankpay-42cb",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118111902437-001-bankpay-e671",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118112100340-001-bankpay-5f0b",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4818455632ce31e9ad89fba445bfa8f5c9b1530e4a109e71ab300fb384f0826a"
+   ]
+  },
+  {
+   "row": "20261118112100510-001-bankpay-d794",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4818455632ce31e9ad89fba445bfa8f5c9b1530e4a109e71ab300fb384f0826a"
+   ]
+  },
+  {
+   "row": "20261118112100661-001-bankpay-4c8d",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4818455632ce31e9ad89fba445bfa8f5c9b1530e4a109e71ab300fb384f0826a"
+   ]
+  },
+  {
+   "row": "20261118112100814-001-bankpay-585b",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "b6b9fa19844853836577b58393e7ab8c81abc5781269a2915fa58443305fc687"
+   ]
+  },
+  {
+   "row": "20261118112100970-001-bankpay-b9eb",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "b6b9fa19844853836577b58393e7ab8c81abc5781269a2915fa58443305fc687"
+   ]
+  },
+  {
+   "row": "20261118112101126-001-bankpay-f725",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1086401336ddfb4971c3b0486f982fa8e0674329aaa305db39e4fe092f0b94ac"
+   ]
+  },
+  {
+   "row": "20261118112101295-001-bankpay-c44f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1086401336ddfb4971c3b0486f982fa8e0674329aaa305db39e4fe092f0b94ac"
+   ]
+  },
+  {
+   "row": "20261118112101483-001-bankpay-bef4",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "fd3b7ae4ff2530ece051d3a65b67d2619c9813993a6e2e4cf49a28c72d2d1cab"
+   ]
+  },
+  {
+   "row": "20261118112101655-001-bankpay-7c69",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "db3ce515529dee34a33639b4ee1ef659b13fabc5523e0d42d63081ce3302a76a"
+   ]
+  },
+  {
+   "row": "20261118112721404-001-bankpay-f640",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "94786d1a7b46e46839007c275189a47dceb6aa50799a0fd0541d59db19696a48",
+    "e1549c12b4a419a92fedb129d26781738ce461f1c784ff29b9127df216465f5d"
+   ]
+  },
+  {
+   "row": "20261118112737875-001-bankpay-6c23",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118112737991-001-bankpay-0aa9",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118113123702-001-bankpay-9946",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118114725101-001-bankpay-9420",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118115738122-001-bankpay-3cea",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247"
+   ]
+  },
+  {
+   "row": "20261118120123629-001-bankpay-45dc",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124603166-001-bankpay-fb3b",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124731195-001-bankpay-d32b",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124805756-001-bankpay-d484",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124810899-001-bankpay-acef",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124814691-001-bankpay-cf30",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124855592-001-bankpay-b482",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "e3666b29f3a8c0bbc4b1475366457e90cac31ae9551100627cd69b7c102515a3"
+   ]
+  },
+  {
+   "row": "20261118124855840-001-bankpay-e59d",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "87c27b0bbbf0bfaf2241f6e06689ebbe92586a52fd3a72df8698d1b22bb88f18"
+   ]
+  },
+  {
+   "row": "20261118124903020-001-bankpay-786c",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124937999-001-bankpay-f46d",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124938095-001-bankpay-4614",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124938200-001-bankpay-84b7",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124938298-001-bankpay-44bc",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118124938407-001-bankpay-92eb",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118125403928-001-bankpay-3bd2",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118125741466-001-bankpay-7b5b",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118130220316-001-bankpay-f340",
+   "pattern": "batch",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118130220402-001-bankpay-50e3",
+   "pattern": "batch",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118131701117-001-bankpay-ed24",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118131701177-001-bankpay-7e73",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118131701236-001-bankpay-94f6",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118131701297-001-bankpay-e06c",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118131701354-001-bankpay-b5c3",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118131701414-001-bankpay-c84d",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261118131753148-001-bankpay-1d5f",
+   "pattern": "batch",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261118133135114-001-bankpay-29f6",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8"
+   ]
+  },
+  {
+   "row": "20261118133224388-001-bankpay-8bc6",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df"
+   ]
+  },
+  {
+   "row": "20261118133630666-001-bankpay-1a93",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "94786d1a7b46e46839007c275189a47dceb6aa50799a0fd0541d59db19696a48",
+    "e1549c12b4a419a92fedb129d26781738ce461f1c784ff29b9127df216465f5d"
+   ]
+  },
+  {
+   "row": "20261118133630724-001-bankpay-c77a",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "94786d1a7b46e46839007c275189a47dceb6aa50799a0fd0541d59db19696a48",
+    "e1549c12b4a419a92fedb129d26781738ce461f1c784ff29b9127df216465f5d"
+   ]
+  },
+  {
+   "row": "20261120073240494-001-bankpay-204a",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120073307153-001-bankpay-a7e8",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120073433557-001-bankpay-ca64",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120073525967-001-bankpay-cfdb",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120073626951-001-bankpay-4fa4",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120073737220-001-bankpay-86ca",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120073737291-001-bankpay-9345",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120073746828-001-bankpay-c2a3",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "party",
+   "direction": "another party",
+   "terms": [
+    "05e291a09fce43096711e24bed99c43825acdfd6f9c2c82a002f3518950b7df1",
+    "db8de37673888609e1afbf299410e0b765bfcf6a5a70fab6c44c5d0796d215f2"
+   ]
+  },
+  {
+   "row": "20261120073748698-001-bankpay-46fb",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "party",
+   "direction": "another party",
+   "terms": [
+    "05e291a09fce43096711e24bed99c43825acdfd6f9c2c82a002f3518950b7df1",
+    "db8de37673888609e1afbf299410e0b765bfcf6a5a70fab6c44c5d0796d215f2"
+   ]
+  },
+  {
+   "row": "20261120073750499-001-bankpay-91c6",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "party",
+   "direction": "another party",
+   "terms": [
+    "05e291a09fce43096711e24bed99c43825acdfd6f9c2c82a002f3518950b7df1",
+    "db8de37673888609e1afbf299410e0b765bfcf6a5a70fab6c44c5d0796d215f2"
+   ]
+  },
+  {
+   "row": "20261120073752127-001-bankpay-db7d",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "party",
+   "direction": "another party",
+   "terms": [
+    "05e291a09fce43096711e24bed99c43825acdfd6f9c2c82a002f3518950b7df1",
+    "db8de37673888609e1afbf299410e0b765bfcf6a5a70fab6c44c5d0796d215f2"
+   ]
+  },
+  {
+   "row": "20261120074000292-001-bankpay-19ca",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074144218-001-bankpay-4014",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074144357-001-bankpay-93ef",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074144496-001-bankpay-c63f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074144613-001-bankpay-75c9",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074322773-001-bankpay-0229",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074515186-001-bankpay-dfa3",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074610936-001-bankpay-0f58",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074611028-001-bankpay-74d8",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074611123-001-bankpay-3612",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074611249-001-bankpay-007b",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074649686-001-bankpay-cb7f",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120074737941-001-bankpay-1606",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120080121707-001-bankpay-0f56",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120080227382-001-bankpay-947d",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "author",
+   "direction": "payout",
+   "terms": [
+    "5c512cbddf43a423589718346c07d4b1cac8c49416fad8673a5040b857ef6247"
+   ]
+  },
+  {
+   "row": "20261120080303887-001-bankpay-d3ff",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df"
+   ]
+  },
+  {
+   "row": "20261120080303980-001-bankpay-8203",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df"
+   ]
+  },
+  {
+   "row": "20261120080329091-001-bankpay-3a48",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df"
+   ]
+  },
+  {
+   "row": "20261120080354207-001-bankpay-0638",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8"
+   ]
+  },
+  {
+   "row": "20261120080529361-001-bankpay-1866",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261120080529419-001-bankpay-4197",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261120080554605-001-bankpay-0bc7",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120081747070-001-bankpay-52a0",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "author",
+   "direction": "payout",
+   "terms": [
+    "bfac25d40629ca54b15c1ad9ee055237b3cf14cd1666727d3fc059f335bb4118"
+   ]
+  },
+  {
+   "row": "20261120081841578-001-bankpay-2c76",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "24c296d421776dbbcba32b8699e060a63eacb809cac219b772540392785639ac",
+    "9e000f05350035c418eb357c8e21d7549dcf5c95dfe282af6e8d3b1cc3e0bbf6"
+   ]
+  },
+  {
+   "row": "20261120082338856-001-bankpay-5840",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120082338922-001-bankpay-d253",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120130330479-001-bankpay-3dc2",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130400504-001-bankpay-2e3b",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130504920-001-bankpay-696c",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130510194-001-bankpay-c598",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "45c2bc3d209110d4b53797c3882efb08732a4ff590e9b75a8800bdf43e9cd053"
+   ]
+  },
+  {
+   "row": "20261120130510259-001-bankpay-b14c",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "6bce2dba5af0740093751bcff46334d68d07113ba22500a27c35b9293563462d"
+   ]
+  },
+  {
+   "row": "20261120130540038-001-bankpay-6d99",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130543558-001-bankpay-5409",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130551048-001-bankpay-6ff6",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "94786d1a7b46e46839007c275189a47dceb6aa50799a0fd0541d59db19696a48",
+    "e1549c12b4a419a92fedb129d26781738ce461f1c784ff29b9127df216465f5d"
+   ]
+  },
+  {
+   "row": "20261120130551245-001-bankpay-a103",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "94786d1a7b46e46839007c275189a47dceb6aa50799a0fd0541d59db19696a48",
+    "e1549c12b4a419a92fedb129d26781738ce461f1c784ff29b9127df216465f5d"
+   ]
+  },
+  {
+   "row": "20261120130551423-001-bankpay-c9c8",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "94786d1a7b46e46839007c275189a47dceb6aa50799a0fd0541d59db19696a48",
+    "e1549c12b4a419a92fedb129d26781738ce461f1c784ff29b9127df216465f5d"
+   ]
+  },
+  {
+   "row": "20261120130556433-001-bankpay-014a",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130607922-001-bankpay-7f1b",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "6bce2dba5af0740093751bcff46334d68d07113ba22500a27c35b9293563462d"
+   ]
+  },
+  {
+   "row": "20261120130608001-001-bankpay-8389",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "45c2bc3d209110d4b53797c3882efb08732a4ff590e9b75a8800bdf43e9cd053"
+   ]
+  },
+  {
+   "row": "20261120130953260-001-bankpay-a54f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130953461-001-bankpay-096f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130953685-001-bankpay-7231",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130953866-001-bankpay-db69",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130954046-001-bankpay-8bf0",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120130954245-001-bankpay-b49f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131008873-001-bankpay-d1a3",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131011237-001-bankpay-f1cd",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131013703-001-bankpay-e321",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131016146-001-bankpay-43b3",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131331457-001-bankpay-c2e7",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131332871-001-bankpay-30cb",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131334286-001-bankpay-c38f",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131335683-001-bankpay-29ec",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131337070-001-bankpay-4373",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131338457-001-bankpay-0c73",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120131443973-001-bankpay-a09b",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "d4523f65ef1ed86aee4c40fc87f6bf779417e86310e76a319333acb1cd947ca1"
+   ]
+  },
+  {
+   "row": "20261120132201380-001-bankpay-fd1f",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "45c2bc3d209110d4b53797c3882efb08732a4ff590e9b75a8800bdf43e9cd053"
+   ]
+  },
+  {
+   "row": "20261120132201515-001-bankpay-830b",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "6bce2dba5af0740093751bcff46334d68d07113ba22500a27c35b9293563462d"
+   ]
+  },
+  {
+   "row": "20261120132232613-001-bankpay-0989",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120132232749-001-bankpay-9e21",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120133057620-001-bankpay-bf7f",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "d4523f65ef1ed86aee4c40fc87f6bf779417e86310e76a319333acb1cd947ca1"
+   ]
+  },
+  {
+   "row": "20261120133138116-001-bankpay-6bbe",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120133138290-001-bankpay-f9eb",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120133138498-001-bankpay-cff4",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120133138721-001-bankpay-44fc",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120134731504-001-bankpay-56de",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae",
+    "d4523f65ef1ed86aee4c40fc87f6bf779417e86310e76a319333acb1cd947ca1",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134739683-001-bankpay-de21",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "c3581c9c3defc1f376ff3ceb53ebabc6130f9952bd7862b6844e00365e7bf5ae",
+    "d4523f65ef1ed86aee4c40fc87f6bf779417e86310e76a319333acb1cd947ca1",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134837533-001-bankpay-a4b9",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134838908-001-bankpay-c159",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134840337-001-bankpay-1631",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134901772-001-bankpay-9a40",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134903149-001-bankpay-a086",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134904567-001-bankpay-3b3e",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134920840-001-bankpay-979f",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134922248-001-bankpay-71db",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134923640-001-bankpay-8553",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134940094-001-bankpay-9745",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134941434-001-bankpay-9feb",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120134942832-001-bankpay-390e",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120203055343-001-bankpay-c354",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120203400192-001-bankpay-9dfa",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120203419038-001-bankpay-252d",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120203436147-001-bankpay-8d72",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120203501896-001-bankpay-2138",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120203540260-001-bankpay-044d",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6"
+   ]
+  },
+  {
+   "row": "20261120203738465-001-bankpay-376c",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120204719103-001-bankpay-cef1",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120204719163-001-bankpay-c38b",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "1963dd5767a205105dac0d2eac38ec08cc27b43c831948dae8539e0d6e983ed0",
+    "39b56acd4a51df5bcd4e2daa740fca74285c8278a96d617b44173b7d257d1196",
+    "4a49aac433e2c84971779355dfbe9cec8e36b38b7441f059810e2ecadf863b74",
+    "731807caee58df1685430932e393d2513cd15502555c27c43a5dee1d00c380c6",
+    "82a722c14c47a91f41903343ee5febdc030bd075e3bcdcbeca0bfbda5251b74e",
+    "9939040e3974e3a18be2088b6b00ebdacd64d2527af598e8073cc4734c478ba8",
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df",
+    "a25b23bb45cc7533c806d99de8fbff67a12f4789c1132a4ca65ffe8abf139c72",
+    "b8f4c8629220d69a96eb3d9d026024ea77145e53dab368a5c49db93a48ed0f9a",
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020",
+    "d2020b61922a9a5f6853c64e98682c7a6724526290be0bfd4186f045d30ab395",
+    "e60681e68571f219165b37c5ee0d1d0b5a9d21d1e211ca308b9fd817ea592c3e"
+   ]
+  },
+  {
+   "row": "20261120205455282-001-bankpay-72bc",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120205455426-001-bankpay-19c5",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120210035001-001-bankpay-c81f",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120210154029-001-bankpay-43e2",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "45c2bc3d209110d4b53797c3882efb08732a4ff590e9b75a8800bdf43e9cd053"
+   ]
+  },
+  {
+   "row": "20261120210154268-001-bankpay-4d1f",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "45c2bc3d209110d4b53797c3882efb08732a4ff590e9b75a8800bdf43e9cd053"
+   ]
+  },
+  {
+   "row": "20261120210154529-001-bankpay-f713",
+   "pattern": "manual",
+   "invoice_known": false,
+   "role": "taker",
+   "direction": "taker",
+   "terms": [
+    "45c2bc3d209110d4b53797c3882efb08732a4ff590e9b75a8800bdf43e9cd053"
+   ]
+  },
+  {
+   "row": "20261120210303585-001-bankpay-55cb",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261120210339032-001-bankpay-6ba8",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120210416263-001-bankpay-0499",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120210448395-001-bankpay-a540",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120210448573-001-bankpay-4bc8",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120210448751-001-bankpay-1f97",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120210451089-001-bankpay-ab1e",
+   "pattern": "several",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "c8a6fe5fee0ba195b20d55010694f728f770c4eeaea659b1c18bece07cbda020"
+   ]
+  },
+  {
+   "row": "20261120210552119-001-bankpay-1ed7",
+   "pattern": "answerer",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120211724414-001-bankpay-b541",
+   "pattern": "manual",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120211800055-001-bankpay-f798",
+   "pattern": "other",
+   "invoice_known": false,
+   "role": "receiver",
+   "direction": "payout",
+   "terms": [
+    "9d6d338469d2eacc8d98dc40c572340e6d0d7498a0dbfdaf1bfad888f26114df"
+   ]
+  },
+  {
+   "row": "20261120211833955-001-bankpay-a64d",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  },
+  {
+   "row": "20261120211908737-001-bankpay-d29a",
+   "pattern": "other",
+   "invoice_known": true,
+   "role": "untied",
+   "direction": "taker",
+   "terms": []
+  }
+ ]
+}

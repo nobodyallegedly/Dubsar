@@ -1,0 +1,3067 @@
+{
+ "what": "DubWeb A: for each payment of DubPay’s I1 list (Dubsar 57e48f3), what the taker was shown before paying, by pattern. Rerun: node reports/dubweb/investigations/open-offer-invoices/A/count.mjs",
+ "used_is_not_checked": "Every number is a COUNT of what the acts and logs hold, except where marked CHECK (the core library’s verifier judged, or two byte strings were compared). A count never says a text, a rule or an app works.",
+ "before": "Before = a keeper answered 200 or 409 to the act’s POST /acts at a time earlier than the pay order, both times from the postman’s log. Never a feed’s numbering. Where nothing was lodged before: as far as I can see, across 9 keepers.",
+ "i1": {
+  "commit": "57e48f3c5f3240dc8fc92afabd970b3878ea5b46",
+  "rows": 1021,
+  "payments": 438,
+  "invoices": 552,
+  "rerun": {
+   "kind": "CHECK",
+   "committed_list_csv_sha256": "40465fea64352a21762745e7bbf3c3666f18daa33982c809cc35f4b6517e548f",
+   "rerun_list_csv_sha256": "40465fea64352a21762745e7bbf3c3666f18daa33982c809cc35f4b6517e548f",
+   "byte_identical": true
+  }
+ },
+ "read": {
+  "acts": 17168,
+  "keepers_lodged_at": 9,
+  "keepers_whose_feed_the_copy_holds": 9,
+  "terms_roots": 177,
+  "terms_keys_seen": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   13,
+   14,
+   15,
+   16,
+   19
+  ],
+  "terms_amount_field": "none (encoding 2’s Terms carry no amount)",
+  "acts_recorded_at_postmark_place": 1930,
+  "identity_acts": 9833,
+  "identity_acts_never_lodged": 6438,
+  "identity_acts_never_lodged_by_type": {
+   "type 0": 19,
+   "type 1": 4,
+   "type 2": 3205,
+   "type 3": 5,
+   "type 9": 3205
+  },
+  "anchoring_publications_the_kit_reads": 0
+ },
+ "payments": {
+  "all": 438,
+  "by_pattern": {
+   "answerer": 1,
+   "batch": 7,
+   "manual": 197,
+   "no invoice": 43,
+   "other": 152,
+   "several": 38
+  },
+  "by_basis": {
+   "its invoice (I1 matched it)": 122,
+   "no invoice: an on-chain send, the log names no destination": 28,
+   "no invoice: the pay order was failed": 9,
+   "no invoice: the pay order was refused": 6,
+   "one of N, candidates of several patterns": 38,
+   "one of N, every candidate of this pattern": 235
+  }
+ },
+ "shown_before_paying": {
+  "manual": {
+   "all": {
+    "payments": 197,
+    "of_which_invoice_known": 91,
+    "shown": {
+     "invoice_public_before": {
+      "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+      "every_candidate": 157,
+      "some_candidate": 161,
+      "kind": "COUNT"
+     },
+     "price_on_rail": {
+      "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+      "every_candidate": 157,
+      "some_candidate": 161,
+      "kind": "COUNT"
+     },
+     "price_in_memo": {
+      "what": "price: the same number in the invoice’s memo",
+      "every_candidate": 4,
+      "some_candidate": 44,
+      "kind": "COUNT"
+     },
+     "price_in_words": {
+      "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+      "every_candidate": 142,
+      "some_candidate": 148,
+      "kind": "COUNT"
+     },
+     "payee_signed_a_carrier": {
+      "what": "payee: the identity paid signed an act that carried the invoice",
+      "every_candidate": 156,
+      "some_candidate": 160,
+      "kind": "COUNT"
+     },
+     "payee_by_terms_receiver": {
+      "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+      "every_candidate": 73,
+      "some_candidate": 73,
+      "kind": "COUNT"
+     },
+     "terms_tied": {
+      "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+      "every_candidate": 125,
+      "some_candidate": 131,
+      "kind": "COUNT"
+     },
+     "terms_before": {
+      "what": "Terms: an act of those Terms was lodged before the payment",
+      "every_candidate": 125,
+      "some_candidate": 131,
+      "kind": "COUNT"
+     },
+     "terms_in_full": {
+      "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+      "every_candidate": 68,
+      "some_candidate": 114,
+      "kind": "COUNT"
+     },
+     "signer_shown": {
+      "what": "signer: an act carrying the invoice was public before, so its signer was there",
+      "every_candidate": 157,
+      "some_candidate": 161,
+      "kind": "COUNT"
+     },
+     "signer_checked": {
+      "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+      "every_candidate": 77,
+      "some_candidate": 81,
+      "kind": "CHECK"
+     },
+     "signer_valid_at_close": {
+      "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+      "every_candidate": 125,
+      "some_candidate": 125,
+      "kind": "CHECK"
+     },
+     "nothing_shown": {
+      "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+      "count": 31,
+      "kind": "COUNT",
+      "keepers": 9
+     }
+    },
+    "signer_statuses": {
+     "kind": "CHECK",
+     "dated_not_valid_where_the_signer_had_rotated_before": 1538,
+     "dated_not_valid_other": 0,
+     "dated": {
+      "pending": 1538,
+      "valid": 192
+     },
+     "at_close": {
+      "unknown": 103,
+      "valid": 1627
+     }
+    },
+    "keepers_holding_the_carrier_before": {
+     "0": 23,
+     "1": 31,
+     "2": 13,
+     "3": 16,
+     "4": 5,
+     "5": 2,
+     "6": 1
+    },
+    "carriers_before_also_recorded_at_postmark_place": 10
+   },
+   "by_basis": {
+    "its invoice (I1 matched it)": {
+     "payments": 91,
+     "of_which_invoice_known": 91,
+     "shown": {
+      "invoice_public_before": {
+       "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+       "every_candidate": 68,
+       "some_candidate": 68,
+       "kind": "COUNT"
+      },
+      "price_on_rail": {
+       "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+       "every_candidate": 68,
+       "some_candidate": 68,
+       "kind": "COUNT"
+      },
+      "price_in_memo": {
+       "what": "price: the same number in the invoice’s memo",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "COUNT"
+      },
+      "price_in_words": {
+       "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+       "every_candidate": 55,
+       "some_candidate": 55,
+       "kind": "COUNT"
+      },
+      "payee_signed_a_carrier": {
+       "what": "payee: the identity paid signed an act that carried the invoice",
+       "every_candidate": 67,
+       "some_candidate": 67,
+       "kind": "COUNT"
+      },
+      "payee_by_terms_receiver": {
+       "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+       "every_candidate": 23,
+       "some_candidate": 23,
+       "kind": "COUNT"
+      },
+      "terms_tied": {
+       "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+       "every_candidate": 49,
+       "some_candidate": 49,
+       "kind": "COUNT"
+      },
+      "terms_before": {
+       "what": "Terms: an act of those Terms was lodged before the payment",
+       "every_candidate": 49,
+       "some_candidate": 49,
+       "kind": "COUNT"
+      },
+      "terms_in_full": {
+       "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+       "every_candidate": 32,
+       "some_candidate": 32,
+       "kind": "COUNT"
+      },
+      "signer_shown": {
+       "what": "signer: an act carrying the invoice was public before, so its signer was there",
+       "every_candidate": 68,
+       "some_candidate": 68,
+       "kind": "COUNT"
+      },
+      "signer_checked": {
+       "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+       "every_candidate": 39,
+       "some_candidate": 39,
+       "kind": "CHECK"
+      },
+      "signer_valid_at_close": {
+       "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+       "every_candidate": 56,
+       "some_candidate": 56,
+       "kind": "CHECK"
+      },
+      "nothing_shown": {
+       "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+       "count": 18,
+       "kind": "COUNT",
+       "keepers": 9
+      }
+     },
+     "signer_statuses": {
+      "kind": "CHECK",
+      "dated_not_valid_where_the_signer_had_rotated_before": 29,
+      "dated_not_valid_other": 0,
+      "dated": {
+       "pending": 29,
+       "valid": 40
+      },
+      "at_close": {
+       "unknown": 12,
+       "valid": 57
+      }
+     },
+     "keepers_holding_the_carrier_before": {
+      "0": 23,
+      "1": 31,
+      "2": 13,
+      "3": 16,
+      "4": 5,
+      "5": 2,
+      "6": 1
+     },
+     "carriers_before_also_recorded_at_postmark_place": 10
+    },
+    "one of N, every candidate of this pattern": {
+     "payments": 106,
+     "of_which_invoice_known": 0,
+     "shown": {
+      "invoice_public_before": {
+       "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+       "every_candidate": 89,
+       "some_candidate": 93,
+       "kind": "COUNT"
+      },
+      "price_on_rail": {
+       "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+       "every_candidate": 89,
+       "some_candidate": 93,
+       "kind": "COUNT"
+      },
+      "price_in_memo": {
+       "what": "price: the same number in the invoice’s memo",
+       "every_candidate": 3,
+       "some_candidate": 43,
+       "kind": "COUNT"
+      },
+      "price_in_words": {
+       "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+       "every_candidate": 87,
+       "some_candidate": 93,
+       "kind": "COUNT"
+      },
+      "payee_signed_a_carrier": {
+       "what": "payee: the identity paid signed an act that carried the invoice",
+       "every_candidate": 89,
+       "some_candidate": 93,
+       "kind": "COUNT"
+      },
+      "payee_by_terms_receiver": {
+       "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+       "every_candidate": 50,
+       "some_candidate": 50,
+       "kind": "COUNT"
+      },
+      "terms_tied": {
+       "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+       "every_candidate": 76,
+       "some_candidate": 82,
+       "kind": "COUNT"
+      },
+      "terms_before": {
+       "what": "Terms: an act of those Terms was lodged before the payment",
+       "every_candidate": 76,
+       "some_candidate": 82,
+       "kind": "COUNT"
+      },
+      "terms_in_full": {
+       "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+       "every_candidate": 36,
+       "some_candidate": 82,
+       "kind": "COUNT"
+      },
+      "signer_shown": {
+       "what": "signer: an act carrying the invoice was public before, so its signer was there",
+       "every_candidate": 89,
+       "some_candidate": 93,
+       "kind": "COUNT"
+      },
+      "signer_checked": {
+       "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+       "every_candidate": 38,
+       "some_candidate": 42,
+       "kind": "CHECK"
+      },
+      "signer_valid_at_close": {
+       "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+       "every_candidate": 69,
+       "some_candidate": 69,
+       "kind": "CHECK"
+      },
+      "nothing_shown": {
+       "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+       "count": 13,
+       "kind": "COUNT",
+       "keepers": 9
+      }
+     },
+     "signer_statuses": {
+      "kind": "CHECK",
+      "dated_not_valid_where_the_signer_had_rotated_before": 1509,
+      "dated_not_valid_other": 0,
+      "dated": {
+       "pending": 1509,
+       "valid": 152
+      },
+      "at_close": {
+       "unknown": 91,
+       "valid": 1570
+      }
+     },
+     "keepers_holding_the_carrier_before": {},
+     "carriers_before_also_recorded_at_postmark_place": 0
+    }
+   },
+   "by_rule_where_invoice_known": {
+    "manual": 91
+   }
+  },
+  "batch": {
+   "all": {
+    "payments": 7,
+    "of_which_invoice_known": 5,
+    "shown": {
+     "invoice_public_before": {
+      "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+      "every_candidate": 7,
+      "some_candidate": 7,
+      "kind": "COUNT"
+     },
+     "price_on_rail": {
+      "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+      "every_candidate": 7,
+      "some_candidate": 7,
+      "kind": "COUNT"
+     },
+     "price_in_memo": {
+      "what": "price: the same number in the invoice’s memo",
+      "every_candidate": 0,
+      "some_candidate": 0,
+      "kind": "COUNT"
+     },
+     "price_in_words": {
+      "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+      "every_candidate": 6,
+      "some_candidate": 6,
+      "kind": "COUNT"
+     },
+     "payee_signed_a_carrier": {
+      "what": "payee: the identity paid signed an act that carried the invoice",
+      "every_candidate": 7,
+      "some_candidate": 7,
+      "kind": "COUNT"
+     },
+     "payee_by_terms_receiver": {
+      "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+      "every_candidate": 0,
+      "some_candidate": 0,
+      "kind": "COUNT"
+     },
+     "terms_tied": {
+      "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+      "every_candidate": 4,
+      "some_candidate": 4,
+      "kind": "COUNT"
+     },
+     "terms_before": {
+      "what": "Terms: an act of those Terms was lodged before the payment",
+      "every_candidate": 4,
+      "some_candidate": 4,
+      "kind": "COUNT"
+     },
+     "terms_in_full": {
+      "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+      "every_candidate": 4,
+      "some_candidate": 4,
+      "kind": "COUNT"
+     },
+     "signer_shown": {
+      "what": "signer: an act carrying the invoice was public before, so its signer was there",
+      "every_candidate": 7,
+      "some_candidate": 7,
+      "kind": "COUNT"
+     },
+     "signer_checked": {
+      "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+      "every_candidate": 3,
+      "some_candidate": 3,
+      "kind": "CHECK"
+     },
+     "signer_valid_at_close": {
+      "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+      "every_candidate": 7,
+      "some_candidate": 7,
+      "kind": "CHECK"
+     },
+     "nothing_shown": {
+      "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+      "count": 0,
+      "kind": "COUNT",
+      "keepers": 9
+     }
+    },
+    "signer_statuses": {
+     "kind": "CHECK",
+     "dated_not_valid_where_the_signer_had_rotated_before": 4,
+     "dated_not_valid_other": 0,
+     "dated": {
+      "pending": 4,
+      "valid": 5
+     },
+     "at_close": {
+      "valid": 9
+     }
+    },
+    "keepers_holding_the_carrier_before": {
+     "2": 1,
+     "3": 4
+    },
+    "carriers_before_also_recorded_at_postmark_place": 0
+   },
+   "by_basis": {
+    "its invoice (I1 matched it)": {
+     "payments": 5,
+     "of_which_invoice_known": 5,
+     "shown": {
+      "invoice_public_before": {
+       "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+       "every_candidate": 5,
+       "some_candidate": 5,
+       "kind": "COUNT"
+      },
+      "price_on_rail": {
+       "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+       "every_candidate": 5,
+       "some_candidate": 5,
+       "kind": "COUNT"
+      },
+      "price_in_memo": {
+       "what": "price: the same number in the invoice’s memo",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "price_in_words": {
+       "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+       "every_candidate": 4,
+       "some_candidate": 4,
+       "kind": "COUNT"
+      },
+      "payee_signed_a_carrier": {
+       "what": "payee: the identity paid signed an act that carried the invoice",
+       "every_candidate": 5,
+       "some_candidate": 5,
+       "kind": "COUNT"
+      },
+      "payee_by_terms_receiver": {
+       "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "terms_tied": {
+       "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+       "every_candidate": 4,
+       "some_candidate": 4,
+       "kind": "COUNT"
+      },
+      "terms_before": {
+       "what": "Terms: an act of those Terms was lodged before the payment",
+       "every_candidate": 4,
+       "some_candidate": 4,
+       "kind": "COUNT"
+      },
+      "terms_in_full": {
+       "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+       "every_candidate": 4,
+       "some_candidate": 4,
+       "kind": "COUNT"
+      },
+      "signer_shown": {
+       "what": "signer: an act carrying the invoice was public before, so its signer was there",
+       "every_candidate": 5,
+       "some_candidate": 5,
+       "kind": "COUNT"
+      },
+      "signer_checked": {
+       "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "CHECK"
+      },
+      "signer_valid_at_close": {
+       "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+       "every_candidate": 5,
+       "some_candidate": 5,
+       "kind": "CHECK"
+      },
+      "nothing_shown": {
+       "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+       "count": 0,
+       "kind": "COUNT",
+       "keepers": 9
+      }
+     },
+     "signer_statuses": {
+      "kind": "CHECK",
+      "dated_not_valid_where_the_signer_had_rotated_before": 4,
+      "dated_not_valid_other": 0,
+      "dated": {
+       "pending": 4,
+       "valid": 1
+      },
+      "at_close": {
+       "valid": 5
+      }
+     },
+     "keepers_holding_the_carrier_before": {
+      "2": 1,
+      "3": 4
+     },
+     "carriers_before_also_recorded_at_postmark_place": 0
+    },
+    "one of N, every candidate of this pattern": {
+     "payments": 2,
+     "of_which_invoice_known": 0,
+     "shown": {
+      "invoice_public_before": {
+       "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+       "every_candidate": 2,
+       "some_candidate": 2,
+       "kind": "COUNT"
+      },
+      "price_on_rail": {
+       "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+       "every_candidate": 2,
+       "some_candidate": 2,
+       "kind": "COUNT"
+      },
+      "price_in_memo": {
+       "what": "price: the same number in the invoice’s memo",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "price_in_words": {
+       "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+       "every_candidate": 2,
+       "some_candidate": 2,
+       "kind": "COUNT"
+      },
+      "payee_signed_a_carrier": {
+       "what": "payee: the identity paid signed an act that carried the invoice",
+       "every_candidate": 2,
+       "some_candidate": 2,
+       "kind": "COUNT"
+      },
+      "payee_by_terms_receiver": {
+       "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "terms_tied": {
+       "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "terms_before": {
+       "what": "Terms: an act of those Terms was lodged before the payment",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "terms_in_full": {
+       "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "signer_shown": {
+       "what": "signer: an act carrying the invoice was public before, so its signer was there",
+       "every_candidate": 2,
+       "some_candidate": 2,
+       "kind": "COUNT"
+      },
+      "signer_checked": {
+       "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+       "every_candidate": 2,
+       "some_candidate": 2,
+       "kind": "CHECK"
+      },
+      "signer_valid_at_close": {
+       "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+       "every_candidate": 2,
+       "some_candidate": 2,
+       "kind": "CHECK"
+      },
+      "nothing_shown": {
+       "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+       "count": 0,
+       "kind": "COUNT",
+       "keepers": 9
+      }
+     },
+     "signer_statuses": {
+      "kind": "CHECK",
+      "dated_not_valid_where_the_signer_had_rotated_before": 0,
+      "dated_not_valid_other": 0,
+      "dated": {
+       "valid": 4
+      },
+      "at_close": {
+       "valid": 4
+      }
+     },
+     "keepers_holding_the_carrier_before": {},
+     "carriers_before_also_recorded_at_postmark_place": 0
+    }
+   },
+   "by_rule_where_invoice_known": {
+    "batch": 5
+   }
+  },
+  "answerer": {
+   "all": {
+    "payments": 1,
+    "of_which_invoice_known": 1,
+    "shown": {
+     "invoice_public_before": {
+      "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+      "every_candidate": 1,
+      "some_candidate": 1,
+      "kind": "COUNT"
+     },
+     "price_on_rail": {
+      "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+      "every_candidate": 1,
+      "some_candidate": 1,
+      "kind": "COUNT"
+     },
+     "price_in_memo": {
+      "what": "price: the same number in the invoice’s memo",
+      "every_candidate": 0,
+      "some_candidate": 0,
+      "kind": "COUNT"
+     },
+     "price_in_words": {
+      "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+      "every_candidate": 1,
+      "some_candidate": 1,
+      "kind": "COUNT"
+     },
+     "payee_signed_a_carrier": {
+      "what": "payee: the identity paid signed an act that carried the invoice",
+      "every_candidate": 1,
+      "some_candidate": 1,
+      "kind": "COUNT"
+     },
+     "payee_by_terms_receiver": {
+      "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+      "every_candidate": 0,
+      "some_candidate": 0,
+      "kind": "COUNT"
+     },
+     "terms_tied": {
+      "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+      "every_candidate": 0,
+      "some_candidate": 0,
+      "kind": "COUNT"
+     },
+     "terms_before": {
+      "what": "Terms: an act of those Terms was lodged before the payment",
+      "every_candidate": 0,
+      "some_candidate": 0,
+      "kind": "COUNT"
+     },
+     "terms_in_full": {
+      "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+      "every_candidate": 0,
+      "some_candidate": 0,
+      "kind": "COUNT"
+     },
+     "signer_shown": {
+      "what": "signer: an act carrying the invoice was public before, so its signer was there",
+      "every_candidate": 1,
+      "some_candidate": 1,
+      "kind": "COUNT"
+     },
+     "signer_checked": {
+      "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+      "every_candidate": 0,
+      "some_candidate": 0,
+      "kind": "CHECK"
+     },
+     "signer_valid_at_close": {
+      "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+      "every_candidate": 1,
+      "some_candidate": 1,
+      "kind": "CHECK"
+     },
+     "nothing_shown": {
+      "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+      "count": 0,
+      "kind": "COUNT",
+      "keepers": 9
+     }
+    },
+    "signer_statuses": {
+     "kind": "CHECK",
+     "dated_not_valid_where_the_signer_had_rotated_before": 1,
+     "dated_not_valid_other": 0,
+     "dated": {
+      "pending": 1
+     },
+     "at_close": {
+      "valid": 1
+     }
+    },
+    "keepers_holding_the_carrier_before": {
+     "4": 1
+    },
+    "carriers_before_also_recorded_at_postmark_place": 1
+   },
+   "by_basis": {
+    "its invoice (I1 matched it)": {
+     "payments": 1,
+     "of_which_invoice_known": 1,
+     "shown": {
+      "invoice_public_before": {
+       "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "COUNT"
+      },
+      "price_on_rail": {
+       "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "COUNT"
+      },
+      "price_in_memo": {
+       "what": "price: the same number in the invoice’s memo",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "price_in_words": {
+       "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "COUNT"
+      },
+      "payee_signed_a_carrier": {
+       "what": "payee: the identity paid signed an act that carried the invoice",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "COUNT"
+      },
+      "payee_by_terms_receiver": {
+       "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "terms_tied": {
+       "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "terms_before": {
+       "what": "Terms: an act of those Terms was lodged before the payment",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "terms_in_full": {
+       "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "signer_shown": {
+       "what": "signer: an act carrying the invoice was public before, so its signer was there",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "COUNT"
+      },
+      "signer_checked": {
+       "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "CHECK"
+      },
+      "signer_valid_at_close": {
+       "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "CHECK"
+      },
+      "nothing_shown": {
+       "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+       "count": 0,
+       "kind": "COUNT",
+       "keepers": 9
+      }
+     },
+     "signer_statuses": {
+      "kind": "CHECK",
+      "dated_not_valid_where_the_signer_had_rotated_before": 1,
+      "dated_not_valid_other": 0,
+      "dated": {
+       "pending": 1
+      },
+      "at_close": {
+       "valid": 1
+      }
+     },
+     "keepers_holding_the_carrier_before": {
+      "4": 1
+     },
+     "carriers_before_also_recorded_at_postmark_place": 1
+    }
+   },
+   "by_rule_where_invoice_known": {
+    "answerer": 1
+   }
+  },
+  "other": {
+   "all": {
+    "payments": 152,
+    "of_which_invoice_known": 25,
+    "shown": {
+     "invoice_public_before": {
+      "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+      "every_candidate": 34,
+      "some_candidate": 36,
+      "kind": "COUNT"
+     },
+     "price_on_rail": {
+      "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+      "every_candidate": 34,
+      "some_candidate": 36,
+      "kind": "COUNT"
+     },
+     "price_in_memo": {
+      "what": "price: the same number in the invoice’s memo",
+      "every_candidate": 8,
+      "some_candidate": 86,
+      "kind": "COUNT"
+     },
+     "price_in_words": {
+      "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+      "every_candidate": 31,
+      "some_candidate": 34,
+      "kind": "COUNT"
+     },
+     "payee_signed_a_carrier": {
+      "what": "payee: the identity paid signed an act that carried the invoice",
+      "every_candidate": 32,
+      "some_candidate": 33,
+      "kind": "COUNT"
+     },
+     "payee_by_terms_receiver": {
+      "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+      "every_candidate": 3,
+      "some_candidate": 3,
+      "kind": "COUNT"
+     },
+     "terms_tied": {
+      "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+      "every_candidate": 24,
+      "some_candidate": 27,
+      "kind": "COUNT"
+     },
+     "terms_before": {
+      "what": "Terms: an act of those Terms was lodged before the payment",
+      "every_candidate": 24,
+      "some_candidate": 27,
+      "kind": "COUNT"
+     },
+     "terms_in_full": {
+      "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+      "every_candidate": 21,
+      "some_candidate": 24,
+      "kind": "COUNT"
+     },
+     "signer_shown": {
+      "what": "signer: an act carrying the invoice was public before, so its signer was there",
+      "every_candidate": 34,
+      "some_candidate": 36,
+      "kind": "COUNT"
+     },
+     "signer_checked": {
+      "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+      "every_candidate": 14,
+      "some_candidate": 16,
+      "kind": "CHECK"
+     },
+     "signer_valid_at_close": {
+      "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+      "every_candidate": 27,
+      "some_candidate": 33,
+      "kind": "CHECK"
+     },
+     "nothing_shown": {
+      "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+      "count": 112,
+      "kind": "COUNT",
+      "keepers": 9
+     }
+    },
+    "signer_statuses": {
+     "kind": "CHECK",
+     "dated_not_valid_where_the_signer_had_rotated_before": 100,
+     "dated_not_valid_other": 0,
+     "dated": {
+      "pending": 100,
+      "valid": 26
+     },
+     "at_close": {
+      "unknown": 21,
+      "valid": 105
+     }
+    },
+    "keepers_holding_the_carrier_before": {
+     "0": 17,
+     "1": 1,
+     "2": 7
+    },
+    "carriers_before_also_recorded_at_postmark_place": 0
+   },
+   "by_basis": {
+    "its invoice (I1 matched it)": {
+     "payments": 25,
+     "of_which_invoice_known": 25,
+     "shown": {
+      "invoice_public_before": {
+       "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+       "every_candidate": 8,
+       "some_candidate": 8,
+       "kind": "COUNT"
+      },
+      "price_on_rail": {
+       "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+       "every_candidate": 8,
+       "some_candidate": 8,
+       "kind": "COUNT"
+      },
+      "price_in_memo": {
+       "what": "price: the same number in the invoice’s memo",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "COUNT"
+      },
+      "price_in_words": {
+       "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+       "every_candidate": 6,
+       "some_candidate": 6,
+       "kind": "COUNT"
+      },
+      "payee_signed_a_carrier": {
+       "what": "payee: the identity paid signed an act that carried the invoice",
+       "every_candidate": 8,
+       "some_candidate": 8,
+       "kind": "COUNT"
+      },
+      "payee_by_terms_receiver": {
+       "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+       "every_candidate": 3,
+       "some_candidate": 3,
+       "kind": "COUNT"
+      },
+      "terms_tied": {
+       "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+       "every_candidate": 4,
+       "some_candidate": 4,
+       "kind": "COUNT"
+      },
+      "terms_before": {
+       "what": "Terms: an act of those Terms was lodged before the payment",
+       "every_candidate": 4,
+       "some_candidate": 4,
+       "kind": "COUNT"
+      },
+      "terms_in_full": {
+       "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+       "every_candidate": 1,
+       "some_candidate": 1,
+       "kind": "COUNT"
+      },
+      "signer_shown": {
+       "what": "signer: an act carrying the invoice was public before, so its signer was there",
+       "every_candidate": 8,
+       "some_candidate": 8,
+       "kind": "COUNT"
+      },
+      "signer_checked": {
+       "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+       "every_candidate": 7,
+       "some_candidate": 7,
+       "kind": "CHECK"
+      },
+      "signer_valid_at_close": {
+       "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+       "every_candidate": 8,
+       "some_candidate": 8,
+       "kind": "CHECK"
+      },
+      "nothing_shown": {
+       "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+       "count": 13,
+       "kind": "COUNT",
+       "keepers": 9
+      }
+     },
+     "signer_statuses": {
+      "kind": "CHECK",
+      "dated_not_valid_where_the_signer_had_rotated_before": 1,
+      "dated_not_valid_other": 0,
+      "dated": {
+       "pending": 1,
+       "valid": 7
+      },
+      "at_close": {
+       "valid": 8
+      }
+     },
+     "keepers_holding_the_carrier_before": {
+      "0": 17,
+      "1": 1,
+      "2": 7
+     },
+     "carriers_before_also_recorded_at_postmark_place": 0
+    },
+    "one of N, every candidate of this pattern": {
+     "payments": 127,
+     "of_which_invoice_known": 0,
+     "shown": {
+      "invoice_public_before": {
+       "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+       "every_candidate": 26,
+       "some_candidate": 28,
+       "kind": "COUNT"
+      },
+      "price_on_rail": {
+       "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+       "every_candidate": 26,
+       "some_candidate": 28,
+       "kind": "COUNT"
+      },
+      "price_in_memo": {
+       "what": "price: the same number in the invoice’s memo",
+       "every_candidate": 7,
+       "some_candidate": 85,
+       "kind": "COUNT"
+      },
+      "price_in_words": {
+       "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+       "every_candidate": 25,
+       "some_candidate": 28,
+       "kind": "COUNT"
+      },
+      "payee_signed_a_carrier": {
+       "what": "payee: the identity paid signed an act that carried the invoice",
+       "every_candidate": 24,
+       "some_candidate": 25,
+       "kind": "COUNT"
+      },
+      "payee_by_terms_receiver": {
+       "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+       "every_candidate": 0,
+       "some_candidate": 0,
+       "kind": "COUNT"
+      },
+      "terms_tied": {
+       "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+       "every_candidate": 20,
+       "some_candidate": 23,
+       "kind": "COUNT"
+      },
+      "terms_before": {
+       "what": "Terms: an act of those Terms was lodged before the payment",
+       "every_candidate": 20,
+       "some_candidate": 23,
+       "kind": "COUNT"
+      },
+      "terms_in_full": {
+       "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+       "every_candidate": 20,
+       "some_candidate": 23,
+       "kind": "COUNT"
+      },
+      "signer_shown": {
+       "what": "signer: an act carrying the invoice was public before, so its signer was there",
+       "every_candidate": 26,
+       "some_candidate": 28,
+       "kind": "COUNT"
+      },
+      "signer_checked": {
+       "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+       "every_candidate": 7,
+       "some_candidate": 9,
+       "kind": "CHECK"
+      },
+      "signer_valid_at_close": {
+       "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+       "every_candidate": 19,
+       "some_candidate": 25,
+       "kind": "CHECK"
+      },
+      "nothing_shown": {
+       "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+       "count": 99,
+       "kind": "COUNT",
+       "keepers": 9
+      }
+     },
+     "signer_statuses": {
+      "kind": "CHECK",
+      "dated_not_valid_where_the_signer_had_rotated_before": 99,
+      "dated_not_valid_other": 0,
+      "dated": {
+       "pending": 99,
+       "valid": 19
+      },
+      "at_close": {
+       "unknown": 21,
+       "valid": 97
+      }
+     },
+     "keepers_holding_the_carrier_before": {},
+     "carriers_before_also_recorded_at_postmark_place": 0
+    }
+   },
+   "by_rule_where_invoice_known": {
+    "one for anyone": 6,
+    "rent": 1,
+    "swept": 3,
+    "unseen": 15
+   }
+  },
+  "several": {
+   "all": {
+    "payments": 38,
+    "of_which_invoice_known": 0,
+    "shown": {
+     "invoice_public_before": {
+      "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+      "every_candidate": 14,
+      "some_candidate": 38,
+      "kind": "COUNT"
+     },
+     "price_on_rail": {
+      "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+      "every_candidate": 14,
+      "some_candidate": 38,
+      "kind": "COUNT"
+     },
+     "price_in_memo": {
+      "what": "price: the same number in the invoice’s memo",
+      "every_candidate": 4,
+      "some_candidate": 33,
+      "kind": "COUNT"
+     },
+     "price_in_words": {
+      "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+      "every_candidate": 12,
+      "some_candidate": 36,
+      "kind": "COUNT"
+     },
+     "payee_signed_a_carrier": {
+      "what": "payee: the identity paid signed an act that carried the invoice",
+      "every_candidate": 14,
+      "some_candidate": 38,
+      "kind": "COUNT"
+     },
+     "payee_by_terms_receiver": {
+      "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+      "every_candidate": 0,
+      "some_candidate": 24,
+      "kind": "COUNT"
+     },
+     "terms_tied": {
+      "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+      "every_candidate": 33,
+      "some_candidate": 35,
+      "kind": "COUNT"
+     },
+     "terms_before": {
+      "what": "Terms: an act of those Terms was lodged before the payment",
+      "every_candidate": 33,
+      "some_candidate": 35,
+      "kind": "COUNT"
+     },
+     "terms_in_full": {
+      "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+      "every_candidate": 33,
+      "some_candidate": 35,
+      "kind": "COUNT"
+     },
+     "signer_shown": {
+      "what": "signer: an act carrying the invoice was public before, so its signer was there",
+      "every_candidate": 14,
+      "some_candidate": 38,
+      "kind": "COUNT"
+     },
+     "signer_checked": {
+      "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+      "every_candidate": 2,
+      "some_candidate": 4,
+      "kind": "CHECK"
+     },
+     "signer_valid_at_close": {
+      "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+      "every_candidate": 14,
+      "some_candidate": 38,
+      "kind": "CHECK"
+     },
+     "nothing_shown": {
+      "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+      "count": 0,
+      "kind": "COUNT",
+      "keepers": 9
+     }
+    },
+    "signer_statuses": {
+     "kind": "CHECK",
+     "dated_not_valid_where_the_signer_had_rotated_before": 435,
+     "dated_not_valid_other": 0,
+     "dated": {
+      "pending": 435,
+      "valid": 10
+     },
+     "at_close": {
+      "valid": 445
+     }
+    },
+    "keepers_holding_the_carrier_before": {},
+    "carriers_before_also_recorded_at_postmark_place": 0
+   },
+   "by_basis": {
+    "one of N, candidates of several patterns": {
+     "payments": 38,
+     "of_which_invoice_known": 0,
+     "shown": {
+      "invoice_public_before": {
+       "what": "the invoice (its BOLT 11 string) was in a public act a keeper had answered for",
+       "every_candidate": 14,
+       "some_candidate": 38,
+       "kind": "COUNT"
+      },
+      "price_on_rail": {
+       "what": "price: the BOLT 11 amount, which the hosts’ node signs (seen only where the string was public before)",
+       "every_candidate": 14,
+       "some_candidate": 38,
+       "kind": "COUNT"
+      },
+      "price_in_memo": {
+       "what": "price: the same number in the invoice’s memo",
+       "every_candidate": 4,
+       "some_candidate": 33,
+       "kind": "COUNT"
+      },
+      "price_in_words": {
+       "what": "price: the same number in the words of an act that carried it (by pattern, inferred)",
+       "every_candidate": 12,
+       "some_candidate": 36,
+       "kind": "COUNT"
+      },
+      "payee_signed_a_carrier": {
+       "what": "payee: the identity paid signed an act that carried the invoice",
+       "every_candidate": 14,
+       "some_candidate": 38,
+       "kind": "COUNT"
+      },
+      "payee_by_terms_receiver": {
+       "what": "payee: Terms tied to it by field or memo name the identity paid as receiver (key 10)",
+       "every_candidate": 0,
+       "some_candidate": 24,
+       "kind": "COUNT"
+      },
+      "terms_tied": {
+       "what": "Terms: I1 ties the invoice to Terms (by field, memo or words)",
+       "every_candidate": 33,
+       "some_candidate": 35,
+       "kind": "COUNT"
+      },
+      "terms_before": {
+       "what": "Terms: an act of those Terms was lodged before the payment",
+       "every_candidate": 33,
+       "some_candidate": 35,
+       "kind": "COUNT"
+      },
+      "terms_in_full": {
+       "what": "Terms: named by full act id (a field, or 64 hex characters in the memo or carrier), and lodged before",
+       "every_candidate": 33,
+       "some_candidate": 35,
+       "kind": "COUNT"
+      },
+      "signer_shown": {
+       "what": "signer: an act carrying the invoice was public before, so its signer was there",
+       "every_candidate": 14,
+       "some_candidate": 38,
+       "kind": "COUNT"
+      },
+      "signer_checked": {
+       "what": "signer: CHECK (dated), the verifier said valid, holding only the identity acts a keeper answered for before the payment",
+       "every_candidate": 2,
+       "some_candidate": 4,
+       "kind": "CHECK"
+      },
+      "signer_valid_at_close": {
+       "what": "signer: CHECK (undated), the verifier said valid, holding every identity act the copy holds at the close",
+       "every_candidate": 14,
+       "some_candidate": 38,
+       "kind": "CHECK"
+      },
+      "nothing_shown": {
+       "what": "no act carrying the invoice and no act of its Terms was lodged before the payment, for every candidate: as far as I can see",
+       "count": 0,
+       "kind": "COUNT",
+       "keepers": 9
+      }
+     },
+     "signer_statuses": {
+      "kind": "CHECK",
+      "dated_not_valid_where_the_signer_had_rotated_before": 435,
+      "dated_not_valid_other": 0,
+      "dated": {
+       "pending": 435,
+       "valid": 10
+      },
+      "at_close": {
+       "valid": 445
+      }
+     },
+     "keepers_holding_the_carrier_before": {},
+     "carriers_before_also_recorded_at_postmark_place": 0
+    }
+   },
+   "by_rule_where_invoice_known": {}
+  },
+  "no invoice": {
+   "all": {
+    "payments": 43,
+    "of_which_invoice_known": 0,
+    "shown": "none: no invoice is known for these pay orders"
+   },
+   "by_basis": {
+    "no invoice: an on-chain send, the log names no destination": {
+     "payments": 28,
+     "of_which_invoice_known": 0,
+     "shown": "none: no invoice is known for these pay orders"
+    },
+    "no invoice: the pay order was failed": {
+     "payments": 9,
+     "of_which_invoice_known": 0,
+     "shown": "none: no invoice is known for these pay orders"
+    },
+    "no invoice: the pay order was refused": {
+     "payments": 6,
+     "of_which_invoice_known": 0,
+     "shown": "none: no invoice is known for these pay orders"
+    }
+   },
+   "by_rule_where_invoice_known": {}
+  }
+ },
+ "went_wrong": {
+  "payments": {
+   "manual": {
+    "a payment that matched no single invoice (one of N in I1)": {
+     "kind": "COUNT",
+     "count": 106,
+     "ids": [
+      "20261115172056795-001-bankpay-b7c5",
+      "20261115172440911-001-bankpay-df6f",
+      "20261115172440959-001-bankpay-b9c3",
+      "20261115172444753-001-bankpay-957a",
+      "20261115172444799-001-bankpay-1f0f",
+      "20261115172533090-001-bankpay-fe4b",
+      "20261115172533140-001-bankpay-f4da",
+      "20261115211203956-001-bankpay-237c",
+      "20261115211655826-001-bankpay-2750",
+      "20261115211655891-001-bankpay-8c02",
+      "20261115211656008-001-bankpay-4d11",
+      "20261115211842359-001-bankpay-7990",
+      "20261115211918070-001-bankpay-29e4",
+      "20261116081117307-001-bankpay-8585",
+      "20261116081117382-001-bankpay-eeb1",
+      "20261116084609902-001-bankpay-76b4",
+      "20261116084609957-001-bankpay-9a51",
+      "20261116084630351-001-bankpay-557f",
+      "20261116084632249-001-bankpay-997c",
+      "20261116084638567-001-bankpay-b43a",
+      "20261116174846687-001-bankpay-ad72",
+      "20261116174846787-001-bankpay-142d",
+      "20261116212001293-001-bankpay-4c70",
+      "20261116212001390-001-bankpay-a1bc",
+      "20261116212105335-001-bankpay-3a04",
+      "20261116212111506-001-bankpay-8103",
+      "20261116212132376-001-bankpay-b799",
+      "20261116212138534-001-bankpay-89af",
+      "20261116212159423-001-bankpay-62d3",
+      "20261116212205579-001-bankpay-34c6",
+      "20261117085238752-001-bankpay-3d53",
+      "20261117085238872-001-bankpay-0d8c",
+      "20261117085238984-001-bankpay-0b05",
+      "20261117085239092-001-bankpay-5ac1",
+      "20261117085242649-001-bankpay-dd21",
+      "20261117123833306-001-bankpay-254e",
+      "20261117123833484-001-bankpay-a76c",
+      "20261117123833632-001-bankpay-51df",
+      "20261117123833775-001-bankpay-d106",
+      "20261117130445884-001-bankpay-0e36",
+      "20261117130445955-001-bankpay-1227",
+      "20261117130446020-001-bankpay-3abf",
+      "20261117130446088-001-bankpay-9031",
+      "20261117130446159-001-bankpay-2fa0",
+      "20261117130446233-001-bankpay-5b2e",
+      "20261117130446299-001-bankpay-21a9",
+      "20261117130446376-001-bankpay-2ad3",
+      "20261117130446445-001-bankpay-07dc",
+      "20261117130506852-001-bankpay-f23b",
+      "20261117130506957-001-bankpay-38c6",
+      "20261117130507066-001-bankpay-7a58",
+      "20261117130507180-001-bankpay-c250",
+      "20261117130515188-001-bankpay-6eaf",
+      "20261117130515255-001-bankpay-ef15",
+      "20261117130515330-001-bankpay-8bfd",
+      "20261117131733492-001-bankpay-e2eb",
+      "20261117131733596-001-bankpay-4a44",
+      "20261117131733700-001-bankpay-f4ca",
+      "20261117131733805-001-bankpay-fdb9",
+      "20261117131733907-001-bankpay-e312",
+      "20261117131734011-001-bankpay-fb9a",
+      "20261117131734114-001-bankpay-c075",
+      "20261117131734221-001-bankpay-2651",
+      "20261117131734329-001-bankpay-7c39",
+      "20261117131734437-001-bankpay-2a37",
+      "20261117131742113-001-bankpay-9f26",
+      "20261117131742212-001-bankpay-6733",
+      "20261117131742418-001-bankpay-15a8",
+      "20261117173454664-001-bankpay-ca5f",
+      "20261117173454804-001-bankpay-5522",
+      "20261117173454957-001-bankpay-46b6",
+      "20261118112100340-001-bankpay-5f0b",
+      "20261118112100510-001-bankpay-d794",
+      "20261118112100661-001-bankpay-4c8d",
+      "20261118112100814-001-bankpay-585b",
+      "20261118112100970-001-bankpay-b9eb",
+      "20261118112101126-001-bankpay-f725",
+      "20261118112101295-001-bankpay-c44f",
+      "20261118112737875-001-bankpay-6c23",
+      "20261118112737991-001-bankpay-0aa9",
+      "20261118113123702-001-bankpay-9946",
+      "20261118133630666-001-bankpay-1a93",
+      "20261118133630724-001-bankpay-c77a",
+      "20261120073746828-001-bankpay-c2a3",
+      "20261120073748698-001-bankpay-46fb",
+      "20261120073750499-001-bankpay-91c6",
+      "20261120073752127-001-bankpay-db7d",
+      "20261120074144218-001-bankpay-4014",
+      "20261120074144357-001-bankpay-93ef",
+      "20261120074144496-001-bankpay-c63f",
+      "20261120074610936-001-bankpay-0f58",
+      "20261120074611028-001-bankpay-74d8",
+      "20261120074611123-001-bankpay-3612",
+      "20261120074611249-001-bankpay-007b",
+      "20261120130551048-001-bankpay-6ff6",
+      "20261120130551245-001-bankpay-a103",
+      "20261120130551423-001-bankpay-c9c8",
+      "20261120130953260-001-bankpay-a54f",
+      "20261120130953461-001-bankpay-096f",
+      "20261120130953685-001-bankpay-7231",
+      "20261120130953866-001-bankpay-db69",
+      "20261120130954046-001-bankpay-8bf0",
+      "20261120130954245-001-bankpay-b49f",
+      "20261120210154029-001-bankpay-43e2",
+      "20261120210154268-001-bankpay-4d1f",
+      "20261120210154529-001-bankpay-f713"
+     ]
+    },
+    "of those: the payee is another party the same Terms name (key 2), not their receiver": {
+     "kind": "COUNT",
+     "count": 4,
+     "ids": [
+      "20261117173333426-001-bankpay-bb68",
+      "20261117173333495-001-bankpay-d73a",
+      "20261117173333563-001-bankpay-b9c8",
+      "20261118115738122-001-bankpay-3cea"
+     ]
+    },
+    "one payer paid the same payee the same amount more than once for the same Terms or request (could be honest)": {
+     "kind": "COUNT",
+     "count": 4,
+     "ids": [
+      "20261118133135114-001-bankpay-29f6",
+      "20261118133224388-001-bankpay-8bc6",
+      "20261120080303887-001-bankpay-d3ff",
+      "20261120080354207-001-bankpay-0638"
+     ]
+    },
+    "paid a payee other than the receiver its Terms name (key 10; Terms tied by field or memo)": {
+     "kind": "COUNT",
+     "count": 4,
+     "ids": [
+      "20261117173333426-001-bankpay-bb68",
+      "20261117173333495-001-bankpay-d73a",
+      "20261117173333563-001-bankpay-b9c8",
+      "20261118115738122-001-bankpay-3cea"
+     ]
+    },
+    "paid a payee other than the receiver of Terms an act carrying the invoice names in its words only (weak tie)": {
+     "kind": "COUNT",
+     "count": 14,
+     "ids": [
+      "20261116085042099-001-bankpay-780f",
+      "20261116172049498-001-bankpay-cbb6",
+      "20261116212105335-001-bankpay-3a04",
+      "20261116212111506-001-bankpay-8103",
+      "20261116212132376-001-bankpay-b799",
+      "20261116212138534-001-bankpay-89af",
+      "20261116212159423-001-bankpay-62d3",
+      "20261116212205579-001-bankpay-34c6",
+      "20261117180250645-001-bankpay-dbf5",
+      "20261117180251758-001-bankpay-d0af",
+      "20261118133135114-001-bankpay-29f6",
+      "20261118133224388-001-bankpay-8bc6",
+      "20261120080303887-001-bankpay-d3ff",
+      "20261120080354207-001-bankpay-0638"
+     ]
+    },
+    "paid a payee who signed none of the acts that showed the invoice": {
+     "kind": "COUNT",
+     "count": 1,
+     "ids": [
+      "20261117180251758-001-bankpay-d0af"
+     ]
+    },
+    "paid with nothing shown: no carrier and no Terms lodged before, as far as I can see (9 keepers)": {
+     "kind": "COUNT",
+     "count": 31,
+     "ids": [
+      "20261115123853528-001-bankpay-a0df",
+      "20261116085024441-001-bankpay-49c9",
+      "20261117123327706-001-bankpay-7923",
+      "20261117123846528-001-bankpay-3d0e",
+      "20261117123846593-001-bankpay-8f4a",
+      "20261118095039926-001-bankpay-f2b0",
+      "20261118095039985-001-bankpay-b9af",
+      "20261118095040040-001-bankpay-ea59",
+      "20261120073626951-001-bankpay-4fa4",
+      "20261120074144218-001-bankpay-4014",
+      "20261120074144357-001-bankpay-93ef",
+      "20261120074144496-001-bankpay-c63f",
+      "20261120074144613-001-bankpay-75c9",
+      "20261120074610936-001-bankpay-0f58",
+      "20261120074611028-001-bankpay-74d8",
+      "20261120074611123-001-bankpay-3612",
+      "20261120074611249-001-bankpay-007b",
+      "20261120074737941-001-bankpay-1606",
+      "20261120130953260-001-bankpay-a54f",
+      "20261120130953461-001-bankpay-096f",
+      "20261120130953685-001-bankpay-7231",
+      "20261120130953866-001-bankpay-db69",
+      "20261120130954046-001-bankpay-8bf0",
+      "20261120130954245-001-bankpay-b49f",
+      "20261120131331457-001-bankpay-c2e7",
+      "20261120131332871-001-bankpay-30cb",
+      "20261120131334286-001-bankpay-c38f",
+      "20261120131335683-001-bankpay-29ec",
+      "20261120131337070-001-bankpay-4373",
+      "20261120131338457-001-bankpay-0c73",
+      "20261120203738465-001-bankpay-376c"
+     ]
+    },
+    "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+     "kind": "CHECK",
+     "count": 29,
+     "ids": [
+      "20261115211918130-001-bankpay-e715",
+      "20261116121804676-001-bankpay-aee1",
+      "20261116124657842-001-bankpay-5970",
+      "20261116130215459-001-bankpay-bbb7",
+      "20261116130252352-001-bankpay-fff3",
+      "20261116171754196-001-bankpay-c603",
+      "20261116172049498-001-bankpay-cbb6",
+      "20261117080823488-001-bankpay-b904",
+      "20261117083243020-001-bankpay-8798",
+      "20261117084516278-001-bankpay-1497",
+      "20261117084516334-001-bankpay-5dff",
+      "20261117085043354-001-bankpay-3ec4",
+      "20261117123417185-001-bankpay-027b",
+      "20261117130136022-001-bankpay-eaf9",
+      "20261117130507280-001-bankpay-c7f6",
+      "20261117173333426-001-bankpay-bb68",
+      "20261117173333495-001-bankpay-d73a",
+      "20261117173333563-001-bankpay-b9c8",
+      "20261117180250645-001-bankpay-dbf5",
+      "20261117180251758-001-bankpay-d0af",
+      "20261118094955796-001-bankpay-4142",
+      "20261118112101655-001-bankpay-7c69",
+      "20261118115738122-001-bankpay-3cea",
+      "20261120073737291-001-bankpay-9345",
+      "20261120080227382-001-bankpay-947d",
+      "20261120081841578-001-bankpay-2c76",
+      "20261120131443973-001-bankpay-a09b",
+      "20261120133057620-001-bankpay-bf7f",
+      "20261120211724414-001-bankpay-b541"
+     ]
+    }
+   },
+   "batch": {
+    "a payment that matched no single invoice (one of N in I1)": {
+     "kind": "COUNT",
+     "count": 2,
+     "ids": [
+      "20261118130220316-001-bankpay-f340",
+      "20261118130220402-001-bankpay-50e3"
+     ]
+    },
+    "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+     "kind": "CHECK",
+     "count": 4,
+     "ids": [
+      "20261116212001487-001-bankpay-e40a",
+      "20261116212001584-001-bankpay-b241",
+      "20261117080604275-001-bankpay-c3bf",
+      "20261117083527845-001-bankpay-c059"
+     ]
+    }
+   },
+   "answerer": {
+    "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+     "kind": "CHECK",
+     "count": 1,
+     "ids": [
+      "20261120210552119-001-bankpay-1ed7"
+     ]
+    }
+   },
+   "other": {
+    "a payment that matched no single invoice (one of N in I1)": {
+     "kind": "COUNT",
+     "count": 127,
+     "ids": [
+      "20261115170544721-001-bankpay-5165",
+      "20261115170608906-001-bankpay-f579",
+      "20261115171250833-001-bankpay-f46d",
+      "20261115171352238-001-bankpay-07a6",
+      "20261115171404967-001-bankpay-d6a2",
+      "20261115210751504-001-bankpay-a6ba",
+      "20261115210808845-001-bankpay-2832",
+      "20261115210927643-001-bankpay-5a5a",
+      "20261115210934922-001-bankpay-73d2",
+      "20261115210941895-001-bankpay-10e8",
+      "20261116080213041-001-bankpay-6909",
+      "20261116080216203-001-bankpay-b4f0",
+      "20261116080557393-001-bankpay-7b1b",
+      "20261116080600633-001-bankpay-1ed1",
+      "20261116080603501-001-bankpay-c456",
+      "20261116080606895-001-bankpay-3db4",
+      "20261116080606961-001-bankpay-2a85",
+      "20261116121604858-001-bankpay-371a",
+      "20261116121608210-001-bankpay-2505",
+      "20261116121641453-001-bankpay-9d7e",
+      "20261116121721957-001-bankpay-bae5",
+      "20261116122139188-001-bankpay-ef72",
+      "20261116122236176-001-bankpay-b2ba",
+      "20261116171605169-001-bankpay-f562",
+      "20261116171635294-001-bankpay-ddcd",
+      "20261116171734834-001-bankpay-99a4",
+      "20261116171747766-001-bankpay-2c9b",
+      "20261116171749694-001-bankpay-6f22",
+      "20261116212050076-001-bankpay-cf92",
+      "20261116212058212-001-bankpay-c9b4",
+      "20261116212119046-001-bankpay-dedf",
+      "20261116212125212-001-bankpay-383f",
+      "20261116212146075-001-bankpay-4b33",
+      "20261116212152244-001-bankpay-0bf4",
+      "20261117080041286-001-bankpay-92c7",
+      "20261117080118467-001-bankpay-70e5",
+      "20261117080131163-001-bankpay-8c1f",
+      "20261117080314791-001-bankpay-87d8",
+      "20261117080746583-001-bankpay-931c",
+      "20261117080751323-001-bankpay-8e15",
+      "20261117083338051-001-bankpay-2d2d",
+      "20261117083342574-001-bankpay-1c18",
+      "20261117083521711-001-bankpay-1e9d",
+      "20261117085124263-001-bankpay-d733",
+      "20261117085139045-001-bankpay-f9ba",
+      "20261117123107192-001-bankpay-81fe",
+      "20261117123115921-001-bankpay-5304",
+      "20261117123219419-001-bankpay-4a03",
+      "20261117123219684-001-bankpay-085d",
+      "20261117123222573-001-bankpay-333a",
+      "20261117123229649-001-bankpay-1c99",
+      "20261117130218085-001-bankpay-41ce",
+      "20261117130218138-001-bankpay-32f8",
+      "20261117130218191-001-bankpay-e412",
+      "20261117130218245-001-bankpay-cb5d",
+      "20261117130218298-001-bankpay-bf3c",
+      "20261117131702880-001-bankpay-4709",
+      "20261117131702934-001-bankpay-b889",
+      "20261117131702988-001-bankpay-36b6",
+      "20261117131703040-001-bankpay-ece2",
+      "20261117173213743-001-bankpay-7c40",
+      "20261117173220607-001-bankpay-d268",
+      "20261117173222683-001-bankpay-96d3",
+      "20261117173226160-001-bankpay-c684",
+      "20261117180123806-001-bankpay-749b",
+      "20261117180239820-001-bankpay-8466",
+      "20261117180448316-001-bankpay-5ca1",
+      "20261117180455991-001-bankpay-8f5c",
+      "20261117180504580-001-bankpay-d039",
+      "20261117180513174-001-bankpay-4251",
+      "20261118094606193-001-bankpay-ac9c",
+      "20261118094608528-001-bankpay-c610",
+      "20261118094725981-001-bankpay-9fdd",
+      "20261118094730838-001-bankpay-2217",
+      "20261118094734140-001-bankpay-d517",
+      "20261118094911241-001-bankpay-d792",
+      "20261118111649426-001-bankpay-a285",
+      "20261118111747024-001-bankpay-a871",
+      "20261118111749984-001-bankpay-ee5e",
+      "20261118111801955-001-bankpay-42cb",
+      "20261118111902437-001-bankpay-e671",
+      "20261118120123629-001-bankpay-45dc",
+      "20261118124603166-001-bankpay-fb3b",
+      "20261118124731195-001-bankpay-d32b",
+      "20261118124805756-001-bankpay-d484",
+      "20261118124810899-001-bankpay-acef",
+      "20261118124814691-001-bankpay-cf30",
+      "20261118124903020-001-bankpay-786c",
+      "20261118124937999-001-bankpay-f46d",
+      "20261118124938095-001-bankpay-4614",
+      "20261118124938200-001-bankpay-84b7",
+      "20261118124938298-001-bankpay-44bc",
+      "20261118124938407-001-bankpay-92eb",
+      "20261120073240494-001-bankpay-204a",
+      "20261120073307153-001-bankpay-a7e8",
+      "20261120073433557-001-bankpay-ca64",
+      "20261120073525967-001-bankpay-cfdb",
+      "20261120074515186-001-bankpay-dfa3",
+      "20261120074649686-001-bankpay-cb7f",
+      "20261120080303980-001-bankpay-8203",
+      "20261120080329091-001-bankpay-3a48",
+      "20261120080529361-001-bankpay-1866",
+      "20261120080529419-001-bankpay-4197",
+      "20261120130330479-001-bankpay-3dc2",
+      "20261120130400504-001-bankpay-2e3b",
+      "20261120130504920-001-bankpay-696c",
+      "20261120130540038-001-bankpay-6d99",
+      "20261120130543558-001-bankpay-5409",
+      "20261120130556433-001-bankpay-014a",
+      "20261120132232613-001-bankpay-0989",
+      "20261120132232749-001-bankpay-9e21",
+      "20261120133138116-001-bankpay-6bbe",
+      "20261120133138290-001-bankpay-f9eb",
+      "20261120133138498-001-bankpay-cff4",
+      "20261120133138721-001-bankpay-44fc",
+      "20261120203055343-001-bankpay-c354",
+      "20261120203400192-001-bankpay-9dfa",
+      "20261120203419038-001-bankpay-252d",
+      "20261120203436147-001-bankpay-8d72",
+      "20261120203501896-001-bankpay-2138",
+      "20261120205455282-001-bankpay-72bc",
+      "20261120205455426-001-bankpay-19c5",
+      "20261120210035001-001-bankpay-c81f",
+      "20261120210448395-001-bankpay-a540",
+      "20261120210448573-001-bankpay-4bc8",
+      "20261120210448751-001-bankpay-1f97",
+      "20261120211800055-001-bankpay-f798"
+     ]
+    },
+    "of those: the payee is another party the same Terms name (key 2), not their receiver": {
+     "kind": "COUNT",
+     "count": 4,
+     "ids": [
+      "20261117131702880-001-bankpay-4709",
+      "20261117131702934-001-bankpay-b889",
+      "20261117131702988-001-bankpay-36b6",
+      "20261117131703040-001-bankpay-ece2"
+     ]
+    },
+    "paid a payee other than the receiver its Terms name (key 10; Terms tied by field or memo)": {
+     "kind": "COUNT",
+     "count": 11,
+     "ids": [
+      "20261116212058212-001-bankpay-c9b4",
+      "20261116212125212-001-bankpay-383f",
+      "20261116212152244-001-bankpay-0bf4",
+      "20261117131702880-001-bankpay-4709",
+      "20261117131702934-001-bankpay-b889",
+      "20261117131702988-001-bankpay-36b6",
+      "20261117131703040-001-bankpay-ece2",
+      "20261117180448316-001-bankpay-5ca1",
+      "20261117180455991-001-bankpay-8f5c",
+      "20261117180504580-001-bankpay-d039",
+      "20261117180513174-001-bankpay-4251"
+     ]
+    },
+    "paid a payee other than the receiver of Terms an act carrying the invoice names in its words only (weak tie)": {
+     "kind": "COUNT",
+     "count": 9,
+     "ids": [
+      "20261116212050076-001-bankpay-cf92",
+      "20261116212119046-001-bankpay-dedf",
+      "20261116212146075-001-bankpay-4b33",
+      "20261117083338051-001-bankpay-2d2d",
+      "20261117083342574-001-bankpay-1c18",
+      "20261117085124263-001-bankpay-d733",
+      "20261117085139045-001-bankpay-f9ba",
+      "20261120080303980-001-bankpay-8203",
+      "20261120080329091-001-bankpay-3a48"
+     ]
+    },
+    "paid a payee who signed none of the acts that showed the invoice": {
+     "kind": "COUNT",
+     "count": 2,
+     "ids": [
+      "20261117131702988-001-bankpay-36b6",
+      "20261117131703040-001-bankpay-ece2"
+     ]
+    },
+    "paid with nothing shown: no carrier and no Terms lodged before, as far as I can see (9 keepers)": {
+     "kind": "COUNT",
+     "count": 112,
+     "ids": [
+      "20261115170255170-001-bankpay-0fba",
+      "20261115170544721-001-bankpay-5165",
+      "20261115170608906-001-bankpay-f579",
+      "20261115171120787-001-bankpay-8a5e",
+      "20261115171250833-001-bankpay-f46d",
+      "20261115171352238-001-bankpay-07a6",
+      "20261115171404967-001-bankpay-d6a2",
+      "20261115210751504-001-bankpay-a6ba",
+      "20261115210808845-001-bankpay-2832",
+      "20261115210927643-001-bankpay-5a5a",
+      "20261115210934922-001-bankpay-73d2",
+      "20261115210941895-001-bankpay-10e8",
+      "20261116080213041-001-bankpay-6909",
+      "20261116080216203-001-bankpay-b4f0",
+      "20261116080557393-001-bankpay-7b1b",
+      "20261116080600633-001-bankpay-1ed1",
+      "20261116080603501-001-bankpay-c456",
+      "20261116080606895-001-bankpay-3db4",
+      "20261116080606961-001-bankpay-2a85",
+      "20261116121604858-001-bankpay-371a",
+      "20261116121608210-001-bankpay-2505",
+      "20261116121641453-001-bankpay-9d7e",
+      "20261116121721957-001-bankpay-bae5",
+      "20261116122139188-001-bankpay-ef72",
+      "20261116122236176-001-bankpay-b2ba",
+      "20261116122315712-001-bankpay-9e0b",
+      "20261116124634572-001-bankpay-fd28",
+      "20261116171605169-001-bankpay-f562",
+      "20261116171635294-001-bankpay-ddcd",
+      "20261116171734834-001-bankpay-99a4",
+      "20261116171747766-001-bankpay-2c9b",
+      "20261116171749694-001-bankpay-6f22",
+      "20261117080041286-001-bankpay-92c7",
+      "20261117080118467-001-bankpay-70e5",
+      "20261117080131163-001-bankpay-8c1f",
+      "20261117080314791-001-bankpay-87d8",
+      "20261117080746583-001-bankpay-931c",
+      "20261117080751323-001-bankpay-8e15",
+      "20261117083521711-001-bankpay-1e9d",
+      "20261117084633307-001-bankpay-e16b",
+      "20261117123107192-001-bankpay-81fe",
+      "20261117123115921-001-bankpay-5304",
+      "20261117123219419-001-bankpay-4a03",
+      "20261117123219684-001-bankpay-085d",
+      "20261117123222573-001-bankpay-333a",
+      "20261117123229649-001-bankpay-1c99",
+      "20261117173213743-001-bankpay-7c40",
+      "20261117173220607-001-bankpay-d268",
+      "20261117173222683-001-bankpay-96d3",
+      "20261117173226160-001-bankpay-c684",
+      "20261117180123806-001-bankpay-749b",
+      "20261117180239820-001-bankpay-8466",
+      "20261118094606193-001-bankpay-ac9c",
+      "20261118094608528-001-bankpay-c610",
+      "20261118094725981-001-bankpay-9fdd",
+      "20261118094730838-001-bankpay-2217",
+      "20261118094734140-001-bankpay-d517",
+      "20261118094911241-001-bankpay-d792",
+      "20261118095531040-001-bankpay-9667",
+      "20261118111649426-001-bankpay-a285",
+      "20261118111747024-001-bankpay-a871",
+      "20261118111749984-001-bankpay-ee5e",
+      "20261118111801955-001-bankpay-42cb",
+      "20261118111902437-001-bankpay-e671",
+      "20261118120123629-001-bankpay-45dc",
+      "20261118124603166-001-bankpay-fb3b",
+      "20261118124731195-001-bankpay-d32b",
+      "20261118124805756-001-bankpay-d484",
+      "20261118124810899-001-bankpay-acef",
+      "20261118124814691-001-bankpay-cf30",
+      "20261118124903020-001-bankpay-786c",
+      "20261118124937999-001-bankpay-f46d",
+      "20261118124938095-001-bankpay-4614",
+      "20261118124938200-001-bankpay-84b7",
+      "20261118124938298-001-bankpay-44bc",
+      "20261118124938407-001-bankpay-92eb",
+      "20261118125741466-001-bankpay-7b5b",
+      "20261120073240494-001-bankpay-204a",
+      "20261120073307153-001-bankpay-a7e8",
+      "20261120073433557-001-bankpay-ca64",
+      "20261120073525967-001-bankpay-cfdb",
+      "20261120074515186-001-bankpay-dfa3",
+      "20261120074649686-001-bankpay-cb7f",
+      "20261120080121707-001-bankpay-0f56",
+      "20261120080554605-001-bankpay-0bc7",
+      "20261120130330479-001-bankpay-3dc2",
+      "20261120130400504-001-bankpay-2e3b",
+      "20261120130504920-001-bankpay-696c",
+      "20261120130540038-001-bankpay-6d99",
+      "20261120130543558-001-bankpay-5409",
+      "20261120130556433-001-bankpay-014a",
+      "20261120131008873-001-bankpay-d1a3",
+      "20261120131011237-001-bankpay-f1cd",
+      "20261120131013703-001-bankpay-e321",
+      "20261120131016146-001-bankpay-43b3",
+      "20261120132232613-001-bankpay-0989",
+      "20261120132232749-001-bankpay-9e21",
+      "20261120133138116-001-bankpay-6bbe",
+      "20261120133138290-001-bankpay-f9eb",
+      "20261120133138498-001-bankpay-cff4",
+      "20261120133138721-001-bankpay-44fc",
+      "20261120203055343-001-bankpay-c354",
+      "20261120203400192-001-bankpay-9dfa",
+      "20261120203419038-001-bankpay-252d",
+      "20261120203436147-001-bankpay-8d72",
+      "20261120203501896-001-bankpay-2138",
+      "20261120205455282-001-bankpay-72bc",
+      "20261120205455426-001-bankpay-19c5",
+      "20261120210035001-001-bankpay-c81f",
+      "20261120210448395-001-bankpay-a540",
+      "20261120210448573-001-bankpay-4bc8",
+      "20261120210448751-001-bankpay-1f97"
+     ]
+    },
+    "the signer was shown but could not be checked against its identity record before paying (CHECK)": {
+     "kind": "CHECK",
+     "count": 1,
+     "ids": [
+      "20261120074000292-001-bankpay-19ca"
+     ]
+    }
+   },
+   "several": {
+    "a payment that matched no single invoice (one of N in I1)": {
+     "kind": "COUNT",
+     "count": 38,
+     "ids": [
+      "20261117080606787-001-bankpay-ba90",
+      "20261117080643945-001-bankpay-58c5",
+      "20261117085131425-001-bankpay-24d6",
+      "20261117085147210-001-bankpay-0c3c",
+      "20261118094917973-001-bankpay-01e0",
+      "20261118094921617-001-bankpay-9f65",
+      "20261118094930192-001-bankpay-d938",
+      "20261118094939001-001-bankpay-785f",
+      "20261118094955648-001-bankpay-8d23",
+      "20261118131701117-001-bankpay-ed24",
+      "20261118131701177-001-bankpay-7e73",
+      "20261118131701236-001-bankpay-94f6",
+      "20261118131701297-001-bankpay-e06c",
+      "20261118131701354-001-bankpay-b5c3",
+      "20261118131701414-001-bankpay-c84d",
+      "20261120073737220-001-bankpay-86ca",
+      "20261120082338856-001-bankpay-5840",
+      "20261120082338922-001-bankpay-d253",
+      "20261120134731504-001-bankpay-56de",
+      "20261120134739683-001-bankpay-de21",
+      "20261120134837533-001-bankpay-a4b9",
+      "20261120134838908-001-bankpay-c159",
+      "20261120134840337-001-bankpay-1631",
+      "20261120134901772-001-bankpay-9a40",
+      "20261120134903149-001-bankpay-a086",
+      "20261120134904567-001-bankpay-3b3e",
+      "20261120134920840-001-bankpay-979f",
+      "20261120134922248-001-bankpay-71db",
+      "20261120134923640-001-bankpay-8553",
+      "20261120134940094-001-bankpay-9745",
+      "20261120134941434-001-bankpay-9feb",
+      "20261120134942832-001-bankpay-390e",
+      "20261120204719103-001-bankpay-cef1",
+      "20261120204719163-001-bankpay-c38b",
+      "20261120210303585-001-bankpay-55cb",
+      "20261120210339032-001-bankpay-6ba8",
+      "20261120210416263-001-bankpay-0499",
+      "20261120210451089-001-bankpay-ab1e"
+     ]
+    },
+    "paid a payee other than the receiver of Terms an act carrying the invoice names in its words only (weak tie)": {
+     "kind": "COUNT",
+     "count": 4,
+     "ids": [
+      "20261117080606787-001-bankpay-ba90",
+      "20261117080643945-001-bankpay-58c5",
+      "20261117085131425-001-bankpay-24d6",
+      "20261117085147210-001-bankpay-0c3c"
+     ]
+    }
+   },
+   "no invoice": {
+    "a pay order that paid nothing (refused or failed by the bank)": {
+     "kind": "COUNT",
+     "count": 15,
+     "ids": [
+      "20261115211918190-001-bankpay-53c8",
+      "20261117083153934-001-bankpay-9c45",
+      "20261117130446516-001-bankpay-f43b",
+      "20261117173052150-001-bankpay-14dc",
+      "20261117180351159-001-bankpay-04fe",
+      "20261117180359349-001-bankpay-fc79",
+      "20261117180407545-001-bankpay-82d8",
+      "20261117180415734-001-bankpay-1216",
+      "20261118111555472-001-bankpay-e68b",
+      "20261118125344920-001-bankpay-5ad6",
+      "20261118125404055-001-bankpay-187c",
+      "20261118125404171-001-bankpay-73c3",
+      "20261118133135041-001-bankpay-31ef",
+      "20261120073839109-001-bankpay-fdef",
+      "20261120074705166-001-bankpay-bcc8"
+     ]
+    },
+    "an on-chain send the log ties to no address and no invoice": {
+     "kind": "COUNT",
+     "count": 28,
+     "ids": [
+      "20261115170956492-001-banksend-a0ba",
+      "20261115171328343-001-banksend-fde9",
+      "20261115172149899-001-banksend-856c",
+      "20261115211138710-001-banksend-1b47",
+      "20261115211555715-001-banksend-6c4d",
+      "20261116080803416-001-banksend-19da",
+      "20261116083436278-001-banksend-9fa7",
+      "20261116122211248-001-banksend-e60b",
+      "20261116130233313-001-banksend-9c45",
+      "20261116172135880-001-banksend-557e",
+      "20261116180156839-001-banksend-a808",
+      "20261117084636930-001-banksend-9b1d",
+      "20261117084736426-001-banksend-8902",
+      "20261117123208182-001-banksend-06ca",
+      "20261117180402294-001-banksend-c398",
+      "20261118094926246-001-banksend-1ab1",
+      "20261118103212886-001-banksend-06c7",
+      "20261118111930494-001-banksend-9ce7",
+      "20261118120232114-001-banksend-6f81",
+      "20261118130410663-001-banksend-f78a",
+      "20261118131625804-001-banksend-9202",
+      "20261120075115387-001-banksend-eacf",
+      "20261120075136332-001-banksend-0a45",
+      "20261120131549674-001-banksend-c125",
+      "20261120133615131-001-banksend-09a2",
+      "20261120135111069-001-banksend-eea5",
+      "20261120203539756-001-banksend-99fc",
+      "20261120210449474-001-banksend-b69d"
+     ]
+    }
+   }
+  },
+  "invoices": {
+   "manual": {
+    "I1: posted again (carried in more than one act)": {
+     "kind": "COUNT (I1’s, read unedited)",
+     "count": 4,
+     "ids": [
+      "529897f344587101c912e4973c0e305d387e9e7e87f4be04ccc8b81c7072539f",
+      "a712e5b121b8bea5de30bfe409546def76ae0a6df1a022b17bc7add3be02f2b5",
+      "af1bec101f563e02d47f35ee27326928c3e43ebf569778dc50f42e63a2ee1270",
+      "b5eb375087002038f2ab77ab27e63c22544e75002ab360bdb83b7ad5ea6d1e20"
+     ]
+    },
+    "I1: reused: carried by more than one signer": {
+     "kind": "COUNT (I1’s, read unedited)",
+     "count": 2,
+     "ids": [
+      "a712e5b121b8bea5de30bfe409546def76ae0a6df1a022b17bc7add3be02f2b5",
+      "b5eb375087002038f2ab77ab27e63c22544e75002ab360bdb83b7ad5ea6d1e20"
+     ]
+    },
+    "I1: reused: tied by memo or field to more than one Terms": {
+     "kind": "COUNT (I1’s, read unedited)",
+     "count": 10,
+     "ids": [
+      "194097413f96f879cdba82b73afd2e7c34b2e67ef06eb066d6f7bd20adc198c3",
+      "25ca653501fe1757ca2fb1df90ae978b3aae59c86cae4f9dd9c8f8a93e49c5b8",
+      "48276bee9abcccb176b3b00b3c0b27cd518facef569e96f1ad3177243e263e0e",
+      "68bac6b50ab4a98c1a719395c39190045ffa1981ae0c04aba7433fe97ceeaa05",
+      "743024f52e106210b12b99be256c104e10cdd432dbd5b4fb1ce2bc7c8660300d",
+      "869233636078149ba5b4f4b7bd932ee16385e3de1f034f04149e2d84f457ebc3",
+      "8a83f2f54ee0ee892212365a4892cce3658431b5ffc4c828a606f6056e583e2c",
+      "939d3b8f33020bb8c3fa13609226454a5ea5849be7a15c52bba6cf027f417fc3",
+      "dc07ff333f33a8f103039202f6a3da3ab9abf6be707b59fc8e8853e1a24bda92",
+      "fb9572a0d7cf4d216ab6661e6cd7fb6afcf6dfa62a8365d2dc3bf2118c9dca19"
+     ]
+    },
+    "an invoice in no public act: it reached no home as far as I can see (9 keepers; it may have gone sealed or outside MOR)": {
+     "kind": "COUNT",
+     "count": 37,
+     "ids": [
+      "020111e881a299a357d8f2683d9f08dfb312929f3187baff10aab4a80ffdca46",
+      "140449df6059f9646aa5a37b23fba6acb1796c9b98780e6fd45bc7195d2dbab2",
+      "18006faf5554714e882de5775a65883f6f00ed415d969ba533c4d75e3117e8b1",
+      "26728f703a40729d489de73eb0bfae5fddf1efaba742ba38d6cf0d851c4a439a",
+      "354cec4168f71870c1cf754d3e5cff49cb67101233b4342a27ed7ff7d448ccc6",
+      "3e805d649b3ad7684c86601d0a3e1c4f76d46a531d03dca04f94b4079ac53db7",
+      "4364b61407d0936dc1774b865b3735a6e89fe610059bcae700aa6ad3645bc9e8",
+      "4b821b4ee65a3ed36fd01d087ab6b18ecf79e3c2acad22a52693fe1dbdfd1b65",
+      "4c6a02909e3e1ada2845e55da8275e6974c39790e91ef8a19d050a81d40317db",
+      "5a3cbe41b60963fe9b380e3994909f93a8fc35f62de3ff24ee67e3e4bac27842",
+      "64b2eeaf45cb31e00c54bc960f3e5aa09165cb7597ff4977f1f163cb65f270a8",
+      "6c67608f1988cdc418f0e9ac820f09cda536502a3eae5c34e13dab6e8069e1b8",
+      "6ed0a57a8df7cf0bfc73740fad3f1179759901e42716578fc28aa6dc032834f3",
+      "7362539ce52bcf280dbcf906cad2bfc30815e3373a8b0843e8677b51d1cd0629",
+      "76d0a45feedf86c3c9956817220f3dcd457fa0f8d5057c23e1df350bc29d8d3b",
+      "775ed41b992b403dae7a19b2f3c8752485b693a2224b81d70680f00f47b95501",
+      "77e68b338e5ae1b65bfa95809cc1e756924a1596aea96bfa2d462c0985baceb4",
+      "795f728aac44b0d19d39b2bae90bc8a1db1b27e05a3f8d490fd772c288d4e1a6",
+      "79a787b2765e8822590dd7b8b225058dd244e8ebe6f26e90f4f829f87a9b6999",
+      "7b366efe940a5b1966e597bae0d1071ef371fdd84dc0299ea4c7e35050e4291d",
+      "7fd06592388b070dfb87a67c38994708a0e74e130f4e810e53659c866558aa6d",
+      "7ff76ae370d97fd0fd222ef00c7dc202965534ee64a699b536bd53437a1d2bd4",
+      "9e3789d0db6bd4fdd454f523f1b5f83a2b044623cc6c091427cfb327bd4df87b",
+      "9ee6b0866174369a4b12b307f0868df3824a95d42ef43da28b37dd92afb44158",
+      "9fcc9ed695a40f850a65ec2bc655a0da9d34befeaa137e724f493c6f65ec4603",
+      "a074401ac75d6562f983f3542312dc4ed8cc349f90165e7f7d0572dba7c2790a",
+      "a147e2fb5e2143ee4ea49a3e8a59a98276f09dfb97acd1d126df04ea3fc2a8c0",
+      "a15838d4227e98c9acf0d971aa38707638e8ec1164f779909d5fe7498e42e6d0",
+      "a3520677caafea66b5217a9bb23aee4200e40f4c58b6965e8f1bb1da2cebb080",
+      "b4d77a5b5e9505c49d1ae819a395b9a38b66bd81462b383426b10e8f5dd4a726",
+      "bc836268d8e62d2d8afa0c7bf134f437b4d9415868c0fcffe12500939b7eef30",
+      "ca0609038cd775584199e88a9f2b5524cf7207c52ca1515dfe0feb05c0dde6f5",
+      "cb34f89e2c494ec4c6f1112a62f696f8656fd129967d4b930db048c5faec95f5",
+      "ef6d3e4f4a0fe4c70d148996d50075dedf527d93c267ebba8a8be65b24260735",
+      "f2b79eebbb1059fe1fdcfde13bce4ba1c8f5387465be97042e4b65b18a00d15b",
+      "f3a86932f0eb9d505e4e2c3aec2f6b2b9fcbeb59ff69a5c01677a69f39237ee0",
+      "f5f5cda6fd184eae810b49f3a492a18186cf5b2a76c641702795750dbcd7bf39"
+     ]
+    }
+   },
+   "batch": {
+    "I1: posted again (carried in more than one act)": {
+     "kind": "COUNT (I1’s, read unedited)",
+     "count": 1,
+     "ids": [
+      "fcb5de65cf511880c840f38013e9808432a9754686a107304b3969944431a75a"
+     ]
+    },
+    "I1: reused: carried by more than one signer": {
+     "kind": "COUNT (I1’s, read unedited)",
+     "count": 1,
+     "ids": [
+      "fcb5de65cf511880c840f38013e9808432a9754686a107304b3969944431a75a"
+     ]
+    },
+    "an invoice in no public act: it reached no home as far as I can see (9 keepers; it may have gone sealed or outside MOR)": {
+     "kind": "COUNT",
+     "count": 10,
+     "ids": [
+      "121e0e6933728be061a7c1b1c886bb3397989fd7f8e22d36f6f99d1c9123c558",
+      "1338e02c83354c3cbb162606e9b837e1dfe35b58463a9a61d13be6a14c337d8c",
+      "758ec6816778d6cd8156dc44c4a9b98dec6bfdc81b5aa05f1409c9a4fb12f707",
+      "8b4829a33a50292bd14c9b699f945116524b0a2317ba42e3d142ca46113067bf",
+      "a71c5aca5eab15de815cc96b0b244a6d901bbfa3945ec21c9a42cdbdfe1976f5",
+      "a9aabc2289ad692ac8f1a87f7f34bae2a11aae85c5391d4204992afafdf986a7",
+      "d0b61ee1bdcf93e1f1b376717efb0cfd517dc4941bd5d3d4c534e1b6faef5d69",
+      "db91a152f14550f9dde9d2966280ce52a38254bd6791c0dc99ae477bcdd5b8d0",
+      "dfe2b0b080306b87c6907af6328abaf93fa21880f3aa570c73cedeadc70988f3",
+      "e79a76ad4d5ac1ae38d8434ff108a790f7a9f167eac28df2bccb7a327cbe5e60"
+     ]
+    }
+   },
+   "answerer": {
+    "an invoice whose every carrying act reached no home (signed, never lodged)": {
+     "kind": "COUNT",
+     "count": 1,
+     "ids": [
+      "27d23c1126ff11032acb4c189dc7910dcea06153d10e05df91c31d1cc87c5270"
+     ]
+    }
+   },
+   "other": {
+    "I1: posted again (carried in more than one act)": {
+     "kind": "COUNT (I1’s, read unedited)",
+     "count": 13,
+     "ids": [
+      "246c1a2a41bb4dc402270119d4f742c0395203971983556229a681f93e691397",
+      "31b39430a3177cc682cbc84b7de20ef1c93129690fcbe36b2db9a298aff7dc3f",
+      "44f1056937630b57a3bd90817bd85997f3a07b76ee142d7513c14e8b084afced",
+      "61732c6eeae6c0af3558488a8ded341b8c1d54f470197a49ecea188af120dc2d",
+      "6936c3ddfa2d1823b331a1dc97987035a944386a7c8f1481d1eadc40317fcabf",
+      "722bf10fb0ed2c112b14fd1839e8fda990568c0652bf6cb8f49e73baa31e8402",
+      "9e0f546d6e2427fefab9c4f604987b1f33d9e1b7b6290cfccaba530b4093369d",
+      "b5f995f25e2eac1e1491dea4337e16419dc2ec9c90b3754c99e17f5119561cae",
+      "d9c55cb32fac0c38feb158b937c72b499d399dd9e2a5783368d43631181c47f9",
+      "dae6d99b6b3c33d2228436adc7068caff3e0ca42598582bb301821afc7774e2e",
+      "dbaa4e755b0c3b5f53e96eab26a252b1db050a0bf296f3853b85bd2f680abfc4",
+      "dcc3f3f416d1a7ecba722a3940c8c7879a4601b81a914a5da0d356da5bc54859",
+      "e3fb755868dabb5abadc9c0f9a2fa099fd2bc1bdf7357c710973561df96446a0"
+     ]
+    },
+    "I1: reused: carried by more than one signer": {
+     "kind": "COUNT (I1’s, read unedited)",
+     "count": 2,
+     "ids": [
+      "246c1a2a41bb4dc402270119d4f742c0395203971983556229a681f93e691397",
+      "dbaa4e755b0c3b5f53e96eab26a252b1db050a0bf296f3853b85bd2f680abfc4"
+     ]
+    },
+    "I1: reused: tied by memo or field to more than one Terms": {
+     "kind": "COUNT (I1’s, read unedited)",
+     "count": 17,
+     "ids": [
+      "44a0b350507050b004a93e7844d68a49c67390e720b5e2ba6977fdd18f43144f",
+      "5059e04e620533963b9e91fd72e1753c3f8172dd8ad128ef41f52735b198b745",
+      "61732c6eeae6c0af3558488a8ded341b8c1d54f470197a49ecea188af120dc2d",
+      "735df2631b7972734439720b597af4221ac9b802af85894da0a3cc75121513f5",
+      "7ddd61d1380fa2c2dfaae60cda4d1f18d9be73dfebb3181c003fe5bf05967766",
+      "7e1559fc0aba2cecdc2bd7d5518606f0cf1e4e67d7c6c291086a876c44d7a255",
+      "93ce266a2f893e904a9e3c79d9e26a24ef4dbe7547e4f11b49cdec9b06769f5b",
+      "a0f2a3be928d8bea56dc8f1c4bf35a67fb3121d05895a65eccaf56e86eee7b8a",
+      "a46d9f87d605d4abd7cbe015b3718ad7f06e154e45d0a3ee1b6ab959106e0cc9",
+      "b5f995f25e2eac1e1491dea4337e16419dc2ec9c90b3754c99e17f5119561cae",
+      "c779b2c0127cdf057c60655eb69e80198a25232e20ca8b9acbe6e9cac0edeaa5",
+      "d9c55cb32fac0c38feb158b937c72b499d399dd9e2a5783368d43631181c47f9",
+      "dcc3f3f416d1a7ecba722a3940c8c7879a4601b81a914a5da0d356da5bc54859",
+      "e699a0503b77c9efcf970a888ac21119bf1f9cc2e4998c9f8e872f8e4c34f99a",
+      "ec43ec2c5eb7586725e589e34072618276be43c31ed3e6a6f9bf88398fb2dc0a",
+      "fddd67efd07f187c10c189401eb94c35483c509d8d8742423caf2a2c8f102d11",
+      "fdfc8f8669b0e81cd6b69035a29be6f542541250ed38bb2392c3aa052c071fb4"
+     ]
+    },
+    "an invoice in no public act: it reached no home as far as I can see (9 keepers; it may have gone sealed or outside MOR)": {
+     "kind": "COUNT",
+     "count": 156,
+     "ids": [
+      "0747255806bdb289e12b88e688444f8e7b10b84734095cad6d48713827dc5264",
+      "08d51ad7162fab933e7dfc17664f948ded19364f69d9daaab2e04c16612b96d7",
+      "0aa45302e93feae85726c0f88e39076d6100b7e889f2a453403459204af9cc3d",
+      "10465309d09c7357fc211c984fc64f9e009f5dea0bef75198a2b6478e1effc1e",
+      "11409dc4f5f22c040a51197bf6216255c0ebecaf1467b1b3785700a7ee1687aa",
+      "13378df5c4eb3a4fe3821cebfbf4c2e1d3503fce8278b58e0518591b5b19a8bc",
+      "135a9c61424ec52f1b9a81884edf2456e06215ced37b911c77780eb8fd7e25d6",
+      "13f21c89b97f0816b1183fc1f958b322132b3d56dbe035b6633d0d8bc3ada79f",
+      "14500c6d2cb7ed13a17e8c6b591c6b35c0d55e142af36a95706b204aeca32c72",
+      "1636464e240cdbeb3122a59a9103a70f63c601f6c819639e3a180c2e2e38b98c",
+      "17186e079da5df56c4b5bbcf0de6f5ca0234825b1360fb3272d81c1e2821e901",
+      "191749fd41f8f68c3b45d8e75d5bd909b09613ce4004575355a07bfd4cfe2f7e",
+      "1990033e128b590e1278ec20a8dc3ff5b54cff9c2f3ba38282b19030acf4153d",
+      "1a5c6153d6934881547b8e80ed4811f64449221a1cb386af1845e04d005848a5",
+      "1b21fcabc08d31d9986adc2f312f4701e66193abe2726be330f11c2dbbd71ff0",
+      "1b97f1a23f9f338d4708de168c960240d4c942864ef410d8f0a64ba6aea4ad4f",
+      "22f8dc6aef0f4052bad404e970823cc695cd43b0eb3052f4c4ff88366b683659",
+      "23423b797430201bbe960b14c5bf4f58085eab02a29817e22c2ccc6c93656d75",
+      "2535d52ef1f863c9f894542806ceb1656a4fe983616cfed899adf095d43df6f4",
+      "255c6d596d12243fc4e4fd6967947d19768423bf92b7b97bdcc5f873cbfbfbb6",
+      "25c83384b20b9504df8d4c50ac946c01bf86ef375df929606fe7f4c22cab668c",
+      "2719f3fd7ae1cf5c553e59a188f09c0aee42646eed1f011c44d945b1a962a828",
+      "27e9f2cf0cb6580b029b1cb03c40fc94cd6ac10e442cdfe9fd7ea8481ec81a65",
+      "288af53e60241e903301460ebb78c268ec40b89c1f9b89dd3ee60eeef563ed04",
+      "289e4b7753da68fe843499eb5b8c7656a2bd340300c732bc9cd90582bd641c7a",
+      "2a80f14dbd98b38086daa7dd11981700d1367add47e302b6e3b12eec3c2cb81b",
+      "2b40e44d210298823f63267a8717a330202d872979363c3c7633ba9d93049f60",
+      "30469c6686f3bd51c27359bcad2bbb355686aa2463b49dbe77b85a44757da1c3",
+      "30f4d756772d3dcbeb2bdede079dab1b5fbe395db873d7bf60a443288b0d6603",
+      "32246c521578441a6fed552e76f415bf22fbea3a38b31c9a19bf778d3a831794",
+      "35dd6d5297be7b6affa6e7ac2e4d4a73fe460057b86d1c305f7e34d84abdd7ae",
+      "36085230b3f05f7b8d84f398ba41d667014769bd8388f91e53ac9d319de836a7",
+      "37589846b64ca7a665dd5e1c5b6fb6afaf5d6ed3cf40b55a49b27cc985ddce5b",
+      "39019733417f22b40cc1428a6df961fc1634afb2b53323560d676779f0463a22",
+      "3e508057d59484ec65e360a471ed6b95fa2f5a867858be5c22ea9ee1cfb238a4",
+      "3f23948821b8e3bb3c156998d429cd1eed6db2321aaad923da3cdb299e7be8a8",
+      "407e2c8da09cfcb31ecb715f508529b18d310423cd8235990f9d13ca7518ef79",
+      "447a5711eaea761d884f2cfbe3e21eba9d16eb0bf4a4822fee793dc5f0ffbad9",
+      "44b5a373d629f1497638f38b02d9d1b9eea35a1fbf37a69b25c6a1f1870c2022",
+      "45c053493cc183e1817f2f5d3e9ff73806c88d834d7f17918912b5e2d6985c46",
+      "467c2447653dd13f60d4061e7485e4561873629bced670f1c08f40ace5761247",
+      "46b13151c948075ca22802776517de883d6249bcb62d58986eee4e9818b0a56b",
+      "4beba45fa39d3f066044ba2a6c9ce1d5bf4036aee24ddcec06012565f4b978c0",
+      "4e242352882f5d2c20b845bad65f517b9328c6a4a4abe74181cdd48b61aa3235",
+      "4e751d4cc9c1ea81b89a9ac80803fb84543b840c6d3b2359af29279d70b210f7",
+      "4e9fb1a274ebb4396cfe4ab1df20a4e8536e2dbb07aa728f8eb9d8e8f979c376",
+      "4ea631b470efccf80893aba93a0b72ee6aa9dcd76caa93758ed108ea150623f7",
+      "4eae5a8eea77f2185dd747f8bd8a868ada1d0ae91417bd01f63e10242d0508f0",
+      "4fd078ceb4ac5ac09d20aaaa34401939b1ffe7147c51900757f8f74459ba54af",
+      "501e170ac0429a96344f2ed654e81bcecf195127ab860473a1f80ac752a82789",
+      "50398d30679bd09793f46fe0d599512c4235388bc67b9ff536892251846d5271",
+      "52630256b8888ac5a3afed94e01e5361f555b5ae6e1e055ce80fcd50b38466b1",
+      "52804c28fd881af49afbe4ac240856de5e3b60157badde64506580383e6545b8",
+      "52825d842600f46a4ed0ce74b06662c9e4860f76636950fa677d5443d7464f94",
+      "528b1789cbaa763d1ae7ecf5e80abf63c0f295f8639460d9e5052d9f7262f0bb",
+      "5345cdc11f3d81a73b9c1d3c0a6cc93f64e0aae90f13e5e8f126fd7abed12548",
+      "53e6234ffcbb9d37dca01f399ed13e653c1562d10fb4ff0ddb1c53f3cb3f3106",
+      "541f3843594b0c36dac35c55d57a911e5eab25f41b6e28883cf82bedb04e38ca",
+      "54be4652638dae1049c948f3198c7059e660021ddab9bbe03623541541f21cc3",
+      "56a8e01c1c8396ec67bbe7a7beb244800cb81917ee2408d0e543aa2bfeb7489a",
+      "5833552b91fa2681cb9a9ef75c4c1589f89580fa351cc1b0e2d9d9ccb0a72ba6",
+      "58a743e7619ade7a75ae8e9d3b250049e07c7022879534703b94c88dcc8951e9",
+      "58fe3019a587727f5faf9b83d86eea01b043e82a3d7a8a4930fa613199eefe48",
+      "5abbe27f2ff878ac9b3cb974af8c25788dd6349f5eb64df6032aa5a00dd5c070",
+      "5b82f0ac9b8ea4a25c5b75d67ffec5033a8208afd7c57e9d46c8b69f4c4f7514",
+      "5d5302bae50a9b0967eb81e6684a3836e32ad2153b60e1b1573af18910f95d0e",
+      "5ea7c14a697fd31ec3e733c3744bdda4cfd94ccdf520410af74bff9364ac73c8",
+      "66d18d4475755cd0a18712da44eabc9f800e55e7af9b91da76d78cf8d4afaf5c",
+      "69d5d85d73cf4a0606b9dce17d123af542b288b5a6386b5a4b361531b2ef2f3a",
+      "6aa971d604967aa49e2da621b80e9cff7e5eabd5970f44ff6d0e40ebc4ade68d",
+      "6edeb6b5fdcaa477597b4d337f8eac2930cc339ff39be2507cdb89d7870a9d5b",
+      "7126ebd4bd06ce373c776519f433309422df4fb2dbf5c75b44363b597802fe54",
+      "779b6e40f060d0e2cd9622d8c7b7c0a5500b7813eff81cb38ca2e47bafe60e14",
+      "7be4379971acedebe67991a33567659c44dc457650db3f4fb214771663a36bda",
+      "7ddd61d1380fa2c2dfaae60cda4d1f18d9be73dfebb3181c003fe5bf05967766",
+      "7ee18eb287bb8c242aff570cd413ec2e0792396d496ed4306c12c5efdbd3b2f3",
+      "81573799636e6ce2a79d96e3c240d9973367f1d6107741e72d1fa639aec91d63",
+      "81affa9cc2b5fb9c977cf382739c1945d9f6217c6818875fd3dbcf05e39a0c06",
+      "8500908562fd1ffeb491cc30f8735c47786c2a25644836a932febafff5895a30",
+      "8652702c61feb10219ed3003368e24d19b7e76509e4bde3fff67ed74138693b8",
+      "865656c083892f25d0cfa47702abbb093d50655996b748cad9118ef97a6e81ff",
+      "8820aa4eb519dc30a272c6b71a1d4bbb134a1740432d91fce5e0208c47a1a844",
+      "88802c4ec29ade51dd38912a9a54f721cbd6647b75cf6f81da9f5ba6c2bb7030",
+      "8a7821ab2eb42a7cc6bfbdba7d7e93db73c4314398e9768568831a1d8519c033",
+      "8e00e9201fe458769831380e290bfa4ae5f18af2532300f797e12b1256943b66",
+      "918b1a27e6f9aecf4c6caefb11e31d000f026aec344d354f39e79ede98de53f3",
+      "929d311e1e22a0de62d4f041a1f6cb60bb3fd9fff2836eb577cba1f0d3f5acaa",
+      "92d14703d6f00d5ef15d05e34497a802e6add72e9d76cc34e88d7c67391f6d22",
+      "938fe4fb11a74b9b7c698f56a43fddc43989e8767bfe8d2b051a136e17ea2e22",
+      "941799485636135c9d1e08d0fe097061702bda8d071231766f1f61f1f4f2e621",
+      "97a28b41fdb0f97202490933433a84f3be71a88c9713cefff5a9c811b69cf2ee",
+      "9ad6a80a675b66ec6e843dd78e6dcb4bd8827af08c6dff74190f106389ab4f06",
+      "9b702e572015b05f0e7050abcde8c5b2fa58b92a93eb3bd28d457aced347f836",
+      "9dd2f502c6af2701930719ff77c7224a0fcc6ad6566d24781f0e9062ad97ae77",
+      "a0ab87c8c57e1cb12d11cce98186aca95afd181aa1d2f89e828b4226b41abe09",
+      "a1086a3d1ee120e4bf8ce5c0c9f19e992c08ddbe56ee635e4427fd24dc198d21",
+      "a208cd62a838f028d701fbb53a40039009fd62608e02c9e8faa314173a56552e",
+      "a251ff3344295d900e73caadacd0983747ea9f4dd7bf61d05934d57f34295231",
+      "a2ea8144c71603cab0d28a0eb51fc112d5a8de455c706b0e19cc89442ee81d62",
+      "a46d9f87d605d4abd7cbe015b3718ad7f06e154e45d0a3ee1b6ab959106e0cc9",
+      "a720ca66b6f4f5699cab2b6a8ae139296948902eea78cc98fe46529e42054447",
+      "a74f95ee742717701dcd56ae5fc3c15c318658e99024ad552064378d1c335ba4",
+      "aace456d03866d215c8899dbb7ec00677063a9a0af3330cb7716223e5f41e65a",
+      "ac7480001a6a78c7f6877a021bced7f3dff7bc4b408181ee65456e0b7259245a",
+      "b27c9e4a105d3200d7e8d853773edf9df19ab8dbfbb469dfafd2bd6511ce6744",
+      "b33b84861dec22a31286d56460a47471c303dbffbd658772dcf1e858c964010f",
+      "b33fe70ce16b0db64d76a6d734902a4dbba5098cf06d27fc1d4e05f93d1f525f",
+      "b424b483be61f4c6840293ee7749d95d65c6562277e3ec2f36f8290d5f79df7b",
+      "b583c890375f881e65f0e19022c01fd8da2ca959038b0d83a53b1c244456aee6",
+      "b788d74ac1cdf7af47806997bad9c4db2876e14653028bec02c141d9534a7cde",
+      "ba502a3e6d33547f983320854dbc00c43920a086bdcacfc4cb9e57c9c3edd7a9",
+      "bee7f12f784608ff82819576a080142cdee0eebee668c91fb7fdc5906544dfa0",
+      "bf02adfc030b06da8ee6651e6bec19c06d59e6ce6e85b96d8cc9185fecfe3aeb",
+      "c0433bda9a2766e28863617a96f17715a586bf1d82396f85aa7709cf519ce972",
+      "c3742c92c386daeb32ca2d8c6020e665d87705364431f0a30ef60ee22f02efec",
+      "c37ce5bb2966c31b397ddcd5979021e4368f15e07d516e3ad61286cf2dce9613",
+      "c7840bb4fe06d26d4cbdc2e4230c797666b0461345612dfe24927dc702b55f95",
+      "c9274f954d3e7ce118b185175ed0428fe3750b0510cc0174c118095adfebd3fe",
+      "c9cd87e3620195d7c4666a6501ad0bed3ef6142ea762ab81b84093f00a315df8",
+      "cbf06ed69d3bd52f2c20e011ba22be8251b68bca1668dee81b855db1e6119492",
+      "ce59fab5087fccbbcee5772cfb40e572fc8292c62800d3f9b1b7575b03765215",
+      "ceaf752da2c9d6292d19dc097588646859b4099c25aa1bb8a3e8abe6e464a604",
+      "cf73ccfe9c4629cd2afc8009536b8082879fa6bf20e5c5245a478e9d03eefdd9",
+      "cf776d0682d6468ce519af17e9927bf7469564acad48b16d9e0b0d7d90f956c9",
+      "d2c0603ab3e58ead5bb2f9abaa4c27072ebd71ee4a910306fa1915e1aaa518d0",
+      "d37a4e28a29ec09036ce333ca3d8acdafc8d479729174894dd8836e4028afc5f",
+      "d64a18550fded2905037bb5d352e28fed2ca81b5e5ced2c637dc0e04a49800d3",
+      "d6e4d282030e793e769e25e42a96cae3f493e3ebb9a9fc2302c3a41a5e07d916",
+      "d8252fe4f5d8aff23f377f786b42725c6ba51df9120beabe9682a5f0298de88c",
+      "d8d790240839a175a6d655a812426468405ec7a078c174574fc47a3694857f1b",
+      "da6c4f560894569cb26da795ce845cb38e3f5443a6bddd89d01baf5608ff1d22",
+      "db8a88835c7ef1ed6c5535c3d726c251a430ec65fb07470a63650543d8f98ea7",
+      "deba582ec51e5f638cc20e6691197db44568ae482a472d5228273d6f64681b52",
+      "df4e65786ae3ef226b8ccdd57d36916e05dc037fdce17838ab7c699a8a27df4a",
+      "e170af5a6d3d42d6d3b3b21019c7f2fe203c4f8bad39ddb81227763f02570ff4",
+      "e2587010a9beefeef0a7c52ab43385cc05f08615f837f2a386d3c62e81d934fe",
+      "e43ec5af2ceef5ea020a4f0050038855c6661c5c64ed7621204c9c81b01c1399",
+      "e46c5d31f583b62e927182a040fb57ab803f12601ba63cf39bb0e49fec2522f5",
+      "e5010425813b005901ad0135103c6befaa8daae52d371d963db32172efe4fea5",
+      "e69faf17a46ffa027106a4982ccd8c448ed6809022c88e890e562df633748069",
+      "e724903bb1c8c5ba9658291d9c4b17543ea42da0019b6b9f87feeb7da0773e55",
+      "e826c1debec21dfacbaee8ea0d20337fefbb7459cce475f4c0a80345baab8c0b",
+      "e859ee820a656680d7e08011f1517c444cdca9eae96adc7970b4982c17847473",
+      "eb6e68ff4493a8886e63719a5888b749a7c37980fa3c3423855bb2ebe4124e12",
+      "ebcc892fefb5e391f8c9ab9eccc965a9e0c4cef7f30a32536d30487127b6c93e",
+      "ee7a39f3ad80f45d134de84367d9bff9a3f53dde29bc4516ff031c85a5f91128",
+      "efa10be4c8634dbd627716cd58216e2b1ccbea2ae71be6b0676f6722aa8045fe",
+      "f0ccc2a1e4298899999301196868bb144137c9adca0106f0a05e1e49f89841e9",
+      "f1f3623fa81c9178d34d59df6e68a0c0661830a01ef34cd3588148a0cbf9b83e",
+      "f341f1ed0eda4de275aa1ade89eb2ae70da6f5716f2504b6d4f343238adeacf7",
+      "f5559e0f502dcce7b00cd840821dcc5f331ca7d2aff8e657e650709ee139694b",
+      "f97e27011ca020b21cccbaec0d2bea7439a22f9508dd84d9785fc56f273f6582",
+      "fb24f32546a16f2bdb17e819587d3e1fa7ffb4e83cae3cbe33a9595faf7bf078",
+      "fd6f4a830a5d04610a65609f6e3071e6773520b8f175867fdb527df98a800fc8",
+      "fdd241d64ebfd6e5a38ef9405db4030505149a369868f112f21997ccbf623ce2",
+      "fff3854229858330dc3df967804134923a2d79e6a1e52df4d103ce434fac27d9"
+     ]
+    }
+   }
+  },
+  "one_invoice_paid_twice_by_the_bank": {
+   "kind": "COUNT",
+   "what": "an invoice I1 ties to more than one payment by a match (not one of N)",
+   "count": 0,
+   "ids": []
+  }
+ },
+ "elegance": {
+  "manual": {
+   "kind": "COUNT, payments whose invoice I1 matched",
+   "payments": 91,
+   "mor_acts_per_payment": {
+    "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+    "median": 2,
+    "min": 0,
+    "max": 6,
+    "by_count": {
+     "0": 16,
+     "1": 17,
+     "2": 34,
+     "3": 16,
+     "4": 3,
+     "5": 3,
+     "6": 2
+    }
+   },
+   "rail_steps_per_payment": {
+    "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+    "value": 3
+   },
+   "mor_signers_per_payment": {
+    "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+    "median": 1,
+    "min": 0,
+    "max": 4,
+    "by_count": {
+     "0": 16,
+     "1": 38,
+     "2": 30,
+     "3": 6,
+     "4": 1
+    }
+   },
+   "said_twice": {
+    "price": {
+     "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+     "count": 55
+    },
+    "payee": {
+     "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+     "count": 68
+    },
+    "terms": {
+     "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+     "count": 22
+    },
+    "invoice_carried_in_more_than_one_act": {
+     "count": 3
+    }
+   },
+   "online": {
+    "the_hosts_bank": {
+     "what": "every payment went through it",
+     "count": 91
+    },
+    "the_payer": {
+     "what": "at the moment of paying",
+     "count": 91
+    },
+    "the_issuer_after_the_taker_asked": {
+     "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+     "count": 28
+    },
+    "the_issuer_ahead_only": {
+     "what": "no act of the payer before the invoice was made",
+     "count": 63
+    },
+    "seconds_invoice_made_to_paid": {
+     "median": 824,
+     "min": 11,
+     "max": 159278
+    },
+    "seconds_request_to_invoice": {
+     "median": 943,
+     "seen": 28
+    }
+   }
+  },
+  "batch": {
+   "kind": "COUNT, payments whose invoice I1 matched",
+   "payments": 5,
+   "mor_acts_per_payment": {
+    "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+    "median": 4,
+    "min": 1,
+    "max": 4,
+    "by_count": {
+     "1": 1,
+     "4": 4
+    }
+   },
+   "rail_steps_per_payment": {
+    "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+    "value": 3
+   },
+   "mor_signers_per_payment": {
+    "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+    "median": 2,
+    "min": 1,
+    "max": 2,
+    "by_count": {
+     "1": 1,
+     "2": 4
+    }
+   },
+   "said_twice": {
+    "price": {
+     "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+     "count": 4
+    },
+    "payee": {
+     "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+     "count": 5
+    },
+    "terms": {
+     "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+     "count": 4
+    },
+    "invoice_carried_in_more_than_one_act": {
+     "count": 1
+    }
+   },
+   "online": {
+    "the_hosts_bank": {
+     "what": "every payment went through it",
+     "count": 5
+    },
+    "the_payer": {
+     "what": "at the moment of paying",
+     "count": 5
+    },
+    "the_issuer_after_the_taker_asked": {
+     "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+     "count": 0
+    },
+    "the_issuer_ahead_only": {
+     "what": "no act of the payer before the invoice was made",
+     "count": 5
+    },
+    "seconds_invoice_made_to_paid": {
+     "median": 62,
+     "min": 45,
+     "max": 38827
+    },
+    "seconds_request_to_invoice": {
+     "median": null,
+     "seen": 0
+    }
+   }
+  },
+  "answerer": {
+   "kind": "COUNT, payments whose invoice I1 matched",
+   "payments": 1,
+   "mor_acts_per_payment": {
+    "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+    "median": 3,
+    "min": 3,
+    "max": 3,
+    "by_count": {
+     "3": 1
+    }
+   },
+   "rail_steps_per_payment": {
+    "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+    "value": 3
+   },
+   "mor_signers_per_payment": {
+    "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+    "median": 2,
+    "min": 2,
+    "max": 2,
+    "by_count": {
+     "2": 1
+    }
+   },
+   "said_twice": {
+    "price": {
+     "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+     "count": 1
+    },
+    "payee": {
+     "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+     "count": 1
+    },
+    "terms": {
+     "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+     "count": 0
+    },
+    "invoice_carried_in_more_than_one_act": {
+     "count": 0
+    }
+   },
+   "online": {
+    "the_hosts_bank": {
+     "what": "every payment went through it",
+     "count": 1
+    },
+    "the_payer": {
+     "what": "at the moment of paying",
+     "count": 1
+    },
+    "the_issuer_after_the_taker_asked": {
+     "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+     "count": 1
+    },
+    "the_issuer_ahead_only": {
+     "what": "no act of the payer before the invoice was made",
+     "count": 0
+    },
+    "seconds_invoice_made_to_paid": {
+     "median": 1662,
+     "min": 1662,
+     "max": 1662
+    },
+    "seconds_request_to_invoice": {
+     "median": 159,
+     "seen": 1
+    }
+   }
+  },
+  "other": {
+   "kind": "COUNT, payments whose invoice I1 matched",
+   "payments": 25,
+   "mor_acts_per_payment": {
+    "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+    "median": 0,
+    "min": 0,
+    "max": 2,
+    "by_count": {
+     "0": 13,
+     "1": 9,
+     "2": 3
+    }
+   },
+   "rail_steps_per_payment": {
+    "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+    "value": 3
+   },
+   "mor_signers_per_payment": {
+    "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+    "median": 0,
+    "min": 0,
+    "max": 2,
+    "by_count": {
+     "0": 13,
+     "1": 9,
+     "2": 3
+    }
+   },
+   "said_twice": {
+    "price": {
+     "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+     "count": 7
+    },
+    "payee": {
+     "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+     "count": 11
+    },
+    "terms": {
+     "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+     "count": 0
+    },
+    "invoice_carried_in_more_than_one_act": {
+     "count": 2
+    }
+   },
+   "online": {
+    "the_hosts_bank": {
+     "what": "every payment went through it",
+     "count": 25
+    },
+    "the_payer": {
+     "what": "at the moment of paying",
+     "count": 25
+    },
+    "the_issuer_after_the_taker_asked": {
+     "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+     "count": 3
+    },
+    "the_issuer_ahead_only": {
+     "what": "no act of the payer before the invoice was made",
+     "count": 22
+    },
+    "seconds_invoice_made_to_paid": {
+     "median": 806,
+     "min": 16,
+     "max": 58527
+    },
+    "seconds_request_to_invoice": {
+     "median": 1632,
+     "seen": 3
+    }
+   }
+  },
+  "other, by I1 rule": {
+   "one for anyone": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 6,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "by_count": {
+      "1": 6
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "by_count": {
+      "1": 6
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 6
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 6
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 0
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 2
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 6
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 6
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 0
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 6
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 35,
+      "min": 20,
+      "max": 840
+     },
+     "seconds_request_to_invoice": {
+      "median": null,
+      "seen": 0
+     }
+    }
+   },
+   "rent": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 1,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "by_count": {
+      "0": 1
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "by_count": {
+      "0": 1
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 0
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 0
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 0
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 0
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 1
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 1
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 0
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 1
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 8351,
+      "min": 8351,
+      "max": 8351
+     },
+     "seconds_request_to_invoice": {
+      "median": null,
+      "seen": 0
+     }
+    }
+   },
+   "swept": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 3,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "by_count": {
+      "2": 3
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "by_count": {
+      "2": 3
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 0
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 2
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 0
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 0
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 3
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 3
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 3
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 0
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 1005,
+      "min": 950,
+      "max": 25352
+     },
+     "seconds_request_to_invoice": {
+      "median": 1632,
+      "seen": 3
+     }
+    }
+   },
+   "unseen": {
+    "kind": "COUNT, payments whose invoice I1 matched",
+    "payments": 15,
+    "mor_acts_per_payment": {
+     "what": "request acts, carriers lodged before, Terms lodged before, closing acts",
+     "median": 0,
+     "min": 0,
+     "max": 1,
+     "by_count": {
+      "0": 12,
+      "1": 3
+     }
+    },
+    "rail_steps_per_payment": {
+     "what": "the invoice order and the pay order to the hosts’ bank, and the bank’s paid notice: always 3",
+     "value": 3
+    },
+    "mor_signers_per_payment": {
+     "what": "distinct signers of those MOR acts (the hosts’ node, which signs every BOLT 11, beside)",
+     "median": 0,
+     "min": 0,
+     "max": 1,
+     "by_count": {
+      "0": 12,
+      "1": 3
+     }
+    },
+    "said_twice": {
+     "price": {
+      "what": "the BOLT 11 amount also written in the memo or in an act that carried it",
+      "count": 1
+     },
+     "payee": {
+      "what": "the identity paid both issued the invoice and signed a carrier or is the Terms’ receiver",
+      "count": 3
+     },
+     "terms": {
+      "what": "Terms named in more than one way (I1’s tie_how: field, memo, words)",
+      "count": 0
+     },
+     "invoice_carried_in_more_than_one_act": {
+      "count": 0
+     }
+    },
+    "online": {
+     "the_hosts_bank": {
+      "what": "every payment went through it",
+      "count": 15
+     },
+     "the_payer": {
+      "what": "at the moment of paying",
+      "count": 15
+     },
+     "the_issuer_after_the_taker_asked": {
+      "what": "the invoice was made after an act of the payer it answers was lodged: the issuer (or its program) had to be there between ask and payment",
+      "count": 0
+     },
+     "the_issuer_ahead_only": {
+      "what": "no act of the payer before the invoice was made",
+      "count": 15
+     },
+     "seconds_invoice_made_to_paid": {
+      "median": 806,
+      "min": 16,
+      "max": 58527
+     },
+     "seconds_request_to_invoice": {
+      "median": null,
+      "seen": 0
+     }
+    }
+   }
+  }
+ }
+}
