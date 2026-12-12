@@ -13,6 +13,15 @@
 | His principles and what stands now | main, `docs/lead/principles.md`, `docs/lead/what-stands-now.md` | read at the latest main; cited by commit in each result | |
 | Everything else of MOR | main | `8a71dd18` (2 December) | |
 
+## The core the code builds on (12 December 2026, on the MOR lead's word of 13:43)
+
+| What | Where in MOR | Commit | Check |
+|---|---|---|---|
+| `mor-core`, the core library every crate here depends on | main, `core/` | `1b9776242118dbbe368f9700e48461d80e878997` | named as `rev` in each crate's `Cargo.toml`, and in `Cargo.lock` |
+| The shared test helper, copied to `core/tests/common/mod.rs` here | main, `core/tests/common/mod.rs` | the same | the same git blob as MOR's at that commit |
+
+The code that moved in step 3 (`docs/move/step-3.md`) was written for the core as it stands at that commit, before the MIR. The texts above it in this file are the ground the Dubs' drafts were written on; the MIR's whole draft is not pinned yet.
+
 If a branch moves, work here does not follow it until the Dubsar Suite lead says so.
 
 Work begun on an earlier ground (Agreements draft 26 at `bbcdb0a0`, Money draft 15 at `31cdcbf0`; the header draft 2 at `54e5566a`; Agreements draft 26 at `d631e713`; Money draft 15 at `50dc49b6`; before that, draft 26 at `6b058a9a`, the header draft 1 at `96bd525e`, Money draft 15 at `d0f77ae1`, MOR main `13f924bb`) names it and stays on it until it is finished.

@@ -27,7 +27,7 @@ A live run, on the author's machine where the onion home runs (a human test: the
 ```
 cargo build --release -p mor-harness
 target/release/mor-gauntlet live \
-  --home https://home1.example --home https://home2.example \
+  --home https://home1.dubsar.org --home https://home2.dubsar.org \
   --home http://YOUR-ADDRESS.onion \
   --tor-proxy socks5h://127.0.0.1:9050 \
   --machine-dir ~/mor-home --out gauntlet-report.txt

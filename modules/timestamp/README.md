@@ -20,11 +20,11 @@ A timestamp clock is an ordinary MOR identity that signs one kind of act, a **st
 Make its identity with the genesis client, naming the relays its stamps go to as its outbox, then run it:
 
 ```sh
-mor-genesis new --file clock.json --home https://home1.example
-mor-genesis routes --file clock.json --outbox https://home1.example
+mor-genesis new --file clock.json --home https://home1.dubsar.org
+mor-genesis routes --file clock.json --outbox https://home1.dubsar.org
 npx tsx src/cli.ts run --file clock.json --state clock-state.json \
-  --outbox https://home1.example \
-  --watch https://home1.example --watch https://home2.example \
+  --outbox https://home1.dubsar.org \
+  --watch https://home1.dubsar.org --watch https://home2.dubsar.org \
   --signer <identity> --signer <identity> --port 8790
 ```
 
