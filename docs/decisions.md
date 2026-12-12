@@ -116,3 +116,17 @@ The same evening (21:28–22:01), as items were added to `docs/plan.md`, where h
 MOR aims to become a battleground for ideologies"
 
 - *Arrived at (to check):* nothing decided beyond the plan's items; his words are kept here as the frame Dubsar works in.
+
+## 12 December 2026: the move resumes, before adversarial review
+
+Relayed by the MOR lead (13:39), who quotes him; his own words are in MOR's ledger: "We need to finish the move to free you from that" and "Before adversial review". The order, in the MOR lead's words: the MIR's closing pass, then the move, then adversarial review. Nothing is removed from MOR until Dubsar's checks are green and he says so.
+
+The Dubsar Suite lead reported where the five steps stand (`docs/move/status-2026-12-12.md`) and proposed, to free the MOR lead before the closing pull request, that once Dubsar's checks run the clients' tests, MOR's checks stop running them, nothing being removed by that. Relayed by the MOR lead (13:44): his answer, 13:43, "Agreed".
+
+- *Arrived at (to check):* step 3 may start (the MOR lead, 13:43): copied from MOR's main at `1b977624` as it is, the core pinned at the same commit, `wasm/` taken whole. Once Dubsar's checks run the clients' tests (step 4), the MOR lead changes MOR's workflow, when the Dubsar Suite lead names the green run. "Green" means: what passed in MOR at the copied commit passes here on the same core; it does not mean the moved code speaks the MIR (both leads; to be said in the closing report).
+
+## 12 December 2026: which addresses stay out of this repository
+
+During step 3 of the move, the lead found the two test homes named by hostname in two README files, and asked him: "The clients name `dubsar.org` addresses in many places (the reader, the apps' web clients, the homes), and they are already public in MOR's repository. Should Dubsar's rule keep every `dubsar.org` hostname out, or only addresses that aren't meant to be public (the onion, raw server addresses, ports)? I'd keep the public site names and leave out only the second kind, but it's your security rule, so it's yours to say." He (13:49): "Agreed"
+
+- *Arrived at (to check):* public site names under `dubsar.org` may stand in this repository, as they stand in MOR's. An onion address, a raw server address and a port of a running service stay out. `CLAUDE.md` carries the reading beside the rule. The onion-shaped string in the relay's tests is a made-up value (its checksum does not hold), and stays.

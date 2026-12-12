@@ -30,9 +30,11 @@ Dubsar is the first builder on MOR: the first whole answer, written to be read, 
 | `reports/dublaw/` | Agreements' side: endings, keepers, the buyer's spot, contests, a judge, the vow marketplace | Drafts. The contests and the judge have had their stranger's read. |
 | `reports/dubweb/` | What people see: the apps' shared standard, the big warning, the header in use | The standard is read, answered and being built as a library. |
 | `cmips/` | Older cMIP texts, moved from MOR | History. Written on earlier drafts of the core; not reread against today's. |
+| `cmips/<name>/`, `modules/`, `relay/`, `wasm/` | Code moved from MOR: five cMIP crates, the Modules, a relay and home program, the browser build | Builds and passes its tests on the core as it stood before the MIR (`PINS.md`). Not yet mended for the MIR. |
+| `retired/` | Code kept for the record | Not built, not run. |
 | `tools/` | The checkers: each cMIP's test cases, rerun by code | They test that a text and its cases agree, not that the core accepts them. |
 | `docs/dubs/` | How the three Dub windows work | In force. |
-| `docs/move/` | What came from MOR's repository, file by file | Texts moved. Code (cMIPs, Modules, the relay, the apps) comes next. |
+| `docs/move/` | What came from MOR's repository, file by file | Texts and Rust code moved. The apps and the site come next. |
 
 Not here yet: the code. The cMIP and Module crates, the relay and home program, the apps and their site still sit in MOR's repository and move in the next steps.
 
