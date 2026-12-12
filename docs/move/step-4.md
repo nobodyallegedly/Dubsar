@@ -50,7 +50,7 @@ The clients' tests cannot be run in the lead's container (no WebAssembly target 
   - The same commit: rust run 48977533011, suite in WebKit run 48977533137, site in WebKit run 48977533108, all success.
 - **Second run on GitHub** (commit `94faee2`): **clients run 48980258853, success**, 40 steps of 40 in the main job and 18 of 18 in the regtest job, the two reproducible-build steps among them; rust run 48980258863, success.
 - **Third run on GitHub** (commit `932e24f`, the branch as merged, with this record and the retired client branch added): clients run 48982421388, success, both jobs; rust run 48982421412, success.
-- **Not yet run here:** `nakisib.yml` and `kishib-seal-macos.yml` run on main and on pull requests only. "Nakišib, with Kišib and real homes" hung MOR's Linux check twice in four days; by agreement with the MOR lead it keeps its own time limit and does not gate MOR's closing pull request until it has run clean several times in a row.
+- **On main after the merge** (commit `c766c73`), all six checks, success: clients run 48984597029; rust 48984597031; suite in WebKit 48984596970; site in WebKit 48984597113; **nakisib run 48984597048** (Linux and Mac jobs, both success, a few minutes each: it did not hang); **kishib seal (macOS) run 48984597112**. The last two ran here for the first time: they run on main and on pull requests only. "Nakišib, with Kišib and real homes" hung MOR's Linux check twice in four days; by agreement with the MOR lead it keeps its own time limit and does not gate MOR's closing pull request until it has run clean several times in a row.
 
 ## The search before the push
 
