@@ -10,7 +10,7 @@ Dubsar is paused until the core is frozen. Nothing here is started; one line eac
 
 1. Example agreements, each tied to real cMIPs and showing the rationale.
 2. A long-form reader in the apps: Dub, then Ummia.
-3. Navigating the MIR's branches and forks in Ummia, by cMIPs and the app.
+3. Navigating the MIR's branches and forks in Ummia, by cMIPs and the app. With it, a Module that lets one chapter be forked, not only the whole document: his words of 12 December as the MOR lead relays them from MOR's ledger, "Dubsar will work on module that allows chapters to be forked, not only the full document." The lead's answer to the MOR lead on what such a Module needs from the core: `reports/lead/notes/2026-12-12-chapter-forking-sockets.md`.
 4. The big warning on agreements, in every app.
 5. The apps' standard in the apps: layer dots, the evolving item, the list screen.
 6. The release site.
