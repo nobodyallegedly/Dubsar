@@ -36,7 +36,7 @@ Nothing else differs. Checked by code: each of the 371 files under `cmips/`, `mo
 
 - **Run here, by the lead** (Rust 1.97.0): `cargo test --workspace --locked` in this repository: 50 test programs, 223 tests passed, 0 failed, 0 ignored.
 - **The same ten crates run in MOR at the copied commit**, by the lead (`cargo test --locked -p` each of the ten): 50 test programs, 223 passed, 0 failed, 0 ignored. The two runs list the same test programs with the same counts, and the same 223 tests by name with the same results.
-- **On GitHub** (`.github/workflows/rust.yml`, Dubsar's first workflow: the same command, and a build of the browser build for WebAssembly): run 48976347442 on commit `2aba885`, success, both steps; and run 48976087045 on `f8ef5ab`, success.
+- **On GitHub** (`.github/workflows/rust.yml`, Dubsar's first workflow: the same command, and a build of the browser build for WebAssembly): run 48976711376 on commit `acaa649` (the branch as merged), success, both steps; before it, runs 48976347442 on `2aba885` and 48976087045 on `f8ef5ab`, success.
 - **Not run:** the four rail tests in `retired/harness` (they need a regtest network and are retired); the TypeScript Modules' tests and the clients' use of the browser build, which come with step 4.
 
 ## The search before the push
