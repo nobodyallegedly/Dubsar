@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: MOR's core and texts are not committed here
+        run: test -z "$(git ls-files core spec docs/case-studies docs/companions)"
       - name: MOR's core and texts, placed at the pinned commit
         run: sh scripts/place-mor.sh
       - uses: dtolnay/rust-toolchain@master

@@ -4,6 +4,8 @@ gauntlet-report.txt
 node_modules/
 
 # MOR's own files, placed by scripts/place-mor.sh at the commit MOR-REV names; never committed here.
-/core/
+# core/ is placed too and must never be committed, but is not listed: see the script.
 /spec/
 /docs/run-guide-draft-2.md
+/docs/case-studies/
+/docs/companions/
