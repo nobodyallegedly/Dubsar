@@ -1,0 +1,60 @@
+/* dubsar.org: the look of the pages. A site's pages run no code and load
+   nothing from elsewhere (website cMIP, rules 11 and 12): no fonts, no
+   pictures from this file, only what is written here.
+   The page's colours are fixed, light and dark, because the clay tablet is a
+   JPEG drawn on exactly these two colours (clients/site/scripts/marks.ts):
+   --page is #ffffff in light and #121212 in dark, in both places. */
+/* How opaque the first act is shown, from 0 (not at all) to 1 (fully): a
+   little less than fully, asked for by Nobody, allegedly (9 October 2026).
+   The act is shown in a frame of its own, which this file cannot reach into,
+   so the value applies to the whole act: its photograph, and its words. */
+:root{--first-act-opacity:.85}
+:root{color-scheme:light dark;--page:#ffffff;--text:#1b1b1b;--soft:#5c5c5c;--line:#d9d9d9}
+/* The band at the bottom of the front page's first screen (decided by
+   Nobody, allegedly, 9 October 2026): the two shortcuts at its top, side by
+   side; below them a gradient, behind the four sections and never over their
+   words, through which the sections' first line shows. Drawn from the page's
+   own two colours: --band is the page with a little of the text's colour.
+   The photograph above stays whole at the act's full width (option B): the
+   room comes from the shortcuts side by side and the display client's
+   briefer checking line on phones, not from the picture. */
+:root{--band:color-mix(in srgb,var(--text) 12%,var(--page))}
+@media (prefers-color-scheme:dark){:root{--page:#121212;--text:#ebe9e6;--soft:#a7a5a2;--line:#3a3a3a}}
+*{box-sizing:border-box}
+html,body{background:var(--page);color:var(--text)}
+body{margin:0;font:18px/1.6 Georgia,'Times New Roman',serif}
+main,footer{max-width:40em;margin:0 auto;padding:24px 16px}
+a{color:inherit}
+h1{font-weight:normal;font-size:1.6em;margin:.5em 0 .2em}
+.back{font:14px system-ui,sans-serif}
+.line{margin:0 0 1em;color:var(--soft)}
+.first-act{margin:0 0 24px}
+.first-act .mor-act{opacity:var(--first-act-opacity)}
+.shortcuts{display:flex;justify-content:center;gap:12px;margin:24px 0 0;padding-bottom:12px}
+.button{display:flex;align-items:center;justify-content:center;padding:12px 24px;border:2px solid var(--text);border-radius:999px;text-decoration:none;text-align:center;font:600 17px/1.3 system-ui,sans-serif}
+@media (max-width:32em){.shortcuts{gap:8px}.button{flex:1 1 0;min-width:0;padding:10px 12px;font-size:16px}}
+.button:hover,.button:focus{background:var(--text);color:var(--page)}
+/* The films, when the site holds them (written by mor-site films): at the top
+   of the sections, on the band's gradient, the four sections continuing on
+   the band below. The main film spans the page's width; its two small
+   buttons sit under it, side by side. The display client lays its player
+   and its buttons over these places. */
+.films{margin:0 -16px;padding:12px 16px 0;background:linear-gradient(to bottom,var(--page),var(--band) 8em)}
+.more-films{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 0}
+.more-films .mor-film-link{padding:6px 14px;border:1px solid var(--soft);color:var(--text);font:600 14px/1.3 system-ui,sans-serif}
+.films+.doors{background:var(--band)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:0 -16px;padding:12px 16px 24px;background:linear-gradient(to bottom,var(--page),var(--band) 8em)}
+.doors a{display:block;padding:16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:transparent}
+.doors a:hover,.doors a:focus{border-color:var(--text)}
+.door{display:block;font-size:1.4em}
+.what{display:block;font:15px/1.4 system-ui,sans-serif;color:var(--soft);margin-top:4px}
+h2{font:600 16px/1.4 system-ui,sans-serif;color:var(--soft);margin:1.6em 0 .4em}
+.items{padding-left:1.2em;margin:.4em 0}
+.items li{margin:.35em 0}
+.items small{font:14px/1.4 system-ui,sans-serif;color:var(--soft)}
+.placeholder{font-family:system-ui,sans-serif;font-size:.85em;color:var(--soft);border-left:3px solid var(--line);padding-left:8px}
+footer{border-top:1px solid var(--line);font:15px/1.5 system-ui,sans-serif;color:var(--soft);text-align:center;padding-bottom:32px}
+footer p{margin:.3em 0}
+.tablet{display:block;width:240px;max-width:100%;height:auto;margin:20px auto 0}
+.tablet.dark{display:none}
+@media (prefers-color-scheme:dark){.tablet.light{display:none}.tablet.dark{display:block}}

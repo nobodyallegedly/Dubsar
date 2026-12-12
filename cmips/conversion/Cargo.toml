@@ -6,5 +6,5 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-mor-core = { git = "https://github.com/nobodyallegedly/MOR.git", rev = "1b9776242118dbbe368f9700e48461d80e878997" }
+mor-core = { path = "../../core" }
 mor-payment = { path = "../payment" }

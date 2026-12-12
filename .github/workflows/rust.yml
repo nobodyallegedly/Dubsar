@@ -1,7 +1,8 @@
 # Dubsar's Rust workspace, on GitHub's machines, at each push and each pull
 # request: the same command MOR's check ran for these crates before they
-# moved here (docs/move/step-3.md). The core is MOR's, fetched by cargo from
-# MOR's repository at the commit PINS.md names.
+# moved here (docs/move/step-3.md). The core is MOR's, placed first by
+# scripts/place-mor.sh at the commit MOR-REV names; its own tests are MOR's
+# to run.
 name: rust
 
 on:
@@ -18,13 +19,15 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: MOR's core and texts, placed at the pinned commit
+        run: sh scripts/place-mor.sh
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: "1.97.0"
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
       - name: Rust workspace
-        run: cargo test --workspace --locked
+        run: cargo test --workspace --exclude mor-core --locked
       - name: The browser build compiles (WebAssembly)
         if: success() || failure()
         run: cargo build -p mor-wasm --target wasm32-unknown-unknown --release --locked

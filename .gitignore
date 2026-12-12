@@ -2,3 +2,8 @@
 gauntlet-report.txt
 .DS_Store
 node_modules/
+
+# MOR's own files, placed by scripts/place-mor.sh at the commit MOR-REV names; never committed here.
+/core/
+/spec/
+/docs/run-guide-draft-2.md

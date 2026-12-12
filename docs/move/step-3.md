@@ -51,3 +51,7 @@ The whole diff was searched for his personal name, keys, signing words, onion an
 ## What is next
 
 Step 4: the clients, their checks, releases and the site, Kišib and Dub first. Before the release workflows are switched on, where releases publish and what `mor-site check` and Ummia's `check` compare against is to be proposed to the MOR lead; it may be his to decide.
+
+## Changed in step 4, the same day: how the core is reached
+
+Points 1, 3 and 4 above were undone in step 4 (`docs/move/step-4.md`), for a reason this step did not see. The clients check that the browser build comes out byte for byte the same on any machine, and the compiler writes each source file's path into that build. With the core fetched by cargo from git, its files sit under cargo's own folders and the bytes differ from MOR's released builds. So the core is now placed at `core/` by `scripts/place-mor.sh`, at the commit `MOR-REV` names, and every crate names it by the path it always did: the ten `Cargo.toml` are MOR's bytes again, `Cargo.lock` is MOR's less the harness's 24 lines, and the copied test helper is gone, since the placed core carries it. The checks of this step stand for the code as it was merged then; step 4's record gives the checks after the change.

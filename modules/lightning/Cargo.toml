@@ -9,7 +9,7 @@ license.workspace = true
 lnd = ["dep:reqwest", "dep:serde_json", "dep:base64", "dep:rustls"]
 
 [dependencies]
-mor-core = { git = "https://github.com/nobodyallegedly/MOR.git", rev = "1b9776242118dbbe368f9700e48461d80e878997" }
+mor-core = { path = "../../core" }
 mor-payment = { path = "../../cmips/payment" }
 sha2 = { version = "0.10", default-features = false }
 # ECDSA public-key recovery over secp256k1, for BOLT 11 invoice signatures.
