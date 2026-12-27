@@ -36,7 +36,7 @@ Each wave is expanded into prompts only when it is reached. What a wave needs fr
 Starts when the MIR has had its couple more drafts and MOR says which commit of the core speaks it.
 
 1. **Pin the MIR** and move `MOR-REV` to that core. What the next pin brings is in `reports/lead/notes/2026-12-17-for-the-next-pin.md`: the act's new common field `for` in every inside this code builds; MOR's browser build trimmed to the core; MOR's own build script. [17]
-2. **Kišib on the MIR**, first, since it rests on Identity alone: a fresh identity on the new rules; succession, the end and the link as the MIR has them. Its files for the new Agreements wait on MOR's branch `claude/verifier-3` and come in here; the MOR lead is told when they are taken. [early]
+2. **Kišib on the MIR**, first, since it rests on Identity alone: a fresh identity on the new rules; the end, the link and the transfer as the MIR has them, succession no longer being Identity's. Its files for the new Agreements wait on MOR's branch `claude/verifier-3` and come in here; the MOR lead is told when they are taken. [early]
 3. **Dub at its simplest**: an identity, posting, reading, a picture, a message; money and agreements greyed out, marked "not yet", so no screen shows a broken mechanic. [early]
 4. **`wasm/` becomes Dubsar's own crate** over MOR's core: what MOR's build dropped and a client here still calls (the four functions that compute about an agreement among them) is built here.
 5. **The lost features, walked from both lists**: MOR's `docs/lead/removed-from-the-core.md` (48 rows on 17 December) and the five apps' screens, one line per row and per button: the mechanic stands; it needs a cMIP, and which task; it is retired. The two lists check each other. [7]
