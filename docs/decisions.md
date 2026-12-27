@@ -236,3 +236,9 @@ See it as a website… but as documents."
 To the lead's reading that each of the four is a long-form Text act on MOR linking down to each specification's own text, the site one rendering of them, he (23:41): "Exactly, so it’s built backwards from the Development texts."
 
 - *Arrived at (to check):* the four documents are built backwards from the Development texts: the specifications the core forces come first, published on MOR; the four documents are assembled from them, linking down to them, and so are written last.
+
+## 27 December 2026, 23:44–23:46: juice for the Dubs; three days of tokens for the lead
+
+He: "Anything worth giving the dub more juice in preparation?" The lead proposed two things that do not touch the MIR, both ordinary Opus sessions under DubWeb: the apps' feature inventory, screen by screen, as the second source for the lost features; and a survey of the relay program for his personal fetch-relay. And that each Dub bring its own file up to date without sessions; and not yet: reading the rewrite before its couple more drafts, or resuming DubPay's and DubLaw's held drafts. Asked whether to give DubWeb those two as a small wave of its own, he: "Yes, we have many tokens for the next three days. I want to use them to give you (fable 5.1) a max amount of tokens to clean things up and prep."
+
+- *Arrived at (to check):* DubWeb gets the two tasks as a small wave of its own, the pause lifted for that alone; DubPay and DubLaw stay paused. For the next three days the lead, on Fable 5.1, spends tokens on cleaning up and preparing; what it does with them is the lead's programme (`docs/plan.md`, wave 0), to check, and nothing in it builds on the MIR.

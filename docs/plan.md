@@ -26,10 +26,18 @@ The points below are his; the order around them is the lead's. Each is quoted wh
 
 Each wave is expanded into prompts only when it is reached. What a wave needs from MOR is said at its end.
 
-### Wave 0, now, without sessions
+### Wave 0, now: clean-up and preparation, nothing built on the MIR
+
+On his word of 27 December ("I want to use them to give you (fable 5.1) a max amount of tokens to clean things up and prep."), three days of the lead's work, in this order, each piece a note or a table in this repository:
 
 - This repository's documents kept current: this roadmap, `docs/dubs/common.md`, `PINS.md`, `README.md`, the record. (Done on 27 December.)
-- Each Dub's stand-in list stands (`reports/<dub>/stand-ins.md`); nothing else moves.
+- **DubWeb's preparation wave**, two sessions, the pause lifted for it alone: the apps' feature inventory, screen by screen (the second source for the lost features); a survey of the relay program for his personal fetch-relay. Results under `reports/dubweb/prep/`.
+- **For the pin:** every place this repository's code builds an act's inside, listed now (the `for` field comes at the next pin); the map of the browser build's exports, which the clients call and which MOR's trimmed build dropped, so `wasm/` can become Dubsar's own crate on the day; a runbook for moving `MOR-REV`.
+- **For the lost features:** the code's and texts' side of the walk, one line per row of MOR's removal list naming what here implemented it (the apps' side is DubWeb's inventory); a catalogue of the 92 older cMIP texts in `cmips/`, each with the draft it names and the task it served.
+- **For Kišib:** a reading note on its files for the new Agreements waiting on MOR's branch.
+- **For the documents:** outlines of the four overarching documents (item 22), the lead's proposal; the concordance from the cMIP form's sources (draft 26's tasks, Money's) to the MIR's chapters, provisional until the pin.
+- **Housekeeping:** the checks on GitHub skip pushes that change documents only; each Dub's own file brought up to date by that Dub, in its window.
+- Each Dub's stand-in list stands (`reports/<dub>/stand-ins.md`); DubPay's and DubLaw's held drafts do not move.
 
 ### Wave 1: the mending. Kišib and Dub on the MIR
 
