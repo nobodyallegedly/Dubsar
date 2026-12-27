@@ -232,3 +232,7 @@ See it as a website… but as documents."
 
 - *Arrived at (to check):* four overarching documents: the Dubsar document; one for clients; one for relays; one for cMIPs and Modules. Shaped like a website, as documents. On the roadmap (item 22), replacing the lead's proposed set.
 - *The lead's, not his:* where its earlier pieces fold in: what Dubsar is and how to build on MOR, and the warning in use, in the Dubsar document; the apps' standard in the clients' document; the personal fetch-relay and the public relay in the relays' document; the map of cMIPs and Modules, and the example agreements with their rationale, in the cMIPs and Modules document, each example a document of its own linked from it; the browsing commentary beside each specification stays, under the fourth. Each of the four a long-form Text act on MOR, kept in editions, linking to the others and down to each specification's own text; the site one rendering of them.
+
+To the lead's reading that each of the four is a long-form Text act on MOR linking down to each specification's own text, the site one rendering of them, he (23:41): "Exactly, so it’s built backwards from the Development texts."
+
+- *Arrived at (to check):* the four documents are built backwards from the Development texts: the specifications the core forces come first, published on MOR; the four documents are assembled from them, linking down to them, and so are written last.
