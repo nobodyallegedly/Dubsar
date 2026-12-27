@@ -6,9 +6,21 @@
 # is not run (docs/move/step-4.md). Later steps run even when one fails.
 name: clients
 
+# Pushes that change documents only (docs/, reports/, any .md, the licences)
+# do not run it: nothing they touch is built or tested here.
 on:
   push:
+    paths-ignore:
+      - 'docs/**'
+      - 'reports/**'
+      - '**.md'
+      - 'LICENSE*'
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'reports/**'
+      - '**.md'
+      - 'LICENSE*'
   workflow_dispatch:
 
 permissions:
