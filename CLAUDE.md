@@ -1,6 +1,6 @@
 # Working in this repository
 
-Start with `PINS.md` (which MOR commits this repository reads), then `docs/decisions.md` (the current wish, at its top, and Dubsar's own record). The core is MOR's: read it in MOR's repository at the commits `PINS.md` names, with `docs/lead/principles.md` and `docs/lead/what-stands-now.md` there.
+Start with `PINS.md` (which MOR commits this repository reads), then `docs/decisions.md` (the current wish, at its top, and Dubsar's own record), then `docs/plan.md` (the roadmap). The core is MOR's, one document, the MIR: read it in MOR's repository at the commits `PINS.md` names, with `docs/lead/principles.md` and `docs/lead/what-stands-now.md` there. While Dubsar is paused (`docs/decisions.md`, "The current wish"), no session, draft or stranger's read starts unless he or the MOR lead calls; the documents are kept current.
 
 **Names.** Never write the author's personal name or nicknames in anything that enters this repository: files, commit messages, branch names, pull requests. Write "Nobody, allegedly".
 
@@ -8,7 +8,7 @@ Start with `PINS.md` (which MOR commits this repository reads), then `docs/decis
 
 - **His decisions.** MOR's `docs/decisions.md` records what Nobody, allegedly, decided about the core. This repository's `docs/decisions.md` records what he decided about Dubsar alone, by the same rules: exchanges read whole, his words quoted exactly (typos kept), never a sentence lifted out of one, what an exchange arrived at marked "to check", and any wording of a lead's labelled as that lead's. Everything else here is a proposal or a record of work, labelled with whose it is.
 - **Questions for him** pass the MOR lead's gate first: apply MOR's `docs/lead/principles.md`; a question reaches him only if those lines cannot answer it, and it names the line it fails on. Everything else goes to the leads in a batch.
-- **The core is never changed here.** If building exposes a flaw in a MIR, stop, name it plainly, and send it to the MOR lead through the Dubsar Suite lead as a finding.
+- **The core is never changed here.** If building exposes a flaw in the MIR, stop, name it plainly, and send it to the MOR lead through the Dubsar Suite lead as a finding.
 - **Every cMIP** states the task it plugs into, carries the warning ("This version of agreements is not to be used bare. Big warning needs to be placed on it."), says it is built on a draft, not a frozen core, and keeps every stand-in in a file of its own, labelled, never folded into its text.
 - **Used is not checked.** A count is not a check: say which, every time. Counts come from code that can be rerun.
 - Rust for Modules, relay and home programs; TypeScript for clients.

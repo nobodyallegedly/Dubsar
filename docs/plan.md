@@ -1,34 +1,86 @@
-# Dubsar's master plan
+# Dubsar's roadmap
 
-*The lead's list, a proposal, not a decision of Nobody, allegedly; his words are in `docs/decisions.md`. Started 11 December 2026 on his word: "Add it to the master plan no details yet. We’re adding to the list, assessing order, and then will expand them wave by wave."*
+*The Dubsar Suite lead's. A proposal and a record of work, not a decision of Nobody, allegedly: every line of his that an item rests on is quoted whole in `docs/decisions.md`, and this file points to it. Begun on 11 December 2026 as a list, on his word: "Add it to the master plan no details yet. We’re adding to the list, assessing order, and then will expand them wave by wave." Tidied into this shape on 27 December, on his word of that day. The numbers in brackets are the list's of 11 and 12 December, kept because notes and messages cite them.*
 
-Dubsar is paused until the core is frozen. Nothing here is started; one line each, no details yet; the order is not yet assessed.
+## Where Dubsar stands, 27 December 2026
 
-## For the release
+- **Paused.** Since 2 December Dubsar works only where MOR asks (`docs/decisions.md`, "until the freeze, Dubsar works where MOR needs it"). No session, draft or stranger's read starts until he or the MOR lead calls.
+- **The core.** MOR's core is one document, the MIR, in MOR's repository: `docs/mir/MIR.md`, the final draft he had merged on 14 December, and `docs/mir/next/MIR.md`, its rewrite of 20 to 22 December, which he is reading whole. His word of 27 December: "MIR needs a couple more drafts and will be ready to be tested by fire." Dubsar pins the MIR after that, not before (`PINS.md`).
+- **The move.** Done. Everything built on the core is here (`docs/move/`); MOR's repository keeps the core, closed on 15 December. The code and the five apps build and pass their tests here on the core as it stood on 12 December, before the MIR (`MOR-REV`); none of it is mended for the MIR.
+- **The Dubs.** Three windows, DubPay, DubLaw and DubWeb, each with drafts held since 2 December (`reports/<dub>/`, the stand-in lists beside them). Their reactions to the MIR's full draft are in (`reports/<dub>/reactions-to-the-mir-2026-12-12.md`); the MOR lead's reading of them is MOR's `docs/lead/notes/2026-12-12-answers-reactions.md`.
+- **The release.** The apps, Modules, cMIPs and the like publish from this repository; MOR's repository and the site point to each other (his word of 12 December). The release workflows are kept and switched off until the first app mended for the MIR, then started by hand only.
 
-*Early, by his word (11 December, 22:30): "I’d like to regain access to dub fairly early in the process." "And kišib of course" Dub and Kišib working again on the new MIR come before the rest; what that takes is the lead's to set out.*
+## What he fixed, in his words
 
-1. Example agreements, each tied to real cMIPs and showing the rationale.
-2. A long-form reader in the apps: Dub, then Ummia.
-3. Navigating the MIR's branches and forks in Ummia, by cMIPs and the app. With it, a Module that lets one chapter be forked, not only the whole document: his words of 12 December as the MOR lead relays them from MOR's ledger, "Dubsar will work on module that allows chapters to be forked, not only the full document." The lead's answer to the MOR lead on what such a Module needs from the core: `reports/lead/notes/2026-12-12-chapter-forking-sockets.md`.
-4. The big warning on agreements, in every app.
-5. The apps' standard in the apps: layer dots, the evolving item, the list screen.
-6. The release site.
-7. Every feature the new MIR leaves out, rebuilt as a cMIP, from the list the MOR lead keeps (MOR, `docs/lead/removed-from-the-core.md`; 36 rows when first read, 11 December, at MOR `2f367466`; 44 on 12 December; a running list). His words (11 December, 21:28): "One of the keys steps for me is to rebuild all the lost features via cMIPs I’ll ask Mor lead to keep a list." A second source, his words (21:29): "The apps will also inform this, the features are there on the gui but the mechanic behind them is broken"
-8. A long-form cMIP with versions. His words (11 December, 21:51): "We need a cMIP for long form. A way to keep that act but stop its decryption if a new version is published in the same chain." Asked whether for sealed documents only (21:52): "Yes, as long as the key is a separate delivery (automatic) it works. All that needs to be done is to swap the key and the pointer when a new version is published." And (21:54): "The key is delivered by a bot on request, it’s not Mor that updates anything, it’s the bot"
-9. For at least one socket, two rival cMIPs side by side (the lead's proposal; how a group decides is its first candidate). His answer (11 December, 22:04): "I’m fine with that. I intend to play fair because I truly believe in the power of some of my proposed models." Asked which of his models he most wants tested that way (22:06): "The shower is number 1" "Trust is probably the second" On trust (22:10): "Trust was not really developed, but it finds its way in the democracy, the education and other case studies. Some distributed interactions play with the idea of rating trustworthiness. The idea brushed in one of the movies is that the data and the computing of the score are kept separate. That makes two competitions. One, what data is needed to compute trust? This can vary from context to context and ideology to ideology. MOR contest offers one stream of data but what else can be used and gathered? The second is how to compute a score." And (22:12): "To me trust=truth/time… truth over time… what is truth? A non contradictory statement. What is a contradiction? Text vs text or text vs action."
-10. Paying a specification: the mechanics of the shower, on the address the core gives. Moved to Dubsar by him on 12 December, relayed by the MOR lead from MOR's ledger (main `4342abdd`): "Let’s move this to Dubsar. With specs for specs of relays, clients, modules and cMIPs it gives an adress to map dynamically, we don’t build the mechanics, only the adressing"; "It’s treating the spec has a participant, the same way an agreement does. The spec is signed, so an ID can be traced, and so are the payment pointers. It’s a small price that helps implementing the shower economic model."; "Could the spec fill an unknown party slot?" Two points the MOR lead could not confirm, Dubsar's to check when the work starts: whether Agreements' 5.10 lets a spot's cMIP (task 22) count the specification itself as its holder's own act; and that Terms can only give to such a holder and never put a duty on them. With it, two fields that left the core for the cMIP and Module that publish specifications: the creator's stated fee and the proof-of-delivery checker's label. Held until called. The two points probed on 12 December at his word ("Maybe probe those two pls"): `reports/lead/notes/2026-12-12-specification-as-holder.md`.
+The points below are his; the order around them is the lead's. Each is quoted whole in `docs/decisions.md` under the entry named.
 
-## Carried from before the pause
+- Dub and Kišib come back early ("Dub and Kišib early", 11 December).
+- A set of example agreements tied to real cMIPs, exposing the rationale; a long-form reader in Dub, then Ummia; in Ummia, navigating the MIR's branches and forks by cMIPs and the app, with no picture of the tree ("what Dubsar needs by the release", 11 December).
+- Every feature the new core leaves out is rebuilt as a cMIP, from the MOR lead's list and from the apps' screens ("the lost features", 11 December).
+- For at least one socket, two rival cMIPs; the shower is the first model tested that way ("two rival cMIPs", 11 December).
+- Trust, narrowly: a score for sellers and customers of vows, not needed by the suite now ("trust, the narrowest need", 11 December).
+- A Module that lets one chapter of the MIR be forked; the mechanics of paying a specification, on the address the core gives ("lines of his in MOR's ledger", 12 December).
+- At some point DubLaw becomes a sort of official tester (the same entry, 14 December).
 
-11. The held drafts: DubPay (split, refund, Session C), DubLaw (contests, the judge, band and venue, the vow marketplace), DubWeb (Build 3).
-12. The move from MOR, steps 3 to 5: Rust, clients and CI, MOR's closing pull request. Steps 3 and 4 done on 12 December (`docs/move/step-3.md`, `step-4.md`); step 5 is MOR's, on his word. Closed in MOR on or before 17 December (the MOR lead: pull request 653); what the MOR lead sent to hold for the next pin is in `reports/lead/notes/2026-12-17-for-the-next-pin.md`.
-13. Self-hosted aggregating relays for the user's needs.
-14. The pointer to a home, as a cMIP (the outbox research).
-15. The rail Modules' proof and privacy costs.
-16. Building on and breaking the new MIR, and the freeze test suite's scenarios, when called.
-17. `PINS.md` moved to the new MIR.
+## The order: waves, the lead's proposal, to check
 
-## Not required by the suite at the moment
+Each wave is expanded into prompts only when it is reached. What a wave needs from MOR is said at its end.
 
-18. A trust score for sellers and customers of vows, the narrowest need, building on what other protocols have done. His words (11 December, 22:23): "I think we should concentrate on the simplest narrowest need of defining trust instead of demonstrating grand things. Nothing in the suite requires it at the moment. A whole lot of work has been done on other protocols and I don’t want to reinvent the wheel." "We will build vows, so build a trust score for vows sellers and customers makes sense. The gig economy needs it." On whose data (22:25): "cMIPs can be used to gather the data of willing participants, then the client offers the use of the cMIP as an option." On the score (22:27): "Scores begin in a neutral position. Good activity makes it climb, bad activity makes it drop. And we can have two cMIPs compete on how to compute teh score." This replaces trust as a model to set against a rival in item 9; his earlier lines on trust stay there as background.
+### Wave 0, now, without sessions
+
+- This repository's documents kept current: this roadmap, `docs/dubs/common.md`, `PINS.md`, `README.md`, the record. (Done on 27 December.)
+- Each Dub's stand-in list stands (`reports/<dub>/stand-ins.md`); nothing else moves.
+
+### Wave 1: the mending. Kišib and Dub on the MIR
+
+Starts when the MIR has had its couple more drafts and MOR says which commit of the core speaks it.
+
+1. **Pin the MIR** and move `MOR-REV` to that core. What the next pin brings is in `reports/lead/notes/2026-12-17-for-the-next-pin.md`: the act's new common field `for` in every inside this code builds; MOR's browser build trimmed to the core; MOR's own build script. [17]
+2. **Kišib on the MIR**, first, since it rests on Identity alone: a fresh identity on the new rules; succession, the end and the link as the MIR has them. Its files for the new Agreements wait on MOR's branch `claude/verifier-3` and come in here; the MOR lead is told when they are taken. [early]
+3. **Dub at its simplest**: an identity, posting, reading, a picture, a message; money and agreements greyed out, marked "not yet", so no screen shows a broken mechanic. [early]
+4. **`wasm/` becomes Dubsar's own crate** over MOR's core: what MOR's build dropped and a client here still calls (the four functions that compute about an agreement among them) is built here.
+5. **The lost features, walked from both lists**: MOR's `docs/lead/removed-from-the-core.md` (48 rows on 17 December) and the five apps' screens, one line per row and per button: the mechanic stands; it needs a cMIP, and which task; it is retired. The two lists check each other. [7]
+6. **The held drafts, re-read against the MIR** through the stand-in lists: the split, the refund, custody's session C (DubPay); contests, the judge, band and venue, the vow marketplace (DubLaw); Build 3 (DubWeb). Resumed where wave 3 needs them, retired where the MIR made them moot. [11]
+7. **Building on and breaking the MIR**, and the freeze test suite's scenarios for it, when the MOR lead calls; DubLaw as the tester, by his line. [16]
+
+Needs from MOR: the word that the MIR is ready; the core's commit; MOR's freeze test suite for the MIR; whether the four makers and readers of Agreements' acts return to MOR's browser build or are built here.
+
+### Wave 2: reading, editions, the document itself
+
+8. **The long-form reader in the apps**: one shared piece on `clients/longform` (whose tests set out to prove the rendering faithful to the signed bytes; read, not run), in Dub, then Ummia; Edubba too, the lead's, since reading Terms before signing is the same job. [2]
+9. **Editions of a long document**: the cMIP (each edition an act naming the one before; how a reader asks for the key; what the bot does on a newer edition; the stated cost) and the key bot, a program anyone can run. A candidate for the first cMIP built on the MIR: it rests on Text and Envelopes alone. [8]
+10. **Navigating the MIR's forks and branches in Ummia**: his four questions (who forked it, how many, where to read it, was the fork forked), answered by a cMIP that says how a fork names its parent and is announced, and by the app; with it the chapter-forking Module (`reports/lead/notes/2026-12-12-chapter-forking-sockets.md`). [3]
+11. **The big warning on agreements, in every app.** [4]
+12. **The apps' standard in the apps**: the layer dots, the evolving item, the list screen (`reports/dubweb/standard/layers-and-items.md`), with the three defaults still his to confirm. [5]
+
+Needs from MOR: nothing the core does not give already; the MIR's Development chapter as it names a part (the seven names), for item 10.
+
+### Wave 3: the examples, and the shower against its rival
+
+13. **The example agreements**, each a document: the situation; the Terms socket by socket; which real cMIP sits in each socket and why; what each choice costs; what a person sees before signing; the test cases. Five proposed on 11 December (a sale to anyone; a shared work; a group that decides; a sale gone wrong; selling for someone else); the set is not settled, and inheritance and the mandate are candidates since both became agreements. [1]
+14. **Two rival cMIPs for at least one socket**: the shower (splits that reward everyone along the pipe) beside the status quo fair version, each built by a different Dub or session, each arguing for itself; the example "a shared work" carries both. [9]
+15. **Paying a specification**: the mechanics of the shower on the address the core gives. The route that asks nothing of the core first (a cMIP reads the specifications the Terms name, finds each creator by signature, pays the payee pointer); whether a specification may fill a spot stays a question for him and the MOR lead (`reports/lead/notes/2026-12-12-specification-as-holder.md`). With it the creator's fee and the checker's label, as fields of the publishing cMIP and Module. [10]
+
+Needs from MOR: the MIR's Agreements and Money chapters as pinned; an answer on the spot, if the second route is wanted.
+
+### Toward the release
+
+16. **The site**, and the two links: MOR's repository and the site pointing to each other; the six places here that name MOR as "the code" repointed at the mending. The first release from this repository, by hand. [6]
+
+### After the release
+
+17. **Self-hosted aggregating relays** for a user's needs, with the relay and home program. [13]
+18. **The pointer to a home**, as a cMIP (the outbox research in MOR, pull request 566, `docs/research/nostr-outbox-model-first-phase.md` on its branch `claude/nostr-outbox-research-m99yy1` at `a611668a`, not on MOR's main). [14]
+19. **The rail Modules' proof and privacy costs** (DubPay owns the Modules; DubWeb reads them against principle 10). [15]
+20. **A trust score for vows**: one data cMIP over willing participants' sales by vow; two score cMIPs competing on the formula over the same data; every score starts neutral. Only what someone committed to counts. [18]
+21. **Machine, allegedly's diary**: his, said on 11 December, not asked of Dubsar; an app in which the diary cannot be read without a public statement of it. Noted so it is not lost. (Its sealed-text-and-key shape is item 9's.)
+
+## Not on the list
+
+- A bridge to Nostr: asked about on 11 December, an estimate given (two cMIPs, a third for money, a Module, a bridge program), not taken up.
+- A picture of the tree of forks: he does not want one; navigating it is item 10.
+- The sub-act: tested by fire in wave four and not taken up (`reports/lead/investigations/sub-acts-by-fire.md`).
+
+## Concordance with the list of 11 and 12 December
+
+1 examples → 13; 2 reader → 8; 3 forks → 10; 4 warning → 11; 5 standard → 12; 6 site → 16; 7 lost features → 5; 8 editions → 9; 9 rivals → 14; 10 paying a specification → 15; 11 held drafts → 6; 12 the move → done; 13 aggregating relays → 17; 14 pointer to a home → 18; 15 rail costs → 19; 16 breaking the MIR → 7; 17 the pins → 1; 18 trust for vows → 20.
