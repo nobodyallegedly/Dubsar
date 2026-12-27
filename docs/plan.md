@@ -32,8 +32,9 @@ On his word of 27 December ("I want to use them to give you (fable 5.1) a max am
 
 - This repository's documents kept current: this roadmap, `docs/dubs/common.md`, `PINS.md`, `README.md`, the record. (Done on 27 December.)
 - **DubWeb's preparation wave**, two sessions, the pause lifted for it alone: the apps' feature inventory, screen by screen (the second source for the lost features); a survey of the relay program for his personal fetch-relay. Results under `reports/dubweb/prep/`.
+- **DubLaw's reading on trust data and trust scores** (his word of 28 December, 00:52, `docs/decisions.md`), the pause lifted for it alone: what other protocols have built, what data the narrowest need (sellers and customers of vows) takes, and how a score is computed from it, the two kept apart; no MIR. Its report under `reports/dublaw/trust/`; the building stays item 20.
 - **For the pin:** every place this repository's code builds an act's inside, listed now (the `for` field comes at the next pin); the map of the browser build's exports, which the clients call and which MOR's trimmed build dropped, so `wasm/` can become Dubsar's own crate on the day; a runbook for moving `MOR-REV`.
-- **For the lost features:** the code's and texts' side of the walk, one line per row of MOR's removal list naming what here implemented it (the apps' side is DubWeb's inventory); a catalogue of the 92 older cMIP texts in `cmips/`, each with the draft it names and the task it served.
+- **For the lost features:** done 28 December: the code's and texts' side of the walk (`reports/lead/notes/2026-12-28-lost-features-map.md`, 48 rows sorted, the lead's reading; the apps' side is DubWeb's inventory); the catalogue of the 88 older cMIP texts in `cmips/README.md` (25 families, each with the drafts it cites, the task it served and the rows that touch it).
 - **For Kišib:** a reading note on its files for the new Agreements waiting on MOR's branch.
 - **For the documents:** outlines of the four overarching documents (item 22), the lead's proposal; the concordance from the cMIP form's sources (draft 26's tasks, Money's) to the MIR's chapters, provisional until the pin.
 - **Housekeeping:** the checks on GitHub skip pushes that change documents only; each Dub's own file brought up to date by that Dub, in its window.
@@ -82,7 +83,7 @@ Needs from MOR: the MIR's Agreements and Money chapters as pinned; an answer on 
 - Self-hosted aggregating relays for any user's needs, with the relay and home program: what follows from his personal fetch-relay (item 17, wave 1). [13]
 18. **The pointer to a home**, as a cMIP (the outbox research in MOR, pull request 566, `docs/research/nostr-outbox-model-first-phase.md` on its branch `claude/nostr-outbox-research-m99yy1` at `a611668a`, not on MOR's main). [14]
 19. **The rail Modules' proof and privacy costs** (DubPay owns the Modules; DubWeb reads them against principle 10). [15]
-20. **A trust score for vows**: one data cMIP over willing participants' sales by vow; two score cMIPs competing on the formula over the same data; every score starts neutral. Only what someone committed to counts. [18]
+20. **A trust score for vows**: one data cMIP over willing participants' sales by vow; two score cMIPs competing on the formula over the same data; every score starts neutral. Only what someone committed to counts. The reading that prepares it is DubLaw's now (his word of 28 December, wave 0); the building waits for the vow cMIP (item 7, wave 1, with the lost features' row 21). [18]
 21. **Machine, allegedly's diary**: his, said on 11 December, not asked of Dubsar; an app in which the diary cannot be read without a public statement of it. Noted so it is not lost. (Its sealed-text-and-key shape is item 9's.)
 
 ## Not on the list

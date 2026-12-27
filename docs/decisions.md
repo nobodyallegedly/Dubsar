@@ -242,3 +242,10 @@ To the lead's reading that each of the four is a long-form Text act on MOR linki
 He: "Anything worth giving the dub more juice in preparation?" The lead proposed two things that do not touch the MIR, both ordinary Opus sessions under DubWeb: the apps' feature inventory, screen by screen, as the second source for the lost features; and a survey of the relay program for his personal fetch-relay. And that each Dub bring its own file up to date without sessions; and not yet: reading the rewrite before its couple more drafts, or resuming DubPay's and DubLaw's held drafts. Asked whether to give DubWeb those two as a small wave of its own, he: "Yes, we have many tokens for the next three days. I want to use them to give you (fable 5.1) a max amount of tokens to clean things up and prep."
 
 - *Arrived at (to check):* DubWeb gets the two tasks as a small wave of its own, the pause lifted for that alone; DubPay and DubLaw stay paused. For the next three days the lead, on Fable 5.1, spends tokens on cleaning up and preparing; what it does with them is the lead's programme (`docs/plan.md`, wave 0), to check, and nothing in it builds on the MIR.
+
+## 28 December 2026, 00:52: DubLaw's reading on trust
+
+He: "I have tasked DubLaw to look into trust data and trust scores"
+
+- *Arrived at (to check):* DubLaw's pause is lifted for this alone: a reading on trust data and trust scores, the two competitions of his lines of 11 December ("two rival cMIPs; the shower first, trust second" and "trust, the narrowest need: a score for vows", above). DubPay stays paused. On the plan: the reading in wave 0, the building where item 20 stands.
+- *The lead's, not his:* the reading is bounded by those lines (the narrowest need, sellers and customers of vows; other protocols' work first, "I don’t want to reinvent the wheel"; the data and the score kept apart; a payer is private, so the data cMIP gathers from willing participants; scores start neutral; only what someone committed to counts); nothing in it builds on the MIR; its report comes to the lead, as every Dub's work does (`docs/dubs/common.md`).
