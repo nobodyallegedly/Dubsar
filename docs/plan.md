@@ -65,6 +65,7 @@ Needs from MOR: the MIR's Agreements and Money chapters as pinned; an answer on 
 
 ### Toward the release
 
+22. **The community texts.** Most texts the core forces: every relay program, client, cMIP and Module is published on MOR as a specification and so has its own (his word of 27 December, `docs/decisions.md`, "the community texts"). Above them Dubsar writes, as long-form Text acts read in the reader and kept in editions: a set of overarching documents (the lead's proposed set, to check: what Dubsar is and how to build on MOR, which the README does today; the map of the suite's pieces, which cMIP for which task, which Module for which rail, the relay program; the example agreements of item 13; the apps' standard; the warning on Agreements and what it means in use), and commentary for those who wish to browse: a short companion beside each cMIP and Module, in plain words, shown in Ummia beside the text. Written on the MIR as pinned; the outline first, with wave 2's reader, the set with wave 3's examples.
 16. **The site**, and the two links: MOR's repository and the site pointing to each other; the six places here that name MOR as "the code" repointed at the mending. The first release from this repository, by hand. [6]
 
 ### After the release
@@ -83,4 +84,4 @@ Needs from MOR: the MIR's Agreements and Money chapters as pinned; an answer on 
 
 ## Concordance with the list of 11 and 12 December
 
-1 examples → 13; 2 reader → 8; 3 forks → 10; 4 warning → 11; 5 standard → 12; 6 site → 16; 7 lost features → 5; 8 editions → 9; 9 rivals → 14; 10 paying a specification → 15; 11 held drafts → 6; 12 the move → done; 13 aggregating relays → 17; 14 pointer to a home → 18; 15 rail costs → 19; 16 breaking the MIR → 7; 17 the pins → 1; 18 trust for vows → 20.
+1 examples → 13; 2 reader → 8; 3 forks → 10; 4 warning → 11; 5 standard → 12; 6 site → 16; 7 lost features → 5; 8 editions → 9; 9 rivals → 14; 10 paying a specification → 15; 11 held drafts → 6; 12 the move → done; 13 aggregating relays → 17; 14 pointer to a home → 18; 15 rail costs → 19; 16 breaking the MIR → 7; 17 the pins → 1; 18 trust for vows → 20. Added 27 December: 22, the community texts.

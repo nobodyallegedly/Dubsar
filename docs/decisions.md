@@ -209,3 +209,10 @@ He (23:20): "I am setting you on Fable 5.1 Max. Use it to tidy your own document
 
 - *Arrived at (to check):* the lead's window runs on Fable 5.1 for this work. The lead tidies its own documents (`docs/plan.md`, `PINS.md`, `README.md`, `CLAUDE.md`, this record) and the Dubs' common file (`docs/dubs/common.md`). The MIR is not ready for Dubsar to build on: it needs a couple more drafts, then the test by fire. Dubsar stays paused; nothing is built or pinned to the MIR before that.
 - *The lead's, not his:* that "the roadmap" is `docs/plan.md`, renamed in its title and kept at its path; that his lines of 11 and 12 December, until now quoted in the plan, are recorded here whole and the plan points to them.
+
+## 27 December 2026, 23:35: the community texts
+
+After the tidy, he: "Yes, you will need to provide the “official” community texts. I think most of it is force by how specs have to be published on MOR, relays, clients, cMIPs, modules, they all get their text. What is needed is a set of overarching documents and some commentary for those who wish to browse,"
+
+- *Arrived at (to check):* Dubsar provides the "official" community texts. Most of them the core forces: every relay program, client, cMIP and Module is published on MOR as a specification and so has its text. What Dubsar adds above them is a set of overarching documents, and commentary for those who wish to browse. On the roadmap (item 22); the set is the lead's proposal, to check.
+- *The lead's, not his:* that the overarching documents are themselves long-form Text acts on MOR, read in the reader and kept in editions; that "official" is read as the first builder's, not the protocol's, since the core takes no side.
