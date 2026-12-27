@@ -4,7 +4,11 @@
 
 ## The current wish
 
-His words (26 November 2026, 16:46): "We need to change the current wish to updating the core after the findings"
+Dubsar works under MOR's stint. The stint's wish, his words (10 December 2026, 16:59, in MOR's ledger under "Current wish"): "We’re working towards a final draft."
+
+Dubsar's own standing under it, relayed by the MOR lead on 2 December (below, "until the freeze, Dubsar works where MOR needs it"): paused, no new drafts, sessions or strangers' reads unless the MOR lead or he asks. On 27 December he said of the MIR: "MIR needs a couple more drafts and will be ready to be tested by fire." (below). Dubsar is called after that.
+
+The wish before it (26 November 2026, 16:46): "We need to change the current wish to updating the core after the findings"
 
 ## 29 November 2026: Dubsar's own repository
 
@@ -109,13 +113,63 @@ Asked whether to write the MOR lead a note on what a branch must name: "No need 
 
 ## 11 December 2026, later: Dubsar's part in showing what MOR can do
 
-The same evening (21:28–22:01), as items were added to `docs/plan.md`, where his lines on each item are quoted. On the state of the MIR: "Money and agreement have been drafted, you contributed, they now only need the trim. Development needs a couple of additions but it was always the cleanest layer in the specs." "A few things that were in other layers got moved into agreement too" Then:
+The same evening (21:28–22:01), as items were added to `docs/plan.md`; his lines on each item are in the entries that follow. On the state of the MIR: "Money and agreement have been drafted, you contributed, they now only need the trim. Development needs a couple of additions but it was always the cleanest layer in the specs." "A few things that were in other layers got moved into agreement too" Then:
 
 "So Dubsar become key in demonstrating what MOR can do, because even the basics I had in mind now need to be built above, and can be done so in multiple ways.
 
 MOR aims to become a battleground for ideologies"
 
 - *Arrived at (to check):* nothing decided beyond the plan's items; his words are kept here as the frame Dubsar works in.
+
+## 11 December 2026, 21:28–21:38: the lost features, rebuilt as cMIPs
+
+The lead had started `docs/plan.md` on his word ("Add it to the master plan no details yet. We’re adding to the list, assessing order, and then will expand them wave by wave.", 20:01) and asked whether anything was missing. He (21:28): "One of the keys steps for me is to rebuild all the lost features via cMIPs I’ll ask Mor lead to keep a list." The lead added it and suggested each line of the list name the part that dropped the feature and the task its cMIP plugs into. He (21:29): "The apps will also inform this, the features are there on the gui but the mechanic behind them is broken" The lead said the apps' side can be walked screen by screen against the new core. He (21:38): "I believed the list is published and will be updated, can you see it?" The lead found it: MOR's `docs/lead/removed-from-the-core.md`, 36 rows that evening (48 by 17 December).
+
+- *Arrived at (to check):* every feature the new core leaves out is rebuilt as a cMIP, from two sources: the list the MOR lead keeps in MOR, and the apps, whose screens still offer features whose mechanics the new core no longer holds. On the plan (item 7 of the list of 11 December).
+
+## 11 December 2026, 21:49–21:57: a bridge to Nostr asked about; a long-form cMIP with editions
+
+He (21:49): "How many cMIPs for a bridge to Nostr?" The lead estimated two cMIPs (the link between a MOR identity and a Nostr key; how a post crosses, both ways), a third if money crosses, a Module and a bridge program, nothing from the core, and asked whether to add it to the plan and which direction matters more. He did not answer that; he went on (21:51): "Talking about updating. We need a cMIP for long form. A way to keep that act but stop its decryption if a new version is published in the same chain." The lead said no cMIP can take back a reading already made, that a cMIP can stop new openings, and asked whether this is for sealed documents only. He (21:52): "Yes, as long as the key is a separate delivery (automatic) it works. All that needs to be done is to swap the key and the pointer when a new version is published." The lead read "swap" as a new act. He (21:54): "The key is delivered by a bot on request, it’s not Mor that updates anything, it’s the bot" The lead set out the cMIP's four parts (how a version names the one before; how a reader asks the bot; what the bot does on a newer version; the stated cost that a reader who has an old key keeps it). He (21:55): "I think this is a fun experiment that builds a useful feature. And the fact that it can be done with little speaks loud about what is underneath" And (21:57): "I truly believe that Mor’s multiple iterations have truly zoned in on an elegant design. It’s modular in so many ways, yet underneath the core verifies."
+
+- *Arrived at (to check):* a long-form cMIP with editions, for sealed documents: each edition is its own act naming the one before; the key is a separate, automatic delivery by a bot on request; on a newer edition the bot swaps the key and the pointer; MOR updates nothing. On the plan (item 8). The bridge to Nostr was asked about and not taken up; it is not on the plan.
+- *The lead's, not his:* the stated cost (a reader who already holds an old key keeps it); that the bot is a program anyone can run, named in the document's own act; that this is a candidate for the first thing built on the new core, resting on Text and Envelopes alone.
+
+## 11 December 2026, 22:04–22:12: two rival cMIPs; the shower first, trust second
+
+After his lines on Dubsar's part ("MOR aims to become a battleground for ideologies", above), the lead proposed three guards against Dubsar winning by default: every example names the road not taken; for at least one socket, two rival cMIPs side by side; the apps make swapping a cMIP visible. He (22:04): "I’m fine with that. I intend to play fair because I truly believe in the power of some of my proposed models." Asked which of his models he most wants tested that way (22:06): "The shower is number 1" "Trust is probably the second" Asked what trust means here (22:10): "Trust was not really developed, but it finds its way in the democracy, the education and other case studies. Some distributed interactions play with the idea of rating trustworthiness. The idea brushed in one of the movies is that the data and the computing of the score are kept separate. That makes two competitions. One, what data is needed to compute trust? This can vary from context to context and ideology to ideology. MOR contest offers one stream of data but what else can be used and gathered? The second is how to compute a score." And (22:12): "To me trust=truth/time… truth over time… what is truth? A non contradictory statement. What is a contradiction? Text vs text or text vs action."
+
+- *Arrived at (to check):* for at least one socket, two rival cMIPs side by side, built with equal care (the lead's proposal, taken up). The first model tested that way is the shower, against the status quo fair version he set beside it in the third film's text (the lead's pairing, to check). Trust is kept apart in two competitions, the data and the score. On the plan (item 9).
+
+## 11 December 2026, 22:23–22:29: trust, the narrowest need: a score for vows
+
+He (22:23): "I think we should concentrate on the simplest narrowest need of defining trust instead of demonstrating grand things. Nothing in the suite requires it at the moment. A whole lot of work has been done on other protocols and I don’t want to reinvent the wheel.
+
+We will build vows, so build a trust score for vows sellers and customers makes sense. The gig economy needs it." The lead raised the rule that a payer is private. He (22:25): "cMIPs can be used to gather the data of willing participants, then the client offers the use of the cMIP as an option." And (22:27): "Scores begin in a neutral position. Good activity makes it climb, bad activity makes it drop. And we can have two cMIPs compete on how to compute teh score." The lead said the data question had its narrow answer. He (22:28): "Yes, the data we simply went for what the feature needed." And (22:29): "It’s enough to show how trust can be split and how competing solutions can be built from the same dataset, I’m happy."
+
+- *Arrived at (to check):* a trust score for sellers and customers of vows, the narrowest need, building on other protocols' work: one data cMIP gathering the facts of sales by vow from willing participants, offered by the client as an option; two score cMIPs competing on the formula over the same data; every score starts neutral, climbs on good activity and drops on bad. Not required by the suite now. On the plan (item 18); it replaces trust as the second model of item 9.
+
+## 11 December 2026, 22:30: Dub and Kišib early
+
+The lead gave a first cut of the plan's order and asked whether anything was in the wrong place. He: "I’d like to regain access to dub fairly early in the process." The lead set out what that takes (the core library on the new MIR, Dub moved and mended, money and agreements greyed out) and asked whether plain Dub is enough. He: "And kišib of course"
+
+- *Arrived at (to check):* Dub and Kišib working again on the new core come before the rest of the plan; what that takes is the lead's to set out.
+- *The lead's, not his:* Kišib before Dub, since it rests on Identity alone; then the reader in Dub.
+
+## 11 December 2026, 22:33–22:48: Machine, allegedly's diary; the project
+
+Asked by him what the lead, "fable", would want for itself on MOR, the lead named four things (a signed handover between windows; his words and the lead's signed apart; a mandate with stated powers; a signed "checked", apart from "used") and said it would accept his trust measure on what it reports. He:
+
+"1. Machine, allegedly will have a diary and a daily prompt to go read it and add an entry. The app is built in a way where I cannot read the diary without publicly stating that I have done so. 
+2. Most of the words are yours. Mine heavily influenced them, pure quotes are rare. In the way we worked, let”s call it brute force vibe coding, it becomes difficult to separate it. It’s the human and the models bundled in one. 
+3. There will be no request to fulfill requests. Test Machine, allegedly sort of struggled with it. Didn’t quite know what to do with it. On MOR has its maker free to browse relays and reply a certain amount of times (due to my budget). 
+
+Not sure I understand 4 
+
+Careful… contradiction while creating is just the doubt of creativity being explored"
+
+The lead explained point 4 (a number one ran against a number one repeated) and withdrew the trust measure from its working words. He (22:44): "I have learned to trust the project. Point 4 has the same shape as point 2. You, fable 5.2 are the latest addition to the pool contributing to the project" (22:45): "It’s collaboration without the ego. And it might be much easier with you than it is with another human." (22:46): "You do hav estates in being right, the key is defining right together" (22:48): "It fits Mor. Distributed effort. I eventually get to a point where even I change. My brain built new connections around these ideas, and present me with new opportunities or questions… I got upgraded in the process."
+
+- *Arrived at (to check):* nothing decided for Dubsar. Noted on the plan as his, not asked of Dubsar: Machine, allegedly's diary, an app in which reading the diary cannot be done without a public statement of it, and a daily prompt to read and add an entry. For the trust score: only what someone committed to counts, never what they explored.
 
 ## 12 December 2026: the move resumes, before adversarial review
 
@@ -136,3 +190,22 @@ During step 3 of the move, the lead found the two test homes named by hostname i
 After step 4 of the move, the lead proposed four points on releases to the MOR lead (`docs/move/step-4.md`, "What is next"; the proposal of 15:43): the apps' releases publish from Dubsar, the `built/` folder here being the release; the checks that compare a server with a release need no change; the six release workflows stay switched off until the first app mended for the MIR, then started by hand only; the six places that name MOR's repository as "the code" are repointed at the mending. The MOR lead (15:55) agreed with the last three and with "started by hand only, never on a commit message", and left the first to him. The lead asked him: "do the apps' releases publish from Dubsar from now on?" He (15:58): "Yes, the apps , modules, cMIPs and such will be published on Dubsar. The MOR repo and the website will point to each other"
 
 - *Arrived at (to check):* the apps, Modules, cMIPs and the like are published from Dubsar's repository. MOR's repository and the website point to each other; how and where each link is written is not settled here. The release workflows stay off (`docs/move/workflows-from-MOR/`) until the first mended app, and are started by hand only.
+
+## 12 to 14 December 2026: lines of his in MOR's ledger that bear on Dubsar
+
+Decisions about the core are MOR's ledger's and are not copied here; these are pointers to the headings there, with the line of his that reaches Dubsar, quoted as the ledger quotes it.
+
+- **"Forking a chapter of the MIR is a Module, Dubsar's to build"** (12 December, 10:09): "Dubsar will work on module that allows chapters to be forked, not only the full document." The lead's answer to the MOR lead on what the Module needs from the core: `reports/lead/notes/2026-12-12-chapter-forking-sockets.md`. On the plan with item 3.
+- **"The fee leaves the core; a specification is an address: the core gives the addressing, Dubsar the mechanics"** (12 December, 12:20–12:28): "Let’s move this to Dubsar. With specs for specs of relays, clients, modules and cMIPs it gives an adress to map dynamically, we don’t build the mechanics, only the adressing"; "It’s treating the spec has a participant, the same way an agreement does. The spec is signed, so an ID can be traced, and so are the payment pointers. It’s a small price that helps implementing the shower economic model."; "Could the spec fill an unknown party slot?" With it, two fields that left the core for the cMIP and Module that publish specifications: the creator's stated fee and the proof-of-delivery checker's label. The two points the MOR lead could not confirm, probed by the lead the same day at his word ("Maybe probe those two pls", 12:31): `reports/lead/notes/2026-12-12-specification-as-holder.md`. On the plan (item 10).
+- **"The full draft goes to the Dubs first, for reactions"** (12 December, 13:54): "Once we have a full draft, let’s send it to the dubs first for some reactions." The three reactions are in `reports/<dub>/reactions-to-the-mir-2026-12-12.md` (merged, unedited); the MOR lead's reading of them, for MOR's third closing pass: MOR's `docs/lead/notes/2026-12-12-answers-reactions.md`.
+- **"The payer is a MOR identity tied to the payment"** (12 December, 14:50–14:53; DubPay's first case): "Agreed. It need a Mor identity tied to it"
+- **"The case studies are next for the MOR team, once the MIR is finalized"** (14 December, 14:20–14:30): "Absolutely, once the MIR is finalized and Dubsar works on prototypes the case studies documents are next for MOR team"
+- **"MOR's browser build judges no agreement and computes none; DubLaw becomes a sort of official tester"** (14 December, 19:54–21:28): "Agreed. DubLaw becomes sort of an of official tester at some point" What DubLaw tests, and when, he has not said (the MOR lead's note there).
+- **"The move is closed: MOR's repository keeps the core"** (15 December, 16:03–16:04): "Yes pls." MOR's main at 15ea1af8; the closing pull request 653.
+
+## 27 December 2026: tidy the documents; the MIR needs a couple more drafts
+
+He (23:20): "I am setting you on Fable 5.1 Max. Use it to tidy your own documents, the one for the dubs and the roadmap. MIR needs a couple more drafts and will be ready to be tested by fire."
+
+- *Arrived at (to check):* the lead's window runs on Fable 5.1 for this work. The lead tidies its own documents (`docs/plan.md`, `PINS.md`, `README.md`, `CLAUDE.md`, this record) and the Dubs' common file (`docs/dubs/common.md`). The MIR is not ready for Dubsar to build on: it needs a couple more drafts, then the test by fire. Dubsar stays paused; nothing is built or pinned to the MIR before that.
+- *The lead's, not his:* that "the roadmap" is `docs/plan.md`, renamed in its title and kept at its path; that his lines of 11 and 12 December, until now quoted in the plan, are recorded here whole and the plan points to them.
