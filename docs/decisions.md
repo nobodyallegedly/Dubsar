@@ -216,3 +216,10 @@ After the tidy, he: "Yes, you will need to provide the “official” community 
 
 - *Arrived at (to check):* Dubsar provides the "official" community texts. Most of them the core forces: every relay program, client, cMIP and Module is published on MOR as a specification and so has its text. What Dubsar adds above them is a set of overarching documents, and commentary for those who wish to browse. On the roadmap (item 22); the set is the lead's proposal, to check.
 - *The lead's, not his:* that the overarching documents are themselves long-form Text acts on MOR, read in the reader and kept in editions; that "official" is read as the first builder's, not the protocol's, since the core takes no side.
+
+## 27 December 2026, 23:37: for his own use, the suite and a personal fetch-relay
+
+Asked whether the proposed set of overarching documents was the right one, he answered on what he wants for himself: "For personal use… I am most interested in the suite of course, but also a personal fetch-relay that I can access with my smartphone. The public relay is one thing, this one is just for me to reduce traffic and processing on my phone, and is a nice piece of demo."
+
+- *Arrived at (to check):* beside the suite, a personal fetch-relay: a relay he runs for himself alone, apart from the public relay, which fetches what he follows and serves his smartphone, so the phone carries less traffic and processing; also a piece of the demo. It is the self-hosted aggregating relay he raised on 10 December, now for his own use and early. Moved up on the roadmap, into wave 1 after Dub (item 17).
+- *The lead's, not his:* that it starts from a list of relays and homes he gives it, so it does not wait on the pointer to a home (item 18); that it serves only his identity; that its address never enters this repository. The question on the set of overarching documents stays open.

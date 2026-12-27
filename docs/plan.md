@@ -38,6 +38,7 @@ Starts when the MIR has had its couple more drafts and MOR says which commit of 
 1. **Pin the MIR** and move `MOR-REV` to that core. What the next pin brings is in `reports/lead/notes/2026-12-17-for-the-next-pin.md`: the act's new common field `for` in every inside this code builds; MOR's browser build trimmed to the core; MOR's own build script. [17]
 2. **Kišib on the MIR**, first, since it rests on Identity alone: a fresh identity on the new rules; the end, the link and the transfer as the MIR has them, succession no longer being Identity's. Its files for the new Agreements wait on MOR's branch `claude/verifier-3` and come in here; the MOR lead is told when they are taken. [early]
 3. **Dub at its simplest**: an identity, posting, reading, a picture, a message; money and agreements greyed out, marked "not yet", so no screen shows a broken mechanic. [early]
+17. **The personal fetch-relay**, moved here on his word of 27 December ("just for me to reduce traffic and processing on my phone, and is a nice piece of demo."): a relay he runs for himself, apart from the public relay, which fetches what he follows from the relays and homes he lists and serves his smartphone, Dub on the phone pointing at it. It serves his identity only; its address never enters this repository. The self-hosted aggregating relay of 10 December, in its first and narrowest form; the general one, for any user's needs, follows from it. Rests on the relay and home program (`relay/`) and on Identity and Envelopes as the MIR has them.
 4. **`wasm/` becomes Dubsar's own crate** over MOR's core: what MOR's build dropped and a client here still calls (the four functions that compute about an agreement among them) is built here.
 5. **The lost features, walked from both lists**: MOR's `docs/lead/removed-from-the-core.md` (48 rows on 17 December) and the five apps' screens, one line per row and per button: the mechanic stands; it needs a cMIP, and which task; it is retired. The two lists check each other. [7]
 6. **The held drafts, re-read against the MIR** through the stand-in lists: the split, the refund, custody's session C (DubPay); contests, the judge, band and venue, the vow marketplace (DubLaw); Build 3 (DubWeb). Resumed where wave 3 needs them, retired where the MIR made them moot. [11]
@@ -70,7 +71,7 @@ Needs from MOR: the MIR's Agreements and Money chapters as pinned; an answer on 
 
 ### After the release
 
-17. **Self-hosted aggregating relays** for a user's needs, with the relay and home program. [13]
+- Self-hosted aggregating relays for any user's needs, with the relay and home program: what follows from his personal fetch-relay (item 17, wave 1). [13]
 18. **The pointer to a home**, as a cMIP (the outbox research in MOR, pull request 566, `docs/research/nostr-outbox-model-first-phase.md` on its branch `claude/nostr-outbox-research-m99yy1` at `a611668a`, not on MOR's main). [14]
 19. **The rail Modules' proof and privacy costs** (DubPay owns the Modules; DubWeb reads them against principle 10). [15]
 20. **A trust score for vows**: one data cMIP over willing participants' sales by vow; two score cMIPs competing on the formula over the same data; every score starts neutral. Only what someone committed to counts. [18]
@@ -84,4 +85,4 @@ Needs from MOR: the MIR's Agreements and Money chapters as pinned; an answer on 
 
 ## Concordance with the list of 11 and 12 December
 
-1 examples → 13; 2 reader → 8; 3 forks → 10; 4 warning → 11; 5 standard → 12; 6 site → 16; 7 lost features → 5; 8 editions → 9; 9 rivals → 14; 10 paying a specification → 15; 11 held drafts → 6; 12 the move → done; 13 aggregating relays → 17; 14 pointer to a home → 18; 15 rail costs → 19; 16 breaking the MIR → 7; 17 the pins → 1; 18 trust for vows → 20. Added 27 December: 22, the community texts.
+1 examples → 13; 2 reader → 8; 3 forks → 10; 4 warning → 11; 5 standard → 12; 6 site → 16; 7 lost features → 5; 8 editions → 9; 9 rivals → 14; 10 paying a specification → 15; 11 held drafts → 6; 12 the move → done; 13 aggregating relays → 17 (wave 1, his personal fetch-relay first, since 27 December); 14 pointer to a home → 18; 15 rail costs → 19; 16 breaking the MIR → 7; 17 the pins → 1; 18 trust for vows → 20. Added 27 December: 22, the community texts.
