@@ -223,3 +223,12 @@ Asked whether the proposed set of overarching documents was the right one, he an
 
 - *Arrived at (to check):* beside the suite, a personal fetch-relay: a relay he runs for himself alone, apart from the public relay, which fetches what he follows and serves his smartphone, so the phone carries less traffic and processing; also a piece of the demo. It is the self-hosted aggregating relay he raised on 10 December, now for his own use and early. Moved up on the roadmap, into wave 1 after Dub (item 17).
 - *The lead's, not his:* that it starts from a list of relays and homes he gives it, so it does not wait on the pointer to a home (item 18); that it serves only his identity; that its address never enters this repository. The question on the set of overarching documents stays open.
+
+## 27 December 2026, 23:39: the four overarching documents
+
+To the open question on the set of overarching documents, he: "I think the documents can be broken down as follow: the Dubsar document. Then, one document for clients, one document for relays, one document for cMIPs and modules. 
+
+See it as a website… but as documents."
+
+- *Arrived at (to check):* four overarching documents: the Dubsar document; one for clients; one for relays; one for cMIPs and Modules. Shaped like a website, as documents. On the roadmap (item 22), replacing the lead's proposed set.
+- *The lead's, not his:* where its earlier pieces fold in: what Dubsar is and how to build on MOR, and the warning in use, in the Dubsar document; the apps' standard in the clients' document; the personal fetch-relay and the public relay in the relays' document; the map of cMIPs and Modules, and the example agreements with their rationale, in the cMIPs and Modules document, each example a document of its own linked from it; the browsing commentary beside each specification stays, under the fourth. Each of the four a long-form Text act on MOR, kept in editions, linking to the others and down to each specification's own text; the site one rendering of them.
