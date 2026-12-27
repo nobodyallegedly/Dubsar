@@ -1,0 +1,11 @@
+# Moving the pin: the runbook
+
+*The Dubsar Suite lead, 28 December 2026. For the day the MIR is pinned and `MOR-REV` moves to the core that speaks it (`docs/plan.md`, wave 1, item 1). Written before that day, from `reports/lead/notes/2026-12-17-for-the-next-pin.md` and `2026-12-28-the-pin-prepared.md`; the compiler and the tests are the last word. Nothing here runs until the MOR lead names the commit.*
+
+1. **The word.** The MOR lead names the commit of MOR's main whose core speaks the MIR, and the MIR's SHA-256 at it. `PINS.md` gets the MIR's row filled and the commit; `MOR-REV` gets the full commit. A branch, `move/pin-<date>`.
+2. **Place.** `sh scripts/place-mor.sh`. If MOR's layout moved, the script's list of what to place is the first thing to mend (today: `core/`, `spec/`, `docs/run-guide-draft-2.md`, `docs/case-studies`, `docs/companions`).
+3. **The lock.** `cargo update -p mor-core --precise` is not how the core is taken (it is a path); run `cargo metadata --locked` and expect the lock to need regenerating for the core's own dependencies: `cargo generate-lockfile` is not used, `cargo build` is, and the diff of `Cargo.lock` is read and kept small.
+4. **`for`.** `cargo build --workspace --exclude mor-core`; every "missing field `for_`" is one of the nine places in `2026-12-28-the-pin-prepared.md`, §1, plus whatever the compiler adds; each gets `for_: None` unless the act is made for an agreement.
+5. **The browser build.** `wasm/` becomes Dubsar's own: its `Cargo.toml` names the crate as Dubsar's, its `lib.rs` keeps what the apps call (§2 of the same note) and drops the rest; the list of the old Agreements' makers and readers to ask MOR for is drawn from §2's kind 2 and sent to the MOR lead; `clients/genesis/scripts/build-wasm.sh` is read against MOR's `scripts/build-wasm.sh`, and one of the two stands.
+6. **Tests, in this order:** `cargo test --workspace --exclude mor-core --locked`; then the clients' check on GitHub (the branch's push runs it). What fails for the MIR's sake is the mending's list, not this day's: the day ends when the Rust workspace builds and the clients' build reproduces.
+7. **The record.** `docs/move/pin-<date>.md`: the commit, the hashes, what changed in which file, the runs by number; `PINS.md`'s old rows kept as history. Then Kišib (wave 1, item 2).
