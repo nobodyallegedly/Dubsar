@@ -85,6 +85,7 @@ Needs from MOR: the MIR's Agreements and Money chapters as pinned; an answer on 
 18. **The pointer to a home**, as a cMIP (the outbox research in MOR, pull request 566, `docs/research/nostr-outbox-model-first-phase.md` on its branch `claude/nostr-outbox-research-m99yy1` at `a611668a`, not on MOR's main). [14]
 19. **The rail Modules' proof and privacy costs** (DubPay owns the Modules; DubWeb reads them against principle 10). [15]
 20. **A trust score for vows**: one data cMIP over willing participants' sales by vow; two score cMIPs competing on the formula over the same data; every score starts neutral. Only what someone committed to counts. The reading that prepares it is DubLaw's now (his word of 28 December, wave 0); the building waits for the vow cMIP (item 7, wave 1, with the lost features' row 21). [18]
+23. **The door's rehearsal** (his word of 6 December, in MOR's ledger: "It is Dubsar, but to inform MOR not simply build. If valuable let’s use it."): one signing-key specification (Development, kind 5) published and implemented by one client, Kišib, so that an owner can rotate the day a break is confirmed; done to inform MOR, when the work reaches it. With the lost features' row 18.
 21. **Machine, allegedly's diary**: his, said on 11 December, not asked of Dubsar; an app in which the diary cannot be read without a public statement of it. Noted so it is not lost. (Its sealed-text-and-key shape is item 9's.)
 
 ## Not on the list
