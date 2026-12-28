@@ -286,3 +286,5 @@ He (12:36): "What matters though is discoverability and auditing. So. By request
 He (12:37): "Maybe we can use those fields to build the summary in the app?"
 
 - *Arrived at (to check):* the panel's summary of a specification is built by the app from the fields the specification act already carries, the author's own first paragraph beneath it and the link to its words from field 9; no field is asked of the core; the question drafted for the MOR lead is not sent. The lead's reading of what the app builds, line by line, is in `docs/plan.md`, item 12 (the specification card).
+
+He (12:40): "I have not updated the Mor lead, busy on other matters now. I think this is better"
