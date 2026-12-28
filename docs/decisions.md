@@ -245,9 +245,12 @@ He: "Anything worth giving the dub more juice in preparation?" The lead proposed
 
 - *Arrived at (to check):* DubWeb gets the two tasks as a small wave of its own, the pause lifted for that alone; DubPay and DubLaw stay paused. For the next three days the lead, on Fable 5.1, spends tokens on cleaning up and preparing; what it does with them is the lead's programme (`docs/plan.md`, wave 0), to check, and nothing in it builds on the MIR.
 
-## 28 December 2026, 00:52: DubLaw's reading on trust
+## 28 December 2026, 00:50–00:52: DubLaw's reading on trust
 
-He: "I have tasked DubLaw to look into trust data and trust scores"
+In DubLaw's window (00:50), as DubLaw quotes him in `reports/dublaw/trust/README.md`: "I want you to look into leveraging Mor data to create trust related data, and then scores derived from the data. Treat them separately. A whole lot of use cases will need trust scores and possibly diverse metrics to track and include in computing of the scores check the case studies for inspiration ."
+
+To the lead (00:52): "I have tasked DubLaw to look into trust data and trust scores"
 
 - *Arrived at (to check):* DubLaw's pause is lifted for this alone: a reading on trust data and trust scores, the two competitions of his lines of 11 December ("two rival cMIPs; the shower first, trust second" and "trust, the narrowest need: a score for vows", above). DubPay stays paused. On the plan: the reading in wave 0, the building where item 20 stands.
-- *The lead's, not his:* the reading is bounded by those lines (the narrowest need, sellers and customers of vows; other protocols' work first, "I don’t want to reinvent the wheel"; the data and the score kept apart; a payer is private, so the data cMIP gathers from willing participants; scores start neutral; only what someone committed to counts); nothing in it builds on the MIR; its report comes to the lead, as every Dub's work does (`docs/dubs/common.md`).
+- *The lead's, not his:* the reading is bounded by those lines (the narrowest need, sellers and customers of vows; other protocols' work first, "I don’t want to reinvent the wheel"; the data and the score kept apart; a payer is private, so the data cMIP gathers from willing participants; scores start neutral; only what someone committed to counts); his line of 00:50 widens the data side to the metrics the case studies ask for, the building staying narrow; nothing in it builds on the MIR; its report comes to the lead, as every Dub's work does (`docs/dubs/common.md`).
+- *Done the same night:* the reading, in DubLaw's window, no session: `reports/dublaw/trust/` (four files), read by the lead against the MIR's citations and merged at 01:2x (`8cd61be`); DubLaw found nothing the core needs; its five questions for the lead's gate are answered in `docs/plan.md`, item 20.
