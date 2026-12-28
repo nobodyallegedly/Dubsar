@@ -14,6 +14,8 @@ Earlier, in MOR's ledger: "MOR doesn't have a « trust in humans » solution, bu
 
 The Dubsar Suite lead's bound (28 December, 00:52): the reading is the two competitions of his lines (one data cMIP over willing participants; two score cMIPs on the same data); other protocols' work first; the data and the score kept apart; no MIR; its report to the lead.
 
+The lead's message to DubLaw (00:53), received after the reading was written: his lines of 11 December bound it (the narrowest need, sellers and customers of vows; other protocols' work first; the data and the score kept apart, two competitions; a payer is private, so a data cMIP gathers from willing participants, offered by the client as an option; scores start neutral, climb on good activity, drop on bad; only what someone committed to counts, never what they explored); "Not on the MIR: nothing you write builds on it before the pin. MOR's removal list, row 21 (the vow), is the one row it touches." The reading was checked against these lines and holds; beside the vow's row, `2-trust-data.md` cites two more rows of the removal list as readings, not as ground (the witness act, for a rating that outlives its author's rotation; Control's accounting, for what a receipt keeps).
+
 ## The three files
 
 1. **`1-what-others-built.md`**: what other protocols and markets built for trust and reputation, what each taught, and what MOR can take. Read first, so nothing below reinvents a wheel.
