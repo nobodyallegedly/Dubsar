@@ -25,7 +25,7 @@
 | 15 | The witness act | DubWeb's wave three (60), text runner, the apps' witness functions (desk, kishib, dub, damgar) | *gone*: to keep an act visible, it is reposted; the witness screens go | 5 |
 | 16 | Succession | collective-control, website, the browser build; **Kišib's successor screens** (naming, confirming) | *gone* from Identity; *cMIP*, DubLaw: the inheritance agreement (a candidate example); Kišib keeps the end and the transfer, the door out, and shows them | 2, 13 |
 | 17 | A transfer to another MOR identity | nothing here | *gone* | — |
-| 18 | A post-quantum signing-key scheme as founding | nothing here (the airgap Module uses the core's schemes) | *nothing here* now; after the release, a signing-key specification published and implemented by a client would be Kišib's area | after |
+| 18 | A post-quantum signing-key scheme as founding | nothing here (the airgap Module uses the core's schemes) | *nothing here* now; after the release, the door's rehearsal: a signing-key specification published and implemented by Kišib, to inform MOR (his word of 6 December, `docs/decisions.md`) | 23 |
 | 19 | The grant key and a collective's decision as `objects` of a Text act | with rows 1 and 4 | *gone* | — |
 | 20 | A definition of plain text; bounds on a renderer | text long-form, `clients/longform`, the reader | *document* (the clients' document) and the long-form cMIP, which carries what a renderer may do | 8, 22 |
 | 21 | The vow | DubLaw's vow marketplace V (held); `agreementsVow`, `agreementsPurchase`; Dub's, Edubba's and Damgar's vow screens; money-messages | *cMIP*, DubLaw: a Text act, the Terms, a cMIP for offers; the held draft is its start; the apps' vow screens re-done on it | 6, 13, 20 |
