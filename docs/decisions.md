@@ -288,3 +288,12 @@ He (12:37): "Maybe we can use those fields to build the summary in the app?"
 - *Arrived at (to check):* the panel's summary of a specification is built by the app from the fields the specification act already carries, the author's own first paragraph beneath it and the link to its words from field 9; no field is asked of the core; the question drafted for the MOR lead is not sent. The lead's reading of what the app builds, line by line, is in `docs/plan.md`, item 12 (the specification card).
 
 He (12:40): "I have not updated the Mor lead, busy on other matters now. I think this is better"
+
+## 28 December 2026, 12:55–12:59: the fetch-relay, how whom he follows reaches it
+
+He (12:55): "You can shoot the questions" The lead asked the first: DubWeb's five ways for the follow list (typed at setup; published; the phone hands the hashes over the pairing; a second copy sealed to a key of the relay's; no list kept), the lead leaning to the phone handing the hashes.
+
+He (12:59): "Making ghe list public would solve it. Or maybe, is there a way to dump it once, encrypted with a key the relay has, then periodically update it."
+
+- *The lead's answer, 13:0x:* there is, in MOR's own words: the relay holds a bare key (Envelopes, §2: a key no identity publishes, a device's, supplied by the one who will open with it); the phone's sealed list is delivered to it as to any recipient, one more capsule of the same sealed container, locked to the relay's bare key beside his own encryption key; when the list changes, the new list is published again (nothing is updated) and the relay takes the latest in the phone's chain. No second copy, no identity for the relay, no pairing channel for the list; the relay fetches it from his home as it fetches anything. The cost: a private key on the relay's disk, which opens every list sent to it; the same hashes at rest as the phone handing them, plus the key. Against making the list public: it cannot be undone, and the people cMIP sealed it for a reason.
+- *Arrived at (to check):* his second way, as the lead reads it: the follow list sealed to the relay's bare key, published again when it changes. To confirm by him.
