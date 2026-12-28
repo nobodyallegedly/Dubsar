@@ -13,12 +13,14 @@ on:
     paths-ignore:
       - 'docs/**'
       - 'reports/**'
+      - 'tools/lead/**'
       - '**.md'
       - 'LICENSE*'
   pull_request:
     paths-ignore:
       - 'docs/**'
       - 'reports/**'
+      - 'tools/lead/**'
       - '**.md'
       - 'LICENSE*'
   workflow_dispatch:
