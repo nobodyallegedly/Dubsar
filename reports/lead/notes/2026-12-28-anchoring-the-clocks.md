@@ -28,7 +28,7 @@ One anchoring cMIP for the suite, under which two Modules the suite already hold
 
 Owner: DubPay (the Modules are its), with DubLaw reading the cMIP against its deadlines; one stranger's read when final. It is the first text of wave 1 after the pin, before the held drafts are re-read, since every one of them that said "clock" waits on its words.
 
-## 4. Added 28 December, 07:05: the direction settled, and the brief's five questions
+## 4. Added 28 December, 07:00: the direction settled, and the brief's five questions
 
 DubPay's reading (`reports/dubpay/anchoring/reading-2026-12-28.md`, §1) found that the MIR read anchoring in two directions: the frame's definition had the act pointing to the record (a "not before"), task 11 and 5.8.5 had the record committing to the act (a "by this point"). Sent to the MOR lead as a finding at 06:52; settled by him the same morning (MOR's ledger, "Anchoring is the record committing to the act, not the act pointing"; his word on the MOR lead's sentence: "The proposed sentence seems to work"). The core admits one direction: **an anchoring is the entry of an act, by its act id, in a record outside MOR, showing that the act existed by that point of the record; the proof stands beside the act, in an act that points to the record.** An act that merely names a record is a knot to something outside, not an anchoring. The MOR lead to Dubsar (07:00): the anchoring cMIP may proceed; a Module produces the proof of an act's entry at a point of its record, and the order of two acts by that record; how the proof is carried and held is the cMIP's.
 
