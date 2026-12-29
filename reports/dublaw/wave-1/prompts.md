@@ -6,6 +6,7 @@
 |---|---|---|
 | B | the three endings on the rewrite, draft 2 | **given, 29 December, 17:45; resent whole at 17:55 with the lead's condition of 17:48 (one stand-ins file per session)**; ran on the first form; **in**: Dubsar PR 96 (`claude/dublaw-w1-b-endings`), 105 cases, checked by DubLaw at 19:10, F2 struck, the stand-ins folded into `B/stand-ins.md` |
 | C3 → C4 | the baker's and the buyer's contests on the rewrite, draft 4 | **given, 29 December, 17:55**, side by side with B (the lead's word of 17:48); **in**: Dubsar PR 97 (`claude/dublaw-w1-c4-contests`), 111 cases, checked by DubLaw at 19:20, F1 and Q1 struck |
+| B-read, C4-read | the stranger's reads of B and C4, one each | **given, 29 December, 19:40** (the lead's word of 19:01), Fable 5.1, the stranger told nothing of the sessions' reasoning, reading against the vectors and the rewrite at `f9875d9f` |
 | the anchoring cMIP, DubLaw's reading | reading against DubLaw's deadlines | the brief is cut (`reports/lead/briefs/2026-12-29-anchoring-cmip-brief.md`, main `c40f336`); DubPay drafts; DubLaw reads draft 1 when it comes, one reading note, in its window |
 
 The lead's condition of 17:48 on both sessions: each keeps its own stand-ins in one file under its own folder (`reports/dublaw/wave-1/B/stand-ins.md`, `reports/dublaw/wave-1/C4/stand-ins.md`) and writes nothing in the other's; DubLaw folds both into `reports/dublaw/stand-ins.md` when they are in, with the three shared stand-ins (F1, F2, the anchoring) named once. The anchoring stand-in says in one line what the brief will replace it with: a record named in Terms' `anchoring`, the proof a Statement of a kind the anchoring cMIP defines, answers as anchored. This file stays on its branch as a working file and merges with B's and C4's results.
@@ -168,4 +169,104 @@ No private key, signing words or key file. Test identities only; regtest or sign
 HOW THIS WILL BE CHECKED
 
 DubLaw reruns the checker, opens every file, reads the diff and the texts against the rewrite; the lead reads after; one stranger's read when put forward as final. The MOR lead's answers to F1 and Q1 may change the standing cases: that is why they are stand-ins.
+```
+
+---
+
+## Prompt B-read: the stranger's read of the three endings, draft 2 (given 29 December 2026, 19:40)
+
+Environment: a cloud Code session on `nobodyallegedly/Dubsar`, a fresh clone of `main` with the branch `claude/dublaw-w1-b-endings` fetched; `nobodyallegedly/MOR` cloned beside it, read only, at the commit named. It pushes its own branch and opens a draft pull request; it never merges. Nothing on his Mac.
+Model: Fable 5.1, fresh, with no prior context (the last stranger's read before a text is put forward as final, by his guide of 2 December; `docs/dubs/common.md`, "Which model" and "Final").
+
+```
+His words, Nobody, allegedly, which stand over everything you read: "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". The wish (10 December 2026): "We’re working towards a final draft." And of this round (29 December 2026, 17:28): "Last round of building was instrumental in finding gaps and issues in the core. This will be more of that, all while getting ready for release."
+
+You are the stranger's read that docs/dubs/common.md ("Final") asks for before a deliverable is put forward as final, and the only one this deliverable gets. You did not write these texts and you take no side. You find where they are wrong, unclear or unsupported; you fix nothing.
+
+THE DOCUMENTS. In nobodyallegedly/Dubsar, on branch claude/dublaw-w1-b-endings at commit 93ec975 (draft pull request 96), under reports/dublaw/wave-1/B/: the-default-ending-condition-read.md (a reading of the core's default ending condition, 5.4.2(e), with vectors; not a cMIP), ending-k-of-n-named-draft-2.md and ending-majority-known-parties-draft-2.md (two cMIP texts for task 21 of MOR's Agreements part), stand-ins.md (every stand-in they rest on, one labelled section each), vectors/ (three JSON files, 32, 43 and 30 cases), and the checkers under tools/dublaw/wave-1/endings/ (plain Node, no dependency; run from the repository root: node tools/dublaw/wave-1/endings/<text>/check.mjs).
+
+WHAT THEY MUST CONFORM TO. In Dubsar, on main: CLAUDE.md, PINS.md, docs/dubs/common.md, docs/dubs/cmip-form.md (the thirteen parts every cMIP text has; its sources still name draft 26, and these texts read the rewrite's Agreements §5, the frame's §5 and Agreements §3 in their place, which you check). In nobodyallegedly/MOR, at main f9875d9f and nothing later: docs/mir/next/MIR.md, the MIR's rewrite, SHA-256 b863dcd44e0caad240139f3459d5739c9e9fd5dcc69c0e406f1e174a38371a82, checked before reading, stopping if it does not match; it is not pinned, and the texts say so. The texts name the commit they were written at, 1fd7fd55 (sha256 1e887822…), and say that they were checked against f9875d9f: the ten lines that differ between the two were edited in place, so the line numbers the texts cite hold; you read f9875d9f. Where a text quotes his words with a ledger reference, you may open MOR's docs/decisions.md and docs/mir/next/decided-edits.md at f9875d9f only to check that the quote is there, word for word; read nothing else in them.
+
+WHAT YOU MUST NOT READ: reports/dublaw/wave-1/B/report.md (the session's report), reports/dublaw/wave-4/ (draft 1 and wave four), reports/dublaw/wave-1/C4/ and reports/dublaw/wave-1/prompts.md, reports/dublaw/mir-next-read-2026-12-29.md, reports/dublaw/stand-ins.md, anything under reports/lead/ or reports/dubpay/ or reports/dubweb/, and MOR's docs/lead/. They are the reasoning behind these texts, or other texts, and a stranger has not seen it. Read nothing of MOR's later than f9875d9f.
+
+THE QUESTION TO ANSWER: can someone who has only the rewrite at f9875d9f build a verifier's reading of the default and of these two cMIPs from these texts, and get the answers their vectors expect?
+
+WRITE reports/dublaw/wave-1/B/stranger/read.md:
+1. In plain words, under 200 words: your answer to the question, and what most needs fixing first.
+2. Every disagreement, numbered, each with: where (the text, its part and rule id, or the vector case id); what the text or case says; what the rewrite says, quoted short, with its rule number; why they differ; its weight (wrong / unsupported / unclear / missing).
+3. Say which of these you checked, and how (a count is not a check; say which is which):
+   - every quotation marked TRACED: is it in the rewrite at the rule cited, word for word, at f9875d9f;
+   - the split in each cMIP text between "Beneath: the grammar's" and "This cMIP's own rules": is each line marked beneath the rewrite's and not the cMIP's; does any "own" rule restate, relax or add to a rule of the core (the frame, §6, "What no cMIP may break", and Agreements' own guarantees); are the two beneath blocks the same words (the texts say so);
+   - the default read: does it say anything of 5.4.2(e) that the rule does not say, or leave out anything it says; is "valid, by default" and "not shown, by default, never not valid" the whole of the default's answers; are the ten cases on a party's assent to closing-pointer Terms right under 5.4.2(e) as it reads at f9875d9f;
+   - the two cMIPs' answers: valid and not valid with their ground (5.4.2(c), (d); task 21's row), never not shown; the qualifiers (as anchored where the Terms name a record; the verifier's absence beside, as shown with the keepers' count, 5.9.3): consistent with the frame's §5;
+   - what each text says the verifier leaves out before asking (5.4.2(a)): at the keepers (5.9.2, 5.9.3), a forked line (5.6.2, 5.7.3, 5.7.4), not anchored (5.9.5), a filling (5.4.4, 5.11.4), after the dissolution (5.5.3); which of two attempts dissolves (5.4.5, 5.7.2): is the division right;
+   - the thirteen parts of docs/dubs/cmip-form.md in each cMIP text: each present and saying what the form asks, with the rewrite's numbers in place of draft 26's; the specification act's fields (Development, §3: fields 0, 2, 3, 4, 9, 14) as the texts write them, and 5.9.4 for the parameter-dependent needs;
+   - the vectors: for at least fifteen cases of the default's, twenty of k of n and fifteen of the majority, chosen to cover every rule and every answer word, work the answer by hand from the text and the rewrite alone and compare it with the case's expected answer, word, qualifier, ground and the "beneath" ordering; list the cases you worked;
+   - the checkers: run the three; then say whether each decides an answer by the rule the case names, or could reach the right word by another path; plant two wrong expectations of your own in a copy of each vectors file and say whether it catches them; whether the checker reads any socket's answer it should take as given (the completion, the kind, the power, the keepers, the anchoring);
+   - the stand-ins file: is everything that rests on a text not yet written (the spec hash, the test identities, the dissolving kinds) kept out of the three texts and in its labelled section; is the struck section (F2) struck in fact, nothing resting on it;
+   - the header lines (Agreements §8; the frame, Appendix B): A3 `empty` and "by default"; D5 for k of n; nothing of a verifier's answer written in a header;
+   - a first reader: is there a sentence a person deciding whether to sign Terms whose condition is empty, or names one of these two cMIPs, would misread?
+4. What you did not check, named.
+
+Marks: TRACED (to a line of the rewrite), INFERRED (yours). No verifier of the core exists for the rewrite; say so where it bears.
+
+THE RULES THAT NEVER BEND:
+- Never ask for or paste a private key, signing words or a key file. Test identities only; no real money.
+- No server address, onion address or port. The author is "Nobody, allegedly", never another name; you write no other name anywhere.
+- You change nothing in MOR's repository and nothing on the branch you read: your one file is the read.
+- Push to nobodyallegedly/Dubsar on a new branch of your own, cut from current main: claude/dublaw-w1-b-read. Commit only your one file, reports/dublaw/wave-1/B/stranger/read.md, as the author "Nobody, allegedly" <nobody@invalid>. Open a draft pull request into main titled "DubLaw, wave 1, B: the stranger's read of the three endings (draft 2)". Never merge, never push to main, never change another branch.
+- Your text is under CC BY 4.0 (README.md); say so at its end.
+- Before every push, read the diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the path and the pull request link; do not paste the read. A result that is not pushed is not delivered.
+```
+
+---
+
+## Prompt C4-read: the stranger's read of the two contests, draft 4 (given 29 December 2026, 19:40)
+
+Environment: a cloud Code session on `nobodyallegedly/Dubsar`, a fresh clone of `main` with the branch `claude/dublaw-w1-c4-contests` fetched; `nobodyallegedly/MOR` cloned beside it, read only, at the commit named. It pushes its own branch and opens a draft pull request; it never merges. Nothing on his Mac.
+Model: Fable 5.1, fresh, with no prior context (the last stranger's read before a text is put forward as final, by his guide of 2 December; `docs/dubs/common.md`, "Which model" and "Final").
+
+```
+His words, Nobody, allegedly, which stand over everything you read: "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". The wish (10 December 2026): "We’re working towards a final draft." On who may contest (29 November 2026): "Initially, it was agreed that only a buyer could make one. So, that means that an unknown party that has signed and fulfilled its end can, a partner can, but a nobody cannot." And of this round (29 December 2026, 17:28): "Last round of building was instrumental in finding gaps and issues in the core. This will be more of that, all while getting ready for release."
+
+You are the stranger's read that docs/dubs/common.md ("Final") asks for before a deliverable is put forward as final, and the only one this deliverable gets. You did not write these texts and you take no side. You find where they are wrong, unclear or unsupported; you fix nothing.
+
+THE DOCUMENTS. In nobodyallegedly/Dubsar, on branch claude/dublaw-w1-c4-contests at commit db7c260 (draft pull request 97), under reports/dublaw/wave-1/C4/: buyers-contest-draft-4.md and bakers-contest-draft-4.md (two cMIP texts for task 23 of MOR's Agreements part, each declaring itself a contest; the buyer's text carries, in its part 8a, what it asks of the body's cMIP, task 18, which is not a rule of the kind), stand-ins.md (every stand-in they rest on, one labelled section each), vectors/ (two JSON files, 82 and 29 cases), and the checker tools/dublaw/wave-1/contests/check.mjs (plain Node, no dependency; run from the repository root).
+
+WHAT THEY MUST CONFORM TO. In Dubsar, on main: CLAUDE.md, PINS.md, docs/dubs/common.md, docs/dubs/cmip-form.md (the thirteen parts; its sources still name draft 26, and these texts read the rewrite's Agreements §5, the frame's §5 and Agreements §3 in their place, which you check). In nobodyallegedly/MOR, at main f9875d9f and nothing later: docs/mir/next/MIR.md, the MIR's rewrite, SHA-256 b863dcd44e0caad240139f3459d5739c9e9fd5dcc69c0e406f1e174a38371a82, checked before reading, stopping if it does not match; it is not pinned, and the texts say so. The texts name the commit they were written at, 1fd7fd55 (sha256 1e887822…), and say that they were checked against f9875d9f: the ten lines that differ were edited in place, so the line numbers the texts cite hold, and the texts quote 5.13.1 and 5.11.5 as they read at f9875d9f; you read f9875d9f. The parts of the rewrite these texts lean on most: the frame's §3 to §6; Agreements whole, and in it 5.3.1, 5.3.2, 5.4.3, 5.4.4, 5.5.1 to 5.5.3, 5.6.1, 5.6.2, 5.7.7, 5.8.3, 5.8.4, 5.9.2 to 5.9.5, 5.10.1, 5.11.2 to 5.11.5, 5.12.2, 5.13.1, tasks 18, 20, 22 and 23, §8; Money's §2, §3 and rules 4, 7, 9, 11, 12, 13, 15 and 16; Identity's rule 17; Development's §3 (the specification act, field 14) and rules 8 and 10. Where a text quotes his words with a ledger reference, you may open MOR's docs/decisions.md and docs/mir/next/decided-edits.md at f9875d9f only to check that the quote is there, word for word; read nothing else in them.
+
+WHAT YOU MUST NOT READ: reports/dublaw/wave-1/C4/report.md (the session's report), reports/dublaw/wave-5/ on any branch (draft 3 and wave five), reports/dublaw/wave-1/B/ and reports/dublaw/wave-1/prompts.md, reports/dublaw/mir-next-read-2026-12-29.md, reports/dublaw/stand-ins.md, anything under reports/lead/ or reports/dubpay/ or reports/dubweb/, and MOR's docs/lead/. They are the reasoning behind these texts, or other texts, and a stranger has not seen it. Read nothing of MOR's later than f9875d9f.
+
+THE QUESTION TO ANSWER: can someone who has only the rewrite at f9875d9f build a verifier's reading of these two kinds from these two texts, and get the answers their vectors expect?
+
+WRITE reports/dublaw/wave-1/C4/stranger/read.md:
+1. In plain words, under 200 words: your answer to the question, and what most needs fixing first.
+2. Every disagreement, numbered, each with: where (the text, its part and rule id, or the vector case id); what the text or case says; what the rewrite says, quoted short, with its rule number; why they differ; its weight (wrong / unsupported / unclear / missing).
+3. Say which of these you checked, and how (a count is not a check; say which is which):
+   - every quotation marked TRACED: is it in the rewrite at the rule cited, word for word, at f9875d9f;
+   - each rule BC-1 to BC-10 and KC-1 to KC-9: is every INFERRED rule consistent with the rewrite; does any rule break what the frame's §6 keeps beneath every cMIP, or Agreements' own guarantees; is standing (BC-2, KC-2) exactly 5.13.1 as it reads at f9875d9f, with the tie's end of 5.11.5, and nothing more;
+   - part 8a of the buyer's text (BC-9, BC-11): are these kept out of the kind's own rules, said to be the body's cMIP's, and testable as the vectors test them; does BC-9's reading of an undecided contest as an obligation not met run into any loop with 5.13.1 or 5.4.3; does BC-11 say anything task 18's row does not allow;
+   - the payer (BC-4): read from the invoice's `to` as Money's §2 and rule 12 say, and nothing else; the purpose not shown (rule 11); the ground `disputed_pointer` against 5.7.7 and Identity's rule 17, with its two names and neither at fault (the frame, §5);
+   - the window: a length on the record's points from the assent's anchoring, through task 11, as anchored (5.9.5); Terms that set one and name no record invalid (5.9.4); nothing of a clock anywhere;
+   - after the dissolution (BC-8, KC-8): 5.4.4 ("a contest excepted"), 5.5.3, 5.8.4, 5.11.5; a known party's standing against a filling's holder's;
+   - a party that is an agreement: 5.12.2's one signing by the bytes the rule names; a power of the kind's sort;
+   - the thirteen parts of docs/dubs/cmip-form.md in each text: each present and saying what the form asks, with the rewrite's numbers in place of draft 26's; the specification act's fields (Development, §3) as the texts write them;
+   - the vectors: for at least twenty-five cases of the buyer's and twelve of the baker's, chosen to cover every rule, every question (counts, matter, reaches, readers, decides, decision, obligation, paid) and every answer word, work the answer by hand from the text and the rewrite alone and compare it with the case's expected answer, word, qualifier and rule; list the cases you worked;
+   - the checker: run it; then say whether it decides each answer by the rule the case names, or could reach the right word by another path; plant two wrong expectations of your own in a copy of each vectors file and say whether it catches them; whether it reads any socket's answer it should take as given (the spot's, the body's, Money's, the anchoring task's, Identity's on a pointer);
+   - the stand-ins file: is everything that rests on a text not yet written (the anchoring, the payment's proof, the obligation part, a spot for claimants, the act a claim rests on, the kinds' fingerprints, the spec hash, the test identities, what of Money has no form) kept out of the two texts and in its labelled section; is the struck section (F1, Q1) struck in fact, nothing resting on it;
+   - the header lines (Agreements §8; Money §8; the frame, Appendix B): the kind line, the chain line's `settlement`, A2, M1 to M4, no line for the payer; nothing of a verifier's answer written in a header;
+   - a first reader: is there a sentence a buyer deciding whether to pay under Terms that carry these kinds, or a baker deciding whether to contest, would misread?
+4. What you did not check, named.
+
+Marks: TRACED (to a line of the rewrite), INFERRED (yours). No verifier of the core exists for the rewrite; say so where it bears.
+
+THE RULES THAT NEVER BEND:
+- Never ask for or paste a private key, signing words or a key file. Test identities only; no real money.
+- No server address, onion address or port. The author is "Nobody, allegedly", never another name; you write no other name anywhere.
+- You change nothing in MOR's repository and nothing on the branch you read: your one file is the read.
+- Push to nobodyallegedly/Dubsar on a new branch of your own, cut from current main: claude/dublaw-w1-c4-read. Commit only your one file, reports/dublaw/wave-1/C4/stranger/read.md, as the author "Nobody, allegedly" <nobody@invalid>. Open a draft pull request into main titled "DubLaw, wave 1, C4: the stranger's read of the two contests (draft 4)". Never merge, never push to main, never change another branch.
+- Your text is under CC BY 4.0 (README.md); say so at its end.
+- Before every push, read the diff: no key, no signing words, no address or port, no personal name.
+- End your reply with the branch, the path and the pull request link; do not paste the read. A result that is not pushed is not delivered.
 ```
