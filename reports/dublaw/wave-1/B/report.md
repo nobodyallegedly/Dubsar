@@ -16,7 +16,7 @@
 | MOR's lead documents | `docs/lead/principles.md`, `docs/lead/what-stands-now.md`, `docs/lead/removed-from-the-core.md`, `docs/lead/answers-dublaw-wave-4.md` | last changed `3d6300a` | read whole |
 | MOR's ledger and the lead's note on Dubsar's reads | `docs/decisions.md`; `docs/lead/notes/2026-12-29-dubsar-reads-of-the-rewrite.md` | `87f7783` | the entries quoted are read whole: "The counter signature goes…" (28 December, 21:33–21:38), "DubLaw's six, wave four" (29 November, 14:22–14:38), "Three traps on the way out are stated as costs, not fixed by rules" (12 December, 14:48–14:50); the note's L1, L2 |
 | MOR's decided edits | `docs/mir/next/decided-edits.md` | `f21310e` | the counter signature's line read |
-| Dubsar main | this repository | `71785015a9e806b6c16db3288a79abb16aa578fb`, "The roadmap: the three Dubs' reads of the rewrite are in" | `docs/dubs/common.md`, `docs/dubs/cmip-form.md`, `PINS.md`, `docs/plan.md`, `docs/decisions.md` (the entry of 29 December, 17:18) read; the branch `claude/dublaw-w1-b-endings` starts here |
+| Dubsar main | this repository | `71785015a9e806b6c16db3288a79abb16aa578fb`, "The roadmap: the three Dubs' reads of the rewrite are in" | `docs/dubs/common.md`, `docs/dubs/cmip-form.md`, `PINS.md`, `docs/plan.md`, `docs/decisions.md` (the entry of 29 December, 17:18) read; this session's branch starts here (§11 on its name) |
 | DubLaw's and the lead's reads of the rewrite | `reports/dublaw/mir-next-read-2026-12-29.md` (§2.1, §3.1 rows for B, §5 F2); `reports/lead/notes/2026-12-29-mir-next-read.md` | at `71785015` | read whole |
 | Draft 1 | `reports/dublaw/wave-4/B/` (three texts, three vector files, the stand-ins, the report), `tools/dublaw/launch-set/_shared/endings-by-signatures.mjs` and the three `check.mjs` | at `71785015` | read whole; the checkers rerun before any change (§2) |
 
@@ -334,6 +334,8 @@ $ echo $?
 ## 11. Before the push
 
 The whole diff was read for a private key, signing words or a key file (none: test names only, `stand-ins.md`, section 3), for an onion address, a raw server address or a port of a running service (none), for anything from the hosts' folders or the round's research copy (none), and for any personal name of the author (none: "Nobody, allegedly" throughout). Regtest or signet only, no real money: the vectors carry no money at all. The commit is authored "Nobody, allegedly" <nobody@invalid>. The pull request is a draft and is not merged by this session: the Dubsar Suite lead merges, after DubLaw's rerun and read.
+
+**The branch.** The brief named `claude/dublaw-w1-b-endings`. When this session pushed, that branch already carried another run of the same brief (commit `c17ea7c`, draft pull request #96), with the same file names and different content (its stand-ins as a folder of four files, its vectors 32, 43 and 30 cases); a merge would have been add/add conflicts in every file, and nothing of either run is force-pushed or rewritten. This run is therefore on the session's own branch, `claude/beautiful-clarke-vxia3f`, as a second draft pull request beside #96, for DubLaw and the lead to compare; the two runs were not read against each other here.
 
 ## 12. Licence
 
