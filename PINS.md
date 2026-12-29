@@ -9,7 +9,7 @@ MOR's core is one document, the MIR, in MOR's repository (`docs/mir/`). His word
 | What | Where in MOR | Last changed | SHA-256 of the file, computed by the lead on 27 December |
 |---|---|---|---|
 | The MIR, the final draft he had merged on 14 December, touched since by MOR's sweep | main, `docs/mir/MIR.md` | `bbea4c4d` | `eb18dae5453929d0c53fa5e5883b27f0972848e1d2c1ca2e0b25c028ed38b7b9` |
-| The MIR's rewrite, after the structure passes S1 to S5 and the edits made on his word to 29 December; the text he set Dubsar to read on 29 December ("The current text is at docs/mir/next/MIR.md") | main, `docs/mir/next/MIR.md` | `1fd7fd55` (MOR main, 29 December) | `1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd` (the lead's read: `reports/lead/notes/2026-12-29-mir-next-read.md`) |
+| The MIR's rewrite, after the structure passes S1 to S5 and the edits made on his word to 29 December; the text he set Dubsar to read on 29 December ("The current text is at docs/mir/next/MIR.md") | main, `docs/mir/next/MIR.md` | `f9875d9f` (MOR main, 29 December, after the nine edits settled on his word that evening) | `b863dcd44e0caad2` and on (the full value by `sha256sum` at that commit; the lead's read of the text before the nine: `reports/lead/notes/2026-12-29-mir-next-read.md`; the nine: `docs/decisions.md`, 29 December, 18:50) |
 
 ## The core the code builds on (12 December 2026, on the MOR lead's word of 13:43)
 
