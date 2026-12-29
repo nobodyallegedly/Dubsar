@@ -272,7 +272,7 @@ export function evaluate(c, textName) {
           else { t(r(1)); out.notes.push(`${name} is a known party not among those counted (${r(1)})`); }
           continue;
         }
-        if (mode.isDefault && att.type === 'pointer' && s.act === 'Statement') t('F2');
+        // (the F2 tag, for an assent to closing-pointer Terms counted under the default, was dropped at DubLaw's check of 29 December: 5.4.2(e) now names that act; the case is TRACED to 5.4.2(e))
         const u = unsure || cr.unsure;
         if (u) { if (!out.definite.has(name)) out.maybe.set(name, s.id); }
         else { out.definite.set(name, s.id); out.maybe.delete(name); }

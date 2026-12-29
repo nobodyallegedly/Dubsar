@@ -314,3 +314,18 @@ Each in its own file under `stand-ins/`, labelled; none folded into a text; none
 It changed nothing in MOR's repository; it did not touch `reports/dublaw/wave-4/B/`, `reports/dublaw/stand-ins.md`, `docs/dubs/cmip-form.md`, `PINS.md` or anything under `docs/`; it wrote no bytes and no vectors with bytes; it wrote no kind's cMIP; it did not re-read the freeze test suite beyond draft 1's step references at `c894ab4c`; it merged nothing. Before the push the whole diff was read for private keys, signing words, key files, real money, onion addresses, server addresses, ports, anything from the hosts' folders or the research copy, and the author's personal name: none appears; the author is "Nobody, allegedly". The branch is a draft pull request for DubLaw to read first (every checker rerun, every file opened, the diff and the texts read against the rewrite), then the lead.
 
 *Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*
+
+---
+
+## DubLaw's check, 29 December 2026, 19:10
+
+*DubLaw's, in its window; the session's report above is its record and is not edited.*
+
+- **Rerun** from a fresh checkout of the branch at `c17ea7c`: the three checkers, 32, 43 and 30 of 105, each exit 0; wave four's three on main, 24, 37 and 22, each exit 0. The two planted flips were not rerun (the session's). Every file opened; the diff read (15 files, 12,396 lines); no key, address, port or personal name in it.
+- **The texts read against the rewrite**: the rules quoted are the rewrite's; the moved-beneath blocks are identical in the two cMIPs (`diff`, rerun: `identical`); the line numbers the texts cite hold at `f9875d9f` too (the ten lines edited that evening were edited in place; 1,902 lines before and after).
+- **F2 struck.** His word of 29 December, 17:57, settled 5.4.2(e) as the texts read it (MOR's `decided-edits.md`, the L1 entry). DubLaw struck the stand-in: the new wording is quoted in the default read's §2; the ten cases once marked F2, and KN-07, are TRACED; the `F2` tag is gone from the vectors and from the checker (one line, commented); the checkers rerun after the strike: 32, 43, 30, each exit 0. The section "F2" of `stand-ins.md` keeps the record.
+- **One stand-ins file.** The session ran on the first form of its prompt (a `stand-ins/` folder, four files). On the lead's condition of 17:48, DubLaw folded the three remaining files into `stand-ins.md`, one labelled section each (the spec hash, the test identities, the dissolving kinds), the texts repointed to the sections; nothing of their content changed but the pointers between them.
+- **The session's questions, DubLaw's answers** (§10): 1, invalid under 5.9.4, as written (the lean holds: 5.9.6 says it of the parameters' bytes). 2, no explicit every-known-party cMIP (the session's reason is right: it could not answer in the default's word). 3, as written: the cMIP's valid and not valid with as anchored or none, the verifier's absence beside with the keepers' count. 4, keep `given.gone`, labelled. 5, settled by his word. 6, yes, in the form's next pass with the lead, at the pin.
+- **For the MOR lead, through the Dubsar Suite lead** (§9): F9 and F10 go as readings to confirm, not as findings: 5.4.5's "anchored to it" is the old Terms' record, and 5.4.4's "wherever the new Terms are kept" is said of keepers only, so the letter gives the asymmetry the session read; F12 (5.4.2(c)'s "as shown" with no "as anchored") goes as a one-word wording note; F13 (5.3.2, a signer-party who also fills a spot) as a wording note; F14 is not a finding. The suite note on 3.9am (§9 of the default read) goes to the MOR lead for the suite's rewrite.
+- **Not final.** No stranger's read yet; the lead reads first.
+

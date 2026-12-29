@@ -2,8 +2,8 @@
  "text": "the-default-ending-condition-read",
  "title": "The default ending condition, read: vectors (draft 2 of ending-every-known-party)",
  "built_on": "The MIR's rewrite (MOR 1fd7fd55, docs/mir/next/MIR.md, sha256 1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd), a draft, not a frozen core. Not pinned. \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" \"If agreements it’s always a cMIP\"",
- "no_bytes": "No bytes. Acts are written as maps in the rewrite's field names, each name standing for the field number the model lists (Agreements, §3); only the fields the text's rules, or the grammar beneath them, read are written (`body`, `completion`, `authors` beyond the first and the rest are left out or fixed). A party is written {signer}, {role: socket} or {agreement}, for the forms [0, hash], [1, map] and [2, root] of §3. A cMIP is named by a working name, not by its fingerprint (stand-ins/spec-hash.md). No case depends on an encoding.",
- "identities": "Every identity is a made-up test name (test-ana, test-ben ...), standing for an identity hash (stand-ins/test-identities.md); agreement roots and act ids are labels (R, T2, agr-x ...); records are labels (rec-1); keepers are labels (test-keeper-1). No real identity, key, relay or server.",
+ "no_bytes": "No bytes. Acts are written as maps in the rewrite's field names, each name standing for the field number the model lists (Agreements, §3); only the fields the text's rules, or the grammar beneath them, read are written (`body`, `completion`, `authors` beyond the first and the rest are left out or fixed). A party is written {signer}, {role: socket} or {agreement}, for the forms [0, hash], [1, map] and [2, root] of §3. A cMIP is named by a working name, not by its fingerprint (stand-ins.md, \"The spec hash\"). No case depends on an encoding.",
+ "identities": "Every identity is a made-up test name (test-ana, test-ben ...), standing for an identity hash (stand-ins.md, \"The test identities\"); agreement roots and act ids are labels (R, T2, agr-x ...); records are labels (rec-1); keepers are labels (test-keeper-1). No real identity, key, relay or server.",
  "licence": "CC BY 4.0 (LICENSE-DOCS), as every document of this repository. Author: Nobody, allegedly.",
  "struck": "EK-15 and EK-16 of draft 1 (a counter signature after the completion; one unordered against it): the counter signature left the core (his word of 28 December: \"Drop it. Signing a contract cannot be back tracked only the contract clauses can free the signer from any pending obligations\"; rule 5.3.2: an assent is never taken back by its signer). EK-13 and EK-14 are re-expressed as boundaries of the default; EK-17 and EK-23 as a mandate, since `for` names an agreement and never a signer.",
  "model": {
@@ -52,10 +52,9 @@
    "rules": [
     "5.4.2(e)",
     "5.4.2(a)",
-    "5.5.1",
-    "F2"
+    "5.5.1"
    ],
-   "about": "All three known parties sign the new Terms carrying the pointer: Ana as their signer (5.5.1(c)), Ben and Cy by their assents to those Terms. The assents are counted toward the ending on the reading of stand-ins/default-wording-F2.md (labelled F2): 5.4.2(e)'s \"an act of its own that names this agreement\" read with 5.4.4 and 5.5.1(c), an assent to Terms whose closing pointer names it.",
+   "about": "All three known parties sign the new Terms carrying the pointer: Ana as their signer (5.5.1(c)), Ben and Cy by their assents to those Terms. The assents are counted toward the ending as 5.4.2(e) reads since his word of 29 December, 17:57 (DubLaw's finding F2, settled): 5.4.2(e)'s \"an act of its own that names this agreement\" read with 5.4.4 and 5.5.1(c), an assent to Terms whose closing pointer names it.",
    "acts": [
     {
      "id": "R",
@@ -148,8 +147,7 @@
    "from_draft_1": "EK-02",
    "suite_step": "v38 1.9b",
    "rules": [
-    "5.4.2(e)",
-    "F2"
+    "5.4.2(e)"
    ],
    "about": "Two of three sign new Terms pointing to the deal (the completion of T2 answers valid: a completion cMIP asking two); the third does not. Not shown, by default: Cy may still assent; never not valid.",
    "acts": [
@@ -856,8 +854,7 @@
    "suite_step": "v38 3.9am",
    "rules": [
     "5.4.2(e)",
-    "5.12.2",
-    "F2"
+    "5.12.2"
    ],
    "about": "Step 3.9am as the rewrite allows it: the \"we use\" agreement names member Eve as its signer-author (5.2.1) beside the \"we are\" agreement agr-x; agr-x assents to the new \"we use\" through a power of sort assent its Terms give, the power's cMIP answering valid (task 20).",
    "acts": [
@@ -966,8 +963,7 @@
    "rules": [
     "5.4.2(e)",
     "5.4.5",
-    "5.7.2",
-    "F2"
+    "5.7.2"
    ],
    "about": "Two pointers each signed by all three, neither naming the other. The default answers valid, by default, of each attempt alone; which is first is the verifier's (5.4.5): no knot orders them, so they are a fork of the dissolution (5.7.2), and the agreement is not dissolved. Competition is never the condition's.",
    "acts": [
@@ -1501,8 +1497,7 @@
    "suite_step": "v38 1.10",
    "rules": [
     "5.4.2(e)",
-    "5.12.2",
-    "F2"
+    "5.12.2"
    ],
    "about": "Eve signs the new Terms for the mandate agr-p, an agreement between Ben and Eve that is itself the deal's party: `for` names an agreement and never a signer (the frame, §4; 5.5.2: \"No one acts in a person's name\"), and `under` has left the core. agr-p's Terms give a power of sort assent whose cMIP answers valid: the assent counts in agr-p's name (5.12.2). Every known party: Ana, and agr-p by Eve.",
    "acts": [
@@ -1865,8 +1860,7 @@
    "rules": [
     "5.4.2(e)",
     "5.4.5",
-    "5.8.3",
-    "F2"
+    "5.8.3"
    ],
    "about": "Two pointers each met; the order between them runs through an act named and not held (Ana's assent to T3 relies on it): each attempt alone is valid, by default; which is first is unchecked (5.8.3), the verifier's answer, never a yes and never a no.",
    "acts": [
@@ -1984,8 +1978,7 @@
    "from_draft_1": "EK-22",
    "rules": [
     "5.4.2(e)",
-    "5.4.5",
-    "F2"
+    "5.4.5"
    ],
    "about": "Two pointers ordered by knots: T3 and the assent to it rely on T2's acts, so T3 meets the condition only with signatures shown after T2's (5.4.5). Each alone is valid, by default; beneath, T2 dissolves and T3 counts for nothing: the verifier's ordering.",
    "acts": [
@@ -2594,8 +2587,7 @@
    "id": "EK-28",
    "rules": [
     "5.4.2(e)",
-    "5.9.5",
-    "F2"
+    "5.9.5"
    ],
    "about": "The Terms name a record: an act that would dissolve the agreement counts only once anchored to it (5.4.5, 5.9.5). T2 and the assent to it are anchored; T3's acts are not: left out, as unanchored (5.4.2(a)). T2 alone is put, and is valid, by default, as anchored.",
    "acts": [
@@ -2730,8 +2722,7 @@
    "id": "EK-29",
    "rules": [
     "5.4.2(e)",
-    "5.4.5",
-    "F2"
+    "5.4.5"
    ],
    "about": "The Terms name a record; two pointers both anchored and both met: the record orders them (5.4.5), the one anchored first dissolves, the other, shown, counts for nothing. The default answers each alone; the order is the verifier's, by the record, as anchored.",
    "acts": [

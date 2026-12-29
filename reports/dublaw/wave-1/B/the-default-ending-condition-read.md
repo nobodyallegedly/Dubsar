@@ -1,10 +1,10 @@
 # The default ending condition, read
 
-*Built on the MIR's rewrite (MOR 1fd7fd55, docs/mir/next/MIR.md, sha256 1e887822…), a draft, not a frozen core.*
+*Built on the MIR's rewrite (MOR 1fd7fd55, docs/mir/next/MIR.md, sha256 1e887822…), a draft, not a frozen core. Checked by DubLaw on 29 December 2026 against the rewrite at MOR main f9875d9f (sha256 b863dcd44e0caad240139f3459d5739c9e9fd5dcc69c0e406f1e174a38371a82): the ten lines edited on his word that evening (MOR's `docs/mir/next/decided-edits.md`, 29 December) leave every line number this text cites in place; the one that touches this text, 5.4.2(e), is placed below.*
 
 *DubLaw, wave 1, session B, 29 December 2026. Draft 2 of `ending-every-known-party` (wave four, session B, draft 1, at `reports/dublaw/wave-4/B/`): no longer a cMIP, but the reading of the default of rule 5.4.2(e), kept so that its cases stay checked. Author: Nobody, allegedly. A proposal: every choice marked INFERRED is the session's and decides nothing. Ground: the rewrite at MOR main `1fd7fd55` (`docs/mir/next/MIR.md`, SHA-256 `1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd`, computed by the session and checked against `PINS.md`; not pinned, so this text names it); MOR's `docs/lead/principles.md`, `docs/lead/what-stands-now.md`, `docs/lead/removed-from-the-core.md` and `docs/decisions.md` at MOR main `d804da78`; Dubsar's `docs/dubs/common.md`, `docs/dubs/cmip-form.md`, `PINS.md` and `docs/plan.md` at Dubsar main `7178501`; DubLaw's read `reports/dublaw/mir-next-read-2026-12-29.md` and the lead's `reports/lead/notes/2026-12-29-mir-next-read.md`. Marks: TRACED (to a rule, a line, a step or an act), COUNTED (by the checker, rerunnable), INFERRED (the session's).*
 
-**This text rests on one stand-in**, `stand-ins/default-wording-F2.md`: the words of 5.4.2(e) read with 5.4.4 and 5.5.1(c), so that a party's assent to Terms whose closing pointer names this agreement counts as that party's own act toward its ending. That is DubLaw's finding F2, and the MOR lead's reading and proposed wording, pending his word. **The MOR lead's answer may change this reading**, and with it the ten cases marked F2 below.
+**The one stand-in this text rested on is struck.** The session wrote it on 5.4.2(e) as the rewrite read at `1fd7fd55`, where "an act of its own that names this agreement" could be read as leaving out a party's assent to Terms whose closing pointer names the agreement (DubLaw's finding F2). His word of 29 December, 17:57, settled it as this text read it (MOR's ledger, "Dubsar's reads of the rewrite"; `decided-edits.md`): "I think it works. New terms point to the old one, so the chain is there. What matters is that the new terms answer the conditions of the old one regarding signatures". The rule now reads as §2 quotes it; the ten cases once marked F2 are TRACED to 5.4.2(e), and the file `stand-ins/default-wording-F2.md` is gone (DubLaw's check, 29 December).
 
 > **WARNING.** **"Agreements is not to be used bare."** (the rewrite, Agreements, its opening line: "What an agreement does is always a cMIP's answer.")
 >
@@ -32,7 +32,9 @@ So, INFERRED (the session's): draft 2 keeps no cMIP. It is the reading of 5.4.2(
 
 TRACED, the rewrite at `1fd7fd55`, lines 1437 to 1440.
 
-5.4.2(e): "Where the socket is empty, the default: the condition is met where every known party has signed, among the acts of (a), an act of its own that names this agreement, each party by its own key or, for a party that is an agreement, by an act counting in its name (rules 5.12.2 and 5.5.1); a verifier answers valid, naming the default, "by default"; where one is lacking, the condition is not shown met, never not valid."
+5.4.2(e), as it reads since his word of 29 December, 17:57 (MOR main `f9875d9f`, the same line): "Where the socket is empty, the default: the condition is met where every known party has signed, among the acts of (a), an act of its own: a Statement that would dissolve this agreement, or its assent to Terms whose `closing_pointer` names it (rule 5.4.4); each party by its own key or, for a party that is an agreement, by an act counting in its name (rules 5.12.2 and 5.5.1); a verifier answers valid, naming the default, "by default"; where one is lacking, the condition is not shown met, never not valid."
+
+As the session read it at `1fd7fd55`: "… an act of its own that names this agreement, each party by its own key …" (the rest the same). The difference is the clause that names the two acts; who must sign, and how many, is unchanged.
 
 Its stated cost: "under the default, one known party gone for good, its signing key lost with no rotation to come, means the agreement can never be dissolved. The core has no act for it; Terms that want another way out name a condition." The included commentary under 5.4.5: "a party's end dissolves nothing and releases no one. What it is owed stays owed, and what it owes stays not met until met; an agreement with a party gone for good ends only as its condition allows, which is the stated cost under rule 5.4.2."
 
@@ -66,37 +68,37 @@ The default never gives: **not valid** (a cMIP's word under 5.4.2(c)); **fork** 
 
 ## 5. The body: the default's answers, case by case
 
-COUNTED by the checker (`tools/dublaw/wave-1/endings/the-default-ending-condition-read/check.mjs`); the answers below are the checker's output for each case of `vectors/the-default-ending-condition-read.json`, and the rules its trace. "Beneath" is the verifier's ordering (5.4.5), never the default's. A case marked F2 rests on `stand-ins/default-wording-F2.md`.
+COUNTED by the checker (`tools/dublaw/wave-1/endings/the-default-ending-condition-read/check.mjs`); the answers below are the checker's output for each case of `vectors/the-default-ending-condition-read.json`, and the rules its trace. "Beneath" is the verifier's ordering (5.4.5), never the default's. Cases once marked F2 (EK-01, EK-02, EK-03, EK-09, EK-10, EK-17, EK-21, EK-22, EK-28, EK-29) rested on the stand-in struck above; they are TRACED to 5.4.2(e) as it now reads.
 
 | Case | What happens | The answer, per attempt | Beneath (the verifier's) | Rules applied |
 |---|---|---|---|---|
-| EK-01 (F2) | all three sign the pointer's Terms: Ana as their signer, Ben and Cy by assents | T2: **valid, by default** (test-ana, test-ben, test-cy) | one attempt: T2 (5.4.5) | 5.4.2(e), 5.4.2(a), 5.5.1, F2 |
-| EK-02 (F2) | two of three assent; the third may still (v38 1.9b) | T2: **not shown, by default**, as shown (test-ana, test-ben), lacking test-cy | none met (5.4.5) | 5.4.2(e), F2 |
-| EK-03 (F2) | the pointer's Terms name two of three | T2: **not shown, by default**, as shown (test-ana, test-ben), lacking test-cy | none met (5.4.5) | 5.4.2(e) |
+| EK-01 | all three sign the pointer's Terms: Ana as their signer, Ben and Cy by assents | T2: **valid, by default** (test-ana, test-ben, test-cy) | one attempt: T2 (5.4.5) | 5.4.2(e), 5.4.2(a), 5.5.1 |
+| EK-02 | two of three assent; the third may still (v38 1.9b) | T2: **not shown, by default**, as shown (test-ana, test-ben), lacking test-cy | none met (5.4.5) | 5.4.2(e) |
+| EK-03 | the pointer's Terms name two of three | T2: **not shown, by default**, as shown (test-ana, test-ben), lacking test-cy | none met (5.4.5) | 5.4.2(e) |
 | EK-04 | every party's ending Statement | statements: **valid, by default** (test-ana, test-ben, test-cy) | one attempt: statements (5.4.5) | 5.4.2(e), 5.4.2(a) |
 | EK-05 | an offer by one known party; a buyer's filling (8.11) | statements: **valid, by default** (test-ana) | one attempt: statements (5.4.5); test-dana's filling not reached | 5.4.2(e), 5.11.4 |
 | EK-06 | a party agreement by both its signers, one signing (v38 2.6) | statements: **valid, by default** (agr-x, test-ben, test-cy) | one attempt: statements (5.4.5) | 5.4.2(e), 5.12.2 |
 | EK-07 | the same, by one signer only (v38 2.6) | statements: **not shown, by default**, as shown (test-ben, test-cy), lacking agr-x | none met (5.4.5) | 5.4.2(e), 5.12.2 |
 | EK-08 | the party agreement is dissolved; its signers' later assents (the band and the venue) | T2: **not shown, by default**, as shown (test-venue), lacking agr-x | none met (5.4.5) | 5.4.2(e), 5.5.3, 5.12.2 |
-| EK-09 (F2) | "we use" signed by "we are" under a power of sort assent (v38 3.9am) | T2: **valid, by default** (agr-x, test-eve) | one attempt: T2 (5.4.5) | 5.4.2(e), 5.12.2, F2 |
-| EK-10 (F2) | two pointers, no order shown | T2: **valid, by default** (test-ana, test-ben, test-cy); T3: **valid, by default** (test-ana, test-ben, test-cy) | fork: T2, T3 (5.7.2) | 5.4.2(e), 5.4.5, 5.7.2, F2 |
+| EK-09 | "we use" signed by "we are" under a power of sort assent (v38 3.9am) | T2: **valid, by default** (agr-x, test-eve) | one attempt: T2 (5.4.5) | 5.4.2(e), 5.12.2 |
+| EK-10 | two pointers, no order shown | T2: **valid, by default** (test-ana, test-ben, test-cy); T3: **valid, by default** (test-ana, test-ben, test-cy) | fork: T2, T3 (5.7.2) | 5.4.2(e), 5.4.5, 5.7.2 |
 | EK-11 | a forked line, not resolved | statements: **not shown, by default**, as shown (test-ana), lacking test-ben; e-ben left out (5.6.2) | none met (5.4.5) | 5.4.2(e), 5.6.2 |
 | EK-12 | an act at none of the keepers | statements: **not shown, by default**, as shown (test-ana), lacking test-ben; e-ben left out (5.9.2) | none met (5.4.5); rests on 1 keeper | 5.4.2(e), 5.9.2 |
 | EK-13 | the socket names k of n: not the default's (a boundary) | T2: **valid** (test-ana, test-ben, test-cy) | one attempt: T2 (5.4.5) | KN-R2, KN-R7 |
 | EK-14 | the socket names a cMIP the verifier lacks (a boundary) | no attempt | unchecked (5.4.2(g)) | 5.4.2(g) |
-| EK-17 (F2) | a mandate assents under its power (v38 1.10, the agent) | T2: **valid, by default** (agr-p, test-ana) | one attempt: T2 (5.4.5) | 5.4.2(e), 5.12.2, F2 |
+| EK-17 | a mandate assents under its power (v38 1.10, the agent) | T2: **valid, by default** (agr-p, test-ana) | one attempt: T2 (5.4.5) | 5.4.2(e), 5.12.2 |
 | EK-18 | the kind's cMIP not held | statements: **unchecked** | unchecked (5.4.5) | 5.4.2(a), the frame, §5 |
 | EK-19 | a stranger signs too | statements: **valid, by default** (test-ana, test-ben) | one attempt: statements (5.4.5) | 5.4.2(e) |
 | EK-20 | a fork after the ending | statements: **valid, by default** (test-ana, test-ben) | one attempt: statements (5.4.5) | 5.4.2(e), 5.6.2, 5.7.3 |
-| EK-21 (F2) | two pointers; the order through an act not held | T2: **valid, by default** (test-ana, test-ben); T3: **valid, by default** (test-ana, test-ben) | unchecked (5.8.3) | 5.4.2(e), 5.4.5, 5.8.3, F2 |
-| EK-22 (F2) | two pointers ordered by knots | T2: **valid, by default** (test-ana, test-ben); T3: **valid, by default** (test-ana, test-ben) | by knots: T2 (5.4.5) | 5.4.2(e), 5.4.5, F2 |
+| EK-21 | two pointers; the order through an act not held | T2: **valid, by default** (test-ana, test-ben); T3: **valid, by default** (test-ana, test-ben) | unchecked (5.8.3) | 5.4.2(e), 5.4.5, 5.8.3 |
+| EK-22 | two pointers ordered by knots | T2: **valid, by default** (test-ana, test-ben); T3: **valid, by default** (test-ana, test-ben) | by knots: T2 (5.4.5) | 5.4.2(e), 5.4.5 |
 | EK-23 | a mandate's act; the power answers not valid | statements: **not shown, by default**, as shown (test-ana), lacking agr-p | none met (5.4.5) | 5.4.2(e), 5.12.2 |
 | EK-24 | one party's pointer; its Terms not complete (v38 1.7) | T2 not put (5.4.4) | none met (5.4.5) | 5.4.4 |
 | EK-25 | a known party gone for good: the stated cost | statements: **not shown, by default**, as shown (test-ana, test-ben), lacking test-cy | none met (5.4.5) | 5.4.2(e) |
 | EK-26 | a party agreement's signers, not one signing (payloads differ) | statements: **not shown, by default**, as shown (test-ana), lacking agr-x | none met (5.4.5) | 5.4.2(e), 5.12.2 |
 | EK-27 | a party agreement by a power of the kind's sort | statements: **valid, by default** (agr-x, test-ana) | one attempt: statements (5.4.5) | 5.4.2(e), 5.12.2 |
-| EK-28 (F2) | a record named; one pointer anchored, one not | T2: **valid, by default**, as anchored (test-ana, test-ben); T3: **not shown, by default**, as anchored, lacking test-ana, test-ben; T3 left out (5.9.5); a-ana-T3 left out (5.9.5) | one attempt: T2 (5.4.5) | 5.4.2(e), 5.9.5, F2 |
-| EK-29 (F2) | a record named; two pointers anchored, ordered by the record | T2: **valid, by default**, as anchored (test-ana, test-ben); T3: **valid, by default**, as anchored (test-ana, test-ben) | by the record: T2 (5.4.5) | 5.4.2(e), 5.4.5, F2 |
+| EK-28 | a record named; one pointer anchored, one not | T2: **valid, by default**, as anchored (test-ana, test-ben); T3: **not shown, by default**, as anchored, lacking test-ana, test-ben; T3 left out (5.9.5); a-ana-T3 left out (5.9.5) | one attempt: T2 (5.4.5) | 5.4.2(e), 5.9.5 |
+| EK-29 | a record named; two pointers anchored, ordered by the record | T2: **valid, by default**, as anchored (test-ana, test-ben); T3: **valid, by default**, as anchored (test-ana, test-ben) | by the record: T2 (5.4.5) | 5.4.2(e), 5.4.5 |
 | EK-30 | two keepers; an act at one of them | statements: **not shown, by default**, as shown (test-ana), lacking test-ben; e-ben left out (5.9.2) | none met (5.4.5); rests on 2 keepers | 5.4.2(e), 5.9.2 |
 | EK-31 | two keepers; one cannot be reached | statements: **unchecked** | unchecked (5.4.5); rests on 1 keeper | the frame, §5, 5.4.2(a) |
 | EK-32 | a forked line, resolved | statements: **valid, by default** (test-ana, test-ben) | one attempt: statements (5.4.5) | 5.4.2(e), 5.7.4 |
@@ -111,18 +113,18 @@ TRACED to Agreements, §8, and the frame, Appendix B. A3 `ending` reads `empty`,
 
 ## 7. Stand-ins
 
-Each in its own file under `stand-ins/`, labelled; none folded into this text:
+All in one file, `stand-ins.md`, one labelled section each, never folded into this text (the lead's condition of 29 December, 17:48; folded by DubLaw at the check):
 
-- `default-wording-F2.md`: **stand-in: the default's wording against the way out, waits for the MOR lead's answer and his word**. This text rests on it (above).
-- `test-identities.md`: **stand-in: identities as test names, waits for vectors with bytes**.
-- `kinds.md`: **stand-in: the Statement kinds the vectors name, waits for a kind's cMIP (task 23)**: `test-kind-ends`, `test-kind-note`, and the test cMIPs `test-power`, `test-spot`, `test-ending-cmip`.
-- `spec-hash.md`: **stand-in: a cMIP's name, waits for the one re-signing**: for the cMIPs the vectors name (the test cMIPs; `ending-k-of-n-named` in EK-13). The default itself has no name but the rule's.
+- **F2, the default's wording**: struck, his word of 29 December, 17:57 (above); the section records it.
+- **The test identities**: identities as test names, waits for vectors with bytes.
+- **The dissolving kinds**: the Statement kinds the vectors name, waits for a kind's cMIP (task 23): `test-kind-ends`, `test-kind-note`, and the test cMIPs `test-power`, `test-spot`, `test-ending-cmip`.
+- **The spec hash**: a cMIP's name, waits for the one re-signing: for the cMIPs the vectors name (the test cMIPs; `ending-k-of-n-named` in EK-13). The default itself has no name but the rule's.
 
 Wave four's `declaration-form.md` is gone: what a cMIP needs is field 14 of its specification act (Development, §3), and the default is no cMIP and declares nothing.
 
 ## 8. Vectors and the checker
 
-`vectors/the-default-ending-condition-read.json`: 32 cases (COUNTED), the model in the file's `model` map: acts as maps in the rewrite's field names, each name standing for the field number the map lists (Terms keys 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 19, 20, 21, 22; Statement keys 1, 2, 3, 6, 8, 9, 10, 11, 12; `for` as the inside's field 11); every other socket's answer in `given`, taken as given, never computed (the completion, task 19; the kind, task 23; the power, task 20; the keepers, task 24; the anchoring, task 11; the spot, task 22); what the verifier leaves out under 5.4.2(a) in `expect.left_out`, each with why; the question `ask: {of: root}`; the expected answer per attempt in the frame's words with its ground and qualifier; the rule ids in `rules`. No bytes; test identities only (`stand-ins/test-identities.md`).
+`vectors/the-default-ending-condition-read.json`: 32 cases (COUNTED), the model in the file's `model` map: acts as maps in the rewrite's field names, each name standing for the field number the map lists (Terms keys 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 19, 20, 21, 22; Statement keys 1, 2, 3, 6, 8, 9, 10, 11, 12; `for` as the inside's field 11); every other socket's answer in `given`, taken as given, never computed (the completion, task 19; the kind, task 23; the power, task 20; the keepers, task 24; the anchoring, task 11; the spot, task 22); what the verifier leaves out under 5.4.2(a) in `expect.left_out`, each with why; the question `ask: {of: root}`; the expected answer per attempt in the frame's words with its ground and qualifier; the rule ids in `rules`. No bytes; test identities only (`stand-ins.md`, "The test identities").
 
 The checker, `tools/dublaw/wave-1/endings/the-default-ending-condition-read/check.mjs`, with the shared module `tools/dublaw/wave-1/endings/_shared/endings-by-signatures.mjs`: plain Node, no dependency, run from the repository root; it exits 0 only where every case passes and prints passed, failed and total. It checks that this text and its vectors agree; it is not a verifier of the core, reads no bytes and checks no signature, and takes every other socket's answer as given. Built from the wave-four checker; what changed is in the report.
 
@@ -145,7 +147,7 @@ The freeze test suite v38 at `c894ab4c`, as `PINS.md` keeps it and as draft 1 re
 
 INFERRED, each with the rule's number and the session's lean.
 
-- **F1, 5.4.2(e) against 5.4.4 and 5.5.1(c): the wording.** DubLaw's finding F2; the stand-in `default-wording-F2.md` holds the rule's words, the final draft's, DubLaw's lean and the MOR lead's proposed wording. *Lean*: the MOR lead's wording, in the rule's own words. Ten cases rest on it; under the strict letter they would all be not shown, by default, and the way out under the default would need a Statement kind (`stand-ins/kinds.md`).
+- **F1, 5.4.2(e) against 5.4.4 and 5.5.1(c): the wording.** Settled: his word of 29 December, 17:57, took the wording DubLaw's finding F2 leaned to, in the rule's own words (§2). The ten cases that rested on the stand-in are TRACED; nothing of this text changes but the mark.
 - **F2, 5.4.2(e): "never not valid" where the bytes rule it out.** Where the pointer's own Terms name too few of the known parties (EK-03), no act not held can supply the missing signature, and the default still answers not shown. Under the rewrite that is the design, not friction: the default is the one condition that never answers not valid, and a cMIP (5.4.2(c)) is where "not valid" is said. *Lean*: as written; a client SHOULD warn a signer whose new Terms cannot meet the old agreement's default.
 - **F3, v38 3.9am against 5.2.1 and 5.12.1.** "we use" whose only party is "we are" has no signer among its parties: invalid as Terms carrying no `for`. The rewrite gives a new way: Terms carrying `for` naming "we are", "made in that agreement's name, their author being that agreement" (5.12.1), whose own `completion` socket's cMIP says whether they are that agreement's; the default's completion does not reach Terms carrying `for` (5.3.1). *Lean*: for the templates session and the suite's next edition; EK-09 keeps a member as author.
 - **F4, the band and the venue (EK-08).** Under the default an agreement with a dissolved party agreement can never be dissolved. The rewrite now says it in its own words (5.4.2's stated cost; the commentary under 5.4.5). Not friction: the cost, named; `ending-k-of-n-named` (KN-29) and `ending-majority-known-parties` (MJ-09) are the way around it.
