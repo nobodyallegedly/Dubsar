@@ -297,3 +297,10 @@ He (12:59): "Making ghe list public would solve it. Or maybe, is there a way to 
 
 - *The lead's answer, 13:01:* there is, in MOR's own words: the relay holds a bare key (Envelopes, §2: a key no identity publishes, a device's, supplied by the one who will open with it); the phone's sealed list is delivered to it as to any recipient, one more capsule of the same sealed container, locked to the relay's bare key beside his own encryption key; when the list changes, the new list is published again (nothing is updated) and the relay takes the latest in the phone's chain. No second copy, no identity for the relay, no pairing channel for the list; the relay fetches it from his home as it fetches anything. The cost: a private key on the relay's disk, which opens every list sent to it; the same hashes at rest as the phone handing them, plus the key. Against making the list public: it cannot be undone, and the people cMIP sealed it for a reason.
 - *Arrived at (to check):* his second way, as the lead reads it: the follow list sealed to the relay's bare key, published again when it changes. To confirm by him.
+
+## 29 December 2026, 17:18: the rewrite is the text to read
+
+He: "The current text is at docs/mir/next/MIR.md on the MOR repo. You and the dubs should give it a read in relation to your roadmap"
+
+- *Arrived at (to check):* the MIR's rewrite (`docs/mir/next/MIR.md` at MOR main `1fd7fd55`, sha256 `1e887822…`) is the text Dubsar reads from now; the lead and the three Dubs read it against the roadmap, each its part, in their windows, nothing built on it. Still not pinned: the rewrite replaces main's text whole, later, on his word.
+- *The lead's:* its read is `reports/lead/notes/2026-12-29-mir-next-read.md` (what moved, a concordance of rule numbers for the notes of 28 December, what changes item by item); the three Dubs' prompts went out the same evening; `PINS.md` names the text.
