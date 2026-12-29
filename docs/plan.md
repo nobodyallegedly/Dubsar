@@ -4,7 +4,7 @@
 
 ## Where Dubsar stands, 29 December 2026
 
-- **Paused.** Since 2 December Dubsar works only where MOR asks (`docs/decisions.md`, "until the freeze, Dubsar works where MOR needs it"). No session, draft or stranger's read starts until he or the MOR lead calls.
+- **Centre stage.** His word of 29 December, 17:25: "Dubsar now has center stage, MOR codemeister has a little session, but it won’t change the text." The pause of 2 December is lifted; wave 1 is open in its text half, the code half after the pin.
 - **The core.** MOR's core is one document, the MIR, in MOR's repository: `docs/mir/MIR.md`, the final draft he had merged on 14 December, and `docs/mir/next/MIR.md`, its rewrite, which the structure passes and his decisions of 28 and 29 December have brought to the text he set Dubsar to read on 29 December (`PINS.md`; the lead's read, `reports/lead/notes/2026-12-29-mir-next-read.md`; the Dubs' reads follow). His word of 27 December: "MIR needs a couple more drafts and will be ready to be tested by fire." Nothing here is built on it before his word; the rewrite replaces main's text whole, later, on his word.
 - **The move.** Done. Everything built on the core is here (`docs/move/`); MOR's repository keeps the core, closed on 15 December. The code and the five apps build and pass their tests here on the core as it stood on 12 December, before the MIR (`MOR-REV`); none of it is mended for the MIR.
 - **The Dubs.** Three windows, DubPay, DubLaw and DubWeb, each with drafts held since 2 December (`reports/<dub>/`, the stand-in lists beside them). Their reactions to the MIR's full draft are in (`reports/<dub>/reactions-to-the-mir-2026-12-12.md`); the MOR lead's reading of them is MOR's `docs/lead/notes/2026-12-12-answers-reactions.md`.
@@ -44,7 +44,7 @@ On his word of 27 December ("I want to use them to give you (fable 5.1) a max am
 
 ### Wave 1: the mending. Kišib and Dub on the MIR
 
-Starts when the MIR has had its couple more drafts and MOR says which commit of the core speaks it.
+Opened by his word of 29 December, 17:25 ("Dubsar now has center stage"), in two halves. **The text half, now, on the rewrite** (`PINS.md`): the Dubs' reads of 29 December; the anchoring cMIP's brief and draft (DubPay, DubLaw reading); the held drafts re-read against the rewrite (item 6); the fetch-relay's design and the relay program's statement (DubWeb); the cMIP form repointed (the lead with DubLaw). Every text written on it says it is built on a draft, not a frozen core. **The code half, after the pin** (items 1, 2, 3, 4, the relay's mending, the fetch-relay's build): the pin waits for MOR's codemeister's session to land, so that `MOR-REV` moves once to a core that speaks the text; his word says when.
 
 1. **Pin the MIR** and move `MOR-REV` to that core. What the next pin brings is in `reports/lead/notes/2026-12-17-for-the-next-pin.md`: the act's new common field `for` in every inside this code builds; MOR's browser build trimmed to the core; MOR's own build script. [17]
 2. **Kišib on the MIR**, first, since it rests on Identity alone: a fresh identity on the new rules; the end, the link and the transfer as the MIR has them, succession no longer being Identity's. Its files for the new Agreements wait on MOR's branch `claude/verifier-3` and come in here; the MOR lead is told when they are taken. [early]

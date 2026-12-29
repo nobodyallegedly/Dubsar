@@ -304,3 +304,8 @@ He: "The current text is at docs/mir/next/MIR.md on the MOR repo. You and the du
 
 - *Arrived at (to check):* the MIR's rewrite (`docs/mir/next/MIR.md` at MOR main `1fd7fd55`, sha256 `1e887822…`) is the text Dubsar reads from now; the lead and the three Dubs read it against the roadmap, each its part, in their windows, nothing built on it. Still not pinned: the rewrite replaces main's text whole, later, on his word.
 - *The lead's:* its read is `reports/lead/notes/2026-12-29-mir-next-read.md` (what moved, a concordance of rule numbers for the notes of 28 December, what changes item by item); the three Dubs' prompts went out the same evening; `PINS.md` names the text.
+
+He (17:25): "Dubsar now has center stage, MOR codemeister has a little session, but it won’t change the text."
+
+- *Arrived at (to check):* Dubsar's pause of 2 December is lifted: Dubsar works now, on the rewrite as the text; MOR's codemeister has one small session that changes code, not the text. Wave 1 opens.
+- *The lead's, not his:* wave 1 is cut in two halves. The text half starts now, on the rewrite: the three reads; the anchoring cMIP's brief and draft; the held drafts re-read against the rewrite; the fetch-relay's design and the relay program's statement; the cMIP form repointed. The code half (the pin, Kišib, Dub at its simplest, the relay's mending, `wasm/` as Dubsar's crate) waits for the codemeister's session to land so that the pin is made once; whether to pin now or then is the lead's one question to him, 17:2x, leaning to then. The model guide of 2 December stands: sessions on Opus 5.5, first drafts and rewrites on Fable 5.1, Fable 5.2 summoned for design questions.
