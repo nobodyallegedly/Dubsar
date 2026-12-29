@@ -4,9 +4,9 @@
 
 | Prompt | Session | Status |
 |---|---|---|
-| B | the three endings on the rewrite, draft 2 | **given, 29 December, 17:45; resent whole at 17:55 with the lead's condition of 17:48 (one stand-ins file per session)**; if the first form is already running, it runs, and DubLaw folds its stand-ins folder into `B/stand-ins.md` at the check |
-| C3 → C4 | the baker's and the buyer's contests on the rewrite, draft 4 | **given, 29 December, 17:55**, side by side with B (the lead's word of 17:48) |
-| the anchoring cMIP, DubLaw's reading | reading against DubLaw's deadlines | waits for the lead's brief, which comes when DubPay has it |
+| B | the three endings on the rewrite, draft 2 | **given, 29 December, 17:45; resent whole at 17:55 with the lead's condition of 17:48 (one stand-ins file per session)**; ran on the first form; **in**: Dubsar PR 96 (`claude/dublaw-w1-b-endings`), 105 cases, checked by DubLaw at 19:10, F2 struck, the stand-ins folded into `B/stand-ins.md` |
+| C3 → C4 | the baker's and the buyer's contests on the rewrite, draft 4 | **given, 29 December, 17:55**, side by side with B (the lead's word of 17:48); **in**: Dubsar PR 97 (`claude/dublaw-w1-c4-contests`), 111 cases, checked by DubLaw at 19:20, F1 and Q1 struck |
+| the anchoring cMIP, DubLaw's reading | reading against DubLaw's deadlines | the brief is cut (`reports/lead/briefs/2026-12-29-anchoring-cmip-brief.md`, main `c40f336`); DubPay drafts; DubLaw reads draft 1 when it comes, one reading note, in its window |
 
 The lead's condition of 17:48 on both sessions: each keeps its own stand-ins in one file under its own folder (`reports/dublaw/wave-1/B/stand-ins.md`, `reports/dublaw/wave-1/C4/stand-ins.md`) and writes nothing in the other's; DubLaw folds both into `reports/dublaw/stand-ins.md` when they are in, with the three shared stand-ins (F1, F2, the anchoring) named once. The anchoring stand-in says in one line what the brief will replace it with: a record named in Terms' `anchoring`, the proof a Statement of a kind the anchoring cMIP defines, answers as anchored. This file stays on its branch as a working file and merges with B's and C4's results.
 
