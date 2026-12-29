@@ -1,0 +1,2502 @@
+{
+  "text": "Ending by k of n named parties, draft 2",
+  "cmip": "ending-k-of-n-named",
+  "built_on": "MOR 1fd7fd55, docs/mir/next/MIR.md, sha256 1e887822…",
+  "author": "Nobody, allegedly",
+  "licence": "CC BY 4.0 (README.md, LICENSE-DOCS)",
+  "no_bytes": "No bytes and no signature: acts are maps keyed by the rewrite's field numbers, identities and acts are test names and labels (stand-ins.md, section 3), and every other socket's answer is an input (the `given` of each case). The checker reads nothing a verifier would compute from bytes.",
+  "model": {
+    "acts": "Each act is a map: id (a label standing for the act id), act (\"Terms\" or \"Statement\"), signer (a test name standing for an identity hash), for (the inside's common field 11, where present: the root of the agreement the act is made for, never a signer; the frame, §4), payload (the payload map, keyed by the rewrite's field numbers, Agreements §3). Terms keys: 2 parties ([0, signer] | [1, {2: spot socket}] | [2, root]), 3 authors (positions from 0), 4 body ([words, socket]), 5 relies_on, 6 completion, 7 powers ([sort, socket]; sort 0 assent, 2 contest, 3 resolves, or a kind's cMIP), 8 keeper, 9 anchoring (the record's identifier), 11 bake, 12 bake_at, 13 condition ([cmip, params]; absent: the default), 19 previous ([] on Terms), 20 the keepers' socket, 21 closing_pointer, 22 amount. Statement keys: 1 terms, 2 kind (0 assent, 2 contest, 3 resolve, or [cmip, params]), 3 content, 6 previous ([] or [act id]), 8 relies_on, 9 settlement, 10 resolves, 11 continues, 12 role. No bytes: the Text acts the bodies name are labels and are not among the acts held; no act carries a signature.",
+    "given": "What the condition's cMIP is given and never computes (rule 5.4.2(a); the task table, task 21): complete[Terms id] = the completion's answer for Terms carrying a closing pointer (task 19 or rule 5.3.1; absent: valid; \"not shown\": the pointer is not put to the condition until the Terms are complete, rule 5.4.4; \"unchecked\": the attempt is unchecked); kind_dissolves[cMIP] = task 23's declaration for a Statement kind, \"dissolves\" or \"does not dissolve\" (absent: the verifier lacks the kind's cMIP); power[act id] = the power's cMIP's answer (task 20) for an act carrying `for`, \"valid\" or \"not valid\" (absent where a power of the sort exists: the verifier lacks the power's cMIP, unchecked); dissolved[root] = \"valid\" where an agreement named as a party is dissolved (rule 5.4); fillings = the spot's cMIP's fillings (task 22), each {holder, terms, role}; cmip_held = false where the verifier lacks the condition's cMIP (rule 5.4.2(g)); keepers_reached[Terms id] = the keepers named that the verifier reached (absent: every keeper named); at_keepers[act id] = \"unchecked\" where whether the act is at enough of the keepers is unchecked (rule 5.9.2); anchored[act id] = the anchoring task's answer where the Terms name a record (task 11; the stand-in, section 5).",
+    "left_out": "The acts the verifier left out under rule 5.4.2(a), each with its why: not at the keepers (rules 5.9.2 and 5.9.3), an act of a forked line whose fork is not resolved (rule 5.6.2), an act not anchored where the Terms name a record (rule 5.9.5). The verifier's, given, never computed by the checker, which only applies the list.",
+    "beneath": "What the verifier does with the cMIP's answers, stated and not checked: which of two attempts dissolves (rule 5.4.5), a fork of the dissolution (rule 5.7.2), a fork of a line after the ending (rule 5.7.3), the dissolution itself (rule 5.4.3), unchecked order (rule 5.8.3).",
+    "ask": "{condition_of: root}: of the agreement whose Terms the root names, the one question of task 21, \"Do these acts meet the ending condition?\", asked of each attempt the verifier gives.",
+    "expect": "attempts: one entry per attempt the verifier gives, keyed by the Terms id of a closing pointer or \"statements\" for the Statements of a dissolving kind read together; each an answer in the frame's words (valid, not valid, not shown, unchecked), its qualifier (as shown, as anchored, or none), the rule that gives it, the names counted (sorted), and keepers.rests_on where the Terms name keepers (rule 5.9.3); or {not_put: \"5.4.4\"} where the pointer's Terms are not complete. Instead of attempts: terms_invalid (rule 5.9.4: the Terms do not supply what the cMIP needs), unchecked (rule 5.4.2(g): the cMIP is not held), or default_applies: false (the socket names a cMIP: not the default's question). fillings_not_reached lists the fillings the answer does not reach (rule 5.11.4). The cMIP named by every answer is the file's `cmip`, or \"the default of 5.4.2(e), by default\".",
+    "rules": "The rule ids each case exercises, which the checker must have applied: the text's own (KN-R1 to KN-R12; MJ-R1 to MJ-R12) or the rewrite's where the grammar's rule is applied (5.4.2(g), 5.9.3, 5.9.4, 5.9.5). For the default's file, the rewrite's rules alone, and F2 where a case rests on the stand-in."
+  },
+  "cases": [
+    {
+      "id": "KN-01",
+      "from_draft_1": "KN-01",
+      "suite_step": "v38 1.10",
+      "about": "Step 10: Ana and Ben sign a new agreement (T2) whose closing pointer names the deal, kept at another keeper; two of three. The pointer is one attempt, read alone, at its own keepers (5.4.4).",
+      "rules": ["KN-R2", "KN-R7", "5.9.3"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "8": ["test-keeper-1"],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "8": ["test-keeper-2"],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "given": {
+        "keepers_reached": {"R": ["test-keeper-1"], "T2": ["test-keeper-2"]}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"],
+            "keepers": {"rests_on": 1}
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-02",
+      "from_draft_1": "KN-02",
+      "suite_step": "v38 1.10",
+      "about": "Step 10, \"Ana alone signs such a pointer\": her new Terms (T3) name her alone among the parties counted, so the bytes show the pointer can never bring two of the three: not valid, with that ground (KN-R10).",
+      "rules": ["KN-R10"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T3",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"]],
+            "3": [0],
+            "4": ["words-T3", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T3": {"answer": "not valid", "qualifier": "as shown", "rule": "KN-R10", "names": ["test-ana"]}
+        }
+      }
+    },
+    {
+      "id": "KN-03",
+      "from_draft_1": "KN-03",
+      "about": "Ana signs Terms (T3) naming Ana and Ben, carrying the pointer; Ben has not assented: the Terms are not shown complete (the completion's answer, given), so the verifier does not put the pointer to the condition (5.4.4). Nothing is asked of this cMIP; the deal stays not dissolved, as shown, the verifier's answer. Draft 1 answered not shown under KN-R9.",
+      "rules": ["KN-R4"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T3",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T3", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        }
+      ],
+      "given": {
+        "complete": {"T3": "not shown"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T3": {
+            "not_put": "5.4.4",
+            "reason": "the Terms carrying the pointer are not shown complete (5.3.1): the pointer counts once they are"
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-04",
+      "from_draft_1": "KN-04",
+      "suite_step": "v38 1.10",
+      "about": "Step 10, the old keeper dead: the deal's keeper cannot be reached; the pointer's Terms are read at their own keepers (5.4.4: \"the keepers the named agreement's Terms name are not asked for the new Terms\"), and close the deal all the same.",
+      "rules": ["KN-R2", "KN-R7", "5.9.3"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "8": ["test-keeper-1"],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "8": ["test-keeper-2"],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "given": {
+        "keepers_reached": {"R": [], "T2": ["test-keeper-2"]}
+      },
+      "ask": {"condition_of": "R"},
+      "beneath": "Every act of the deal that would have been fetched from test-keeper-1 is unchecked, the copies held shown as evidence (5.9.2); the pointer rests on the new Terms' keeper alone.",
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"],
+            "keepers": {"rests_on": 1}
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-05",
+      "from_draft_1": "KN-05",
+      "suite_step": "v38 1.10",
+      "about": "Step 10, without the pointer: Ana and Ben sign a new agreement naming no old one. No attempt is given: no closing pointer names the deal and no Statement within it would dissolve it. The cMIP is asked nothing; not dissolved, as shown, is the verifier's (5.4.3).",
+      "rules": ["KN-R4"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": []
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {},
+        "no_attempt": true
+      }
+    },
+    {
+      "id": "KN-06",
+      "from_draft_1": "KN-06",
+      "suite_step": "v38 1.10",
+      "about": "Step 10, several pointers: one new agreement (T2) names the third film's deal (R, two of three) and a fourth (R4, whose socket is empty) in its closing pointer. Asked of R: valid. Asked of R4, the question is the default's: the default's text, case EK-25.",
+      "rules": ["KN-R2", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "R4",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-dee"]],
+            "3": [0],
+            "4": ["words-R4", ["test-body", null]],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R", "R4"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-08",
+      "from_draft_1": "KN-08",
+      "suite_step": "v38 1.10",
+      "about": "Step 10, \"an agent signs for the giver\", as the rewrite allows it: no one acts in a person's name (5.5.2; the frame, §4). The giver is, from the start, a mandate: the agreement agr-m (Ben and Eve, a power of sort assent), named as a party of the deal and of T2. Eve's assent to T2 carries `for` agr-m; the power's cMIP answers valid: it counts in agr-m's name (5.5.1(b), 5.12.2). Draft 1 had Eve sign \"for Ben under P\".",
+      "rules": ["KN-R2", "KN-R5", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [2, "agr-m"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-m",
+          "act": "Terms",
+          "signer": "test-ben",
+          "payload": {
+            "2": [[0, "test-ben"], [0, "test-eve"]],
+            "3": [0],
+            "4": ["words-agr-m", ["test-body", null]],
+            "7": [
+              [0, ["test-power", null]],
+              ["test-kind-dissolves", ["test-power", null]]
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [2, "agr-m"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-eve-T2",
+          "act": "Statement",
+          "signer": "test-eve",
+          "for": "agr-m",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "given": {
+        "power": {"a-eve-T2": "valid"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["agr-m", "test-ana"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-09",
+      "from_draft_1": "KN-09",
+      "about": "Eve signs a dissolving Statement within the deal for agr-m, whose power's cMIP answers not valid: it counts in no name, never in Eve's own (5.5.1(b), 5.5.2). Ana's alone is one of two: not valid, signatures lacking (KN-R9; draft 1 answered not shown).",
+      "rules": ["KN-R2", "KN-R5", "KN-R9"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [2, "agr-m"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-m",
+          "act": "Terms",
+          "signer": "test-ben",
+          "payload": {
+            "2": [[0, "test-ben"], [0, "test-eve"]],
+            "3": [0],
+            "4": ["words-agr-m", ["test-body", null]],
+            "7": [
+              [0, ["test-power", null]],
+              ["test-kind-dissolves", ["test-power", null]]
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-eve",
+          "act": "Statement",
+          "signer": "test-eve",
+          "for": "agr-m",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"},
+        "power": {"e-eve": "not valid"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {"answer": "not valid", "qualifier": "as shown", "rule": "KN-R9", "names": ["test-ana"]}
+        }
+      }
+    },
+    {
+      "id": "KN-10",
+      "from_draft_1": "KN-10",
+      "about": "No new agreement: Ana and Cy each sign, within the deal, a Statement of a kind whose cMIP declares it would dissolve the agreement (task 23, given); read together, one attempt (5.4.2(a)).",
+      "rules": ["KN-R2", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-cy"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-11",
+      "from_draft_1": "KN-11",
+      "about": "Ana and Cy sign Statements of a kind whose cMIP declares that it would not dissolve the agreement: they are no attempt (5.4.2(a)); nothing is given to this cMIP.",
+      "rules": ["KN-R4"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "n-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-note", null], "6": ["R"]}
+        },
+        {
+          "id": "n-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-note", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-note": "does not dissolve"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {},
+        "no_attempt": true
+      }
+    },
+    {
+      "id": "KN-12",
+      "from_draft_1": "KN-12",
+      "about": "Ana and Cy sign Statements of a kind whose cMIP the verifier lacks: whether they would dissolve the agreement is unchecked (task 23), and so is the attempt.",
+      "rules": ["KN-R4", "KN-R11"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {"answer": "unchecked", "qualifier": null, "rule": "KN-R11"}
+        }
+      }
+    },
+    {
+      "id": "KN-13",
+      "from_draft_1": "KN-13",
+      "about": "Dana, an unknown party, holds a filling of the deal's spot; she and Ana sign dissolving Statements. Hers is never counted: the holder has no say in the dissolution (5.11.4), and no answer reaches her filling. One of two: not valid (KN-R9).",
+      "rules": ["KN-R2", "KN-R6", "KN-R9", "KN-R12"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [
+              [0, "test-ana"],
+              [0, "test-ben"],
+              [0, "test-cy"],
+              [
+                1,
+                {"2": ["test-spot", null]}
+              ]
+            ],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-dana",
+          "act": "Statement",
+          "signer": "test-dana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"},
+        "fillings": [
+          {"holder": "test-dana", "terms": "R", "role": 3}
+        ]
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {"answer": "not valid", "qualifier": "as shown", "rule": "KN-R9", "names": ["test-ana"]}
+        },
+        "fillings_not_reached": ["test-dana"]
+      }
+    },
+    {
+      "id": "KN-14",
+      "from_draft_1": "KN-14",
+      "about": "Two of Ana and Ben only (named [0, 1]); Cy, a known party not named, signs with Ana: Cy is not counted (KN-R1). One of two: not valid.",
+      "rules": ["KN-R1", "KN-R2", "KN-R9"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {"answer": "not valid", "qualifier": "as shown", "rule": "KN-R9", "names": ["test-ana"]}
+        }
+      }
+    },
+    {
+      "id": "KN-15",
+      "from_draft_1": "KN-15",
+      "about": "The deal names a keeper; Cy's dissolving Statement is at none of the keepers named: not shown at the keepers (5.9.3), left out by the verifier under 5.4.2(a). Ana's alone: not valid, as shown, resting on one keeper.",
+      "rules": ["KN-R2", "KN-R6", "KN-R9", "5.9.3"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "8": ["test-keeper-1"],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"},
+        "keepers_reached": {"R": ["test-keeper-1"]}
+      },
+      "left_out": [
+        {
+          "act": "e-cy",
+          "why": "not shown at the keepers (5.9.3): at none of the keepers named; left out under 5.4.2(a)"
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {
+            "answer": "not valid",
+            "qualifier": "as shown",
+            "rule": "KN-R9",
+            "names": ["test-ana"],
+            "keepers": {"rests_on": 1}
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-16",
+      "from_draft_1": "KN-16",
+      "about": "The deal names two keepers and a keepers' socket that asks one of them; test-keeper-2 cannot be reached, and Cy's dissolving Statement is held only as a copy from it: whether it is at enough of the keepers is unchecked (5.9.2). Counted without it, one of two; with it, two: unchecked.",
+      "rules": ["KN-R2", "KN-R11", "5.9.3"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "8": ["test-keeper-1", "test-keeper-2"],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": [],
+            "20": ["test-keepers-any", null]
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"},
+        "keepers_reached": {"R": ["test-keeper-1"]},
+        "at_keepers": {"e-cy": "unchecked"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {"answer": "unchecked", "qualifier": null, "rule": "KN-R11"}
+        }
+      }
+    },
+    {
+      "id": "KN-17",
+      "from_draft_1": "KN-17",
+      "about": "Ben's line within the deal forks: two acts of his both carry [] as previous, one of them his dissolving Statement. The verifier leaves it out while the fork is not resolved (5.6.2, 5.4.2(a)). Ana's alone: not valid.",
+      "rules": ["KN-R2", "KN-R6", "KN-R9"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-ben",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        },
+        {
+          "id": "n-ben",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "R", "2": ["test-kind-note", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves", "test-kind-note": "does not dissolve"}
+      },
+      "left_out": [
+        {
+          "act": "e-ben",
+          "why": "an act of a forked line whose fork is not resolved (5.6.2): e-ben and n-ben, both Ben's, both carry [] as previous; left out under 5.4.2(a)"
+        }
+      ],
+      "beneath": "The fork is not shown after acts enough for the condition: the agreement is not shown as dissolved (5.7.3).",
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {"answer": "not valid", "qualifier": "as shown", "rule": "KN-R9", "names": ["test-ana"]}
+        }
+      }
+    },
+    {
+      "id": "KN-18",
+      "from_draft_1": "KN-18",
+      "about": "Ben forks his line after the ending: his second act carries [] as previous but names Ana's and his dissolving Statements in relies_on, so it is shown after acts enough for the condition; the fork does not reach back (5.7.3), and the verifier leaves nothing out. Two of three: valid.",
+      "rules": ["KN-R2", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-ben",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        },
+        {
+          "id": "n-ben",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "R", "2": ["test-kind-note", null], "6": [], "8": ["e-ana", "e-ben"]}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves", "test-kind-note": "does not dissolve"}
+      },
+      "left_out": [],
+      "beneath": "n-ben is shown after e-ana and e-ben (5.8.3), acts enough for the condition: what they decided stands, and the fork is of what came after (5.7.3).",
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-22",
+      "from_draft_1": "KN-22",
+      "companion": "8.4",
+      "about": "Two attempts: Ana and Ben sign T2, Cy and Ben sign T3, each with a closing pointer naming the deal; neither names the other. This cMIP answers each attempt alone: both valid. Which dissolves is the verifier's (5.4.5), stated beneath; draft 1 answered fork under KN-R8.",
+      "rules": ["KN-R2", "KN-R7", "KN-R8"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        },
+        {
+          "id": "T3",
+          "act": "Terms",
+          "signer": "test-cy",
+          "payload": {
+            "2": [[0, "test-cy"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T3", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T3",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T3", "2": 0, "6": []}
+        }
+      ],
+      "beneath": "Neither attempt is shown after the other, no knot running between them (5.8.3): a fork of the dissolution (5.4.5, 5.7.2); the agreement is not dissolved (5.7.3). Ben's two assents are in two agreements: no fork of his line (5.6.1).",
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"]
+          },
+          "T3": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ben", "test-cy"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-23",
+      "from_draft_1": "KN-23",
+      "companion": "8.3",
+      "about": "Two attempts, ordered: T3 is signed by Cy relying on T2 and Ben's assent to it, and Ben's assent to T3 names his assent to T2 too. Each attempt is valid on its own signatures; the order is the verifier's.",
+      "rules": ["KN-R2", "KN-R7", "KN-R8"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        },
+        {
+          "id": "T3",
+          "act": "Terms",
+          "signer": "test-cy",
+          "payload": {
+            "2": [[0, "test-cy"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T3", ["test-body", null]],
+            "5": ["T2", "a-ben-T2"],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T3",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T3", "2": 0, "6": [], "8": ["a-ben-T2"]}
+        }
+      ],
+      "beneath": "T3 meets the condition only when signatures shown after T2's acts are counted (T3 and a-ben-T3 both name them): T3 is shown after T2 (5.4.5); T2 dissolves the deal, and T3 counts for nothing.",
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"]
+          },
+          "T3": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ben", "test-cy"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-24",
+      "from_draft_1": "KN-24",
+      "companion": "8.8",
+      "about": "Two attempts whose order runs through an act named and not held: each is valid on its own signatures; the order is unchecked (5.8.3), never a yes and never a no.",
+      "rules": ["KN-R2", "KN-R7", "KN-R8"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        },
+        {
+          "id": "T3",
+          "act": "Terms",
+          "signer": "test-cy",
+          "payload": {
+            "2": [[0, "test-cy"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T3", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T3",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T3", "2": 0, "6": [], "8": ["act-not-held"]}
+        }
+      ],
+      "beneath": "Whether T3 is shown after T2 rests on act-not-held: unchecked (5.8.3); no dissolution stands.",
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"]
+          },
+          "T3": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ben", "test-cy"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-25",
+      "from_draft_1": "KN-25",
+      "about": "A party named as an agreement (agr-x: signers Xa and Xb, no power) signs the new Terms as 5.12.2 says: one act by each of its signers, each carrying `for` agr-x, the same bytes at payload fields 1, 2, 3, 9, 10, 11 and 12: one signing.",
+      "rules": ["KN-R2", "KN-R5", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-x",
+          "act": "Terms",
+          "signer": "test-xa",
+          "payload": {
+            "2": [[0, "test-xa"], [0, "test-xb"]],
+            "3": [0],
+            "4": ["words-agr-x", ["test-body", null]],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-xa-T2",
+          "act": "Statement",
+          "signer": "test-xa",
+          "for": "agr-x",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        },
+        {
+          "id": "a-xb-T2",
+          "act": "Statement",
+          "signer": "test-xb",
+          "for": "agr-x",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["agr-x", "test-ana"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-26",
+      "from_draft_1": "KN-26",
+      "about": "As KN-25, but only Xa signs for agr-x: agr-x is not shown as having signed (5.12.2). The acts given do not meet the condition: not valid (KN-R9; draft 1: not shown).",
+      "rules": ["KN-R2", "KN-R5", "KN-R9"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-x",
+          "act": "Terms",
+          "signer": "test-xa",
+          "payload": {
+            "2": [[0, "test-xa"], [0, "test-xb"]],
+            "3": [0],
+            "4": ["words-agr-x", ["test-body", null]],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-xa-T2",
+          "act": "Statement",
+          "signer": "test-xa",
+          "for": "agr-x",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {"answer": "not valid", "qualifier": "as shown", "rule": "KN-R9", "names": ["test-ana"]}
+        }
+      }
+    },
+    {
+      "id": "KN-27",
+      "from_draft_1": "KN-27",
+      "about": "agr-x's Terms give a power of sort assent; Xa alone signs for agr-x under it, the power's cMIP answering valid: agr-x has signed (5.12.2).",
+      "rules": ["KN-R2", "KN-R5", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-x",
+          "act": "Terms",
+          "signer": "test-xa",
+          "payload": {
+            "2": [[0, "test-xa"], [0, "test-xb"]],
+            "3": [0],
+            "4": ["words-agr-x", ["test-body", null]],
+            "7": [
+              [0, ["test-power", null]]
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-xa-T2",
+          "act": "Statement",
+          "signer": "test-xa",
+          "for": "agr-x",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "given": {
+        "power": {"a-xa-T2": "valid"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["agr-x", "test-ana"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-28",
+      "from_draft_1": "KN-28",
+      "about": "As KN-25, but the verifier does not hold agr-x's Terms: who its signers are, and whether it has signed, is unchecked (5.12.2).",
+      "rules": ["KN-R2", "KN-R5", "KN-R11"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-xa-T2",
+          "act": "Statement",
+          "signer": "test-xa",
+          "for": "agr-x",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        },
+        {
+          "id": "a-xb-T2",
+          "act": "Statement",
+          "signer": "test-xb",
+          "for": "agr-x",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {"answer": "unchecked", "qualifier": null, "rule": "KN-R11"}
+        }
+      }
+    },
+    {
+      "id": "KN-29",
+      "from_draft_1": "KN-29",
+      "report_line": 13,
+      "about": "The band and the venue: the deal names the venue and the band (an agreement), its condition one of [the venue]; the band is dissolved and signs no more (5.4.4: no act within it counts for anything new); the venue alone still ends the deal. Under the default it never could.",
+      "rules": ["KN-R2", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-venue",
+          "payload": {
+            "2": [[0, "test-venue"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0], "k": 1}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-x",
+          "act": "Terms",
+          "signer": "test-xa",
+          "payload": {
+            "2": [[0, "test-xa"], [0, "test-xb"]],
+            "3": [0],
+            "4": ["words-agr-x", ["test-body", null]],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-venue",
+          "payload": {
+            "2": [[0, "test-venue"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        }
+      ],
+      "given": {
+        "dissolved": {"agr-x": "valid"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {"answer": "valid", "qualifier": "as shown", "rule": "KN-R7", "names": ["test-venue"]}
+        }
+      }
+    },
+    {
+      "id": "KN-30",
+      "from_draft_1": "KN-30",
+      "about": "Parameters out of form: a position of `named` is a role. The Terms do not supply what this cMIP needs (every position in named a party named as a signer or as an agreement): invalid, naming the need and the cMIP (5.9.4). Draft 1 answered not valid for every ending.",
+      "rules": ["KN-R3", "5.9.4"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [
+              [0, "test-ana"],
+              [0, "test-ben"],
+              [
+                1,
+                {"2": ["test-spot", null]}
+              ]
+            ],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 2], "k": 1}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "terms_invalid": {
+          "rule": "5.9.4",
+          "need": "position 2 of named is a role, not a party named as a signer or as an agreement"
+        }
+      }
+    },
+    {
+      "id": "KN-31",
+      "from_draft_1": "KN-31",
+      "about": "Parameters out of form: k is 4 with three positions named: the Terms do not supply k named parties; invalid (5.9.4).",
+      "rules": ["KN-R3", "5.9.4"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 4}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "terms_invalid": {"rule": "5.9.4", "need": "k = 4 is not between 1 and 3, the number of positions named"}
+      }
+    },
+    {
+      "id": "KN-32",
+      "from_draft_1": "KN-32",
+      "about": "The verifier lacks this cMIP: the condition's answer is unchecked (5.4.2(g)), for every attempt.",
+      "rules": ["5.4.2(g)"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "given": {"cmip_held": false},
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "unchecked": {"rule": "5.4.2(g)"}
+      }
+    },
+    {
+      "id": "KN-33",
+      "from_draft_1": "KN-33",
+      "companion": "8.7",
+      "about": "The double assent: Ben signs T2, Cy signs T3, Ana assents to both; her two assents are in two agreements, no fork of her line. Each attempt valid; what they are together is the verifier's.",
+      "rules": ["KN-R2", "KN-R7", "KN-R8"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ben",
+          "payload": {
+            "2": [[0, "test-ben"], [0, "test-ana"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ana-T2",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        },
+        {
+          "id": "T3",
+          "act": "Terms",
+          "signer": "test-cy",
+          "payload": {
+            "2": [[0, "test-cy"], [0, "test-ana"]],
+            "3": [0],
+            "4": ["words-T3", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ana-T3",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "T3", "2": 0, "6": []}
+        }
+      ],
+      "beneath": "Neither shown after the other: a fork of the dissolution (5.4.5, 5.7.2); not dissolved.",
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"]
+          },
+          "T3": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-cy"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-34",
+      "from_draft_1": "KN-34",
+      "about": "Ana's new Terms carry the pointer and a spot; Cy, a known party of the deal, fills that spot by her assent (its `role` names position 1). A filling is no signature on a pointer (5.4.4: \"never a filling\"): the Terms name Ana alone among the parties counted; not valid by the bytes (KN-R10). Draft 1's F5, answered by the rewrite.",
+      "rules": ["KN-R5", "KN-R10"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [
+              [0, "test-ana"],
+              [
+                1,
+                {"2": ["test-spot", null]}
+              ]
+            ],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-cy-T2",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "T2", "2": 0, "6": [], "12": 1}
+        }
+      ],
+      "given": {"fillings": [
+  {"holder": "test-cy", "terms": "T2", "role": 1}
+]},
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {"answer": "not valid", "qualifier": "as shown", "rule": "KN-R10", "names": ["test-ana"]}
+        }
+      }
+    },
+    {
+      "id": "KN-35",
+      "from_draft_1": "KN-35",
+      "about": "One of three (k = 1): Cy alone signs a dissolving Statement.",
+      "rules": ["KN-R2", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 1}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {"answer": "valid", "qualifier": "as shown", "rule": "KN-R7", "names": ["test-cy"]}
+        }
+      }
+    },
+    {
+      "id": "KN-36",
+      "from_draft_1": "KN-36",
+      "about": "As KN-01, with a buyer Dana holding a filling of the deal's spot: the condition is met, and the answer reaches nothing of her filling (5.11.4); whether the deal is dissolved waits on her obligations (5.4.3), the verifier's.",
+      "rules": ["KN-R2", "KN-R7", "KN-R12"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [
+              [0, "test-ana"],
+              [0, "test-ben"],
+              [0, "test-cy"],
+              [
+                1,
+                {"2": ["test-spot", null]}
+              ]
+            ],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "given": {"fillings": [
+  {"holder": "test-dana", "terms": "R", "role": 3}
+]},
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"]
+          }
+        },
+        "fillings_not_reached": ["test-dana"]
+      }
+    },
+    {
+      "id": "KN-37",
+      "from_draft_1": "KN-37",
+      "about": "k = n: all three named and needed; all three sign the new Terms.",
+      "rules": ["KN-R2", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 3}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        },
+        {
+          "id": "a-cy-T2",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben", "test-cy"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-38",
+      "from_draft_1": null,
+      "about": "A known party gone for good: Cy's signing key is lost, no rotation to come (the stated cost under 5.4.2). Under this cMIP, two of three, Ana and Ben end the deal without her: what this cMIP exists to avoid.",
+      "rules": ["KN-R2", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-39",
+      "from_draft_1": null,
+      "about": "Two known parties gone for good, Ben and Cy: fewer than k remain. Ana's dissolving Statement is one of two: not valid, and no act to come can change it. What this cMIP cannot avoid.",
+      "rules": ["KN-R2", "KN-R9"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {"answer": "not valid", "qualifier": "as shown", "rule": "KN-R9", "names": ["test-ana"]}
+        }
+      }
+    },
+    {
+      "id": "KN-40",
+      "from_draft_1": null,
+      "about": "One signing, same bytes: agr-x (no power) signs a dissolving Statement by both its signers; the two Statements hold the same bytes at fields 1, 2, 3, 9, 10, 11 and 12 (content \"wind up\" in both) and the same `for`: one signing (5.12.2). With Ana's, two of two named.",
+      "rules": ["KN-R2", "KN-R5", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-x",
+          "act": "Terms",
+          "signer": "test-xa",
+          "payload": {
+            "2": [[0, "test-xa"], [0, "test-xb"]],
+            "3": [0],
+            "4": ["words-agr-x", ["test-body", null]],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-xa",
+          "act": "Statement",
+          "signer": "test-xa",
+          "for": "agr-x",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "3": "wind up", "6": []}
+        },
+        {
+          "id": "e-xb",
+          "act": "Statement",
+          "signer": "test-xb",
+          "for": "agr-x",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "3": "wind up", "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["agr-x", "test-ana"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-41",
+      "from_draft_1": null,
+      "about": "Not one signing: Xa's and Xb's dissolving Statements for agr-x differ at field 3 (content \"wind up\" and \"wind up now\"): their payloads do not hold the same bytes at fields 1, 2, 3, 9, 10, 11 and 12, so they are not one signing, and agr-x is not shown as having signed (5.12.2). Ana's alone: not valid.",
+      "rules": ["KN-R2", "KN-R5", "KN-R9"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-x",
+          "act": "Terms",
+          "signer": "test-xa",
+          "payload": {
+            "2": [[0, "test-xa"], [0, "test-xb"]],
+            "3": [0],
+            "4": ["words-agr-x", ["test-body", null]],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-xa",
+          "act": "Statement",
+          "signer": "test-xa",
+          "for": "agr-x",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "3": "wind up", "6": []}
+        },
+        {
+          "id": "e-xb",
+          "act": "Statement",
+          "signer": "test-xb",
+          "for": "agr-x",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "3": "wind up now", "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {"answer": "not valid", "qualifier": "as shown", "rule": "KN-R9", "names": ["test-ana"]}
+        }
+      }
+    },
+    {
+      "id": "KN-42",
+      "from_draft_1": null,
+      "about": "One signing although relies_on differs: Xb's Statement names Xa's in relies_on (field 8), Xa's names nothing; field 8 is not among the fields 5.12.2 compares, so the two are one signing all the same.",
+      "rules": ["KN-R2", "KN-R5", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-x",
+          "act": "Terms",
+          "signer": "test-xa",
+          "payload": {
+            "2": [[0, "test-xa"], [0, "test-xb"]],
+            "3": [0],
+            "4": ["words-agr-x", ["test-body", null]],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-xa",
+          "act": "Statement",
+          "signer": "test-xa",
+          "for": "agr-x",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "3": "wind up", "6": []}
+        },
+        {
+          "id": "e-xb",
+          "act": "Statement",
+          "signer": "test-xb",
+          "for": "agr-x",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "3": "wind up", "6": [], "8": ["e-xa"]}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["agr-x", "test-ana"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-43",
+      "from_draft_1": null,
+      "about": "A party agreement signs a dissolving Statement through a power of the kind's sort: agr-x's Terms carry a power whose sort is the kind's cMIP; Xa alone signs for agr-x; the power's cMIP answers valid (5.12.2: \"those whose sort is the act's kind\").",
+      "rules": ["KN-R2", "KN-R5", "KN-R7"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [2, "agr-x"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "agr-x",
+          "act": "Terms",
+          "signer": "test-xa",
+          "payload": {
+            "2": [[0, "test-xa"], [0, "test-xb"]],
+            "3": [0],
+            "4": ["words-agr-x", ["test-body", null]],
+            "7": [
+              ["test-kind-dissolves", ["test-power", null]]
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-xa",
+          "act": "Statement",
+          "signer": "test-xa",
+          "for": "agr-x",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "3": "wind up", "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"},
+        "power": {"e-xa": "valid"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["agr-x", "test-ana"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-44",
+      "from_draft_1": null,
+      "about": "The deal names a record (field 9). Two pointers: T2 and Ben's assent to it are anchored; T3 is anchored but Ben's assent to T3 is not, so the verifier leaves that assent out (5.9.5, 5.4.2(a)). Every answer is as anchored: T2 valid; T3 not valid, Cy alone.",
+      "rules": ["KN-R2", "KN-R6", "KN-R7", "KN-R9", "5.9.5"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "9": "test-record-1",
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "T2",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T2", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T2",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T2", "2": 0, "6": []}
+        },
+        {
+          "id": "T3",
+          "act": "Terms",
+          "signer": "test-cy",
+          "payload": {
+            "2": [[0, "test-cy"], [0, "test-ben"]],
+            "3": [0],
+            "4": ["words-T3", ["test-body", null]],
+            "19": [],
+            "21": ["R"]
+          }
+        },
+        {
+          "id": "a-ben-T3",
+          "act": "Statement",
+          "signer": "test-ben",
+          "payload": {"1": "T3", "2": 0, "6": []}
+        }
+      ],
+      "given": {
+        "anchored": {"T2": "anchored", "a-ben-T2": "anchored", "T3": "anchored", "a-ben-T3": "not anchored"}
+      },
+      "left_out": [
+        {
+          "act": "a-ben-T3",
+          "why": "not anchored where the Terms name a record (5.9.5); left out under 5.4.2(a)"
+        }
+      ],
+      "beneath": "Where the Terms name a record, attempts are ordered by the record (5.4.5): T2 is the one anchored and met; it dissolves the deal, as anchored.",
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "T2": {
+            "answer": "valid",
+            "qualifier": "as anchored",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-ben"]
+          },
+          "T3": {
+            "answer": "not valid",
+            "qualifier": "as anchored",
+            "rule": "KN-R9",
+            "names": ["test-cy"]
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-45",
+      "from_draft_1": null,
+      "about": "The deal names two keepers, the keepers' socket empty (every keeper named, 5.9.3); both reached; Ana's and Cy's dissolving Statements are at both. Valid, as shown, resting on two keepers.",
+      "rules": ["KN-R2", "KN-R7", "5.9.3"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "8": ["test-keeper-1", "test-keeper-2"],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"},
+        "keepers_reached": {"R": ["test-keeper-1", "test-keeper-2"]}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {
+            "answer": "valid",
+            "qualifier": "as shown",
+            "rule": "KN-R7",
+            "names": ["test-ana", "test-cy"],
+            "keepers": {"rests_on": 2}
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-46",
+      "from_draft_1": null,
+      "about": "Two keepers, every one required; Cy's dissolving Statement is at one of the two: not valid at the keepers (5.9.3), left out by the verifier (5.4.2(a)). Ana's alone: not valid, resting on two keepers.",
+      "rules": ["KN-R2", "KN-R6", "KN-R9", "5.9.3"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "8": ["test-keeper-1", "test-keeper-2"],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"},
+        "keepers_reached": {"R": ["test-keeper-1", "test-keeper-2"]}
+      },
+      "left_out": [
+        {
+          "act": "e-cy",
+          "why": "not valid at the keepers (5.9.3): at test-keeper-1 and not at test-keeper-2, every keeper named being required; left out under 5.4.2(a)"
+        }
+      ],
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "attempts": {
+          "statements": {
+            "answer": "not valid",
+            "qualifier": "as shown",
+            "rule": "KN-R9",
+            "names": ["test-ana"],
+            "keepers": {"rests_on": 2}
+          }
+        }
+      }
+    },
+    {
+      "id": "KN-47",
+      "from_draft_1": null,
+      "about": "Parameters out of form: a key other than named and k. Invalid (5.9.4).",
+      "rules": ["KN-R3", "5.9.4"],
+      "acts": [
+        {
+          "id": "R",
+          "act": "Terms",
+          "signer": "test-ana",
+          "payload": {
+            "2": [[0, "test-ana"], [0, "test-ben"], [0, "test-cy"]],
+            "3": [0],
+            "4": ["words-R", ["test-body", null]],
+            "13": [
+              "ending-k-of-n-named",
+              {"named": [0, 1, 2], "k": 2, "quorum": 2}
+            ],
+            "19": []
+          }
+        },
+        {
+          "id": "e-ana",
+          "act": "Statement",
+          "signer": "test-ana",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": ["R"]}
+        },
+        {
+          "id": "e-cy",
+          "act": "Statement",
+          "signer": "test-cy",
+          "payload": {"1": "R", "2": ["test-kind-dissolves", null], "6": []}
+        }
+      ],
+      "given": {
+        "kind_dissolves": {"test-kind-dissolves": "dissolves"}
+      },
+      "ask": {"condition_of": "R"},
+      "expect": {
+        "terms_invalid": {"rule": "5.9.4", "need": "a key other than named and k"}
+      }
+    }
+  ]
+}

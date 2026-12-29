@@ -1,0 +1,59 @@
+# DubLaw, wave 1, B: the stand-ins of the three endings, draft 2
+
+*Built on the MIR's rewrite (MOR 1fd7fd55, docs/mir/next/MIR.md, sha256 1e887822…), a draft, not a frozen core.*
+
+*DubLaw, wave 1, session B, 29 December 2026. Author: Nobody, allegedly. CC BY 4.0 (`README.md`, `LICENSE-DOCS`). One file, one labelled section per stand-in; nothing here is folded into a text. Each section says the rule it waits for, what stands in, and what swaps it out.*
+
+> **"We’re working towards a final draft."** (Nobody, allegedly, 10 December 2026, 16:59; MOR's `docs/decisions.md`, "Current wish".)
+>
+> **"This version of agreements is not to be used bare. Big warning needs to be placed on it."** and **"If agreements it’s always a cMIP"** (Nobody, allegedly; MOR's `docs/decisions.md`).
+
+The three texts that rest on these: `the-default-ending-condition-read.md` (sections 1, 3, 4, 5), `ending-k-of-n-named-draft-2.md` and `ending-majority-known-parties-draft-2.md` (sections 2, 3, 4, 5).
+
+## 1. Stand-in: F2, the default's wording (waits for his word, through the MOR lead)
+
+**The rule it waits for.** Agreements, rule 5.4.2(e) (the rewrite, line 1439): "Where the socket is empty, the default: the condition is met where every known party has signed, among the acts of (a), an act of its own that names this agreement, each party by its own key or, for a party that is an agreement, by an act counting in its name (rules 5.12.2 and 5.5.1); a verifier answers valid, naming the default, "by default"; where one is lacking, the condition is not shown met, never not valid." TRACED.
+
+**Why a stand-in.** The acts of (a) are two kinds: "the Statements within the agreement whose kind's cMIP declares that they would dissolve it (task 23), read together, and the Terms of another agreement whose `closing_pointer` names this agreement's root, with the assents to those Terms (rule 5.4.4), each closing pointer one attempt, read alone". A Statement within the agreement names it in `terms`; the Terms of the new agreement name it in `closing_pointer`; but an assent to those new Terms names the new Terms in its `terms`, and not this agreement. Read by the letter, among the acts of a closing-pointer attempt only the signer of the new Terms has "an act of its own that names this agreement"; every other known party's assent to the new Terms names something else. Then the default could never be met by the way out that 5.4.4 ("Their signers, for the named agreement's ending, are the parties the new Terms name as signers or as agreements, never a filling") and 5.5.1(c) ("An act that would dissolve an agreement of which its signer is a known party, Terms carrying a closing pointer and the assents to them among them (rule 5.4.2(a)), counts in the signer's name as that party's act toward that agreement's ending, and as nothing else, with no power asked") give, while (a), 5.4.4 and 5.5.1(c) all put those assents to the condition. The final draft's (e) (`docs/mir/MIR.md`, the MIR of 14 December, at MOR's main of 29 December, `fa932fe7`, line 1909) read "met where every known party has signed an act that would dissolve the agreement (5.5.4; (a))", naming the closing-pointer rule.
+
+**Who found it, who read it.** DubLaw's read, `reports/dublaw/mir-next-read-2026-12-29.md`, §5, F2, its lean: "an act of its own among the acts of (a): a Statement that would dissolve it, or its assent to Terms whose closing pointer names it (rules 5.4.4 and 5.5.1(c))". The MOR lead's note, `docs/lead/notes/2026-12-29-dubsar-reads-of-the-rewrite.md` (MOR main `87f7783`), L1: "Real"; its proposed wording, the lead's: "(e) Where the socket is empty, the default: the condition is met where every known party has signed, among the acts of (a), an act of its own: a Statement that would dissolve this agreement, or its assent to Terms whose `closing_pointer` names it (rule 5.4.4); each party by its own key or, for a party that is an agreement, by an act counting in its name (rules 5.12.2 and 5.5.1); …". The note says of itself: "Nothing enters the text from this file"; the wording waits for his word.
+
+**What stands in.** The reading for the vectors of `the-default-ending-condition-read.md`: a known party's "act of its own that names this agreement", among the acts of (a), is **either** its Statement within the agreement of a kind whose cMIP declares it would dissolve the agreement, **or** its assent to Terms whose `closing_pointer` names the agreement (the Terms act being its signer's own assent, rule 5.2.1). Every case of that file in which a party's counted act is such an assent is labelled `"rests_on": ["F2"]`, and the checker marks it. INFERRED, following DubLaw's lean and the MOR lead's reading; the session's.
+
+**To swap.** When his word comes: if the text takes the lead's wording, strike this section, drop the labels, and the cases stand as they are; if his word is another reading, re-expect every labelled case. The two cMIPs do not rest on this section: they count by their own rules, and read 5.5.1(c) for the pointer's assents.
+
+## 2. Stand-in: a cMIP's name (waits for Development's publishing, and the Text act)
+
+**The rule it waits for.** Agreements, rule 5.1.1: every cMIP named anywhere in a Terms act "MUST be named by fingerprint"; Agreements §3, Kinds of value: "a cMIP or another specification, as Development names every specification"; the frame, §6: a cMIP "is named by its fingerprint, which is its MOR name"; Development §3: a specification act whose field 9 names the Text act that carries its words, the act id of that specification act being the fingerprint. The three texts of this session are not yet Text acts, and no specification act names them. TRACED.
+
+**What stands in.** Each cMIP is named, in its text, its vectors and its checker, by a **working name**: `ending-k-of-n-named`, `ending-majority-known-parties`. In Terms these names would be invalid (rule 5.1.1, §3 step 1): they are not fingerprints. Every vector's socket `[cmip, params]` holds such a name; so do the test cMIPs the vectors name and never define: `test-body` (the body's cMIP, task 18; the vectors never ask it anything), `test-spot` (a spot's cMIP, task 22, whose fillings the cases give), `test-power` (a power's cMIP, task 20, whose answers the cases give), `test-kind-dissolves` and `test-kind-note` (two kinds' cMIPs, task 23: section 4). The default (`the-default-ending-condition-read.md`) has no name to stand in: an empty socket names nothing.
+
+**To swap.** Once each text is a Text act and a specification act (Development §3, field 0 `0`, field 2 `[21]`, field 9 the Text act) names it, put the specification act's act id in place of the working name, in the vectors' sockets, in the header lines (D1 `mspec`), and in `checked_under` of every expected answer.
+
+## 3. Stand-in: identities as test names (waits for Identity's vectors with bytes)
+
+**The rule it waits for.** Agreements §3, Kinds of value: "a signer by its identity hash"; `party = [0, signer: hash]`; a keeper by "the operator's identity hash"; a record by 32 bytes at field 9. The vectors carry no bytes. TRACED.
+
+**What stands in.** Every signer is a made-up test name standing for an identity hash: `test-ana`, `test-ben`, `test-cy`, `test-dee`, `test-eve` (a delegate), `test-dana` (a filling's holder), `test-xa` and `test-xb` (the signers of the party agreement `agr-x`), `test-venue`, `test-stranger`. Every keeper is a test name standing for a relay operator's identity: `test-keeper-1`, `test-keeper-2`. The record identifier `test-record-1` stands for 32 bytes at field 9. Every act and root is a label standing for an act id: `R`, `R4`, `T2`, `T3`, `P`, `agr-x`, `a-ben-T2`, `e-ana`, `act-not-held`, …; the Text acts the bodies name are labels too (`words-R`, …) and are not among the acts held, since no text here reads them. No real identity, key, relay, record or server stands behind any of them. The rules counted (5.5.1, 5.12.2, 5.4.4) compare names only for sameness, so names are enough for the checker. Carried from wave four's `stand-ins/test-identities.md`, with `test-record-1` and the Text-act labels added.
+
+**To swap.** When vectors with bytes are written, replace each name by the hash of a test identity made for the purpose, never a real one; each record by a test record's identifier; each label by the act id of the test act.
+
+## 4. Stand-in: the dissolving kind (task 23's answer as an input)
+
+**The rule it waits for.** Agreements, rule 5.4.2(a): the attempts are "the Statements within the agreement whose kind's cMIP declares that they would dissolve it (task 23), read together"; and "These rules name no Statement kind that would dissolve an agreement: which kinds do is the kinds' cMIPs' and the condition's." Task 23 produces, among other things, "whether a Statement of this kind would dissolve the agreement it is made within (rule 5.4.2(a))". No such kind's cMIP is written. TRACED.
+
+**What stands in.** Two kinds, by working name (section 2): `test-kind-dissolves`, whose cMIP is taken to declare that a Statement of its kind would dissolve the agreement it is made within; `test-kind-note`, whose cMIP is taken to declare that it would not. Neither is written; their declarations are **inputs** in each case's `given.kind_dissolves` (`"dissolves"` or `"does not dissolve"`), and where a kind is absent from it the verifier lacks that kind's cMIP (unchecked). The three texts define no kind: a kind is another cMIP's.
+
+**To swap.** When a kind's cMIP is written (a Dub's, or anyone's), put its fingerprint in the Statements' `kind` sockets and read its declaration from its text instead of `given`.
+
+## 5. Stand-in: the anchoring task's answer as an input (waits for the anchoring cMIP, wave 1's own)
+
+**The rule it waits for.** Agreements, rule 5.9.5: "Where Terms name a record, a verifier MUST count an act under them only once that act is anchored to it, as the anchoring task answers (task 11)"; rule 5.4.2(a): what is left out includes "an act not anchored where the Terms name a record (rule 5.9.5)"; rule 5.4.5: two attempts are ordered by the record. The anchoring cMIP is wave 1's own draft (`docs/plan.md`), not yet written. TRACED.
+
+**What stands in.** In the cases whose Terms name a record (field 9, `test-record-1`), the anchoring task's answer is an input: `given.anchored[act id]` says `"anchored"` or `"not anchored"`, and the verifier's leaving-out of the unanchored act under 5.4.2(a) is given in the case's `left_out`, with "an act not anchored where the Terms name a record (rule 5.9.5)" as its why. Every answer under such Terms carries **as anchored** (rule 5.9.5: "an answer that rests on the record is given as anchored, in place of as shown"). One line on what replaces it: the record's Module, through task 11, answers whether each act is in the record and at which point, and orders two anchored attempts (5.4.5); the condition's cMIP then counts what the verifier gives it, as here.
+
+**To swap.** When the anchoring cMIP is drafted, replace `given.anchored` by its answers for test acts anchored to a test record, and let the checker read the left-out acts from them.
+
+## What is no stand-in here
+
+The other sockets' answers the cases give (the completion's, task 19, `given.complete`; a power's, task 20, `given.power`; the keepers' socket's, task 24, through `given.keepers_reached` and the `left_out` list; a spot's fillings, task 22, `given.fillings`; whether a party agreement is dissolved, rule 5.4, `given.dissolved`) are what task 21 accepts, taken as given and never computed: the rewrite's task table says the condition's cMIP accepts "the acts that would dissolve the agreement, with the signatures counted on them (rule 5.4.2(a))" and "may ask whether another agreement's ending condition is met, or whether it is dissolved". They wait for no layer; they are the checker's inputs by design, and the texts' §3 names each.
