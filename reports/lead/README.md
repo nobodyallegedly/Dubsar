@@ -17,6 +17,12 @@
 | 28 Dec | `2026-12-28-relay-program-map.md` | the relay program against the removal list, with line numbers: four bounded cuts; what its specification must say; the twelve readings at the pin |
 | 28 Dec | `2026-12-28-anchoring-the-clocks.md` | the MIR's task 11 beside the Dubs' clock stand-ins; the brief of the first cMIP of wave 1 |
 
+## Briefs (`briefs/`)
+
+| Date | Brief | For |
+|---|---|---|
+| 29 Dec | `2026-12-29-anchoring-cmip-brief.md` | the anchoring cMIP and its two Modules: DubPay drafts, DubLaw reads, DubWeb takes the words; wave 1's first text |
+
 ## Held (`held/`)
 
 - `kishib-agreements-new/`: Kišib's files for the new Agreements acts, taken from MOR's branch `claude/verifier-3` at `c625dd77` on 28 December, byte for byte, with the four patches to the shared files and the session's report; not built before the pin.
