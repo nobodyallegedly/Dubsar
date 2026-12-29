@@ -176,3 +176,17 @@ The vectors were produced from draft 3's files by a scratch script of this sessi
 ## 12. What DubLaw checks next (from the brief)
 
 Rerun the checker; open every file; read the diff and the two texts against the rewrite; the lead reads after; one stranger's read when the texts are put forward as final (`docs/dubs/common.md`). The MOR lead's answers to F1 and Q1 may change the three labelled answers: that is why they are stand-ins.
+
+---
+
+## DubLaw's check, 29 December 2026, 19:20
+
+*DubLaw's, in its window; the session's report above is its record and is not edited.*
+
+- **Rerun** from a fresh checkout of the branch at `8d7a839`: 111 of 111 (82 and 29), 4 probes, 2 planted expectations caught, exit 0; draft 3's checker on its branch at `d621458`: 84 of 84, exit 0. Every file opened; the diff read (7 files, 18,516 lines); no key, address, port or personal name in it.
+- **The texts read against the rewrite**: the rules quoted are the rewrite's, by number and at the lines the session cites, which hold at `f9875d9f` too (ten lines edited in place that evening, 1,902 lines before and after). One slip corrected: v38's commit in §12 of the buyer's text, `c894ac4b` for `c894ab4c`.
+- **F1 and Q1 struck.** His word of 29 December settled both as the vectors had taken them (MOR's `decided-edits.md`, the L2 and LQ entries): 5.13.1 bars a filling's holder only by an obligation the body's cMIP answers not met; 5.11.5's tie ends only once there has been at least one obligation. DubLaw placed the new wordings in BC-2, KC-2 and BC-11 and in the plain words, struck the stand-in section (kept as a record), removed the `stand_in` labels from the three cases and the checker's lean, and reran: 111 of 111, exit 0. The anchoring stand-in stays, DubPay's cMIP being unwritten; its carrier is the text's since his word of 18:15 (5.9.5's new sentence), said in the section.
+- **The session's questions, DubLaw's answers** (§10): 1, keep "as shown" on the wall. 2, none on a fork. 3, keep `work` as the bake's act id; no rename. 4, as written. 5, as written. 6, keep until J2 is on the rewrite. 7, keep the two names in BC-6. 8, confirm against DubPay's refund draft before final. The three refinements of §8 are right, and DubLaw's read is to be read with them (not shown, as an act of the agreement, is the word; a filling's holder's standing ends with the tie, not with the dissolution).
+- **For the MOR lead**: nothing new; the two observations of §9 go to the lead as observations.
+- **Not final.** No stranger's read yet; the lead reads first.
+

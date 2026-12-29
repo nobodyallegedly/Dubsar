@@ -42,10 +42,10 @@
  "identities": "Every identity, record, kind, cMIP and fingerprint here is a made-up test name (*.test, fp:*, kind:test-*, record:test-*, stand-in:*): stand-ins.md, \"The test identities\". No real person, key or money.",
  "identifiers_note": "identifiers: every value in this file that is an identity (the hash of a genesis act). A checker reads a `for` naming one as naming an act that begins no agreement, held through the identity's chain (the frame, §4: not valid), and Money's `payee` naming one as an identity and not an agreement's root (rule 7); never by the form of the name.",
  "env_note": "env holds what the verifier holds beside the acts, every entry an input given by hand (stand-ins.md, \"The test identities\"): kinds_held and cmips_held, the cMIPs it implements; spec, what a held cMIP's specification act declares at field 2 (Development); spot, task 22's answers by cMIP then holder (answer; for a filling its proof and the Terms that proof names, 5.11.5); power, task 20's answers by cMIP then act id; anchor, task 11's answers under the record the Terms name, by act id, a plain number for the point, absence for not anchored (stand-ins.md, \"The anchoring\"); body, task 18's answers on the obligations to a holder other than contests, by cMIP then holder (\"*\" any), to_holder met / not met / none and met_by, the act that is the body's ground for the last one met; own, where given, the holder's own obligation by hand (else computed, BC-11); money, Money's answers on a receipt by id (\"*\" any): proof, the rail Module's word (valid, invalid, pending, unknown; rule 9), rule5 (counts, not valid, not shown), purpose (shown, not shown; rule 11); dissolved, the ending condition's answer by hand: by, the acts that met it (task 21, with 5.4.3 allowing it), at, the act at which the dissolution stands (5.4.3). Nothing here computes an ending condition, a spot's answer, a power's answer, a rail's proof or an anchoring.",
- "stand_ins": "stand-ins.md, every section; an expectation that rests on a lean carries stand_in: \"F1\" or \"Q1\", and the checker's answer carries the same label.",
+ "stand_ins": "stand-ins.md, every section. F1 and Q1 were stand-ins until his word of 29 December (5.13.1: a holder barred only by an obligation answered not met; 5.11.5: the tie ends only once there has been an obligation); no expectation carries a stand_in label since DubLaw's check that evening.",
  "checker": "tools/dublaw/wave-1/contests/check.mjs, run from the repository root: it checks that this text and these vectors agree; it is no verifier of the core (docs/dubs/common.md: a count is not a check).",
  "questions": "counts: does the contest count as an act of the agreement (KC-2, KC-5, KC-8; 5.13.1)? matter: what the kind answers about what it states (KC-1, KC-3, KC-4). reaches: whom it reaches (KC-6). readers: which cMIPs may read it (KC-9). decides: what it never does (KC-7). obligation: that it opens none (KC-9).",
- "draft_4": "Draft 3's 26 cases (Dubsar d621458) carried, re-expressed in the rewrite's field names (bake and bake_at for envelope and envelope_at; previous as a list; a socket kind), expectations renumbered (report.md), the readers without a release kind (spec C3, item 23), a claimant's standing labelled Q1; new: a known party after the dissolution with a record, the Terms not complete, one signing with differing bytes.",
+ "draft_4": "Draft 3's 26 cases (Dubsar d621458) carried, re-expressed in the rewrite's field names (bake and bake_at for envelope and envelope_at; previous as a list; a socket kind), expectations renumbered (report.md), the readers without a release kind (spec C3, item 23), a claimant's standing (once labelled Q1; settled on his word of 29 December); new: a known party after the dissolution with a record, the Terms not complete, one signing with differing bytes.",
  "env_defaults": {
   "kinds_held": [
    "kind:test-bakers-contest",
@@ -250,7 +250,7 @@
   },
   {
    "id": "k-claimant-filling",
-   "says": "The copier's Terms name a claimants' spot; the baker fills it (on the stand-in) and contests. He has no obligation of his own under the filling: whether a holder with nothing to answer met has standing is question Q1 of DubLaw's read, unanswered; the vectors take DubLaw's lean, standing from the filling (stand-ins.md, \"F1\", which carries Q1).",
+   "says": "The copier's Terms name a claimants' spot; the baker fills it (on the stand-in) and contests. He has no obligation of his own under the filling: a holder with no obligation of its own has standing from the filling, 5.13.1 barring a holder only by an obligation answered not met and 5.11.5's tie ending only once there has been at least one obligation (his word of 29 December, 18:07 and 18:13; DubLaw's question Q1, struck).",
    "env": {
     "spot": {
      "stand-in:claimant-spot": {
@@ -377,8 +377,7 @@
        "A1"
       ],
       "terms": "T1"
-     },
-     "stand_in": "Q1"
+     }
     },
     {
      "question": "matter",

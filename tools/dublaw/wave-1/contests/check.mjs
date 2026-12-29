@@ -219,10 +219,10 @@ function standing(C, T, ctx, KIND) {
       if (own.answer === 'unchecked') return ans('unchecked', KIND.standing, [], `a filling the spot's cMIP names; the holder's own obligation is unchecked (${own.ground}): the standing is unchecked (5.13.1)`);
       if (own.answer === 'not met') return ans('not shown', KIND.standing, ['as shown'], `a filling the spot's cMIP (${p.role.cmip}) names, but the body's cMIP does not answer the holder's own obligations met (${own.ground}): no standing (5.13.1); the contest is shown`);
       if (own.answer === 'not shown') return ans('not shown', KIND.standing, ['as shown'], `a filling the spot's cMIP names; whether the holder's own obligation is met is not shown (${own.ground}): the standing is not shown (5.13.1)`);
-      const lean = own.answer === 'disputed' ? 'F1' : own.answer === 'none' ? 'Q1' : null;
+      const lean = null; // F1 and Q1 were stand-ins until his word of 29 December (5.13.1: barred only by an obligation answered not met; 5.11.5: the tie ends only once there has been an obligation); struck at DubLaw's check
       if (tieAtEnd(who, C, T, ctx, own) === 'at end') return ans('not shown', '5.11.5', q, `a filling the spot's cMIP names, whose every obligation to and from it was met before ${C.id} (the last at ${bodyEntry(T, who, ctx).met_by}): its tie to the agreement is at an end, and its holder's standing to contest ended with it (5.11.5, 5.13.1); the contest is shown`);
       const extra = { filling }; if (lean) extra.stand_in = lean;
-      return ans('shown', KIND.standing, q, `a filling the spot's cMIP (${p.role.cmip}) names (5.13.1), its proof ${JSON.stringify(k.proof)}, the Terms that proof names ${k.terms} (5.11.5); the holder's own obligation: ${own.answer}${lean ? ` (stand-in ${lean}, DubLaw's lean: standing where none of the holder's own obligations is answered not met)` : ''}`, extra);
+      return ans('shown', KIND.standing, q, `a filling the spot's cMIP (${p.role.cmip}) names (5.13.1), its proof ${JSON.stringify(k.proof)}, the Terms that proof names ${k.terms} (5.11.5); the holder's own obligation: ${own.answer} (5.13.1: none of its own obligations answered not met)`, extra);
     }
     if (k && k.answer === 'unchecked') unchecked = true;
   }
