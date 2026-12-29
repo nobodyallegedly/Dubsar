@@ -318,3 +318,10 @@ He (17:27): "Once it lands. I will update you"
 He (17:28): "Last round of building was instrumental in finding gaps and issues in the core. This will be more of that, all while getting ready for release."
 
 - *Arrived at (to check):* wave 1 has two purposes at once: building as a review of the core, each gap sent to the MOR lead as a finding the day it is found, as the anchoring one was; and readiness for the release, the documents, the standard and the site running beside the mending. The model guide of 2 December stands: sessions on Opus 5.5, first drafts and rewrites on Fable 5.1, Fable 5.2 summoned for design questions.
+
+## 29 December 2026, 19:19: the shower sale's document
+
+He: "For the documents I think the “shower sale” deserves a document that links to the shower text, in which one can find all the cMIPs that would be used to make it happen"
+
+- *Arrived at (to check):* among the documents toward the release, one is the shower sale's: it links to the shower text and lists every cMIP the sale uses. On the plan it is the first of the example documents (item 13), the shower being the first model (items 14 and 15).
+- *The lead's, not his:* written twice: first as the plan, in the case studies' shape, ending with the cMIPs and Modules it needs, each by name until published; then again from the acts once the sale runs, the shower text by its act id, the Terms, and each cMIP and Module by its specification's act id, in the order a buyer meets them, so that the document is the walk a reader takes through the four overarching documents on one real sale. Nothing of it is released as media before his word.
