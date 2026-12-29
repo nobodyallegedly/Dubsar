@@ -312,4 +312,8 @@ He (17:25): "Dubsar now has center stage, MOR codemeister has a little session, 
 
 He (17:27): "Once it lands. I will update you"
 
-- *Arrived at (to check):* the pin waits for the codemeister's session to land; he tells the lead when. Until then, the text half of wave 1 only. The model guide of 2 December stands: sessions on Opus 5.5, first drafts and rewrites on Fable 5.1, Fable 5.2 summoned for design questions.
+- *Arrived at (to check):* the pin waits for the codemeister's session to land; he tells the lead when. Until then, the text half of wave 1 only.
+
+He (17:28): "Last round of building was instrumental in finding gaps and issues in the core. This will be more of that, all while getting ready for release."
+
+- *Arrived at (to check):* wave 1 has two purposes at once: building as a review of the core, each gap sent to the MOR lead as a finding the day it is found, as the anchoring one was; and readiness for the release, the documents, the standard and the site running beside the mending. The model guide of 2 December stands: sessions on Opus 5.5, first drafts and rewrites on Fable 5.1, Fable 5.2 summoned for design questions.
