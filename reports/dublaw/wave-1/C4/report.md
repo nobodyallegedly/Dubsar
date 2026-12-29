@@ -1,0 +1,178 @@
+# DubLaw, wave 1, session C4: the two contests on the rewrite (draft 4), report
+
+*For DubLaw. Session C4, 29 December 2026. Author: Nobody, allegedly. CC BY 4.0. Built on the MIR's rewrite (MOR `1fd7fd55`, `docs/mir/next/MIR.md`, sha256 `1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd`), a draft, not a frozen core. Marks: TRACED (the rewrite's rule, quoted short), COUNTED (from code rerun here), INFERRED (this session's choice). A count says applied, never works: the checker checks the texts against their vectors and is no verifier of the core.*
+
+> **This version of agreements is not to be used bare. Big warning needs to be placed on it.** (Nobody, allegedly.) "If agreements it’s always a cMIP". The wish (10 December 2026): "We’re working towards a final draft."
+
+## 1. The ground, checked
+
+| What | Where | Checked |
+|---|---|---|
+| The rewrite | MOR `docs/mir/next/MIR.md` at `1fd7fd55` | sha256 computed here: `1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd`, equal to the brief's; the same bytes at MOR main `fa932fe7a1e4703d4b9af81f1cf0437c7c6e56d8`, the latest main when read. Not pinned: every text says "a draft, not a frozen core". MOR's repository was read, never edited. |
+| MOR's lead documents | `docs/lead/principles.md`, `what-stands-now.md`, `removed-from-the-core.md`, `docs/decisions.md`, `docs/lead/notes/2026-12-12-answers-reactions.md` | read at `fa932fe7`, cited by commit |
+| Dubsar main | `7178501` | the branch `claude/dublaw-w1-c4-contests` starts there; `docs/dubs/common.md`, `docs/dubs/cmip-form.md`, `PINS.md`, `docs/plan.md` read whole |
+| Draft 3 | `reports/dublaw/wave-5/C3/` and `tools/dublaw/wave-5/contests-3/check.mjs` on `claude/dublaw-w5-c3-contests` at `d621458` | read whole; checker run as it was before anything changed (§2) |
+| Spec C3 and on-C3 | `reports/dublaw/wave-5/spec-contests-draft-3.md`, `on-C3.md` on `claude/dublaw-w5-endings` at `26074df` | items 23 and 24, left out of C3, are in (§3) |
+| The stranger's read of draft 2 and DubLaw's answers | `reports/dublaw/wave-5/C2/stranger/read.md` at `0e17305`; `answers-to-the-read-C2.md` at `26074df` | its four probes are the checker's own cases, as in draft 3 |
+| DubLaw's read of the rewrite; the lead's | `reports/dublaw/mir-next-read-2026-12-29.md` (§2.1, §3.2, §4, §5 F1, F2, Q1); `reports/lead/notes/2026-12-29-mir-next-read.md` (§3) | F1, F2 and Q1 sent to the MOR lead 29 December, unanswered as this is written |
+
+Session B (`reports/dublaw/wave-1/B/`) was not read and nothing was written there. Nothing outside `reports/dublaw/wave-1/C4/` and `tools/dublaw/wave-1/contests/` was touched: not `wave-5/C3`, not `reports/dublaw/stand-ins.md`, not the form, not `PINS.md`, not `docs/`.
+
+## 2. The counts, before and after (COUNTED)
+
+**Before**, draft 3's checker at `d621458`, run as it was from that worktree's root (`node tools/dublaw/wave-5/contests-3/check.mjs`), exit 0:
+
+```
+buyers-contest-draft-3.md: 45 cases, 45 match (65 questions, 65 match)
+bakers-contest-draft-3.md: 26 cases, 26 match (36 questions, 36 match)
+the obligation part (stand-in): 13 cases, 13 match (13 questions, 13 match)
+ALL: 84 cases, 84 match; answer words given: fork, invalid, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+```
+
+**After**, this session's checker on this branch, from the repository root (`node tools/dublaw/wave-1/contests/check.mjs`), exit 0:
+
+```
+buyers-contest-draft-4.md: 82 cases, 82 match (126 questions, 126 match); words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; rules named: 5.1.2, 5.1.4, 5.11.5, 5.3.1, 5.5.3, 5.6.1, 5.6.2, 5.7.7, 5.9.4, 5.9.5, Agreements, §3, Agreements, §5, BC-1, BC-10, BC-11, BC-2, BC-3, BC-4, BC-5, BC-6, BC-7, BC-8, BC-9, Development, rule 8, the frame, §4; answers resting on a stand-in's lean: F1: 2
+bakers-contest-draft-4.md: 29 cases, 29 match (39 questions, 39 match); words given: fork, not shown, not valid, shown, unchecked, valid; rules named: 5.3.1, 5.6.2, KC-1, KC-2, KC-3, KC-4, KC-5, KC-6, KC-7, KC-8, KC-9, the frame, §4; answers resting on a stand-in's lean: Q1: 1
+ALL: 111 cases, 111 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+```
+
+The 84 are carried: 45 of the buyer's kind and the 13 of its obligation part now in one file, `vectors/buyers-contest.json` (82 cases with the 24 added), and 26 of the baker's in `vectors/bakers-contest.json` (29 with the 3 added). Of the 84, 46 keep answer, qualifier and rule; 38 change in at least one of the three (§4 lists each). None is dropped; six are renamed for the rewrite's words (`b-no-clock` → `b-no-record`, `b-window-without-clock` → `b-window-without-record`, `b-window-without-clock-cmip-not-held` → `b-window-without-record-cmip-not-held`, `k-work-not-envelope` → `k-work-not-bake`, `k-terms-no-envelope` → `k-terms-no-bake`, the obligation part's `b-for-agreement-power` → `b-obligation-for-agreement-power`, so that no two cases share an id). Every answer word given is of the frame's list (§5), COUNTED above; "not an Agreements act" is the frame's "not an act of that layer", said with the layer's name.
+
+## 3. What changed from draft 3, rule by rule
+
+Every rule id of draft 3 is kept; none is struck or moved, since every rule found a place on the rewrite; two are added for the body part (BC-9 and BC-11 moved to part 8a, where they are MUSTs of the body's cMIP and not rules of the kind). The concordance from draft 26 (COUNTED by reading both): 5.14.1 → 5.13.1; 5.10.7 → 5.11.5; 5.2.4 → 5.1.4; 5.6.4 → 5.5.3; 5.5.3 → 5.4.3; 5.13.4 → 5.8.4; 5.1.2 → 5.12.2; 5.6.3 → 5.5.2; 5.10.6 → 5.11.4; 5.8.4 → 5.9.4; 5.8.5 → 5.9.5; 5.9.1 → 5.10.1; 5.7.1 → 5.6.1; 5.7.2 → 5.6.2 and 5.7.2; 5.12.x → 5.7.x; §4.1 → §3 "Not an Agreements act"; §3.6 → the frame's §5; K7 → task 23 (K1 → 18, K3 → 20, K4 → 21, K5 → 22); `envelope` → `bake`, `envelope_at` → `bake_at`; `clock` → `anchoring`; "per clock" → "as anchored".
+
+**The buyer's contest** (`buyers-contest-draft-4.md`):
+- **Part 3.** Task 23's row quoted; the specification act's fields written in plain words (field 2 `[23]`; 3 none; 14 none): the stand-in `declaration-form.md` goes.
+- **Part 7, beneath.** `role` on a contest: not an Agreements act (§3). `for` naming an act that begins no agreement, an identity's genesis among them: **not valid** (the frame, §4); draft 3's "not an Agreements act" for an identifier in `for` is **struck** (`b-for-signer-identifier`). `for` naming an act not held: unchecked (5.12.2). Terms not complete: not shown with that reason for every question (5.3.1). Terms, or the act, not anchored where the Terms name a record: not shown, as anchored, "not yet anchored" (5.9.5). A kind's cMIP held that declares no task 23: invalid (Development, rule 8), new.
+- **BC-1.** `ground` gains `disputed_pointer` (5.7.7). Nothing else.
+- **BC-2.** Rewritten on 5.13.1, quoted whole. Known party unchanged. A filling's holder: the spot's cMIP's filling, with its proof and the Terms it names (5.11.5), **and** her own obligations answered met by the body's cMIP, **and** her tie not at an end (5.11.5). Her own obligation disputed (5.7.7): F1's stand-in. The party that is an agreement: 5.12.2, a power of the kind's sort, else one signing by every signer, "the same bytes at fields 1, 2, 3, 9, 10, 11 and 12 and the same `for`" (`b-one-signing-content-differs`, `b-for-agreement-power-not-valid`). Anyone else: not shown as an act of the agreement, as shown; the contest shown.
+- **BC-3.** Unchanged in substance; 5.10.1 (a settlement is a knot; a held non-receipt in `settlement` is not valid) cited.
+- **BC-4.** The chain receipt → invoice → assent by Money's rule 13 and rule 7 (quoted), unchanged. **Changed:** "never that she paid it" goes: the payer is the identity the invoice names in `to` (Money, §2, rule 12); where the invoice names none, the payment has no payer in MOR, and no refund route counts (rule 16): the matter is stated with the payer or with "none in MOR" (`b-payer-named`, `b-payer-none`, `b-paid-by-another` redone with Aunt in `to`). **New:** where Money answers the purpose not shown (rule 11), the receipt is not shown to be the payment for this assent, as shown (`b-purpose-not-shown`); for the ground `disputed_pointer`, the matter is valid naming both sides and neither at fault where a held rotation of the payee disowns the pointer paid (Identity, rule 17; 5.7.7), not shown where none does (`b-disputed-pointer`, `b-disputed-ground-no-rotation`). BC-11's rule is also stated here, as DubLaw's read asks.
+- **BC-5.** One matter per signer and receipt; the first contest that passes BC-1, BC-3, BC-4 states it; a later one is shown "the same matter", ordered by naming (5.8.4) without qualifier. Unchanged.
+- **BC-6.** Reaches the known parties and the judge, never another filling's holder (5.11.4 quoted); **new:** for `disputed_pointer`, the two names 5.7.7 requires, who disowned with the rotation and who relied with the act.
+- **BC-7.** Unchanged (decides nothing; the judge, where the Terms name one, takes the matter without one side at fault, the frame's §5).
+- **BC-8.** After the dissolution: 5.13.1 and 5.4.4 ("a contest excepted"), 5.5.3 for a decision (before: counts where the power's cMIP answers valid; after: not valid; no order: not shown; not anchored: not shown, as anchored), 5.8.4 for the order from naming, the record where the Terms name one. **Changed in word:** a filling's holder whose every obligation was met before the dissolution cannot contest after it: her tie is at an end (5.4.3, 5.11.5), so `b-after-dissolution` goes from shown (BC-8) to **not shown (5.11.5)**; a known party keeps standing after the dissolution (`b-known-party-after-dissolution`, new), which is what BC-8 now shows.
+- **BC-10.** The readers: a judge, a release kind, an ending condition, the body's part. Unchanged.
+- **BC-9 and BC-11** (part 8a, MUSTs of the body's cMIP): §5 below. `b-decided` changes from unchecked to **not met** since item 24 is in ("for the contest" read from `favours`).
+- **Part 9.** The header lines rewritten on Agreements §8: kind line "`Agreements, Statement, ` the `mspec` of the kind's cMIP and the kind's name" (`the buyer's contest`); chain line `terms`, `relies_on`, `settlement`; A2 beside `for`; Money's M1 to M4 for the receipt and the invoice; no line for the payer ("an invoice's `to` takes none", M4); nothing of a verdict in any header. The report block is gone. The `contested` word of draft 3's lean does not exist in §8 (F7's lean kept: the client shows the contest beside the purchase from the chain line).
+- **Part 13.** Answered since draft 3: F1/KF4 (5.4.4 "a contest excepted"), F11 (valid under the cMIPs a socket names, the frame's §5), F12 (5.5.3 "not valid"), F13 (5.13.1 cites 5.5.1, which routes to 5.12.2). Struck: `under`; the counter signature (checked: part 7 of each text names no kind 1 and no case holds one; nothing rested on it); the report block; the clock; the identifier-in-`for` reading. New friction: F18 (a filling's holder after the dissolution), F19 (purpose not shown), F20 (one signing's bytes), F21 (Development rule 8).
+
+**The baker's contest** (`bakers-contest-draft-4.md`):
+- **KC-1.** `work` is the act id of a bake (Envelopes, type 0) and equals the Terms' `bake` (field 11) where present; `bake_at` is not read (KF9). Key name kept (KF10).
+- **KC-2.** 5.13.1 word for word as BC-2; the band through 5.12.2's one signing by bytes (`k-one-signing-content-differs`); a member alone not shown, as shown; a claimant with no obligation of its own labelled Q1 (`k-claimant-filling`); with a record, as anchored.
+- **KC-3.** Unchanged (one Text or Envelopes act of the signer); the stand-in section "The act a claim rests on".
+- **KC-4.** Unchanged; 5.8.4's "a bake makes no claim to the work … this part never picks between bakes" cited in place of draft 26's Envelopes line.
+- **KC-5.** The wall: 5.13.1 quoted; his "Who may contest" line quoted; the claimants' spot stand-in.
+- **KC-6, KC-7.** Unchanged.
+- **KC-8.** As BC-8 for a known party: shown after the dissolution (5.4.4), as anchored with a record (`k-known-party-after-dissolution-record`, new); a decision after: 5.5.3.
+- **KC-9.** **Changed:** no release kind among the readers (spec C3, item 23: "DubPay's refund does not read the baker's contest (it names no receipt …)"); the plain words say that a buyer who wants her money back contests herself. Opens no obligation (part 8a: "Nothing").
+- **Part 9.** Kind line `the baker's contest`; chain line `terms`, `relies_on`; A5 for the Terms' `bake`, with `bake_at` on the chain line; lacking: a line that `bake_at` is a trace and not a claim (KF9).
+- **Part 13.** KF9 and KF10 new; KF11 is Q1; `envelope`/`envelope_at` → `bake`/`bake_at` struck.
+
+## 4. The carried cases whose expectation changed (COUNTED by diffing draft 3's files against draft 4's)
+
+Where only the qualifier changes, the Terms now name a record (`anchoring: "record:test-chain"` in place of `clock`), and 5.9.5 puts "as anchored" in place of "as shown" or of no qualifier on an answer that counts an act under them: `b-filling-counts`, `b-known-party`, `b-content-*` (six cases: the standing of a holder whose content is out of form), `b-paid-by-another`, `b-for-agreement-power`, `b-before-dissolution`, `b-for-agreement-every-signer` (counts: shown → shown, as anchored); the window cases `b-window-inside`, `b-window-outside`, `b-window-edge-start`, `b-window-edge-end`, `b-window-edge-after`, `b-obligation-for-agreement-power` ("per clock" → "as anchored"); `b-decision-after-dissolution` (not valid, as shown → as anchored; 5.6.4 → 5.5.3). Where a rule number changes only: `b-decision-no-order`, `b-invalid-previous` (5.7.1 → 5.6.1), `b-kind-not-held` and `b-decision-cmip-not-held` (§6 → Agreements, §5), `b-terms-not-held` (5.2.4 → 5.1.4), `b-role-on-contest` (§4.1 → Agreements, §3), `b-window-without-record` and its `-cmip-not-held` twin (5.8.4 → 5.9.4), `b-body-cmip-not-held` (5.5.3 → 5.1.2, and a `counts` question added: unchecked). Where the answer's word changes:
+
+| Case | Draft 3 | Draft 4 | Why |
+|---|---|---|---|
+| `b-after-dissolution` | counts: shown, BC-8 | counts: **not shown**, as anchored, 5.11.5 | her every obligation was met before the dissolution: the tie is at an end (5.4.3, 5.11.5); F18 |
+| `b-for-signer-identifier`, `k-for-signer-identifier` | not an Agreements act, §4.1 | **not valid**, the frame, §4 | `for` names an act that begins no agreement: "a person's acts are signed by that person's own keys" |
+| `b-decided` | obligation: unchecked, BC-9 | obligation: **not met**, as anchored, BC-9 | spec C3's item 24: "for the contest" is read from the decision's `favours` |
+| `b-not-anchored` | obligation: not shown, per clock, BC-9 | obligation and counts: not shown, as anchored, **5.9.5** | "not yet anchored" is the core's answer, not the part's |
+| `b-stranger`, `k-no-standing`, `b-window-no-standing` | not shown, no qualifier | not shown, **as shown** | the frame's §5: every answer of absence carries it (INFERRED that the wall is one) |
+| `b-fork`, `k-fork` | fork, as shown, 5.7.2 | fork, **no qualifier**, 5.6.2 | a fork rests on two held acts and is no answer of absence (INFERRED) |
+
+## 5. The two rules of DubLaw's read §4, as written (part 8a of the buyer's text; MUSTs of every DubLaw body part)
+
+**BC-9.** "The body's part MUST read a contest of this kind by a known party, or by the holder of a filling the spot's cMIP names (task 22), that names in `settlement` the receipt of the payment for the assent it names (BC-3, BC-4), and that is not decided, as an obligation to that party or holder **not met**, with the contest as its ground: it reads the contest as an act held, before the core's standing (5.13.1) is asked, so that no loop runs through 5.13.1 and the holder's standing does not end under 5.11.5 the moment the delivery is answered met." Then: the tie's end (a contest after the point at which the body answered the last obligation to and from the holder met opens nothing, "and the warning screen says so before anyone signs such Terms"); the window on the record from the assent's anchoring, both edges included, as anchored; a window needs a record (5.9.4: Terms invalid; unchecked where the declaration is not held); no record and no window: not met, as shown, until a decision or a release; decided, per item 24 (`favours`; against: met; for: not met until the refund's receipt or the release of the one owed; past the judge's silence point: unchecked, naming the judge's cMIP; a release counts only under the Terms' power of its sort and only on a contest with standing); the body's cMIP not held: unchecked (5.1.2). Cases: `b-window-*`, `b-no-record`, `b-not-anchored`, `b-decided`, `b-decided-against`, `b-released-no-power`, `b-released-with-power`, `b-contest-before-tie-end`, `b-tie-at-end`, `b-terms-not-anchored`, `b-obligation-for-agreement-power`, `b-body-cmip-not-held`.
+
+**BC-11.** "The body's part MUST answer the payer's obligation met from a valid receipt (Money, rules 5, 9 and 11) that answers an invoice serving the assent (rule 13) and meets the invoice's amount in its unit, with no invoice end: task 18's row allows it …, and a part that waited would hand the buyer's standing … to the payee, whose silence keeps her obligation not met." Proof pending or unknown: unchecked; invalid, short or no receipt: not met, as shown; purpose not shown: not shown, as shown; pointer disowned: disputed (5.7.7). Cases: `b-paid-met`, `b-paid-not-anchored`, `b-payer-named`, `b-payer-none`, `b-purpose-not-shown`, `b-own-not-met`, `b-own-unchecked`, `b-before-paying`, `b-disputed-pointer`, `b-disputed-pointer-other-ground`, `b-disputed-ground-no-rotation`.
+
+The MUSTs are INFERRED (DubLaw's read §4); what they rest on is TRACED: task 18's row ("met MAY be answered from a valid receipt that meets the amount, with no invoice end, and a cMIP that waits for the invoice end states that cost; the payer is the identity the invoice names in `to`"), 5.13.1, 5.11.5, 5.4.3, 5.9.4, 5.9.5, 5.10.1, 5.7.7, Money's rules 9, 11, 13, 15.
+
+## 6. The two stand-ins the brief names, and what rests on each (`stand-ins.md`)
+
+**F1, the standing of a disputed payer** (carrying Q1). Rests on it: `b-disputed-pointer` and `b-disputed-pointer-other-ground` (counts: shown, labelled F1), `k-claimant-filling` (counts: shown, labelled Q1). The checker gives standing where the holder's own obligation is not answered **not met** (met, disputed, none) and labels disputed and none; the texts say that the MOR lead's answer may change it. If the answer is the letter of 5.13.1 as written, the three become not shown, and a claimants' spot would have to give the claimant an obligation to answer met. The baker alone could then contest a disputed payment.
+
+**The anchoring.** Rests on it: every answer "as anchored" (COUNTED above: the buyer's file's counts, obligation, paid and decision questions under Terms naming a record; the baker's `k-known-party-after-dissolution-record`), the window's measure, 5.5.3's order against the dissolution, the tie's end's order, and the completion's anchoring (5.3.1 with 5.9.5). `env.anchor` gives the anchoring task's answers by hand (a plain number per act id); the brief will replace it with a record named in the Terms' `anchoring`, the proof a Statement of a kind the anchoring cMIP (DubPay's) defines, every answer as anchored.
+
+The other sections: the payment's proof narrowed to the rail Module's word, rule 5's entry and rule 11's purpose, by hand (`env.money`); the obligation part the kinds ask for (`env.body`, and BC-11 computed); a spot for claimants (`env.spot`); the act a claim rests on; the kinds' fingerprints (test names; a real socket holding one is invalid, 5.1.1); the spec hash (`env.spec`, Development rule 8); the test identities (the whole model of the vectors); what of Money still has no form here (six items). Draft 3's `money-draft-15.md` is gone: the rewrite's Money part is cited by rule.
+
+## 7. Every INFERRED choice
+
+1. **`for` naming an identity** in the file's `identifiers` list is read as naming a genesis act held through its chain, "not one that begins an agreement": not valid (the frame, §4), never by the form of the name; `for` naming an act not held: unchecked (5.12.2).
+2. **Tom's assent `A0`** is added to every buyer's case where Tom is a known party named as a signer and had no assent, so that the Terms are complete by 5.3.1's default; it is anchored at 15. Draft 3 did not ask the completion. In carried cases under Terms naming a record where the case gave no anchors of its own, every Statement of `T1` is anchored, in list order, one point after the last anchored act (so that 5.9.5 does not make them not shown for want of a point draft 3 never had).
+3. **The completion needs anchored assents** where the Terms name a record: an unanchored assent does not yet count under them (5.9.5), so the Terms are not shown complete, as anchored (`b-terms-not-complete`).
+4. **The qualifiers.** Shown standing, met and not met under Terms naming a record: as anchored; the wall, no standing, not a valid contest, no receipt: as shown (an answer of absence); fork: none; unchecked and invalid: none; disputed: none. The decision's not valid after the dissolution: as anchored with a record, as shown without.
+5. **The tie's end** is after the point at which the last obligation to and from the filling was met (the body's ground `met_by`, placed by the record or by knots); at least one obligation existed; where no order is shown, the tie is read as open (the protective reading, since BC-9 reads an undecided contest as an act held). Q1's lean: a filling with no obligation never reaches the tie's end.
+6. **The window's edges** are both included, kept from draft 3; its length is a difference of two points of the record; how a point is written is the anchoring cMIP's.
+7. **The need of a record** where `contest_window` is set is a parameter-dependent need of the body's cMIP (not in field 14), carried as the checker's rule for the test name `fp:k1-words-test` (no `env.declares`): Terms invalid (5.9.4) where the cMIP is held, unchecked where not.
+8. **`work`** in the baker's content is the act id of a bake (Envelopes, type 0), equal to the Terms' `bake`, keeping draft 3's key name; the brief's "work hash" is read as that act, since Terms name a bake and not a work (KF10 asks DubLaw).
+9. **Decided** (item 24): `favours` is the position of the favoured party in the Terms' `parties` (counted from 0 in the JSON; a header shows it counted from 1); against the contest: met, ground the decision; for it: not met until a receipt the refund's cMIP reads or the release of the one owed; the silence point: unchecked, naming the judge's cMIP. The checker reads `favours` and a release kind `kind:test-release` whose power is `fp:release-test-power`; the refund's receipt is not modelled.
+10. **"Before anyone signs"** (item 24, the release's power) is read as "the Terms carry a power of the release's sort": nothing in the acts can show when a power was agreed, the Terms being one act.
+11. **One signing** (5.12.2) is matched by the JSON of the fields the rule names (the Statement's `terms`, `kind`, `content`, `settlement`, `resolves`, `continues`, `role` and its `for`, for fields 1, 2, 3, 9, 10, 11, 12), no bytes existing here.
+12. **A decision under no dissolution**: unchecked (the judge's cMIP's answer under task 20 is not written); under a dissolution: 5.5.3's three outcomes and 5.9.5's fourth.
+13. **BC-5's "same matter"** is read against the first earlier contest of the signer on the receipt that passes BC-1, BC-3 and BC-4 (a malformed first states no matter, probe A).
+14. **The readers** (BC-10, KC-9) are constants of the texts, not computed.
+15. **A party agreement's dissolution** is not modelled: P1 is read as not dissolved; its completion is read by 5.3.1's default from the acts held.
+16. **The payer** is reported with the matter (`payer`: the invoice's `to`, or "none in MOR"); the texts say a header has no line for it (M4).
+17. **The probes and the planted expectations** are kept from draft 3; probe B now uses a record (the contest before the act at which the dissolution stands).
+18. **The baker's `k-claimant-filling`** gives the claimant's own obligation `none` by hand (`env.body … own`), the one place `own` is used.
+19. **The decision kind's cMIP in a power's socket** is `fp:judge-draft-1` (draft 3's name), its sort `kind:test-decision`; the checker reads a decision as held where a Statement of that kind names the contest in `relies_on`.
+
+## 8. Where this session reads the rewrite otherwise than DubLaw's reading, rule quoted
+
+None in substance. Three refinements, for DubLaw to confirm:
+- DubLaw's read §4 (i) says a contest after the last obligation to her is met "counts for nothing". The texts and vectors say **not shown**, as an act of the agreement, naming 5.11.5 ("its holder's standing to contest ends with it (rule 5.13.1)"), since "counts for nothing" is not a word of the frame's §5 and 5.13.1's own word for a contest without standing is not shown; and they add Q1's lean: the tie ends only where there was at least one obligation.
+- DubLaw's reading of BC-8 says the dissolution excepts a contest (5.4.4) and the brief's case list says "a filling's holder cannot contest after dissolution". The texts hold both: the known party keeps standing after the dissolution (`b-known-party-after-dissolution`), while a filling's holder's standing ends with the tie, not with the dissolution: 5.4.3 ("a filling whose obligations are met is owed nothing, and is no party to the dissolving") and 5.11.5. Where a dissolution stands, every obligation is met, so every filling's tie is at an end unless a contest of its holder's was held before (BC-9). `b-after-dissolution` records the word change (F18).
+- The reading says the payer's rule "also stated in BC-4": done, with one narrowing. BC-4 reads the payer from `to` and never asks the receipt's proof (F6, kept): the matter stands on a receipt whose proof the rail Module rejects, while BC-11 answers her obligation not met from it. The two answers are of two readers and are displayed each as its own (the frame, §5, "Where two layers answer of one act").
+
+## 9. Findings for the MOR lead
+
+None new; the MIR was not changed anywhere. The two already sent stand, with what rests on them here: **F1** (5.13.1 against 5.7.7: three answers rest on its stand-in, §6) and **Q1** (a filling with nothing to answer met: one answer, `k-claimant-filling`, and the tie's end reading in BC-9). Two observations that are **not** findings, for the record: 5.8.4's "holds from the baker" trace (`bake_at`) may be misread beside a baker's contest as a claim to the work; the texts answer it with a client's line (KF9), since 5.8.4 already says "a bake makes no claim to the work (Envelopes, §6), and this part confers none". And task 18's row with Money's rule 11: on a rail whose proof binds no purpose, an invoice naming no `to` leaves the payment's purpose not shown and the body answers met from no such receipt (F19), a cost his words of 12 December accept ("Agreed. It need a Mor identity tied to it").
+
+## 10. Questions for DubLaw, with this session's lean
+
+1. **The wall's qualifier.** Draft 3 gave "not shown" for a stranger's contest with no qualifier; draft 4 gives "as shown" (the frame: "Every answer of absence … carries it"). Lean: keep "as shown"; a filling's proof not held could show standing.
+2. **A fork's qualifier.** Draft 3: "as shown"; draft 4: none. Lean: none; the fork rests on two held acts, and 5.6.2 names it so.
+3. **`work` as a bake's act id** (KF10). Lean: keep it, since Terms carry `bake` and not a work hash; rename the key `bake` only if DubLaw wants the field to say what it holds.
+4. **The act a claim rests on** (KF3): a bake or a Text act of the signer's; never a key delivery or an encryption key. Lean: as written; the stand-in section says so.
+5. **A claim for a band** (KF7): one signing by every member, or a power of the baker's kind's sort. Lean: as written (5.12.2); no vector of a band's own bake exists yet.
+6. **Item 24's silence point**: the texts answer unchecked naming the judge's cMIP (J2, on its branch). Lean: keep until J2 is on the rewrite, then cite its rule.
+7. **`disputed_pointer`'s two names in BC-6**: the frame requires them of a disputed answer; BC-6 lists whom the contest reaches. Lean: keep them in BC-6, so that a client shows the one who disowned beside the one who relied, neither at fault.
+8. **`b-decided`'s word** (unchecked → not met) rests on item 24 and on reading `favours` as a position in `parties`. Lean: confirm against DubPay's refund draft before the text is put forward as final.
+
+## 11. Commands and output
+
+From the C3 worktree at `d621458` (before any change):
+
+```
+$ node tools/dublaw/wave-5/contests-3/check.mjs | tail -4
+buyers-contest-draft-3.md: 45 cases, 45 match (65 questions, 65 match)
+bakers-contest-draft-3.md: 26 cases, 26 match (36 questions, 36 match)
+the obligation part (stand-in): 13 cases, 13 match (13 questions, 13 match)
+ALL: 84 cases, 84 match; answer words given: fork, invalid, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+$ echo $?
+0
+```
+
+From this repository's root on `claude/dublaw-w1-c4-contests`:
+
+```
+$ sha256sum <MOR>/docs/mir/next/MIR.md      (MOR at fa932fe7; the same at 1fd7fd55 by git show)
+1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd
+$ node tools/dublaw/wave-1/contests/check.mjs | tail -3
+buyers-contest-draft-4.md: 82 cases, 82 match (126 questions, 126 match); ...; answers resting on a stand-in's lean: F1: 2
+bakers-contest-draft-4.md: 29 cases, 29 match (39 questions, 39 match); ...; answers resting on a stand-in's lean: Q1: 1
+ALL: 111 cases, 111 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+$ echo $?
+0
+```
+
+The vectors were produced from draft 3's files by a scratch script of this session that is not committed ("You build no code beyond the checker"); the files are the deliverable, and every case's `says` was written or rewritten by hand where its expectation changed (§4). The full checker output, one line per question with the ground given, is what `node tools/dublaw/wave-1/contests/check.mjs` prints; exit 0 only where every case, probe and planted expectation comes out as expected.
+
+## 12. What DubLaw checks next (from the brief)
+
+Rerun the checker; open every file; read the diff and the two texts against the rewrite; the lead reads after; one stranger's read when the texts are put forward as final (`docs/dubs/common.md`). The MOR lead's answers to F1 and Q1 may change the three labelled answers: that is why they are stand-ins.
