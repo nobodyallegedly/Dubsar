@@ -96,7 +96,7 @@ All in `stand-ins.md`, one labelled section each: **A spot for claimants** (task
 
 ## 12. Suite steps
 
-The freeze test suite v38 (MOR `c894ac4b`, as `PINS.md` names it) names no stand-in for a contest; it predates the rewrite, and each step is read with the rewrite's words (INFERRED):
+The freeze test suite v38 (MOR `c894ab4c`, as `PINS.md` names it) names no stand-in for a contest; it predates the rewrite, and each step is read with the rewrite's words (INFERRED):
 - **2.1** (a musician's contest of the co-writer's own publication: "the musician's contest is visible; nothing is prevented"): **passes**: she is no party of those Terms and holds no filling, so the contest is shown as her act and **not shown** as an act of the agreement (KC-5, `k-no-standing`); it stops nothing (KC-7, `k-decides-nothing`). The rewrite says the same of the bakes themselves: "this part never picks between bakes" (5.8.4).
 - **3.9c** (a release: "a claim on the work by another identity, not named, is shown beside it, openly contested"): **does not fit**: no contest act is written there, only a claim shown beside a release; and KC-9 now says a release does not read this contest.
 - **1.9**, and scenario 1's "Passes if" ("The absent party contests it with a contest act, visible to all"): **does not fit**: a contest of an abandonment declaration, not of a sale of a work.
