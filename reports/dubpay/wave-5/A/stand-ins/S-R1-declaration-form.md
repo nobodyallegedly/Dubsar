@@ -1,4 +1,14 @@
-# S-R1. stand-in: declaration form, waits for Development
+# S-R1. FALLEN on the pin: Development, §3, field 14. (stand-in: declaration form)
+
+*Kept for the record: draft 3 rests on it no more. DubPay, wave 1 H, 30 December 2026, for draft 3 of this cMIP (`../routing-draft-3.md`). Built on the MIR's rewrite as pinned at MOR main dcde58a7 (docs/mir/next/MIR.md) and the payment cMIP's draft 1 (main dafd075): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided. Licence: CC BY 4.0.*
+
+**What fell it.** "A cMIP whose socket is a declaration (Money, tasks 16 and 17) does not carry field 14: a declaration has no numbered fields, and what such a cMIP needs is in its parameters, in its own form" (Development, §3, field 14). There is no form left to wait for. This cMIP carries no field 14; what it needs of its owner is its parameters, the limits, and the lines below ask for nothing beyond them.
+
+**In draft 3:** part 6. No rule changed.
+
+## For the record: the file as drafts 1 and 2 had it
+
+**S-R1. stand-in: declaration form, waits for Development**
 
 *Stand-in of "Routing by unit limits, draft 1" (`../routing-cmip.md`), DubPay W5-A, 30 November 2026. Built on Money draft 15 (d0f77ae1), a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided.*
 
