@@ -7,6 +7,7 @@
 | B | the three endings on the rewrite, draft 2 | **given, 29 December, 17:45; resent whole at 17:55 with the lead's condition of 17:48 (one stand-ins file per session)**; ran on the first form; **in**: Dubsar PR 96 (`claude/dublaw-w1-b-endings`), 105 cases, checked by DubLaw at 19:10, F2 struck, the stand-ins folded into `B/stand-ins.md` |
 | C3 → C4 | the baker's and the buyer's contests on the rewrite, draft 4 | **given, 29 December, 17:55**, side by side with B (the lead's word of 17:48); **in**: Dubsar PR 97 (`claude/dublaw-w1-c4-contests`), 111 cases, checked by DubLaw at 19:20, F1 and Q1 struck |
 | B-read, C4-read | the stranger's reads of B and C4, one each | **given, 29 December, 19:40** (the lead's word of 19:01), Fable 5.1, the stranger told nothing of the sessions' reasoning, reading against the vectors and the rewrite at `f9875d9f` |
+| B-answers, C4-answers | the answers to the two reads placed in the texts, one session each | **given, 30 December, 07:40**, Opus 5.5 (a pass placing answers already given); the reads are in (PRs 101, 102), DubLaw's answers beside each text (`answers-to-the-read.md`) |
 | the anchoring cMIP, DubLaw's reading | reading against DubLaw's deadlines | the brief is cut (`reports/lead/briefs/2026-12-29-anchoring-cmip-brief.md`, main `c40f336`); DubPay drafts; DubLaw reads draft 1 when it comes, one reading note, in its window |
 
 The lead's condition of 17:48 on both sessions: each keeps its own stand-ins in one file under its own folder (`reports/dublaw/wave-1/B/stand-ins.md`, `reports/dublaw/wave-1/C4/stand-ins.md`) and writes nothing in the other's; DubLaw folds both into `reports/dublaw/stand-ins.md` when they are in, with the three shared stand-ins (F1, F2, the anchoring) named once. The anchoring stand-in says in one line what the brief will replace it with: a record named in Terms' `anchoring`, the proof a Statement of a kind the anchoring cMIP defines, answers as anchored. This file stays on its branch as a working file and merges with B's and C4's results.
@@ -269,4 +270,130 @@ THE RULES THAT NEVER BEND:
 - Your text is under CC BY 4.0 (README.md); say so at its end.
 - Before every push, read the diff: no key, no signing words, no address or port, no personal name.
 - End your reply with the branch, the path and the pull request link; do not paste the read. A result that is not pushed is not delivered.
+```
+
+---
+
+## Prompt B-answers: the answers to the stranger's read placed in the three endings (given 30 December 2026, 07:40)
+
+Environment: a cloud Code session on `nobodyallegedly/Dubsar`, a fresh clone of `main` with the branch `claude/dublaw-w1-b-endings` fetched and checked out (it continues that branch and draft pull request 96); `nobodyallegedly/MOR` cloned beside it, read only, at the commit named. Nothing on his Mac.
+Model: Opus 5.5 (a pass that places answers already given, by his guide of 2 December).
+
+```
+You are a session of DubLaw, the Dubsar Suite's window for Agreements, in the Dubsar repository. One task: place DubLaw's answers to the stranger's read in the three endings of wave 1, session B, on their own branch, and rerun their checkers. You add no rule of your own; where an answer leaves you a choice, you take the one the answer leans to and say so in the report.
+
+THE WISH, AND HIS WARNING
+
+The stint's wish, his words (Nobody, allegedly, 10 December 2026, MOR's ledger): "We’re working towards a final draft."
+
+His warning on Agreements, which every text keeps in its box: "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP"
+
+Of this round (29 December 2026, 17:28, Dubsar's docs/decisions.md): "Last round of building was instrumental in finding gaps and issues in the core. This will be more of that, all while getting ready for release."
+
+THE GROUND
+
+- The core text: MOR main f9875d9f, docs/mir/next/MIR.md, sha256 b863dcd44e0caad240139f3459d5739c9e9fd5dcc69c0e406f1e174a38371a82; compute, check, stop if it differs. Not pinned; the texts say "built on a draft". You never edit MOR's repository.
+- The branch: claude/dublaw-w1-b-endings at fa425a1 (or later, if DubLaw has pushed since: take its head), under reports/dublaw/wave-1/B/: the-default-ending-condition-read.md, ending-k-of-n-named-draft-2.md, ending-majority-known-parties-draft-2.md, stand-ins.md, vectors/ (three files, 32, 43, 30 cases), report.md (the session's record, with DubLaw's check appended), answers-to-the-read.md (DubLaw's answers: your list of changes), and the checkers under tools/dublaw/wave-1/endings/.
+- The read you answer: reports/dublaw/wave-1/B/stranger/read.md on branch claude/dublaw-w1-b-read (draft pull request 101; commit ec57505). Read it whole, then the answers.
+- Dubsar main: docs/dubs/common.md, docs/dubs/cmip-form.md (do not edit), PINS.md, docs/decisions.md (his words of 29 December, the lead's entry "Dubsar has centre stage").
+
+Run the three checkers once as they are, before you change anything: node tools/dublaw/wave-1/endings/<text>/check.mjs from the repository root; record the counts.
+
+THE CHANGES, exactly those answers-to-the-read.md marks "fixed by the pass", in its numbering:
+
+1. MJ-02: add given.completion {T2: "valid"} with the note EK-02 carries; the checker stops assuming "valid" for a completion not given: where the new Terms' completion socket is empty and no answer is given, apply 5.3.1's default from the assents held and say so in the trace; where the socket names a cMIP and no answer is given, answer unchecked and do not put the attempt (5.4.4, Terms not shown complete). One sentence in §9 of each text.
+2. An attempt all of whose acts are left out (KN-40's, MJ-25's and EK-28's T3): "not put (5.4.2(a), 5.9.5)", the checker treating "not anchored" as it treats "not at the keepers" for the Terms act of a pointer; one sentence in R6 of each cMIP and in the default read's §3.
+3. Not valid carries "as anchored" where the Terms name a record (the checker's line that nulls the qualifier; KN-40, MJ-25), nothing where they do not; F11's misquotation of the form struck, the frame's §5 cited.
+4. MJ-R3 reground on the frame's §6 ("A socket MUST name at most one cMIP, with the parameters that cMIP takes"), INFERRED, the question for the MOR lead noted in §11; KN-R3 keeps 5.9.4.
+6. The quotation marks around "a cMIP fills only the tasks it declares" go, in §4 of both cMIPs and in stand-ins.md; quote the frame's §6 where a quotation is wanted.
+8. His words of 29 December cited to Dubsar's docs/decisions.md, the lead's entry of 29 December, in all three texts.
+9. Every citation of his words by ledger line number becomes a citation by the entry's heading and date.
+10. Recheck every occurrence of the suite's commit in the three texts against PINS.md (c894ab4c); report the count and any mismatch.
+11. The warning box first, the built-on line under it, in all three texts (the form's part 2).
+12. KN-04 named as friction in the k-of-n text's §10 and in the case's note, with DubLaw's lean (the Terms act counts from any copy whose fingerprint is its root, for the one purpose of 5.4.4), INFERRED; the finding is DubLaw's to send, you do not.
+13. One new case in each file: one party's act on one attempt, another's on a second, met only by adding them (the default: not shown; k of n and the majority: not valid); R4 cites 5.4.2(a)'s "read alone".
+14. KN-44's about: the drafting residue goes.
+15. The checker records which rule fired on the path it took and compares it with the expectation's rule; a rule applied and not tagged fails as "applied but not tagged"; why, lacking and left_out are compared where the expectation gives them; the first lines of each checker say what is and is not compared; the texts' sentence on the checker gains "in word, qualifier, rule, names, counts and grounds".
+16. Unchecked filed as the verifier's in all three texts, naming the default or the cMIP.
+Also the two sentences the read's 3.12 names: the majority's §7 says "more than half"; the k-of-n text says a person is never shown the bytes' positions.
+
+Items 5 and 7 are done by DubLaw already; do not redo them. Nothing else changes: not a rule, not a word of the core quoted, not the stand-ins' content beyond item 6.
+
+WHAT TO WRITE
+
+- The three texts, with "Answers to the stranger's read placed, 30 December 2026 (answers-to-the-read.md)" under each title; draft 2 stays draft 2.
+- The vectors and the checkers as above. Rerun: every case passes, exit 0; plant two wrong expectations in a copy and show they are caught; show the new "applied but not tagged" check catching a planted untagged rule.
+- Appended to report.md, a section "The answers pass, 30 December 2026": the counts before and after; each item with the files and lines touched; any place an answer left you a choice and which you took; anything you found that the answers did not foresee, as a question for DubLaw, not a change.
+
+WHERE, AND HOW
+
+Work on the branch claude/dublaw-w1-b-endings itself; commit as the author "Nobody, allegedly" <nobody@invalid>; push to it (draft pull request 96 follows); never merge, never touch another branch, never write under reports/dublaw/wave-1/C4/ or reports/dublaw/wave-1/B/stranger/. Marks as the texts use them: TRACED, COUNTED, INFERRED. Before pushing, read the whole diff: no key, signing words, address, port or personal name; the author is "Nobody, allegedly". A count says applied, never works. End your reply with the commit and the pull request link; do not paste the texts. Not pushed is not delivered.
+
+WHAT NEVER HAPPENS
+
+No private key, signing words or key file; test identities only; no real money; no onion address, server address or port; nothing from the hosts' folders or the round's research copy; nothing changed in MOR's repository; no answer in words the frame does not list; nothing rested on the counter signature, a clock, `under`, a report block, a keeper's order or a witness act.
+```
+
+---
+
+## Prompt C4-answers: the answers to the stranger's read placed in the two contests (given 30 December 2026, 07:40)
+
+Environment: a cloud Code session on `nobodyallegedly/Dubsar`, a fresh clone of `main` with the branch `claude/dublaw-w1-c4-contests` fetched and checked out (it continues that branch and draft pull request 97); `nobodyallegedly/MOR` cloned beside it, read only, at the commit named. Nothing on his Mac.
+Model: Opus 5.5 (a pass that places answers already given, by his guide of 2 December).
+
+```
+You are a session of DubLaw, the Dubsar Suite's window for Agreements, in the Dubsar repository. One task: place DubLaw's answers to the stranger's read in the two contests of wave 1, session C4, on their own branch, and rerun their checker. You add no rule of your own; where an answer leaves you a choice, you take the one the answer leans to and say so in the report.
+
+THE WISH, AND HIS WARNING
+
+The stint's wish, his words (Nobody, allegedly, 10 December 2026, MOR's ledger): "We’re working towards a final draft."
+
+His warning on Agreements, which every text keeps in its box: "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP"
+
+On who may contest (29 November 2026, MOR's ledger): "Initially, it was agreed that only a buyer could make one. So, that means that an unknown party that has signed and fulfilled its end can, a partner can, but a nobody cannot."
+
+THE GROUND
+
+- The core text: MOR main f9875d9f, docs/mir/next/MIR.md, sha256 b863dcd44e0caad240139f3459d5739c9e9fd5dcc69c0e406f1e174a38371a82; compute, check, stop if it differs. Not pinned; the texts say "built on a draft". You never edit MOR's repository.
+- The branch: claude/dublaw-w1-c4-contests at 248d7bb (or later, if DubLaw has pushed since: take its head), under reports/dublaw/wave-1/C4/: buyers-contest-draft-4.md, bakers-contest-draft-4.md, stand-ins.md, vectors/ (two files, 82 and 29 cases), report.md (the session's record, with DubLaw's check appended), answers-to-the-read.md (DubLaw's answers: your list of changes), and the checker tools/dublaw/wave-1/contests/check.mjs.
+- The read you answer: reports/dublaw/wave-1/C4/stranger/read.md on branch claude/dublaw-w1-c4-read (draft pull request 102; commit 5ebf872). Read it whole, then the answers.
+- Dubsar main: docs/dubs/common.md, docs/dubs/cmip-form.md (do not edit), PINS.md, docs/decisions.md.
+
+Run the checker once as it is, before you change anything: node tools/dublaw/wave-1/contests/check.mjs from the repository root; record the count (111).
+
+THE CHANGES, exactly those answers-to-the-read.md marks "fixed by the pass", in its numbering:
+
+D1. standing(): the line that turns an own obligation of not shown into a standing of not shown goes; b-purpose-not-shown expects shown, BC-2, as anchored, the obligation's own answer beside it.
+D3. b-decided and b-decided-against give the judge's power's answer in env.power; obligation() reads favours only where the decision's counting under its power is valid; unchecked where it is unchecked (the frame's §5); where not valid, the decision decides nothing. One case for each of the three answers.
+D4. BC-9 gains the sentence: a contest shown after the act at which the dissolution stands opens no obligation (5.4.3, 5.4.4, 5.8.1), as the filling's clause already says of the tie's end; b-known-party-after-dissolution gains the obligation question (not shown, BC-9, "after the dissolution: no obligation opens"); the checker follows.
+D5. b-asks-above names BC-5; the checker's literal on "asks above" goes.
+D6. The "Beneath" line on Terms not complete: "as shown, or as anchored where the Terms name a record".
+D7. b-receipt-not-held names BC-3; BC-4's "The receipt or the invoice not held" keeps only the invoice.
+D8. BC-11's not met is as anchored under a record, as shown without one; b-own-not-met follows; the checker follows.
+D9. BC-3 and F8: "the signer's assent is the Terms act itself; a co-author's is its own Statement".
+D10. KC-1 cites his words to MOR's docs/decisions.md by the entry's heading and date, not to docs/lead/.
+D11. The anchoring section's paraphrase: quote Agreements §6 as it reads, or drop the marks.
+D12. The "Beneath" paragraph says which questions the anchoring stops (counts, obligation, paid, decision: not shown, as anchored, until anchored) and which it does not (matter, reaches, readers: the act as shown), INFERRED; b-not-anchored gains the matter question.
+D13. KC-8 gains the sentence that a filling which never had an obligation keeps its holder's standing after the dissolution (5.11.5 as it reads since 29 December); a case k-claimant-filling-after-dissolution (shown, KC-8).
+D14. BC-2's "no contest of the holder's held before it" becomes "no contest of the holder's that the body part reads as an obligation (BC-9)".
+D15. The stand-in section on the obligation part keeps only what waits and points to part 8a for the words; part 8a governs.
+D16. Part 11 of each text states the counts as they are, naming the added cases.
+D17. The header's citations of MOR's docs/lead/ at fa932fe7 go; what the text took from the MOR lead's answers is cited to Money §2 and rule 12.
+Also the three sentences the read's 3.9 names and the answers accept: the vectors' filling is the spot's input echoed (part 11); "holds from the baker" is no answer to the claim (the baker's text, beside KF9); the kind's valid is never a verdict (both texts, where they say it, said once more at the first reader's place).
+
+D2 is done by DubLaw already; do not redo it. Nothing else changes: not a rule beyond the sentences above, not a word of the core quoted.
+
+WHAT TO WRITE
+
+- The two texts, with "Answers to the stranger's read placed, 30 December 2026 (answers-to-the-read.md)" under each title; draft 4 stays draft 4.
+- The vectors and the checker as above. Rerun: every case passes, exit 0; the four probes and the two built-in plants still caught; plant two more wrong expectations in a copy and show they are caught.
+- Appended to report.md, a section "The answers pass, 30 December 2026": the count before and after; each item with the files and lines touched; any place an answer left you a choice and which you took; anything you found that the answers did not foresee, as a question for DubLaw, not a change.
+
+WHERE, AND HOW
+
+Work on the branch claude/dublaw-w1-c4-contests itself; commit as the author "Nobody, allegedly" <nobody@invalid>; push to it (draft pull request 97 follows); never merge, never touch another branch, never write under reports/dublaw/wave-1/B/ or reports/dublaw/wave-1/C4/stranger/. Marks as the texts use them: TRACED, COUNTED, INFERRED. Before pushing, read the whole diff: no key, signing words, address, port or personal name; the author is "Nobody, allegedly". A count says applied, never works. End your reply with the commit and the pull request link; do not paste the texts. Not pushed is not delivered.
+
+WHAT NEVER HAPPENS
+
+No private key, signing words or key file; test identities only; no real money; no onion address, server address or port; nothing from the hosts' folders or the round's research copy; nothing changed in MOR's repository; no answer in words the frame does not list; nothing rested on the counter signature, a clock, `under`, a report block, a keeper's order or a witness act.
 ```
