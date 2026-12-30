@@ -1,0 +1,19 @@
+# S-R3. stand-in: which test network network 1 names, testnet3 or its successor, waits for the units Module's next draft and the Dubsar Suite lead
+
+*Stand-in of "Module: Lightning rail, draft 4" (`modules/module-lightning-rail-draft-4.md`, rule L1) and "Module: On-chain Bitcoin rail, draft 4" (`modules/module-onchain-rail-draft-4.md`, rule O1), DubPay wave 1 E, 30 December 2026. Built on the payment cMIP's draft 1 (main dafd075), on the MIR's rewrite at MOR main `dcde58a7` (`f2360d96…`): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided.*
+
+**Label:** stand-in: which chain network 1, "testnet", names in the two rail Modules and the Bitcoin clock Module: Bitcoin's testnet3, or the successor the units Module leaves to "the rail Module" to name; waits for the units Module's next draft (a change it needs is a finding, not an edit of this session) and for the Dubsar Suite lead (the cMIP, rule 4(a), "where the rail has several networks, which"; Money, §2, Unit).
+
+**What the texts fix (TRACED):** the units Module's "Satoshi (testnet)": "The smallest part of a coin of Bitcoin's public test network (testnet3, or its successor named by the rail Module): worth nothing, never a satoshi" (`modules/units-bitcoin-draft-1.md`). The Bitcoin clock Module's rule B2 numbers "1 testnet" and tests it nowhere. The cMIP's rule 4(a): a Module says "where the rail has several networks, which, and how the address names the network". A unit is one act id, and "Two amounts are in one unit only where they name the same act id" (Money, §2).
+
+**What the Modules need and the texts do not give:** a chain for network 1. Bitcoin has had two public test networks under the name: testnet3, since 2011, and a successor with a new genesis block, made because testnet3's coins had come to be traded and its difficulty rules gamed. The units Module names testnet3 and leaves the successor to the rail Module; the rail Modules of this draft name neither, so that no text of this round decides it, and nothing of this round runs on network 1: regtest and signet alone. For the on-chain Module the two chains have two genesis blocks, so the chain followed tells them apart (rule O7) and an address of network 1 is paid on whichever the units Module's act id names; for the Lightning Module both chains use the invoice prefix `lntb`, so the prefix alone cannot tell them apart and the node's network does (rule L1).
+
+**Readings this session sees (INFERRED):**
+
+1. **One network 1, named by the units Module's next draft**, testnet3 or its successor, one unit, one chain, the rail Modules citing it. Lean: this, since a unit is the act id of its specification and the network the unit's text names is the network; the Modules number it and the unit says which chain. The clock Module follows.
+2. **Two networks**, 1 for testnet3 and a new number for the successor, two units, two genesis blocks. Against it: a number for a chain whose coins are worth nothing either way, in three Modules at once, and an invoice prefix shared by both.
+3. **Network 1 retired**, never written in this round's addresses, since signet does what testnet did without its history. Against it: the number stands in three texts and a retired number is "Not written" for good.
+
+**Rests on:** Money, §2 (Unit, Amount); the cMIP, rule 4(a) and 4(c), and S-P2; `modules/units-bitcoin-draft-1.md`; the Bitcoin clock Module's rule B2; the Modules' rules L1 and O1.
+
+**On the swap:** when the units Module's next draft names the chain, rules L1 and O1 cite it in one clause each, and the on-chain Module's genesis block for network 1 is that chain's; no rule changes. If reading 2 is taken, the numbering changes in three Modules and the units Module gains a fifth text.
