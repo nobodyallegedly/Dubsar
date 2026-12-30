@@ -1,0 +1,19 @@
+# S-P2. stand-in: the units' act ids, wait for the unit specifications to be signed
+
+*Stand-in of "The payment cMIP, draft 1" (`../payment-cmip-draft-1.md`, rule 4(c), rules 10 and 11), DubPay wave 1 D, 30 December 2026. Built on the MIR's rewrite as pinned at MOR main `dcde58a7` (`f2360d96…`), a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided.*
+
+**Label:** stand-in: the units' act ids, wait for the unit specifications to be published as Development acts of kind 2 and signed by a test identity (Money, §2, "Unit"; §6, "The unit's name"; Development, §3, Kinds, kind 2; rule 1).
+
+**What the core fixes (TRACED):** "Unit: what an amount counts in, named by the act id of its specification, the act of Development that publishes it; its smallest part is the one that specification gives. Two amounts are in one unit only where they name the same act id. Amount: a value, counted in a unit's smallest parts, and the unit" (Money, §2). "The unit's name: the act id of the unit's specification, the act of Development that publishes it (§2; M4). What a unit's text says is Development's" (Money, §6). A unit is a specification of kind 2 (Development, §3, Kinds), whose words say its smallest part. "An amount in one unit meets no amount in another" (Money, rule 15), and a receipt whose unit is not the Module's, or not the vault entry's, is not valid (Money, rules 5 and 9).
+
+**What waits:** the specification acts of the units the two rail Modules carry, one per network, written together in `modules/units-bitcoin-draft-1.md` (draft 1, 2 October 2026, not yet approved; four texts: the satoshi on Bitcoin, and the satoshi of testnet, of signet and of regtest, "worth nothing, never a satoshi"), and, where a Module states amounts in a thousandth of a satoshi, a millisatoshi unit per network, which no text yet writes. Until the acts are signed on signet or regtest by a test identity, every unit in the vectors is a test name standing for an act id: `unit-sat-regtest`, `unit-sat-signet`, `unit-msat-regtest`. The main network's satoshi has no vector in this round: "regtest or signet only; no real money".
+
+**Readings this session sees (INFERRED):**
+
+1. **One unit per network**, as the units draft has it: a regtest coin counted as a satoshi would let a test payment meet a real amount; under Money each is its own act id and "meets no amount in another" (rule 15). Lean: as the draft; the other reading, one satoshi unit with the network in the address, which Money's unit rule cannot tell apart.
+2. **Millisatoshi.** The Lightning Module's draft 3 states amounts in satoshis and sets the invoice's amount to "the amount's value in satoshis times 1,000 millisatoshis"; a payment of a fraction of a satoshi "cannot be a MOR payment" there. Whether a Lightning Module should instead carry a millisatoshi unit, so that fractions pay, is the Modules' session's; a receipt in millisatoshi on a Module that states satoshi is not valid under rule 11 (Money, rule 9, "in value or in unit"), which the vectors show. Lean: the Module carries one unit per network and says which; the prompt's "satoshi and millisatoshi" names both so that the unit check has a case.
+3. **Whose act.** The units are published by a test identity of DubPay's at step 17 of the old roadmap, and named by act id, never by their words (Development, rule 1); a second publication of the same words is a second unit (Development, rule 4).
+
+**Rests on:** Money, §2, §6 and §8 (M4), rules 5, 9 and 15; Development, §3 (Kinds, kind 2), rules 1 and 4; the cMIP's rules 4(c), 10 and 11; `modules/units-bitcoin-draft-1.md`.
+
+**On the swap:** when the unit acts are signed, their act ids replace the test names in the vectors and in the Modules' words; no rule of the cMIP changes. The header's M4 writes the act id as the unit's `mact` (Money, §8).
