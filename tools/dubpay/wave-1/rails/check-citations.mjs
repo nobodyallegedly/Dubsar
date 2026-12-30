@@ -5,7 +5,7 @@
 // cMIP's draft 1 (main dafd075); every MIR citation in the MIR's rewrite as pinned at MOR main dcde58a7
 // (docs/mir/next/MIR.md, sha256 f2360d96…); "rule Ln" and "rule On" in the two Module texts; "rule Bn" in the
 // Bitcoin clock Module's draft 5; every shared stand-in's file (S-P1, S-P2, S-P3, S-A2, S-B1) on main, and every
-// stand-in of this session's (S-R1 onwards) on the branch. It checks that a cited number exists, nothing of what it
+// stand-in of this session's (S-E1 onwards) on the branch. It checks that a cited number exists, nothing of what it
 // says. Adapted from tools/dubpay/wave-1/payment/check-citations.mjs. Plain Node 18 or later, no dependency; git is
 // asked, where present, whether a shared stand-in's file is on main. DubPay wave 1 E, 30 December 2026.
 //
@@ -26,9 +26,9 @@ const cmipPath = cmipArg || resolve(root, 'reports/dubpay/wave-1/payment/payment
 const files = fileArgs.length ? fileArgs : [
   'modules/module-lightning-rail-draft-4.md',
   'modules/module-onchain-rail-draft-4.md',
-  'reports/dubpay/wave-1/rails/stand-ins/S-R1-contract-hash-tag-bytes-nonce.md',
-  'reports/dubpay/wave-1/rails/stand-ins/S-R2-request-message-bytes.md',
-  'reports/dubpay/wave-1/rails/stand-ins/S-R3-testnet-successor.md',
+  'reports/dubpay/wave-1/rails/stand-ins/S-E1-contract-hash-tag-bytes-nonce.md',
+  'reports/dubpay/wave-1/rails/stand-ins/S-E2-request-message-bytes.md',
+  'reports/dubpay/wave-1/rails/stand-ins/S-E3-testnet-successor.md',
   'reports/dubpay/wave-1/rails/vectors-draft-1.json',
   'reports/dubpay/wave-1/rails/report-draft-1.md',
 ].map((f) => resolve(root, f));
@@ -75,9 +75,9 @@ const standInFiles = {
   'S-P3': 'reports/dubpay/wave-1/payment/stand-ins/S-P3-module-and-cmip-act-ids.md',
   'S-A2': 'reports/dubpay/wave-1/anchoring/stand-ins/S-A2-modules-machine.md',
   'S-B1': 'reports/dubpay/wave-1/clocks/stand-ins/S-B1-header-source-trust.md',
-  'S-R1': 'reports/dubpay/wave-1/rails/stand-ins/S-R1-contract-hash-tag-bytes-nonce.md',
-  'S-R2': 'reports/dubpay/wave-1/rails/stand-ins/S-R2-request-message-bytes.md',
-  'S-R3': 'reports/dubpay/wave-1/rails/stand-ins/S-R3-testnet-successor.md',
+  'S-E1': 'reports/dubpay/wave-1/rails/stand-ins/S-E1-contract-hash-tag-bytes-nonce.md',
+  'S-E2': 'reports/dubpay/wave-1/rails/stand-ins/S-E2-request-message-bytes.md',
+  'S-E3': 'reports/dubpay/wave-1/rails/stand-ins/S-E3-testnet-successor.md',
 };
 function onMain(path) {
   for (const ref of ['origin/main', 'main']) {
@@ -88,7 +88,7 @@ function onMain(path) {
 function checkStandIn(s) {
   const path = standInFiles[s];
   if (!path) return false;
-  if (s.startsWith('S-R')) return existsSync(resolve(root, path)); // this session's, on the branch
+  if (s.startsWith('S-E')) return existsSync(resolve(root, path)); // this session's, on the branch
   return onMain(path) || existsSync(resolve(root, path)); // shared: on main
 }
 
@@ -113,8 +113,8 @@ for (const f of files) {
   }
   // "rule L7" / "rules L4 and L6" / "rule O11" / "rules O5, O6 and O8" / "rule B5": the Modules' own rules
   for (const m of text.matchAll(/\b[Rr]ules? ((?:[LOB]\d+)(?:(?:, | and )[LOB]\d+)*)/g)) for (const id of m[1].match(/[LOB]\d+/g)) note(`Module rule ${id}`, checkModuleRule(id));
-  // "stand-in S-P1" / "stand-ins S-R1 and S-R2" / "S-B1 (the header source's trust)"
-  for (const m of text.matchAll(/\bS-[PABR]\d\b/g)) note(`stand-in ${m[0]}`, checkStandIn(m[0]));
+  // "stand-in S-P1" / "stand-ins S-E1 and S-E2" / "S-B1 (the header source's trust)"
+  for (const m of text.matchAll(/\bS-[PABE]\d\b/g)) note(`stand-in ${m[0]}`, checkStandIn(m[0]));
   // "Agreements, 5.9.5"
   for (const m of text.matchAll(/\b5\.\d+\.\d+\b/g)) note(`Agreements ${m[0]}`, checkMirRule('Agreements', m[0]));
   // "Development, rule 18" / "Money, rules 9, 11 and 12"

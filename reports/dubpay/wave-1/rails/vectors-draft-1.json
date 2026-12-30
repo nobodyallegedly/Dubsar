@@ -25,9 +25,9 @@
       "S-P3": "reports/dubpay/wave-1/payment/stand-ins/S-P3-module-and-cmip-act-ids.md",
       "S-A2": "reports/dubpay/wave-1/anchoring/stand-ins/S-A2-modules-machine.md",
       "S-B1": "reports/dubpay/wave-1/clocks/stand-ins/S-B1-header-source-trust.md",
-      "S-R1": "reports/dubpay/wave-1/rails/stand-ins/S-R1-contract-hash-tag-bytes-nonce.md",
-      "S-R2": "reports/dubpay/wave-1/rails/stand-ins/S-R2-request-message-bytes.md",
-      "S-R3": "reports/dubpay/wave-1/rails/stand-ins/S-R3-testnet-successor.md"
+      "S-E1": "reports/dubpay/wave-1/rails/stand-ins/S-E1-contract-hash-tag-bytes-nonce.md",
+      "S-E2": "reports/dubpay/wave-1/rails/stand-ins/S-E2-request-message-bytes.md",
+      "S-E3": "reports/dubpay/wave-1/rails/stand-ins/S-E3-testnet-successor.md"
     }
   },
   "modules": {
@@ -510,7 +510,7 @@
       "nonce": "nonce-009"
     }
   },
-  "contracts_note": "contract = tagged-hash(CONTRACT-TAG, commitment || nonce) (rule O5; stand-in S-R1): here a test name per (commitment, nonce) pair; the checker recomputes it by looking the pair up, as a verifier would compute it from the commitment it handed and the proof's nonce.",
+  "contracts_note": "contract = tagged-hash(CONTRACT-TAG, commitment || nonce) (rule O5; stand-in S-E1): here a test name per (commitment, nonce) pair; the checker recomputes it by looking the pair up, as a verifier would compute it from the commitment it handed and the proof's nonce.",
   "cases": [
     {
       "id": "L01",
@@ -5110,7 +5110,7 @@
         "amount": null,
         "entry": null,
         "payment": null,
-        "reason": "step 3: the request is over contract-001b, not the contract recomputed, contract-001; the nonce is signed with the commitment (stand-in S-R2)"
+        "reason": "step 3: the request is over contract-001b, not the contract recomputed, contract-001; the nonce is signed with the commitment (stand-in S-E2)"
       }
     },
     {

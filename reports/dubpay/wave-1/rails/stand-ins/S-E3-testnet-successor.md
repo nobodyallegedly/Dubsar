@@ -1,4 +1,4 @@
-# S-R3. stand-in: which test network network 1 names, testnet3 or its successor, waits for the units Module's next draft and the Dubsar Suite lead
+# S-E3. stand-in: which test network network 1 names, testnet3 or its successor, waits for the units Module's next draft and the Dubsar Suite lead
 
 *Stand-in of "Module: Lightning rail, draft 4" (`modules/module-lightning-rail-draft-4.md`, rule L1) and "Module: On-chain Bitcoin rail, draft 4" (`modules/module-onchain-rail-draft-4.md`, rule O1), DubPay wave 1 E, 30 December 2026. Built on the payment cMIP's draft 1 (main dafd075), on the MIR's rewrite at MOR main `dcde58a7` (`f2360d96…`): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided.*
 

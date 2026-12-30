@@ -1,4 +1,4 @@
-# S-R1. stand-in: the on-chain contract hash's tag and bytes, and the nonce's size and place, wait for the MOR lead at the test by fire, with S-P1
+# S-E1. stand-in: the on-chain contract hash's tag and bytes, and the nonce's size and place, wait for the MOR lead at the test by fire, with S-P1
 
 *Stand-in of "Module: On-chain Bitcoin rail, draft 4" (`modules/module-onchain-rail-draft-4.md`, rules O5, O6 and O8), DubPay wave 1 E, 30 December 2026. Built on the payment cMIP's draft 1 (main dafd075), on the MIR's rewrite at MOR main `dcde58a7` (`f2360d96…`): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided.*
 
@@ -6,7 +6,7 @@
 
 **What the core and the cMIP fix (TRACED):** a tagged hash is "SHA-256(SHA-256(tag) ‖ SHA-256(tag) ‖ x)" and "A tag is a fixed string, never a reference to a layer or to anything else" (the frame, §3); "Every tag this document uses begins with `MOR/`" (Development, rule 22); "Each layer's part gives the tags of the hashes it defines" (the frame, §3), and Money "defines no hash and no tag of its own" (Money, §3). The commitment is the cMIP's rule 5, over Money's four items, "no salt to the form; what a rail needs for a fresh address per payment is the Module's, in its proof form, and S-P1 holds the question open" (the cMIP, rule 5). The Dubsar Suite lead's answer, 30 December, to check, DubPay's question 2: freshness is the Module's, in its proof form, never in the commitment. The prompt of wave 1 E: the contract hash is "the Module's tagged hash over the commitment and a nonce of the Module's", the nonce "chosen by the payer's client from 128 bits of a cryptographically secure random source".
 
-**What the Module writes (DubPay's, to check):** `contract = tagged-hash( CONTRACT-TAG, commitment ‖ nonce )`, the tweak's root (rule O5); the nonce the first item of `onchain-proof`, `bstr .size 16` (rule O6); the request signed over the contract (rule O8, stand-in S-R2).
+**What the Module writes (DubPay's, to check):** `contract = tagged-hash( CONTRACT-TAG, commitment ‖ nonce )`, the tweak's root (rule O5); the nonce the first item of `onchain-proof`, `bstr .size 16` (rule O6); the request signed over the contract (rule O8, stand-in S-E2).
 
 **What waits, with the readings this session sees (INFERRED):**
 

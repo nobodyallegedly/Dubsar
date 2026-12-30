@@ -2,6 +2,8 @@
 
 *DubPay, the Money window of the Dubsar Suite; 30 December 2026. Built on the payment cMIP's draft 1 (main `dafd075`, `reports/dubpay/wave-1/payment/payment-cmip-draft-1.md`), on the MIR's rewrite at MOR main `dcde58a7` (`docs/mir/next/MIR.md`, sha256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, 1,946 lines; the prompt said "check both; name them": both checked, both named): a draft on a draft, not a frozen core. Licence CC BY 4.0 (README.md). A draft for DubPay's reread and the Dubsar Suite lead's; not approved; nothing here is merged by this session.*
 
+*Renamed at DubPay's reread, 30 December 2026, 18:20: this session's three stand-ins, S-R1 to S-R3 in the session's prompt and hand-back, became S-E1 to S-E3 in every file of the branch, since the routing cMIP's final (`reports/dubpay/wave-5/A/stand-ins/`) owns S-R1 to S-R10; the citations script's stand-in pattern was widened to S-E; and the two texts' header line names DubPay's prompt, cut on the Dubsar Suite lead's word, where it named the lead's. Rerun after the rename, from the branch: 72 cases, 72 match; 56 mutants over 28 rules; 104 distinct citations, 104 found. Nothing else changed.*
+
 ## In plain words
 
 The payment cMIP's draft 1 says what every rail Module must state, in fifteen lines, (a) to (o). This session rewrote the two rail Modules of the Suite in that form: the Lightning rail, where the payee's node signs an invoice carrying the payment commitment and the preimage proves it settled, and the on-chain Bitcoin rail, where the payee's key is tweaked by a contract hash over the commitment and a nonce, the request key signs the contract, and the block with six confirmations proves it paid. Each text answers the fifteen lines in order, marks every line TRACED to the cMIP or the MIR, INFERRED with the other reading, or DubPay's ground to check, states its costs, lists what a client must do, and names what left since draft 3. Seventy-two vectors and one checker show each rule doing what the text says and refusing fifty-six other readings. Three stand-ins hold what no text fixes yet: the contract hash's tag and bytes, the request message's bytes, and testnet's successor. The findings go to the cMIP's draft 2, to the MOR lead through the Dubsar Suite lead, and to the lead as questions with leans.
@@ -12,14 +14,14 @@ Both texts: "In plain words" first; the title line as the prompt gives it; the t
 
 | Part | Line | Lightning rail, draft 4 | On-chain Bitcoin rail, draft 4 |
 |---|---|---|---|
-| 1 | (a) | Rule L1: Lightning, over Bitcoin's networks 0 to 3 by number; regtest and signet alone this round; network 1 by S-R3. TRACED. | Rule O1: Bitcoin's chain, networks 0 to 3; regtest any start, as the Bitcoin clock's rule B5. TRACED. |
+| 1 | (a) | Rule L1: Lightning, over Bitcoin's networks 0 to 3 by number; regtest and signet alone this round; network 1 by S-E3. TRACED. | Rule O1: Bitcoin's chain, networks 0 to 3; regtest any start, as the Bitcoin clock's rule B5. TRACED. |
 | 2 | (b) | Rule L2: field 11 = 0, field 13 = [0, 1]; the fields decide (Money, §2). TRACED. | Rule O2: the same; the request's contract binds the purpose. TRACED. |
 | 3 | (c) | Rule L3: one unit per network by S-P2's names, whole satoshis; invoice amount = value × 1,000 millisatoshi; a fraction of a satoshi no MOR payment; the millisatoshi unit a reading not taken. INFERRED, why said. | Rule O3: one unit per network; the output's value is the amount, exactly. TRACED. |
 | 4 | (d) | Rule L4: `ln-address = [network, node 33 bytes, ? endpoint]` in CDDL; endpoint a hint; never a host, port or URL in the text. TRACED. | Rule O4: `onchain-address = [network, key 32, request 32, ? tree 32, ? endpoint]`. TRACED. |
-| 5 | (e) | Rule L5: the source the same bytes; a fresh address is an invoice from the node named with an unused payment hash; what a published source reveals, stated (Money, §3). TRACED; the fresh address DubPay's ground, to check. | Rule O5: the source the same bytes; fresh address by pay-to-contract, `contract = tagged-hash(TAG, commitment ‖ nonce)` (S-R1), nonce 128 bits from the payer's client's CSPRNG, carried in the proof (the lead's answer 2); what a published source reveals. TRACED, the nonce DubPay's ground, to check. |
+| 5 | (e) | Rule L5: the source the same bytes; a fresh address is an invoice from the node named with an unused payment hash; what a published source reveals, stated (Money, §3). TRACED; the fresh address DubPay's ground, to check. | Rule O5: the source the same bytes; fresh address by pay-to-contract, `contract = tagged-hash(TAG, commitment ‖ nonce)` (S-E1), nonce 128 bits from the payer's client's CSPRNG, carried in the proof (the lead's answer 2); what a published source reveals. TRACED, the nonce DubPay's ground, to check. |
 | 6 | (f) | Rule L6: `ln-proof = [invoice tstr, ? preimage 32]`, deterministic CBOR in field 1 (the cMIP, rule 7); keysend and AMP no MOR payment. TRACED. | Rule O6: `onchain-proof = [nonce 16, request, ? paid [tx, output, ? block [index, branch, headers]]]`; Bitcoin's byte order said. TRACED. |
 | 7 | (g) | Rule L7: ten steps; the client hands nothing; trusts the node's signature and the preimage, no party. TRACED; step 7 INFERRED. | Rule O7: twelve steps; the client hands the headers from the genesis block (regtest any start); trusts proof of work and its own node, no party, or a header source by role, the party named by the client and carried (S-B1, shared). TRACED; step 9's unknown INFERRED. |
-| 8 | (h) | Rule L8: the commitment in BOLT 11's `h`; a plain `d` refused; a proof carrying another commitment invalid (the cMIP, rule 6). TRACED; `d` refused INFERRED. | Rule O8: the commitment in the tweak by the contract hash; the request signed over the contract and the confirmations where named (S-R2); another commitment invalid. TRACED; the contract INFERRED, the other reading in part 22. |
+| 8 | (h) | Rule L8: the commitment in BOLT 11's `h`; a plain `d` refused; a proof carrying another commitment invalid (the cMIP, rule 6). TRACED; `d` refused INFERRED. | Rule O8: the commitment in the tweak by the contract hash; the request signed over the contract and the confirmations where named (S-E2); another commitment invalid. TRACED; the contract INFERRED, the other reading in part 22. |
 | 9 | (i) | Rule L9: the payment hash, once the preimage is held; no preimage shows no payment. TRACED. | Rule O9: `[txid, output]`, one canonical index (CVE-2012-2459); no `paid` shows no payment. TRACED. |
 | 10 | (j) | Rule L10: word, fingerprint, no party, `[unit, value]`, the address or source bytes matched (the lead's answer 3), the payment hash. TRACED. | Rule O10: the same, the party or none, `[txid, output]`. TRACED. |
 | 11 | (k) | Rule L11: settled with the preimage, pending without, for good; the expiry never read. TRACED. | Rule O11: six confirmations or the request's more; "j of k" pending; a block not on the chain followed unknown; after a rewrite deeper than k, unknown on the chain handed now (the frame, §5); the rewrite a stated cost. INFERRED, the other reading given. |
@@ -48,7 +50,7 @@ Marks, COUNTED: Lightning 17 TRACED, 6 INFERRED, 3 "DubPay's ground, to check"; 
 
 Cases: 25 Lightning, 47 on-chain. Cases per rule: L1 2; L2 3; L3 3; L4 1; L5 1; L6 3; L7 10; L8 2; L9 2; L10 1; L11 2; L12 1; L13 1; L14 2; O1 4; O2 4; O3 1; O4 2; O5 5; O6 2; O7 25; O8 6; O9 5; O10 2; O11 12; O12 3; O13 1; O14 2. Every rule has a case and every case names a rule the text carries (the checker reads the rule numbers out of the two texts and refuses a mismatch either way). Words produced: Lightning valid 6, invalid 13, pending 1, unknown 1; on-chain valid 8, invalid 19, pending 7, unknown 7. Every required case of the prompt is in the file: the Lightning thirteen (L01 to L13), the chain twenty-three (O01 to O23), and the rest are one per rule and per step. The mutants are readings another session could take, each named by its rule and killed by at least one case; the flipped expectations, one per rule, are all caught (the checker prints "Readings no case tells apart: none. Flipped expectations not caught: none."). "not asked" is the checker's own word for who paid (the lead's answer 8).
 
-`tools/dubpay/wave-1/rails/check-citations.mjs`, adapted from `tools/dubpay/wave-1/payment/check-citations.mjs`: every "the cMIP, rule N" and "rule 4(x)" in the cMIP's draft 1, every MIR citation in the rewrite at the pin, every "rule Ln", "rule On" and "rule Bn" in its Module's text, every shared stand-in's file on main and every S-R file on the branch. Over the two texts, the three stand-ins, the vectors and this report, with the MIR at `dcde58a7` passed in:
+`tools/dubpay/wave-1/rails/check-citations.mjs`, adapted from `tools/dubpay/wave-1/payment/check-citations.mjs`: every "the cMIP, rule N" and "rule 4(x)" in the cMIP's draft 1, every MIR citation in the rewrite at the pin, every "rule Ln", "rule On" and "rule Bn" in its Module's text, every shared stand-in's file on main and every S-E file on the branch. Over the two texts, the three stand-ins, the vectors and this report, with the MIR at `dcde58a7` passed in:
 
 ```
 104 distinct citations, 104 found
@@ -60,9 +62,9 @@ Shared, named and never duplicated, each a file on main: **S-P1** (the commitmen
 
 This session's, under `reports/dubpay/wave-1/rails/stand-ins/`:
 
-- **S-R1**, the on-chain contract hash: its tag (lean `MOR/module/onchain-rail/contract`, fixed with S-P1 at the test by fire), its bytes (commitment 32 ‖ nonce 16, raw), the nonce's size (16 bytes) and place (first item of the proof). Five readings.
-- **S-R2**, the request message's bytes under the new contract hash: lean `MOR/module/onchain-rail/request` over the contract alone at N, with the confirmations as 8 bytes big-endian where the request names more. Four readings.
-- **S-R3**, testnet's successor: network 1 is testnet3 or the network that succeeds it; lean, one network 1 named by the units Module's next draft. Three readings.
+- **S-E1**, the on-chain contract hash: its tag (lean `MOR/module/onchain-rail/contract`, fixed with S-P1 at the test by fire), its bytes (commitment 32 ‖ nonce 16, raw), the nonce's size (16 bytes) and place (first item of the proof). Five readings.
+- **S-E2**, the request message's bytes under the new contract hash: lean `MOR/module/onchain-rail/request` over the contract alone at N, with the confirmations as 8 bytes big-endian where the request names more. Four readings.
+- **S-E3**, testnet's successor: network 1 is testnet3 or the network that succeeds it; lean, one network 1 named by the units Module's next draft. Three readings.
 
 ## 4. Findings for the cMIP's draft 2
 
@@ -85,16 +87,16 @@ One batch, through the Dubsar Suite lead; each INFERRED, with the line and DubPa
 1. **Task 6's "fresh receiving address"** (Money, §5, task 6's row: "Each rail Module defines how a fresh receiving address is obtained from a vault entry's source"). On the chain the fresh thing is an address; on Lightning the address, the node key, is fixed and the fresh thing is the invoice. Rule L5 reads the row as "a fresh request of the rail, from the source". Lean: the row says "a fresh receiving address, or the rail's fresh request", one clause.
 2. **A proof the payee alone can produce** (the frame, §6: "A record of status or of money counts only with something the one it benefits could not have produced alone"; Money, rule 11: the payee's and the payer's receipts "stand on equal footing"). On Lightning the payee's node issues the invoice and holds the preimage from the start; on the chain the payee can pay its own address under its own request. A payee's receipt on either rail is a record of money the payee could have produced alone, so by §6 it counts only with something else: the payer's receipt or the agreement's act. Rules L14 and O14 state it as a cost. Lean: Money's rule 11 says in one sentence what a payee's receipt alone is, "that money arrived where the payee says, which the payee could show alone", and leaves what it counts for to Agreements.
 3. **The entry for a refund** (Money, rule 16, the refund route "in a receipt the payer brings in"; rule 5(a), "the entry the rail Module's answer states as paid"). For a refund the entry is the route's `address`, which no pointer and no vault holds. Lean: one clause in rule 16: "the route's address stands as the entry paid".
-4. **Who names tags under `MOR/`** (the frame, §3: tags begin `MOR/`; S-P1, S-R1, S-R2). The frame says what the core hashes under and not who may make a tag for a Module's or a cMIP's own hash. The payment report's finding 3 asks for the cMIP's; the Modules need the same. Lean: one line in §3: a Module's tags under `MOR/module/<name>/`, a cMIP's under `MOR/cmip/<name>/`, fixed at the test by fire, and no line of the core.
+4. **Who names tags under `MOR/`** (the frame, §3: tags begin `MOR/`; S-P1, S-E1, S-E2). The frame says what the core hashes under and not who may make a tag for a Module's or a cMIP's own hash. The payment report's finding 3 asks for the cMIP's; the Modules need the same. Lean: one line in §3: a Module's tags under `MOR/module/<name>/`, a cMIP's under `MOR/cmip/<name>/`, fixed at the test by fire, and no line of the core.
 5. **The two lines that moved on MOR main since the pin, where a Module touches them.** (1) Agreements' task 18 row (`21b5e29a`): the pin says "the payer is the identity the invoice names in `to`"; main says "the payer is the identity, or the agreement by its root, that the invoice names in `payer`". Rules L14 and O14 read the payer from the invoice's `payer` (Money, rule 12), as main has it; the Module's words name no field of the invoice. (2) Money's §2 `rail` line (`f5858da0`): the pin says "A list of `rails`, or of a vault's entries, with an entry twice is outside the format: not a Money act."; main says "A list of `rails` with an entry twice is outside the format: not a Money act; of a vault's entries, Outside a declaration's form, above." Rules L4 and O4 and the Modules' address forms say nothing of a duplicate, which is the format's; both readings leave the Modules as they are. No finding beyond naming them; both are re-read at the pin.
 
 ## 6. Questions for the Dubsar Suite lead
 
 With leans; each INFERRED.
 
-1. **The nonce** (rule O5; S-R1): 16 bytes, drawn by the payer's client, first in the proof, hashed raw after the commitment under a tag of the Module's? Lean: yes; his item 13 ("No need for more bytes if less can do") read as 16 and not 32.
-2. **The request message** (rule O8; S-R2): over the contract alone at N, the confirmations as 8 bytes big-endian only where the request names more? Lean: yes; a request at N carries no number and the two forms cannot collide.
-3. **Testnet's successor** (rule L1, O1; S-R3): network 1 named once by the units Module's next draft, the rail Modules carrying the number alone? Lean: yes.
+1. **The nonce** (rule O5; S-E1): 16 bytes, drawn by the payer's client, first in the proof, hashed raw after the commitment under a tag of the Module's? Lean: yes; his item 13 ("No need for more bytes if less can do") read as 16 and not 32.
+2. **The request message** (rule O8; S-E2): over the contract alone at N, the confirmations as 8 bytes big-endian only where the request names more? Lean: yes; a request at N carries no number and the two forms cannot collide.
+3. **Testnet's successor** (rule L1, O1; S-E3): network 1 named once by the units Module's next draft, the rail Modules carrying the number alone? Lean: yes.
 4. **Whole satoshis only** (rule L3; S-P2 item 2): no millisatoshi unit on either rail? Lean: yes; the other reading is in part 22 of the Lightning text.
 5. **Unknown for an unknown even feature bit** (rule L7, step 7): unknown, not valid on the signature and preimage alone? Lean: unknown; a later Module that knows the bit answers.
 6. **Unknown after a rewrite deeper than k** (rule O11): the answer from the chain handed now, "a payment counted stays counted" gone? Lean: yes, from the frame's §5; a MOR finding is not raised, since no line of the core keeps an answer.
@@ -119,7 +121,7 @@ Lists, no code; the crates of draft 3 are the start and not the rule.
 
 **On-chain Bitcoin rail (`modules/onchain/`):**
 - The proof form's decode (rule O6): `[nonce 16, request, ? paid]`, the two request forms, Bitcoin's byte order for txid and headers.
-- The contract hash under S-R1's tag and the request message under S-R2's; BIP 340 verification under the request key (rules O5, O8).
+- The contract hash under S-E1's tag and the request message under S-E2's; BIP 340 verification under the request key (rules O5, O8).
 - `lift_x`, `TapTweak`, `TapBranch` and the output's key compared (rule O7, steps 4 and 6).
 - Transaction parsing without witness, the 64-byte refusal, the txid, the output's value exactly (step 6).
 - The Merkle branch with the canonical index (CVE-2012-2459), header parsing, chaining and the target (step 8; rule O9).
@@ -139,7 +141,7 @@ For a receipt a stranger reads (DubWeb's principle 10: "The person who paid is n
 
 ## 9. What the stranger's read should look at first
 
-1. **Rule O5 and S-R1**: whether the nonce in the proof lets a stranger shown two receipts link two payments of one commitment (it does not without the nonce; with the proof, the contract is recomputable, as it must be).
+1. **Rule O5 and S-E1**: whether the nonce in the proof lets a stranger shown two receipts link two payments of one commitment (it does not without the nonce; with the proof, the contract is recomputable, as it must be).
 2. **Rules L8 and O8** against the cMIP's rule 6: whether "carries" is met by a binding (finding 1 to the cMIP).
 3. **Rule O11**: unknown after a rewrite deeper than k, and whether any reader needs the earlier answer.
 4. **Rule L7, step 7**: unknown for an unknown feature bit, against the alternative of valid.
@@ -157,7 +159,7 @@ For a receipt a stranger reads (DubWeb's principle 10: "The person who paid is n
 | Check | Result |
 |---|---|
 | Every cited rule, section, task, field and stand-in exists (`check-citations.mjs`, the MIR at `dcde58a7` passed in) | 104 distinct citations, 104 found |
-| Every stand-in named has its file: S-R1 to S-R3 on the branch, S-P1, S-P2, S-P3, S-A2, S-B1 on main | 8 of 8 (the citations script asks git for main's) |
+| Every stand-in named has its file: S-E1 to S-E3 on the branch, S-P1, S-P2, S-P3, S-A2, S-B1 on main | 8 of 8 (the citations script asks git for main's) |
 | Every vector names a rule the text carries, every rule has a vector | 72 cases over 28 rules, none without |
 | Checker rerun from a fresh copy | 72 cases, 72 match; 56 mutants over 28 rules; none unkilled; no flip uncaught |
 | No line ends in a space, in every file written or changed | 0 lines |
