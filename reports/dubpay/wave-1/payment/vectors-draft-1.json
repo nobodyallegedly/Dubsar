@@ -1,0 +1,4624 @@
+{
+  "about": [
+    "Vectors for \"The payment cMIP, draft 1\" (reports/dubpay/wave-1/payment/payment-cmip-draft-1.md). DubPay wave 1 D, 30 December 2026. Licence: CC BY 4.0 (LICENSE-DOCS).",
+    "Built on the MIR's rewrite as pinned at MOR main dcde58a7 (docs/mir/next/MIR.md, sha256 f2360d96…), a draft, not a frozen core. In the words of Nobody, allegedly: \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\"",
+    "Acts are written in the rewrite's field names with the encoding's numbers beside them (Money, §3): a Money act carries \"type\" and \"type_number\" (0 payee pointer, 2 receipt, 6 invoice, 7 invoice end) and \"fields\" keyed by field number; \"field_names\" below gives the name of each number per type. A declaration carries \"kind\" and \"kind_name\" (0 vault, 2 routing declaration, 3 custody declaration). \"rail\" is [module, address], \"vault-entry\" is [unit, module, source], \"amount\" is [unit, value]; \"paid\" is one of its three cases, [0, pointer act, position], [1, chain act, position], [2, receipt refunded], positions counted from 0.",
+    "Every hash is a test name: identities (id-…), act ids (ptr-…, inv-…, rcpt-…, chain-…, text-…, agr-…), units (unit-…, stand-in S-P2), Modules and cMIPs (mod-…, cmip-…, stand-in S-P3), addresses and sources (addr-…, src-…), proofs (proof-…) and payments on a rail (pay-…). None is bytes; no address of any node, service or wallet, test or not, is written. Networks are regtest (3) and signet (2) by number; every amount is a test amount in a test unit; no real money.",
+    "Notation, not an act's fields: \"modules\" gives each Module's specification act as the verifier holds it (spec_held, adopted, its fields 5, 11 and 13) and its words (rule 4) in short; \"agreements\" gives, for an agreement by its root, whether its Terms are held and what Agreements answers of a receipt made for it (the power's cMIP, a stand-in for task 20); \"module_answers\" stands in for the rail Module's rule on a proof: its word (valid, invalid, pending, unknown), the amount [unit, value] it states, the entry (address or source bytes) it matched the payment to, which payment on the rail this is (rule 12), the trusted party or null, and \"commitment_carried\", the four items the proof carries where the rail carries a commitment (rule 5), or null. An act not listed is not held.",
+    "Each case: its acts beside the shared ones, the question (\"question_forms\"), the expected answer in the frame's words (valid, not valid, unchecked, not shown, shown) with its ground, the rule of the cMIP it names (\"rule\"), other rules it touches (\"also\"), and the core's lines it rests on (\"core\"). \"invalid\" is Development's answer under its rule 8 for a socket this cMIP does not fill; \"not a Money act\" is Money's format's; \"not asked\" is the checker's word for a question this cMIP never answers (rule 16).",
+    "The cMIP's fingerprint is written cmip-payment-draft-1, a test name standing for the act id of its specification act (stand-in S-P3)."
+  ],
+  "ground": {
+    "mor_commit": "dcde58a7",
+    "mir_sha256": "f2360d96…",
+    "cmip_text": "reports/dubpay/wave-1/payment/payment-cmip-draft-1.md"
+  },
+  "cmip": "cmip-payment-draft-1",
+  "payment_cmips": [
+    "cmip-payment-draft-1",
+    "cmip-payment-other-test"
+  ],
+  "question_forms": {
+    "receipt": "What does this cMIP answer of this receipt? (task 6; rules 2 to 15)",
+    "payments": "How many payments are these receipts records of? (rule 12)",
+    "purpose": "Which invoice does this payment answer, where its receipts disagree? (rule 13)",
+    "payers_receipt": "Is this receipt the payer's? (rule 14)",
+    "socket": "This cMIP is named in a socket of another task: what is answered? (rule 1; Development, rule 8)",
+    "settled": "Is the invoice settled? (rule 16: never this cMIP's; Money, rule 15)",
+    "met": "Is the obligation met? (rule 16: never this cMIP's; Agreements, 5.10.1, task 18)",
+    "where_to_pay": "Where is this payment to land? (rule 16: never this cMIP's; Money, rule 3, task 16)"
+  },
+  "field_names": {
+    "Payee pointer (type 0)": {
+      "0": "payee",
+      "1": "version",
+      "2": "previous",
+      "3": "rails",
+      "4": "text"
+    },
+    "Receipt (type 2)": {
+      "0": "rail module",
+      "1": "proof",
+      "4": "amount",
+      "10": "paid",
+      "11": "answers",
+      "12": "text",
+      "13": "refund route"
+    },
+    "Invoice (type 6)": {
+      "0": "payee",
+      "1": "amount",
+      "2": "payer",
+      "3": "serves",
+      "4": "text"
+    },
+    "Invoice end (type 7)": {
+      "0": "closes",
+      "1": "settled by"
+    }
+  },
+  "units": {
+    "unit-sat-regtest": {
+      "about": "the satoshi of a regtest network, worth nothing, never a satoshi (modules/units-bitcoin-draft-1.md); a Development specification of kind 2; stand-in S-P2",
+      "kind_number": 2,
+      "smallest_part": "one regtest satoshi"
+    },
+    "unit-sat-signet": {
+      "about": "the satoshi of the default signet, worth nothing, never a satoshi; kind 2; stand-in S-P2",
+      "kind_number": 2,
+      "smallest_part": "one signet satoshi"
+    },
+    "unit-msat-regtest": {
+      "about": "a thousandth of a regtest satoshi; kind 2; stand-in S-P2; written only to show a receipt in another unit than the Module states",
+      "kind_number": 2,
+      "smallest_part": "one regtest millisatoshi"
+    }
+  },
+  "identities": {
+    "id-alice": "the payee of most cases; her payee pointer is ptr-alice-v1 and her vault is in chain-alice-genesis",
+    "id-bob": "the payer the invoices name",
+    "id-carol": "a stranger: neither payee nor payer; her chain (chain-carol-genesis) declares no vault",
+    "id-dora": "the treasurer who acts for the agreements, signing receipts made for them (for: the root)"
+  },
+  "agreements": {
+    "agr-coop-root": {
+      "about": "an agreement by its root, a co-op that pays its suppliers; its Terms are held and give a power for receipts",
+      "terms_held": true,
+      "powers": {
+        "Receipt": {
+          "cmip": "cmip-power-test",
+          "answers": "valid"
+        }
+      }
+    },
+    "agr-nopower-root": {
+      "about": "an agreement whose Terms are held and give no power for an act of a receipt's type (Agreements, 5.12.2)",
+      "terms_held": true,
+      "powers": {}
+    },
+    "agr-unheld-root": {
+      "about": "an agreement whose Terms the verifier does not hold",
+      "terms_held": false,
+      "powers": {}
+    }
+  },
+  "modules": {
+    "mod-ln-regtest": {
+      "about": "a made-up Lightning rail Module on regtest (network 3): a request rail binding payee and purpose; the commitment rides in the BOLT 11 description hash; the proof is the invoice and its preimage; which payment is the payment hash; no trusted party; amounts in regtest satoshis",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 0,
+        "13": [
+          0,
+          1
+        ]
+      },
+      "words": {
+        "rail": "Lightning, regtest (network 3)",
+        "kind": "request rail",
+        "binds": "payee and purpose",
+        "binds_list": [
+          0,
+          1
+        ],
+        "units": [
+          "unit-sat-regtest"
+        ],
+        "address_form": "ln-address",
+        "source_form": "ln-address (a node key)",
+        "proof_form": "ln-proof",
+        "commitment_rides": "BOLT 11 field h",
+        "payment_identity": "the payment hash",
+        "trusted_party": null,
+        "states_amount_and_entry": true
+      }
+    },
+    "mod-onchain-signet": {
+      "about": "a made-up on-chain Bitcoin rail Module on signet (network 2): a request rail binding payee and purpose; the commitment rides in the pay-to-contract tweak; which payment is [txid, output]; six confirmations as the stated depth; no trusted party where the verifier keeps headers; amounts in signet satoshis",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 0,
+        "13": [
+          0,
+          1
+        ]
+      },
+      "words": {
+        "rail": "Bitcoin on-chain, signet (network 2)",
+        "kind": "request rail",
+        "binds": "payee and purpose",
+        "binds_list": [
+          0,
+          1
+        ],
+        "units": [
+          "unit-sat-signet"
+        ],
+        "address_form": "onchain-address",
+        "source_form": "onchain-address (a key and a request key)",
+        "proof_form": "onchain-proof",
+        "commitment_rides": "the Taproot tweak (pay-to-contract)",
+        "payment_identity": "the transaction and the output it paid",
+        "trusted_party": null,
+        "states_amount_and_entry": true
+      }
+    },
+    "mod-push-regtest": {
+      "about": "a made-up push rail Module on regtest: a fixed address, no commitment carried, field 13 empty; its proof shows that money arrived and not what it was for (Money, rule 11, stated cost)",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 1,
+        "13": []
+      },
+      "words": {
+        "rail": "a push rail on regtest, a fixed address",
+        "kind": "push rail",
+        "binds": "nothing",
+        "binds_list": [],
+        "units": [
+          "unit-sat-regtest"
+        ],
+        "address_form": "push-address",
+        "source_form": "push-address",
+        "proof_form": "push-proof",
+        "commitment_rides": "nowhere: the rail carries no 32 bytes",
+        "payment_identity": "the transaction and the output it paid",
+        "trusted_party": null,
+        "states_amount_and_entry": true
+      }
+    },
+    "mod-push-payee-bound": {
+      "about": "a made-up push rail Module on regtest whose address binds the payee and whose proof carries no commitment: field 13 [0]",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 1,
+        "13": [
+          0
+        ]
+      },
+      "words": {
+        "rail": "a push rail on regtest, one address per payee",
+        "kind": "push rail",
+        "binds": "the payee",
+        "binds_list": [
+          0
+        ],
+        "units": [
+          "unit-sat-regtest"
+        ],
+        "address_form": "pushpb-address",
+        "source_form": "pushpb-address",
+        "proof_form": "pushpb-proof",
+        "commitment_rides": "nowhere",
+        "payment_identity": "the transaction and the output it paid",
+        "trusted_party": null,
+        "states_amount_and_entry": true
+      }
+    },
+    "mod-card-trusted": {
+      "about": "a made-up card rail Module: a request rail binding payee and purpose through a memo, whose rule rests on the signed confirmation of a trusted party its words name (Money, rule 10)",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 0,
+        "13": [
+          0,
+          1
+        ]
+      },
+      "words": {
+        "rail": "a card rail (test)",
+        "kind": "request rail",
+        "binds": "payee and purpose",
+        "binds_list": [
+          0,
+          1
+        ],
+        "units": [
+          "unit-sat-regtest"
+        ],
+        "address_form": "card-merchant-address",
+        "source_form": "card-merchant-address",
+        "proof_form": "card-proof (the trusted party's signed confirmation)",
+        "commitment_rides": "the memo of the confirmation",
+        "payment_identity": "the confirmation's reference",
+        "trusted_party": "acquirer-test",
+        "states_amount_and_entry": true
+      }
+    },
+    "mod-ln-words-wrong": {
+      "about": "a made-up Module whose fields say a request rail binding payee and purpose (11: 0, 13: [0, 1]) while its words say it binds the payee alone: the fields decide (rule 3; Development, rule 20)",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 0,
+        "13": [
+          0,
+          1
+        ]
+      },
+      "words": {
+        "rail": "Lightning, regtest (network 3)",
+        "kind": "request rail",
+        "binds": "the payee alone (the words are wrong)",
+        "binds_list": [
+          0
+        ],
+        "units": [
+          "unit-sat-regtest"
+        ],
+        "address_form": "ln-address",
+        "source_form": "ln-address",
+        "proof_form": "ln-proof",
+        "commitment_rides": "BOLT 11 field h",
+        "payment_identity": "the payment hash",
+        "trusted_party": null,
+        "states_amount_and_entry": true
+      }
+    },
+    "mod-ln-no-purpose": {
+      "about": "a made-up request rail Module whose field 13 lacks the purpose: no specification (Money, §2; Development, §7: not a Development act)",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 0,
+        "13": [
+          0
+        ]
+      },
+      "words": {
+        "rail": "Lightning, regtest (network 3)",
+        "kind": "request rail",
+        "binds": "payee and purpose (the words say so; the field does not)",
+        "binds_list": [
+          0,
+          1
+        ],
+        "units": [
+          "unit-sat-regtest"
+        ],
+        "address_form": "ln-address",
+        "source_form": "ln-address",
+        "proof_form": "ln-proof",
+        "commitment_rides": "BOLT 11 field h",
+        "payment_identity": "the payment hash",
+        "trusted_party": null,
+        "states_amount_and_entry": true
+      }
+    },
+    "mod-no-fields": {
+      "about": "a made-up Module whose field 5 names this cMIP and which lacks fields 11 and 13: invalid where this cMIP's act is held (Development, §3, Kinds), so no specification",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1"
+      },
+      "words": {
+        "rail": "Lightning, regtest (network 3)",
+        "kind": "request rail",
+        "binds": "payee and purpose",
+        "binds_list": [
+          0,
+          1
+        ],
+        "units": [
+          "unit-sat-regtest"
+        ],
+        "address_form": "ln-address",
+        "source_form": "ln-address",
+        "proof_form": "ln-proof",
+        "commitment_rides": "BOLT 11 field h",
+        "payment_identity": "the payment hash",
+        "trusted_party": null,
+        "states_amount_and_entry": true
+      }
+    },
+    "mod-ln-other-cmip": {
+      "about": "a made-up Lightning rail Module whose field 5 names another payment cMIP (cmip-payment-other-test): that cMIP's to answer, not this one's",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-other-test",
+        "11": 0,
+        "13": [
+          0,
+          1
+        ]
+      },
+      "words": {
+        "rail": "Lightning, regtest (network 3)",
+        "kind": "request rail",
+        "binds": "payee and purpose",
+        "binds_list": [
+          0,
+          1
+        ],
+        "units": [
+          "unit-sat-regtest"
+        ],
+        "address_form": "ln-address",
+        "source_form": "ln-address",
+        "proof_form": "ln-proof",
+        "commitment_rides": "BOLT 11 field h",
+        "payment_identity": "the payment hash",
+        "trusted_party": null,
+        "states_amount_and_entry": true
+      }
+    },
+    "mod-key-not-rail": {
+      "about": "a made-up key Module (Identity, rule 15): a valid specification of kind 1 whose field 5 names the core's Identity chapter, no payment cMIP; no rail Module (Money, rule 9)",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "MOR-IDENTITY"
+      },
+      "words": {
+        "rail": "none: a signature scheme",
+        "kind": null,
+        "binds": null,
+        "binds_list": [],
+        "units": [],
+        "address_form": null,
+        "source_form": null,
+        "proof_form": null,
+        "commitment_rides": null,
+        "payment_identity": null,
+        "trusted_party": null,
+        "states_amount_and_entry": false
+      }
+    },
+    "mod-no-amount": {
+      "about": "a made-up Module under this cMIP whose rule states a word on a proof and no amount and no entry: \"a Module whose proof shows no amount or no entry is no rail Module\" (Money, rule 9)",
+      "spec_held": true,
+      "adopted": true,
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 1,
+        "13": []
+      },
+      "words": {
+        "rail": "a push rail on regtest",
+        "kind": "push rail",
+        "binds": "nothing",
+        "binds_list": [],
+        "units": [
+          "unit-sat-regtest"
+        ],
+        "address_form": "push-address",
+        "source_form": "push-address",
+        "proof_form": "push-proof",
+        "commitment_rides": "nowhere",
+        "payment_identity": "the transaction",
+        "trusted_party": null,
+        "states_amount_and_entry": false
+      }
+    },
+    "mod-not-held": {
+      "about": "a Module whose specification act the verifier does not hold",
+      "spec_held": false,
+      "adopted": false,
+      "kind_number": 1,
+      "fields": {},
+      "words": {}
+    }
+  },
+  "shared_acts": [
+    {
+      "id": "ptr-alice-v1",
+      "layer": "Money",
+      "type": "Payee pointer",
+      "type_number": 0,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": 1,
+        "3": [
+          [
+            "mod-ln-regtest",
+            "addr-ln-alice-node"
+          ],
+          [
+            "mod-onchain-signet",
+            "addr-onchain-alice-flow"
+          ],
+          [
+            "mod-push-regtest",
+            "addr-push-alice-fixed"
+          ],
+          [
+            "mod-card-trusted",
+            "addr-card-alice-merchant"
+          ],
+          [
+            "mod-push-payee-bound",
+            "addr-pushpb-alice"
+          ],
+          [
+            "mod-ln-words-wrong",
+            "addr-lnww-alice-node"
+          ]
+        ],
+        "4": "text-alice-pointer"
+      }
+    },
+    {
+      "id": "chain-alice-genesis",
+      "layer": "Identity",
+      "type": "Genesis",
+      "identity": "id-alice",
+      "declarations": [
+        {
+          "spec": "MONEY",
+          "kind": 0,
+          "kind_name": "vault",
+          "value": [
+            [
+              "unit-sat-signet",
+              "mod-onchain-signet",
+              "src-onchain-alice-vault"
+            ]
+          ]
+        }
+      ],
+      "about": "Alice's genesis, carrying her vault: one entry, signet satoshis on the on-chain Module from a source"
+    },
+    {
+      "id": "chain-carol-genesis",
+      "layer": "Identity",
+      "type": "Genesis",
+      "identity": "id-carol",
+      "declarations": [],
+      "about": "Carol's genesis, declaring no vault"
+    },
+    {
+      "id": "ptr-carol-v1",
+      "layer": "Money",
+      "type": "Payee pointer",
+      "type_number": 0,
+      "signer": "id-carol",
+      "fields": {
+        "0": "id-carol",
+        "1": 1,
+        "3": [
+          [
+            "mod-push-regtest",
+            "addr-push-carol-fixed"
+          ]
+        ],
+        "4": "text-carol-pointer"
+      }
+    },
+    {
+      "id": "inv-001",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "2": "id-bob",
+        "3": "agr-sale-1",
+        "4": "text-inv-001"
+      }
+    },
+    {
+      "id": "inv-002",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          500
+        ],
+        "4": "text-inv-002"
+      }
+    },
+    {
+      "id": "inv-003",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          7000
+        ],
+        "2": "agr-coop-root",
+        "4": "text-inv-003"
+      }
+    },
+    {
+      "id": "inv-004",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          7000
+        ],
+        "2": "agr-nopower-root",
+        "4": "text-inv-004"
+      }
+    },
+    {
+      "id": "inv-005",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          7000
+        ],
+        "2": "agr-unheld-root",
+        "4": "text-inv-005"
+      }
+    },
+    {
+      "id": "inv-006",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-signet",
+          50000
+        ],
+        "2": "id-bob",
+        "4": "text-inv-006"
+      }
+    },
+    {
+      "id": "inv-007",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "2": "id-bob",
+        "3": "agr-sale-2",
+        "4": "text-inv-007"
+      }
+    },
+    {
+      "id": "inv-008",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-bob",
+      "fields": {
+        "0": "id-bob",
+        "1": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "2": "id-alice",
+        "3": "agr-refund-due-1",
+        "4": "text-inv-008"
+      }
+    },
+    {
+      "id": "inv-009",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          3000
+        ],
+        "2": "id-bob",
+        "4": "text-inv-009"
+      }
+    },
+    {
+      "id": "inv-010",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          800
+        ],
+        "2": "id-bob",
+        "4": "text-inv-010"
+      }
+    },
+    {
+      "id": "inv-011",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          800
+        ],
+        "2": "id-bob",
+        "4": "text-inv-011"
+      }
+    },
+    {
+      "id": "inv-012",
+      "layer": "Money",
+      "type": "Invoice",
+      "type_number": 6,
+      "signer": "id-alice",
+      "fields": {
+        "0": "id-alice",
+        "1": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "2": "id-bob",
+        "4": "text-inv-012"
+      }
+    },
+    {
+      "id": "agr-sale-1",
+      "layer": "Agreements",
+      "type": "Statement",
+      "about": "the act of Agreements inv-001 serves, held"
+    },
+    {
+      "id": "agr-sale-2",
+      "layer": "Agreements",
+      "type": "Statement",
+      "about": "the act of Agreements inv-007 serves, held"
+    },
+    {
+      "id": "agr-refund-due-1",
+      "layer": "Agreements",
+      "type": "Statement",
+      "about": "the act of Agreements that makes the refund of inv-008 due, held"
+    },
+    {
+      "id": "text-alice-pointer",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-carol-pointer",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-001",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-002",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-003",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-004",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-005",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-006",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-007",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-008",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-009",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-010",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-011",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-inv-012",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    },
+    {
+      "id": "text-rcpt",
+      "layer": "Text",
+      "type": "Text act",
+      "about": "a Text act, held"
+    }
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "rule": "R1",
+      "also": [],
+      "core": [
+        "Money, rule 6",
+        "Development, rule 8",
+        "the frame, §6"
+      ],
+      "about": "Terms name this cMIP in their body socket (task 18): this cMIP fills task 6 alone; where the verifier holds it, the act that so names it is invalid, naming the cMIP and the task.",
+      "acts": [
+        {
+          "id": "terms-x",
+          "layer": "Agreements",
+          "type": "Terms",
+          "signer": "id-alice",
+          "sockets": {
+            "body": [
+              "cmip-payment-draft-1",
+              null
+            ]
+          }
+        }
+      ],
+      "question": {
+        "ask": "socket",
+        "act": "terms-x",
+        "task": 18
+      },
+      "expected": {
+        "answer": "invalid",
+        "named": "cmip-payment-draft-1",
+        "task": 18,
+        "ground": "Development, rule 8; the cMIP, rule 1"
+      }
+    },
+    {
+      "id": "C02",
+      "rule": "R2",
+      "also": [
+        "R9"
+      ],
+      "core": [
+        "Money, rule 6",
+        "Development, rule 10"
+      ],
+      "about": "A receipt whose rail module names a Module the verifier does not hold: unchecked, naming the Module.",
+      "acts": [
+        {
+          "id": "rcpt-C02",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-not-held",
+            "1": "proof-C02",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {},
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C02"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "named": "mod-not-held",
+        "ground": "Money, rule 6; the cMIP, rule 2"
+      }
+    },
+    {
+      "id": "C03",
+      "rule": "R2",
+      "also": [],
+      "core": [
+        "Money, rule 6",
+        "Development, rule 9"
+      ],
+      "about": "The rail module names a Module whose field 5 names another payment cMIP: that cMIP's to answer; under this cMIP, unchecked, naming the cMIP the Module works under.",
+      "acts": [
+        {
+          "id": "rcpt-C03",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-other-cmip",
+            "1": "proof-C03",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C03": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C03",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C03"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "named": "cmip-payment-other-test",
+        "ground": "Money, rule 6; the cMIP, rule 2"
+      }
+    },
+    {
+      "id": "C04",
+      "rule": "R2",
+      "also": [],
+      "core": [
+        "Money, rule 9",
+        "Development, rule 9"
+      ],
+      "about": "The rail module names a held, valid specification that is no rail Module (a key Module, field 5 naming no payment cMIP): not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C04",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-key-not-rail",
+            "1": "proof-C04",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {},
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C04"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "names no rail Module",
+        "ground": "Money, rule 9; the cMIP, rule 2"
+      }
+    },
+    {
+      "id": "C05",
+      "rule": "R2",
+      "also": [
+        "R3"
+      ],
+      "core": [
+        "Development, §3, Kinds",
+        "Development, §7",
+        "Money, §2"
+      ],
+      "about": "The rail module names a held Module whose field 5 names this cMIP and which lacks fields 11 and 13: invalid as a specification, so no specification; the receipt is unchecked, naming it.",
+      "acts": [
+        {
+          "id": "rcpt-C05",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-no-fields",
+            "1": "proof-C05",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C05": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C05",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C05"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "named": "mod-no-fields",
+        "reason": "no specification",
+        "ground": "Development, §7; the cMIP, rule 2"
+      }
+    },
+    {
+      "id": "C06",
+      "rule": "R3",
+      "also": [
+        "R2"
+      ],
+      "core": [
+        "Money, §2",
+        "Development, §7",
+        "Development, rule 5"
+      ],
+      "about": "A request rail Module whose field 13 lacks the purpose (field 11: 0, field 13: [0]): \"no specification\" (Money, §2); a receipt naming it is unchecked, naming it, whatever its words say.",
+      "acts": [
+        {
+          "id": "rcpt-C06",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-no-purpose",
+            "1": "proof-C06",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C06": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C06",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C06"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "named": "mod-ln-no-purpose",
+        "reason": "no specification",
+        "ground": "Money, §2; Development, §7; the cMIP, rule 3"
+      }
+    },
+    {
+      "id": "C07",
+      "rule": "R3",
+      "also": [
+        "R13",
+        "R5"
+      ],
+      "core": [
+        "Development, rule 5",
+        "Development, rule 20",
+        "Money, rule 11"
+      ],
+      "about": "A Module whose fields say it binds payee and purpose while its words say the payee alone: the fields decide. The payee's and the payer's receipts of one payment disagree on the purpose; the proof carries the payee's commitment, so the proof decides and the payer's receipt is not valid. Read from the words, the payer's would decide.",
+      "acts": [
+        {
+          "id": "rcpt-C07-payee",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-words-wrong",
+            "1": "proof-C07",
+            "4": [
+              "unit-sat-regtest",
+              800
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              5
+            ],
+            "11": "inv-011"
+          }
+        },
+        {
+          "id": "rcpt-C07-payer",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-words-wrong",
+            "1": "proof-C07",
+            "4": [
+              "unit-sat-regtest",
+              800
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              5
+            ],
+            "11": "inv-010"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C07": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            800
+          ],
+          "entry": "addr-lnww-alice-node",
+          "payment": "pay-C07",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              800
+            ],
+            "answers": "inv-011",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              5
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "purpose",
+        "receipts": [
+          "rcpt-C07-payee",
+          "rcpt-C07-payer"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "invoice": "inv-011",
+        "decided_by": "the proof",
+        "not_valid": [
+          "rcpt-C07-payer"
+        ],
+        "ground": "Money, rule 11; the cMIP, rules 3 and 13"
+      }
+    },
+    {
+      "id": "C08",
+      "rule": "R4",
+      "also": [
+        "R2",
+        "R9"
+      ],
+      "core": [
+        "Money, rule 9"
+      ],
+      "about": "A Module under this cMIP whose answer states no amount and no entry: \"a Module whose proof shows no amount or no entry is no rail Module\"; the receipt is not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C08",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-no-amount",
+            "1": "proof-C08",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-012"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C08": {
+          "word": "valid",
+          "amount": null,
+          "entry": null,
+          "payment": "pay-C08",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C08"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "names no rail Module",
+        "ground": "Money, rule 9; the cMIP, rules 2 and 4"
+      }
+    },
+    {
+      "id": "C09",
+      "rule": "R5",
+      "also": [
+        "R13",
+        "R9"
+      ],
+      "core": [
+        "Money, §6",
+        "Money, rule 11",
+        "Money, rule 9"
+      ],
+      "about": "Two receipts of one Lightning payment disagree on the purpose; the proof carries the commitment over inv-001. Recomputed from the payer's receipt, which names inv-007, the commitment differs: the Module's rule answers invalid on it, and the payer's receipt is not valid. Were the invoice not in the commitment, both would recompute alike.",
+      "acts": [
+        {
+          "id": "rcpt-C09-payee",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C09",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        },
+        {
+          "id": "rcpt-C09-payer",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C09",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-007"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C09": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C09",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C09-payer"
+      },
+      "expected": {
+        "answer": "not valid",
+        "module_word": "invalid",
+        "reason": "the commitment the proof carries is not the one recomputed from the receipt",
+        "ground": "Money, rules 9 and 11; the cMIP, rules 5 and 9"
+      }
+    },
+    {
+      "id": "C10",
+      "rule": "R5",
+      "also": [
+        "R15",
+        "R9"
+      ],
+      "core": [
+        "Money, §6",
+        "Money, rule 16"
+      ],
+      "about": "Two payments by Bob to Alice, each with a payer's receipt carrying the same refund route; Alice refunds one, the proof's commitment naming rcpt-C10-A as the receipt refunded. A refund receipt naming rcpt-C10-B instead recomputes another commitment: the Module answers invalid, not valid. The entry in the commitment tells the two refunds apart where the route's address cannot.",
+      "acts": [
+        {
+          "id": "rcpt-C10-A",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C10-A",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001",
+            "13": [
+              "mod-ln-regtest",
+              "addr-ln-bob-node"
+            ]
+          }
+        },
+        {
+          "id": "rcpt-C10-B",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C10-B",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-012",
+            "13": [
+              "mod-ln-regtest",
+              "addr-ln-bob-node"
+            ]
+          }
+        },
+        {
+          "id": "rcpt-C10-refund",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C10-R",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              2,
+              "rcpt-C10-B"
+            ],
+            "12": "text-rcpt"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C10-A": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C10-A",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        },
+        "proof-C10-B": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C10-B",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-012",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        },
+        "proof-C10-R": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-bob-node",
+          "payment": "pay-C10-R",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-bob",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": null,
+            "paid": [
+              2,
+              "rcpt-C10-A"
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C10-refund"
+      },
+      "expected": {
+        "answer": "not valid",
+        "module_word": "invalid",
+        "reason": "the commitment the proof carries is not the one recomputed from the receipt",
+        "ground": "Money, rules 9 and 16; the cMIP, rules 5 and 15"
+      }
+    },
+    {
+      "id": "C11",
+      "rule": "R6",
+      "also": [
+        "R14",
+        "R9"
+      ],
+      "core": [
+        "Money, rule 11",
+        "Money, rule 12",
+        "Money, §2"
+      ],
+      "about": "A push rail carrying no commitment (field 13 empty): a stranger brings the public proof in as a receipt answering no invoice. The proof holds, the entry is Alice's: valid, showing that money arrived and not what it was for; no payer in MOR.",
+      "acts": [
+        {
+          "id": "rcpt-C11",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-carol",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C11",
+            "4": [
+              "unit-sat-regtest",
+              500
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "12": "text-rcpt"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C11": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            500
+          ],
+          "entry": "addr-push-alice-fixed",
+          "payment": "pay-C11",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C11"
+      },
+      "expected": {
+        "answer": "valid",
+        "module_word": "valid",
+        "stated_by": "mod-push-regtest",
+        "trusted_party": "none",
+        "payer": "none in MOR",
+        "ground": "Money, rule 9; the cMIP, rule 9"
+      }
+    },
+    {
+      "id": "C12",
+      "rule": "R7",
+      "also": [
+        "R9"
+      ],
+      "core": [
+        "Money, §3, type 2",
+        "Money, rule 9"
+      ],
+      "about": "Field 1 does not decode as the Module's proof form: the Module's rule answers invalid, \"not in the proof form\"; the receipt is not valid, shown with the Module's word. This cMIP decodes nothing itself.",
+      "acts": [
+        {
+          "id": "rcpt-C12",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C12-malformed",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C12-malformed": {
+          "word": "invalid",
+          "amount": null,
+          "entry": null,
+          "payment": null,
+          "trusted_party": null,
+          "commitment_carried": null,
+          "reason": "not in the proof form"
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C12"
+      },
+      "expected": {
+        "answer": "not valid",
+        "module_word": "invalid",
+        "reason": "not in the proof form",
+        "ground": "Money, rule 9; the cMIP, rules 7 and 9"
+      }
+    },
+    {
+      "id": "C13",
+      "rule": "R8",
+      "also": [],
+      "core": [
+        "Money, §3, type 2",
+        "the frame, §4"
+      ],
+      "about": "A receipt with neither answers nor text reaches no Text act: not valid, Money's format's word as the ground; the proof is not read, though it would hold.",
+      "acts": [
+        {
+          "id": "rcpt-C13",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C13",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C13": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C13",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": null,
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C13"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "neither answers nor text: reaches no Text act",
+        "ground": "Money, §3, type 2 (the frame, §4); the cMIP, rule 8"
+      }
+    },
+    {
+      "id": "C14",
+      "rule": "R8",
+      "also": [],
+      "core": [
+        "Money, §3, type 2",
+        "the frame, §3, Closed formats"
+      ],
+      "about": "A receipt whose paid is none of the three cases: not a Money act; this cMIP is not asked.",
+      "acts": [
+        {
+          "id": "rcpt-C14",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C14",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              3,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C14": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C14",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C14"
+      },
+      "expected": {
+        "answer": "not a Money act",
+        "ground": "Money, §3, type 2; the cMIP, rule 8"
+      }
+    },
+    {
+      "id": "C15",
+      "rule": "R8",
+      "also": [],
+      "core": [
+        "Money, §3, type 2"
+      ],
+      "about": "A receipt without field 4 (amount): not a Money act.",
+      "acts": [
+        {
+          "id": "rcpt-C15",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C15",
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C15": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C15",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C15"
+      },
+      "expected": {
+        "answer": "not a Money act",
+        "ground": "Money, §3, type 2; the cMIP, rule 8"
+      }
+    },
+    {
+      "id": "C16",
+      "rule": "R9",
+      "also": [
+        "R10",
+        "R11"
+      ],
+      "core": [
+        "Money, rule 9",
+        "the frame, §5"
+      ],
+      "about": "The Module answers valid on a Lightning proof; the entry and the amount match: valid, the Module named as the one that stated the payment, no trusted party relied on.",
+      "acts": [
+        {
+          "id": "rcpt-C16",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C16",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C16": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C16",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C16"
+      },
+      "expected": {
+        "answer": "valid",
+        "module_word": "valid",
+        "stated_by": "mod-ln-regtest",
+        "trusted_party": "none",
+        "ground": "Money, rule 9; the cMIP, rule 9"
+      }
+    },
+    {
+      "id": "C17",
+      "rule": "R9",
+      "also": [],
+      "core": [
+        "Money, rule 9"
+      ],
+      "about": "The Module answers invalid (the preimage does not match the payment hash): not valid, shown with the Module's word.",
+      "acts": [
+        {
+          "id": "rcpt-C17",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C17",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C17": {
+          "word": "invalid",
+          "amount": null,
+          "entry": null,
+          "payment": null,
+          "trusted_party": null,
+          "commitment_carried": null,
+          "reason": "the preimage is not the payment hash's"
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C17"
+      },
+      "expected": {
+        "answer": "not valid",
+        "module_word": "invalid",
+        "reason": "the preimage is not the payment hash's",
+        "ground": "Money, rule 9; the cMIP, rule 9"
+      }
+    },
+    {
+      "id": "C18",
+      "rule": "R9",
+      "also": [],
+      "core": [
+        "Money, rule 9"
+      ],
+      "about": "The Module answers pending (an on-chain proof with the transaction mined two blocks deep of six): unchecked, the Module's word named.",
+      "acts": [
+        {
+          "id": "rcpt-C18",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-onchain-signet",
+            "1": "proof-C18",
+            "4": [
+              "unit-sat-signet",
+              50000
+            ],
+            "10": [
+              1,
+              "chain-alice-genesis",
+              0
+            ],
+            "11": "inv-006"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C18": {
+          "word": "pending",
+          "amount": [
+            "unit-sat-signet",
+            50000
+          ],
+          "entry": "src-onchain-alice-vault",
+          "payment": "pay-C18",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-signet",
+              50000
+            ],
+            "answers": "inv-006",
+            "paid": [
+              1,
+              "chain-alice-genesis",
+              0
+            ]
+          },
+          "reason": "confirmed 2 times, not 6"
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C18"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "module_word": "pending",
+        "ground": "Money, rule 9; the cMIP, rule 9"
+      }
+    },
+    {
+      "id": "C19",
+      "rule": "R9",
+      "also": [],
+      "core": [
+        "Money, rule 9"
+      ],
+      "about": "The Module answers unknown (the verifier holds no chain of the address's network): unchecked, the Module's word named.",
+      "acts": [
+        {
+          "id": "rcpt-C19",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-onchain-signet",
+            "1": "proof-C19",
+            "4": [
+              "unit-sat-signet",
+              50000
+            ],
+            "10": [
+              1,
+              "chain-alice-genesis",
+              0
+            ],
+            "11": "inv-006"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C19": {
+          "word": "unknown",
+          "amount": [
+            "unit-sat-signet",
+            50000
+          ],
+          "entry": "src-onchain-alice-vault",
+          "payment": "pay-C19",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-signet",
+              50000
+            ],
+            "answers": "inv-006",
+            "paid": [
+              1,
+              "chain-alice-genesis",
+              0
+            ]
+          },
+          "reason": "no chain of the network held"
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C19"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "module_word": "unknown",
+        "ground": "Money, rule 9; the cMIP, rule 9"
+      }
+    },
+    {
+      "id": "C20",
+      "rule": "R9",
+      "also": [
+        "R10"
+      ],
+      "core": [
+        "Money, rule 10",
+        "Money, rule 9"
+      ],
+      "about": "A card rail whose rule rests on a trusted party's signed confirmation: valid, the trusted party carried with the answer; what the receipt proves is what that party states.",
+      "acts": [
+        {
+          "id": "rcpt-C20",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-card-trusted",
+            "1": "proof-C20",
+            "4": [
+              "unit-sat-regtest",
+              3000
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              3
+            ],
+            "11": "inv-009"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C20": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            3000
+          ],
+          "entry": "addr-card-alice-merchant",
+          "payment": "pay-C20",
+          "trusted_party": "acquirer-test",
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              3000
+            ],
+            "answers": "inv-009",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              3
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C20"
+      },
+      "expected": {
+        "answer": "valid",
+        "module_word": "valid",
+        "stated_by": "mod-card-trusted",
+        "trusted_party": "acquirer-test",
+        "ground": "Money, rules 9 and 10; the cMIP, rule 9"
+      }
+    },
+    {
+      "id": "C21",
+      "rule": "R10",
+      "also": [
+        "R9"
+      ],
+      "core": [
+        "Money, rule 5"
+      ],
+      "about": "The Module states an address no entry of Alice's pointer or vault carries: a payment to another entry; not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C21",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C21",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C21": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-someone-else-node",
+          "payment": "pay-C21",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C21"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the entry the Module states is not the entry paid names",
+        "ground": "Money, rule 5(a); the cMIP, rule 10"
+      }
+    },
+    {
+      "id": "C22",
+      "rule": "R10",
+      "also": [
+        "R11"
+      ],
+      "core": [
+        "Money, rule 5"
+      ],
+      "about": "A receipt to a vault entry in another unit than the entry's (the entry is signet satoshis; the receipt and the Module state regtest satoshis): not valid under rule 5(a).",
+      "acts": [
+        {
+          "id": "rcpt-C22",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-onchain-signet",
+            "1": "proof-C22",
+            "4": [
+              "unit-sat-regtest",
+              50000
+            ],
+            "10": [
+              1,
+              "chain-alice-genesis",
+              0
+            ],
+            "11": "inv-006"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C22": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            50000
+          ],
+          "entry": "src-onchain-alice-vault",
+          "payment": "pay-C22",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              50000
+            ],
+            "answers": "inv-006",
+            "paid": [
+              1,
+              "chain-alice-genesis",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C22"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the unit is not the vault entry's",
+        "ground": "Money, rule 5(a); the cMIP, rule 10"
+      }
+    },
+    {
+      "id": "C23",
+      "rule": "R10",
+      "also": [],
+      "core": [
+        "Money, rule 5"
+      ],
+      "about": "paid names a position the pointer's rails do not have: not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C23",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C23",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              9
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C23": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C23",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              9
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C23"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "a position its list does not have",
+        "ground": "Money, rule 5; the cMIP, rule 10"
+      }
+    },
+    {
+      "id": "C24",
+      "rule": "R10",
+      "also": [],
+      "core": [
+        "Money, rule 5"
+      ],
+      "about": "paid names a payee pointer act the verifier does not hold: unchecked.",
+      "acts": [
+        {
+          "id": "rcpt-C24",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C24",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v2-unheld",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C24": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C24",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v2-unheld",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C24"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "lacking": "ptr-alice-v2-unheld",
+        "ground": "Money, rule 5; the cMIP, rule 10"
+      }
+    },
+    {
+      "id": "C25",
+      "rule": "R10",
+      "also": [],
+      "core": [
+        "Money, rule 5"
+      ],
+      "about": "paid's first case names a held act that is no payee pointer (an invoice): not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C25",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C25",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "inv-001",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C25": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C25",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C25"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "a held act not of its case's kind",
+        "ground": "Money, rule 5; the cMIP, rule 10"
+      }
+    },
+    {
+      "id": "C26",
+      "rule": "R10",
+      "also": [],
+      "core": [
+        "Money, rule 5"
+      ],
+      "about": "paid's second case names a held chain act that carries no vault declaration (Carol's genesis): not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C26",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-carol",
+          "fields": {
+            "0": "mod-onchain-signet",
+            "1": "proof-C26",
+            "4": [
+              "unit-sat-signet",
+              50000
+            ],
+            "10": [
+              1,
+              "chain-carol-genesis",
+              0
+            ],
+            "12": "text-rcpt"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C26": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-signet",
+            50000
+          ],
+          "entry": "src-onchain-carol",
+          "payment": "pay-C26",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C26"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "a chain act that carries no vault declaration",
+        "ground": "Money, rule 5; the cMIP, rule 10"
+      }
+    },
+    {
+      "id": "C27",
+      "rule": "R10",
+      "also": [
+        "R9"
+      ],
+      "core": [
+        "Money, rule 5",
+        "Money, §5"
+      ],
+      "about": "A payment to Alice's vault entry: the Module states the source it derived the fresh address from, the unit is the entry's, the Module is the entry's: valid.",
+      "acts": [
+        {
+          "id": "rcpt-C27",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-onchain-signet",
+            "1": "proof-C27",
+            "4": [
+              "unit-sat-signet",
+              50000
+            ],
+            "10": [
+              1,
+              "chain-alice-genesis",
+              0
+            ],
+            "11": "inv-006"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C27": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-signet",
+            50000
+          ],
+          "entry": "src-onchain-alice-vault",
+          "payment": "pay-C27",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-signet",
+              50000
+            ],
+            "answers": "inv-006",
+            "paid": [
+              1,
+              "chain-alice-genesis",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C27"
+      },
+      "expected": {
+        "answer": "valid",
+        "module_word": "valid",
+        "stated_by": "mod-onchain-signet",
+        "trusted_party": "none",
+        "ground": "Money, rule 9; the cMIP, rule 9"
+      }
+    },
+    {
+      "id": "C28",
+      "rule": "R10",
+      "also": [],
+      "core": [
+        "Money, rule 5"
+      ],
+      "about": "The receipt's rail module is not the Module of the entry paid names (field 0 the on-chain Module, the entry a Lightning one): not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C28",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-onchain-signet",
+            "1": "proof-C28",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C28": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C28",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C28"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the rail module is not the Module of the entry paid names",
+        "ground": "Money, rule 5(a); the cMIP, rule 10"
+      }
+    },
+    {
+      "id": "C29",
+      "rule": "R11",
+      "also": [
+        "R9"
+      ],
+      "core": [
+        "Money, rule 9"
+      ],
+      "about": "The receipt states 2,200 where the Module states 2,100 in the same unit: not valid, in value.",
+      "acts": [
+        {
+          "id": "rcpt-C29",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C29",
+            "4": [
+              "unit-sat-regtest",
+              2200
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C29": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C29",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C29"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the amount is not the one the Module states, in value",
+        "ground": "Money, rule 9; the cMIP, rule 11"
+      }
+    },
+    {
+      "id": "C30",
+      "rule": "R11",
+      "also": [
+        "R9"
+      ],
+      "core": [
+        "Money, rule 9"
+      ],
+      "about": "The receipt states 2,100,000 millisatoshi where the Module states 2,100 satoshi: not valid, in unit; this cMIP converts nothing.",
+      "acts": [
+        {
+          "id": "rcpt-C30",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C30",
+            "4": [
+              "unit-msat-regtest",
+              2100000
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C30": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C30",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C30"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the amount is not the one the Module states, in unit",
+        "ground": "Money, rule 9; the cMIP, rule 11"
+      }
+    },
+    {
+      "id": "C31",
+      "rule": "R12",
+      "also": [
+        "R14",
+        "R6"
+      ],
+      "core": [
+        "Money, rule 11"
+      ],
+      "about": "A request-rail payment binding payee and purpose: the payee's receipt and the payer's receipt agree in every field and share the proof; the Module says they are one payment: one payment, counted once.",
+      "acts": [
+        {
+          "id": "rcpt-C31-payee",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C31",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        },
+        {
+          "id": "rcpt-C31-payer",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C31",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C31": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C31",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "payments",
+        "receipts": [
+          "rcpt-C31-payee",
+          "rcpt-C31-payer"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "payments": 1,
+        "stated_by": "mod-ln-regtest",
+        "ground": "Money, rule 11; the cMIP, rule 12"
+      }
+    },
+    {
+      "id": "C32",
+      "rule": "R12",
+      "also": [],
+      "core": [
+        "Money, rule 11"
+      ],
+      "about": "Two receipts with two encodings of one on-chain proof (one at four confirmations, one at six); the Module says both are the output the transaction created: one payment.",
+      "acts": [
+        {
+          "id": "rcpt-C32-a",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-onchain-signet",
+            "1": "proof-C32-deep6",
+            "4": [
+              "unit-sat-signet",
+              50000
+            ],
+            "10": [
+              1,
+              "chain-alice-genesis",
+              0
+            ],
+            "11": "inv-006"
+          }
+        },
+        {
+          "id": "rcpt-C32-b",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-onchain-signet",
+            "1": "proof-C32-deep7",
+            "4": [
+              "unit-sat-signet",
+              50000
+            ],
+            "10": [
+              1,
+              "chain-alice-genesis",
+              0
+            ],
+            "11": "inv-006"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C32-deep6": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-signet",
+            50000
+          ],
+          "entry": "src-onchain-alice-vault",
+          "payment": "pay-C32",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-signet",
+              50000
+            ],
+            "answers": "inv-006",
+            "paid": [
+              1,
+              "chain-alice-genesis",
+              0
+            ]
+          }
+        },
+        "proof-C32-deep7": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-signet",
+            50000
+          ],
+          "entry": "src-onchain-alice-vault",
+          "payment": "pay-C32",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-signet",
+              50000
+            ],
+            "answers": "inv-006",
+            "paid": [
+              1,
+              "chain-alice-genesis",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "payments",
+        "receipts": [
+          "rcpt-C32-a",
+          "rcpt-C32-b"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "payments": 1,
+        "stated_by": "mod-onchain-signet",
+        "ground": "Money, rule 11; the cMIP, rule 12"
+      }
+    },
+    {
+      "id": "C33",
+      "rule": "R12",
+      "also": [],
+      "core": [
+        "Money, rule 11"
+      ],
+      "about": "Two receipts of two payments (the Module names two payment hashes): two payments.",
+      "acts": [
+        {
+          "id": "rcpt-C33-a",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C33-a",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        },
+        {
+          "id": "rcpt-C33-b",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C33-b",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-012"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C33-a": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C33-a",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        },
+        "proof-C33-b": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C33-b",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-012",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "payments",
+        "receipts": [
+          "rcpt-C33-a",
+          "rcpt-C33-b"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "payments": 2,
+        "stated_by": "mod-ln-regtest",
+        "ground": "Money, rule 11; the cMIP, rule 12"
+      }
+    },
+    {
+      "id": "C34",
+      "rule": "R13",
+      "also": [
+        "R5",
+        "R12"
+      ],
+      "core": [
+        "Money, rule 11"
+      ],
+      "about": "The payee's and the payer's receipts of one Lightning payment disagree on the purpose; the proof binds it (field 13 holds 1): the proof decides for inv-001, and the payer's receipt naming inv-007 is not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C34-payee",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C34",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        },
+        {
+          "id": "rcpt-C34-payer",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C34",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-007"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C34": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C34",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "purpose",
+        "receipts": [
+          "rcpt-C34-payee",
+          "rcpt-C34-payer"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "invoice": "inv-001",
+        "decided_by": "the proof",
+        "not_valid": [
+          "rcpt-C34-payer"
+        ],
+        "ground": "Money, rule 11; the cMIP, rule 13"
+      }
+    },
+    {
+      "id": "C35",
+      "rule": "R13",
+      "also": [
+        "R14"
+      ],
+      "core": [
+        "Money, rule 11"
+      ],
+      "about": "On a push rail binding nothing, the payee's and the payer's receipts of one payment disagree on the purpose: the payer's receipt decides, and the payee's contrary receipt is not valid and shown beside it.",
+      "acts": [
+        {
+          "id": "rcpt-C35-payee",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C35",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-012"
+          }
+        },
+        {
+          "id": "rcpt-C35-payer",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C35",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C35": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-push-alice-fixed",
+          "payment": "pay-C35",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "purpose",
+        "receipts": [
+          "rcpt-C35-payee",
+          "rcpt-C35-payer"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "invoice": "inv-001",
+        "decided_by": "the payer's receipt",
+        "not_valid": [
+          "rcpt-C35-payee"
+        ],
+        "shown_beside": [
+          "rcpt-C35-payee"
+        ],
+        "ground": "Money, rule 11; the cMIP, rule 13"
+      }
+    },
+    {
+      "id": "C36",
+      "rule": "R13",
+      "also": [
+        "R14"
+      ],
+      "core": [
+        "Money, rule 11"
+      ],
+      "about": "On a push rail binding nothing, the payee's receipt and a stranger's receipt of one payment disagree on the purpose; neither is the payer's (inv-012 names Bob, who brought in no receipt): the purpose is not shown, both receipts named.",
+      "acts": [
+        {
+          "id": "rcpt-C36-payee",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C36",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-012"
+          }
+        },
+        {
+          "id": "rcpt-C36-stranger",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-carol",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C36",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C36": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-push-alice-fixed",
+          "payment": "pay-C36",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "purpose",
+        "receipts": [
+          "rcpt-C36-payee",
+          "rcpt-C36-stranger"
+        ]
+      },
+      "expected": {
+        "answer": "not shown",
+        "reason": "no receipt is the payer's",
+        "named": [
+          "rcpt-C36-payee",
+          "rcpt-C36-stranger"
+        ],
+        "ground": "Money, rule 11; the cMIP, rule 13"
+      }
+    },
+    {
+      "id": "C37",
+      "rule": "R13",
+      "also": [
+        "R10"
+      ],
+      "core": [
+        "Money, rule 11",
+        "Money, rule 5"
+      ],
+      "about": "On a push rail binding nothing (field 13 empty), two receipts of one payment name two payees' entries, Alice's fixed push address and Carol's; the Module states Alice's: on the payee where the proof does not bind it, the entry the Module's answer states decides, and Carol's receipt is not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C37-a",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C37",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-012"
+          }
+        },
+        {
+          "id": "rcpt-C37-b",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-carol",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C37",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-carol-v1",
+              0
+            ],
+            "12": "text-rcpt"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C37": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-push-alice-fixed",
+          "payment": "pay-C37",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C37-b"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the entry the Module states is not the entry paid names",
+        "ground": "Money, rule 5(a); the cMIP, rule 10"
+      }
+    },
+    {
+      "id": "C38",
+      "rule": "R13",
+      "also": [
+        "R11"
+      ],
+      "core": [
+        "Money, rule 11",
+        "Money, rule 9"
+      ],
+      "about": "On a push rail, the payee's and the payer's receipts of one payment disagree on the amount; the Module states 2,100, as the payee's does: the receipt whose amount is the Module's stands, and the payer's, stating 2,000, is not valid, though on the purpose the payer's would decide.",
+      "acts": [
+        {
+          "id": "rcpt-C38-payee",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C38",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-012"
+          }
+        },
+        {
+          "id": "rcpt-C38-payer",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C38",
+            "4": [
+              "unit-sat-regtest",
+              2000
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-012"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C38": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-push-alice-fixed",
+          "payment": "pay-C38",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C38-payer"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the amount is not the one the Module states, in value",
+        "ground": "Money, rule 9; the cMIP, rule 11"
+      }
+    },
+    {
+      "id": "C39",
+      "rule": "R14",
+      "also": [],
+      "core": [
+        "Money, rule 11",
+        "Money, rule 12"
+      ],
+      "about": "A receipt signed by the identity the invoice names in payer: the payer's receipt.",
+      "acts": [
+        {
+          "id": "rcpt-C39",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C39",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001",
+            "13": [
+              "mod-ln-regtest",
+              "addr-ln-bob-node"
+            ]
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C39": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C39",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "payers_receipt",
+        "receipt": "rcpt-C39"
+      },
+      "expected": {
+        "answer": "shown",
+        "payers": true,
+        "payer": "id-bob",
+        "ground": "Money, rules 11 and 12; the cMIP, rule 14"
+      }
+    },
+    {
+      "id": "C40",
+      "rule": "R14",
+      "also": [],
+      "core": [
+        "Money, rule 11",
+        "Agreements, 5.5.1",
+        "Agreements, 5.12.2"
+      ],
+      "about": "The invoice names an agreement as payer; a receipt made for it (for: the root) by Dora, whose Terms give a power for receipts that answers valid: the payer's receipt, as Agreements decides, the power's cMIP named.",
+      "acts": [
+        {
+          "id": "rcpt-C40",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-dora",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C40",
+            "4": [
+              "unit-sat-regtest",
+              7000
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-003"
+          },
+          "for": "agr-coop-root"
+        }
+      ],
+      "module_answers": {
+        "proof-C40": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            7000
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C40",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              7000
+            ],
+            "answers": "inv-003",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "payers_receipt",
+        "receipt": "rcpt-C40"
+      },
+      "expected": {
+        "answer": "shown",
+        "payers": true,
+        "payer": "agr-coop-root",
+        "agreements": "valid",
+        "named": "cmip-power-test",
+        "ground": "Money, rule 11; Agreements, 5.5.1 and 5.12.2; the cMIP, rule 14"
+      }
+    },
+    {
+      "id": "C41",
+      "rule": "R14",
+      "also": [],
+      "core": [
+        "Money, rule 11",
+        "Agreements, 5.12.2"
+      ],
+      "about": "The same, for an agreement whose Terms give no power for an act of a receipt's type: Agreements answers not valid, \"these Terms give no power for an act of this type\"; not the payer's receipt.",
+      "acts": [
+        {
+          "id": "rcpt-C41",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-dora",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C41",
+            "4": [
+              "unit-sat-regtest",
+              7000
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-004"
+          },
+          "for": "agr-nopower-root"
+        }
+      ],
+      "module_answers": {
+        "proof-C41": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            7000
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C41",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              7000
+            ],
+            "answers": "inv-004",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "payers_receipt",
+        "receipt": "rcpt-C41"
+      },
+      "expected": {
+        "answer": "shown",
+        "payers": false,
+        "payer": "agr-nopower-root",
+        "agreements": "not valid",
+        "reason": "these Terms give no power for an act of this type",
+        "ground": "Money, rule 11; Agreements, 5.12.2; the cMIP, rule 14"
+      }
+    },
+    {
+      "id": "C42",
+      "rule": "R14",
+      "also": [],
+      "core": [
+        "Money, rule 11",
+        "Agreements, 5.12.2"
+      ],
+      "about": "The same, for an agreement whose Terms the verifier does not hold: unchecked for whose receipt it is.",
+      "acts": [
+        {
+          "id": "rcpt-C42",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-dora",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C42",
+            "4": [
+              "unit-sat-regtest",
+              7000
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-005"
+          },
+          "for": "agr-unheld-root"
+        }
+      ],
+      "module_answers": {
+        "proof-C42": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            7000
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C42",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              7000
+            ],
+            "answers": "inv-005",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "payers_receipt",
+        "receipt": "rcpt-C42"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "lacking": "the Terms of agr-unheld-root",
+        "ground": "Agreements, 5.12.2; the cMIP, rule 14"
+      }
+    },
+    {
+      "id": "C43",
+      "rule": "R14",
+      "also": [
+        "R6"
+      ],
+      "core": [
+        "Money, rule 12"
+      ],
+      "about": "A receipt answering an invoice that names no payer, signed by the one who paid: no payer in MOR; the signer is not read as the payer.",
+      "acts": [
+        {
+          "id": "rcpt-C43",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C43",
+            "4": [
+              "unit-sat-regtest",
+              500
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-002"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C43": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            500
+          ],
+          "entry": "addr-push-alice-fixed",
+          "payment": "pay-C43",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "payers_receipt",
+        "receipt": "rcpt-C43"
+      },
+      "expected": {
+        "answer": "shown",
+        "payers": false,
+        "payer": "none in MOR",
+        "ground": "Money, rule 12; the cMIP, rule 14"
+      }
+    },
+    {
+      "id": "C44",
+      "rule": "R14",
+      "also": [
+        "R13"
+      ],
+      "core": [
+        "Money, rule 11",
+        "Money, rule 12"
+      ],
+      "about": "A stranger brings a push rail's public proof in as a receipt naming inv-001 (payer Bob); no receipt of Bob's is held: the purpose is not shown; a third party's receipt decides nothing.",
+      "acts": [
+        {
+          "id": "rcpt-C44",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-carol",
+          "fields": {
+            "0": "mod-push-regtest",
+            "1": "proof-C44",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              2
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C44": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-push-alice-fixed",
+          "payment": "pay-C44",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "purpose",
+        "receipts": [
+          "rcpt-C44"
+        ]
+      },
+      "expected": {
+        "answer": "not shown",
+        "reason": "no receipt is the payer's",
+        "named": [
+          "rcpt-C44"
+        ],
+        "ground": "Money, rules 11 and 12; the cMIP, rules 13 and 14"
+      }
+    },
+    {
+      "id": "C45",
+      "rule": "R15",
+      "also": [
+        "R10",
+        "R14"
+      ],
+      "core": [
+        "Money, rule 16",
+        "Money, rule 5"
+      ],
+      "about": "Bob's receipt of his payment names a refund route; Alice refunds to it: a receipt whose paid is [2, Bob's receipt], the rail module the route's Module, the Module stating the route's address: valid; the refund's payee is Bob.",
+      "acts": [
+        {
+          "id": "rcpt-C45-paid",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C45-paid",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001",
+            "13": [
+              "mod-ln-regtest",
+              "addr-ln-bob-node"
+            ]
+          }
+        },
+        {
+          "id": "rcpt-C45-refund",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C45-refund",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              2,
+              "rcpt-C45-paid"
+            ],
+            "11": "inv-008"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C45-paid": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C45-paid",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        },
+        "proof-C45-refund": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-bob-node",
+          "payment": "pay-C45-refund",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-bob",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-008",
+            "paid": [
+              2,
+              "rcpt-C45-paid"
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C45-refund"
+      },
+      "expected": {
+        "answer": "valid",
+        "module_word": "valid",
+        "stated_by": "mod-ln-regtest",
+        "trusted_party": "none",
+        "refund_payee": "id-bob",
+        "ground": "Money, rule 9; the cMIP, rule 9"
+      }
+    },
+    {
+      "id": "C46",
+      "rule": "R15",
+      "also": [
+        "R14"
+      ],
+      "core": [
+        "Money, rule 16"
+      ],
+      "about": "The refund route stands in Alice's receipt (the payee's), not the payer's: it counts for nothing; a refund receipt naming Alice's receipt is not valid, the named receipt carrying no route that counts.",
+      "acts": [
+        {
+          "id": "rcpt-C46-paid",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C46-paid",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001",
+            "13": [
+              "mod-ln-regtest",
+              "addr-ln-bob-node"
+            ]
+          }
+        },
+        {
+          "id": "rcpt-C46-refund",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C46-refund",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              2,
+              "rcpt-C46-paid"
+            ],
+            "12": "text-rcpt"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C46-paid": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C46-paid",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        },
+        "proof-C46-refund": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-bob-node",
+          "payment": "pay-C46-refund",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-bob",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": null,
+            "paid": [
+              2,
+              "rcpt-C46-paid"
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C46-refund"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the receipt refunded carries no refund route that counts",
+        "ground": "Money, rule 16; the cMIP, rule 15"
+      }
+    },
+    {
+      "id": "C47",
+      "rule": "R15",
+      "also": [],
+      "core": [
+        "Money, rule 16"
+      ],
+      "about": "The receipt refunded is not held: unchecked.",
+      "acts": [
+        {
+          "id": "rcpt-C47-refund",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C47-refund",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              2,
+              "rcpt-unheld"
+            ],
+            "12": "text-rcpt"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C47-refund": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-bob-node",
+          "payment": "pay-C47-refund",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-bob",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": null,
+            "paid": [
+              2,
+              "rcpt-unheld"
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C47-refund"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "lacking": "rcpt-unheld",
+        "ground": "Money, rule 16; the cMIP, rule 15"
+      }
+    },
+    {
+      "id": "C48",
+      "rule": "R15",
+      "also": [
+        "R10"
+      ],
+      "core": [
+        "Money, rule 16",
+        "Money, rule 5"
+      ],
+      "about": "Bob's receipt names a Lightning refund route; the refund receipt's rail module is the on-chain Module: rule 5(a) read on the route fails; not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C48-paid",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C48-paid",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001",
+            "13": [
+              "mod-ln-regtest",
+              "addr-ln-bob-node"
+            ]
+          }
+        },
+        {
+          "id": "rcpt-C48-refund",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-onchain-signet",
+            "1": "proof-C48-refund",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              2,
+              "rcpt-C48-paid"
+            ],
+            "12": "text-rcpt"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C48-paid": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C48-paid",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        },
+        "proof-C48-refund": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-onchain-bob",
+          "payment": "pay-C48-refund",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C48-refund"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the rail module is not the Module of the entry paid names",
+        "ground": "Money, rules 5(a) and 16; the cMIP, rules 10 and 15"
+      }
+    },
+    {
+      "id": "C49",
+      "rule": "R15",
+      "also": [
+        "R14"
+      ],
+      "core": [
+        "Money, rule 16",
+        "Money, rule 12"
+      ],
+      "about": "A payment with no payer in MOR (inv-002 names none); the receipt that paid carries a refund route; no route counts where the payment has no payer: a refund receipt naming it is not valid.",
+      "acts": [
+        {
+          "id": "rcpt-C49-paid",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-bob",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C49-paid",
+            "4": [
+              "unit-sat-regtest",
+              500
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-002",
+            "13": [
+              "mod-ln-regtest",
+              "addr-ln-bob-node"
+            ]
+          }
+        },
+        {
+          "id": "rcpt-C49-refund",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C49-refund",
+            "4": [
+              "unit-sat-regtest",
+              500
+            ],
+            "10": [
+              2,
+              "rcpt-C49-paid"
+            ],
+            "12": "text-rcpt"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C49-paid": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            500
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C49-paid",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              500
+            ],
+            "answers": "inv-002",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        },
+        "proof-C49-refund": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            500
+          ],
+          "entry": "addr-ln-bob-node",
+          "payment": "pay-C49-refund",
+          "trusted_party": null,
+          "commitment_carried": null
+        }
+      },
+      "question": {
+        "ask": "receipt",
+        "receipt": "rcpt-C49-refund"
+      },
+      "expected": {
+        "answer": "not valid",
+        "reason": "the receipt refunded carries no refund route that counts",
+        "ground": "Money, rules 12 and 16; the cMIP, rules 14 and 15"
+      }
+    },
+    {
+      "id": "C50",
+      "rule": "R16",
+      "also": [],
+      "core": [
+        "Money, rule 15"
+      ],
+      "about": "Asked whether inv-001 is settled, with a valid receipt meeting its amount held: not this cMIP's; Money's rule 15 answers, from the invoice end.",
+      "acts": [
+        {
+          "id": "rcpt-C50",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C50",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C50": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C50",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "settled",
+        "invoice": "inv-001",
+        "receipts": [
+          "rcpt-C50"
+        ]
+      },
+      "expected": {
+        "answer": "not asked",
+        "where": "Money, rule 15",
+        "ground": "the cMIP, rule 16"
+      }
+    },
+    {
+      "id": "C51",
+      "rule": "R16",
+      "also": [],
+      "core": [
+        "Agreements, 5.10.1",
+        "Agreements, 5.10.2"
+      ],
+      "about": "Asked whether the obligation inv-001 serves is met: not this cMIP's; the body's cMIP's (task 18).",
+      "acts": [
+        {
+          "id": "rcpt-C51",
+          "layer": "Money",
+          "type": "Receipt",
+          "type_number": 2,
+          "signer": "id-alice",
+          "fields": {
+            "0": "mod-ln-regtest",
+            "1": "proof-C51",
+            "4": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "10": [
+              0,
+              "ptr-alice-v1",
+              0
+            ],
+            "11": "inv-001"
+          }
+        }
+      ],
+      "module_answers": {
+        "proof-C51": {
+          "word": "valid",
+          "amount": [
+            "unit-sat-regtest",
+            2100
+          ],
+          "entry": "addr-ln-alice-node",
+          "payment": "pay-C51",
+          "trusted_party": null,
+          "commitment_carried": {
+            "payee": "id-alice",
+            "amount": [
+              "unit-sat-regtest",
+              2100
+            ],
+            "answers": "inv-001",
+            "paid": [
+              0,
+              "ptr-alice-v1",
+              0
+            ]
+          }
+        }
+      },
+      "question": {
+        "ask": "met",
+        "invoice": "inv-001",
+        "receipts": [
+          "rcpt-C51"
+        ]
+      },
+      "expected": {
+        "answer": "not asked",
+        "where": "Agreements, 5.10.1 and 5.10.2; task 18",
+        "ground": "the cMIP, rule 16"
+      }
+    },
+    {
+      "id": "C52",
+      "rule": "R16",
+      "also": [],
+      "core": [
+        "Money, rule 3"
+      ],
+      "about": "Asked where a payment to Alice is to land: not this cMIP's; task 16's, through her routing declaration, or the flow by default.",
+      "acts": [],
+      "module_answers": {},
+      "question": {
+        "ask": "where_to_pay",
+        "payee": "id-alice"
+      },
+      "expected": {
+        "answer": "not asked",
+        "where": "Money, rule 3; task 16",
+        "ground": "the cMIP, rule 16"
+      }
+    }
+  ]
+}
