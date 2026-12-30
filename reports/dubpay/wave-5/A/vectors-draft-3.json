@@ -1,0 +1,1273 @@
+{
+  "about": [
+    "Vectors for \"Routing by unit limits, draft 3\" (reports/dubpay/wave-5/A/routing-draft-3.md). DubPay, wave 1 H, 30 December 2026. Licence: CC BY 4.0 (LICENSE-DOCS).",
+    "Built on the MIR's rewrite as pinned at MOR main dcde58a7 (docs/mir/next/MIR.md, sha256 f2360d96…), and the payment cMIP's draft 1 (main dafd075): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\"",
+    "Acts are written in the rewrite's field names with the encoding's numbers beside them (Money, §3), in the shape of the payment cMIP's vectors: \"numbers\" below gives the types and the declarations' kinds, \"field_names\" the fields. \"rail\" is [module, address], a vault entry [unit, module, source], an amount [unit, value], a routing declaration's value [cmip, params] with no map around it, this cMIP's params a map whose key 0 holds the limits, each [unit, limit]. An entry is written as paid writes it: [0, pointer act, position in rails], [1, chain act, position in the vault], [2, receipt refunded]; positions count from 0.",
+    "Every hash is a test name: identities (id-…), agreements by their root and acts of Agreements (agr-…), acts (ptr-…, inv-…, rcp-…, chain-…, bake-…), units (unit-…, stand-in S-P2), Modules (mod-…, stand-in S-P3) and cMIPs (cmip-…); so are texts (text-…, each a Text act the verifier holds), addresses and sources (addr-…, src-…), proofs (proof-…) and payments on a rail (pay-…). None is bytes; no address of any node, service or wallet, test or not, is written. Networks are regtest (3) and signet (2) by number; every amount is a test amount in a test unit; no real money.",
+    "Notation, not an act's fields: a rotation's \"keeps\" lists the pointers in its kept ancestry, every other pointer made before it being left out (Identity, rules 16 and 17), and \"position\" is a chain act's place in its chain; \"agreements\" says of an agreement whether its Terms are held, what Agreements answers of an act made for it (the power's cMIP, a stand-in for task 20), and in \"routing_by_terms\" what those Terms name in a routing declaration's place (a test name for the naming, stand-in S-R6); \"module_answers\" stands in for the rail Module's rule on a proof, in the payment cMIP's shape: its word, the amount and the entry it states, which payment on the rail it is, the trusted party or null, and the commitment the proof carries, which this cMIP never reads. An act not listed is not held. A genesis's act id is its identity (Identity, §2), so chain-ana-genesis and id-ana are two test names here for one hash. Each act's signature and place are taken as good.",
+    "The question is task 16's accepts and nothing else (Money, §5): the amount and its unit, the rail, the invoice and what it serves, asked through the payee's chain (\"through\") or, for a bare bake, its baker's (\"for_bake\"). A refund adds the receipt refunded (\"refund_of\"), whose route Money's rule 16 asks about. For a receipt, the accepts are read from the receipt and the rail Module's answer (R11).",
+    "The expected answer is one of the frame's words, with who gives it (\"by\"), the default where one answered, fork where it stands beside, and, where there is no entry, whether that is on this rail or on any, and the rail Modules where the payment would land (\"elsewhere\"; \"elsewhere_unchecked\" names those of the flow whose specification is not held). For a receipt, \"answer\" is Money's on its rule 5 and what comes before it, and nothing more, and \"routing\" is this cMIP's answer, or the default's, where one was asked for. \"rule\" is the rule of this cMIP that decides the case, \"also\" others it touches, \"core\" the core's lines it rests on, \"stand_in\" the stand-in it rests on, \"reading\" an answer no text gives. \"since_draft_2\" compares the entry with draft 2's; every entry draft 2 called valid is shown here (part 7)."
+  ],
+  "ground": {
+    "mor_commit": "dcde58a7",
+    "mir_sha256": "f2360d96…",
+    "payment_cmip": "reports/dubpay/wave-1/payment/payment-cmip-draft-1.md (main dafd075)",
+    "cmip_text": "reports/dubpay/wave-5/A/routing-draft-3.md"
+  },
+  "cmip": "cmip-routing-by-unit-limits-draft-3",
+  "numbers": {
+    "Money types": {"Payee pointer":0,"Receipt":2,"Invoice":6,"Invoice end":7},
+    "Money declarations, by kind": {"vault":0,"routing declaration":2,"custody declaration":3},
+    "Identity types used here": {"Genesis":0,"Rotation":1},
+    "Envelopes types used here": {"Bake":0}
+  },
+  "field_names": {
+    "Payee pointer (type 0)": {"0":"payee","1":"version","2":"previous","3":"rails","4":"text"},
+    "Receipt (type 2)": {"0":"rail module","1":"proof","4":"amount","10":"paid","11":"answers","12":"text","13":"refund route"},
+    "Invoice (type 6)": {"0":"payee","1":"amount","2":"payer","3":"serves","4":"text"},
+    "Invoice end (type 7)": {"0":"closes","1":"settled by"}
+  },
+  "question_forms": {
+    "entry": "Which entry does this payment land in? (task 16; R1 to R9, R12)",
+    "refund": "Does the payer's routing bound this refund, and where does it land? (Money, rule 16; R10)",
+    "receipt": "Is the entry this receipt names the one it should have been paid to? (Money, rule 5(c); R11)"
+  },
+  "units": {
+    "unit-sat-regtest": {"about":"the satoshi of a regtest network, worth nothing, never a satoshi; a Development specification of kind 2; stand-in S-P2","kind_number":2},
+    "unit-msat-regtest": {"about":"a thousandth of a regtest satoshi, worth nothing; kind 2; stand-in S-P2","kind_number":2},
+    "unit-sat-signet": {"about":"the satoshi of the default signet, worth nothing, never a satoshi; kind 2; stand-in S-P2","kind_number":2}
+  },
+  "identities": {
+    "id-ana": "the payee of most cases, and the baker of the bare bake",
+    "id-ben": "the payer the invoices name, and the payee of the refunds",
+    "id-cleo": "a stranger: neither payee nor payer",
+    "id-dora": "who acts for the agreements, signing acts made for them (for: the root)"
+  },
+  "agreements": {
+    "agr-film-root": {"about":"an agreement by its root; its Terms are held and name, in a routing declaration's place, this cMIP with a limit of 100,000 regtest satoshis","terms_held":true,"powers":{"Payee pointer":{"cmip":"cmip-power-test","answers":"valid"},"Invoice":{"cmip":"cmip-power-test","answers":"valid"},"Receipt":{"cmip":"cmip-power-test","answers":"valid"}},"routing_by_terms":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]},
+    "agr-quiet-root": {"about":"an agreement by its root; its Terms are held and name no routing","terms_held":true,"powers":{"Payee pointer":{"cmip":"cmip-power-test","answers":"valid"},"Invoice":{"cmip":"cmip-power-test","answers":"valid"},"Receipt":{"cmip":"cmip-power-test","answers":"valid"}},"routing_by_terms":null},
+    "agr-unheld-root": {"about":"an agreement whose Terms the verifier does not hold","terms_held":false,"powers":{},"routing_by_terms":null}
+  },
+  "modules": {
+    "mod-ln-regtest": {"about":"a made-up Lightning rail Module on regtest (network 3), a request rail binding payee and purpose; it carries two units, so that a case can show that they never meet","spec_held":true,"kind_number":1,"fields":{"5":"cmip-payment-draft-1","11":0,"13":[0,1]},"words":{"units":["unit-sat-regtest","unit-msat-regtest"]}},
+    "mod-onchain-regtest": {"about":"a made-up on-chain Bitcoin rail Module on regtest (network 3), a request rail binding payee and purpose","spec_held":true,"kind_number":1,"fields":{"5":"cmip-payment-draft-1","11":0,"13":[0,1]},"words":{"units":["unit-sat-regtest"]}},
+    "mod-onchain-signet": {"about":"a made-up on-chain Bitcoin rail Module on signet (network 2), a request rail binding payee and purpose","spec_held":true,"kind_number":1,"fields":{"5":"cmip-payment-draft-1","11":0,"13":[0,1]},"words":{"units":["unit-sat-signet"]}},
+    "mod-unheld-regtest": {"about":"a rail Module whose specification the verifier does not hold","spec_held":false}
+  },
+  "cases": [
+    {
+      "id": "C01", "rule": "R12", "also": ["R6"], "core": ["Money, rule 3"],
+      "since_draft_2": "same entry",
+      "about": "No routing declared: the socket is empty and the flow answers, by default; this cMIP is not asked. The vault carries the rail too, so routing the payment anyway would change the answer.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"Money, rule 3","default":"by default"}
+    },
+    {
+      "id": "C02", "rule": "R5", "also": ["R6"], "core": ["Money, rule 3"],
+      "since_draft_2": "same entry",
+      "about": "Within the unit's limit, on a rail both pots carry: the flow.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C03", "rule": "R7", "also": ["R5"], "core": ["Money, rule 2"],
+      "since_draft_2": "same entry",
+      "about": "Above the unit's limit: the first vault entry of that unit on the rail Module paid (Lightning, position 1), not the first of the unit (on-chain, position 0).",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",1],"by":"this cMIP"}
+    },
+    {
+      "id": "C04", "rule": "R8", "also": ["R7"], "core": ["Money, rule 17"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must find none: above the limit, on a rail the vault has no entry for. No entry on this rail, never the flow; it would land on-chain, and the answer says so.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on this rail","elsewhere":["mod-onchain-regtest"]}
+    },
+    {
+      "id": "C05", "rule": "R3", "also": ["R7"], "core": ["Money, rule 15"],
+      "since_draft_2": "same entry",
+      "about": "A unit no pair names has the limit 0, by this cMIP's default: to the vault, though the flow carries it too.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"],["mod-onchain-signet","addr-signet-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"],["unit-sat-signet","mod-onchain-signet","src-signet-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-signet",10],"rail":"mod-onchain-signet","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",1],"by":"this cMIP","default":"by this cMIP's default"}
+    },
+    {
+      "id": "C06", "rule": "R8", "also": ["R3"], "core": ["Money, rule 17"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must find none: a unit no pair names and no vault entry carries. Nowhere to pay on any rail: the ordinary message.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"],["mod-onchain-signet","addr-signet-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-signet",10],"rail":"mod-onchain-signet","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","default":"by this cMIP's default","nowhere":"on any rail","elsewhere":[]}
+    },
+    {
+      "id": "C07", "rule": "R5", "also": ["R7"], "core": ["Money, rule 3"],
+      "since_draft_2": "same entry",
+      "about": "A limit of 0 turns the flow off for that unit: even 1 goes to the vault.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",0]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",1],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C08", "rule": "R3", "also": ["R7"], "core": ["Money, rule 3"],
+      "since_draft_2": "same entry",
+      "about": "Two limits for one unit: the smaller applies (suite v38, 5.2: 10,000 and 100,000, a payment of 50,000).",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"],["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000],["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",50000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C09", "rule": "R6", "also": ["R7"], "core": ["Money, rule 3"],
+      "since_draft_2": "same entry",
+      "about": "Within the limit, on a rail only the vault carries: the vault's entry (R6's fallback).",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-onchain-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C10", "rule": "R6", "also": [], "core": ["Money, rule 3"],
+      "since_draft_2": "same entry",
+      "about": "The first rail, in order of preference, on the rail Module paid.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-onchain-signet","addr-signet-ana"],["mod-ln-regtest","addr-ln-ana-a"],["mod-ln-regtest","addr-ln-ana-b"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",1],"by":"this cMIP"}
+    },
+    {
+      "id": "C11", "rule": "R4", "also": ["R1","R7"], "core": ["Money, rule 13","Money, rule 15"],
+      "since_draft_2": "same entry",
+      "about": "Answering an invoice of 150,000 with 90,000: the larger, the invoice's, is compared: the vault, on a rail both pots carry. The invoice serves an act of Agreements; nothing of the answer rests on it.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",150000],"2":"id-ben","3":"agr-sale-1"}},
+        {"id":"agr-sale-1","layer":"Agreements","type":"Statement","about":"the act of Agreements the invoice serves; it reaches a Text act by its own route"}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",90000],"rail":"mod-ln-regtest","invoice":"inv-ana-1","serves":"agr-sale-1"}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C12", "rule": "R2", "also": [], "core": ["Money, §3"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must fail: parameters with a key the grammar does not give. The declaration is within its form; the parameters are not this cMIP's grammar: not shown, and the payer's client says so before paying.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]],"1":true}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"not shown","entry":null,"by":"this cMIP","reason":"the parameters are outside this cMIP's grammar"}
+    },
+    {
+      "id": "C13", "rule": "R2", "also": [], "core": ["Money, §3"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must fail: a limit that is not a whole number from 0: not shown.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",-5]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"not shown","entry":null,"by":"this cMIP","reason":"the parameters are outside this cMIP's grammar"}
+    },
+    {
+      "id": "C14", "rule": "R3", "also": ["R7"], "core": ["Money, rule 3"],
+      "since_draft_2": "same entry",
+      "about": "An empty list names no unit: every unit goes to the vault, by this cMIP's default, though the flow carries it.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",1],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP","default":"by this cMIP's default"}
+    },
+    {
+      "id": "C15", "rule": "R9", "also": ["R1"], "core": ["Money, rule 1","the frame, §3"],
+      "since_draft_2": "same entry",
+      "about": "A forked pointer line, no rotation resolving it: the last pointer before the fork, and fork beside the answer.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"ptr-ana-2","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":2,"2":"ptr-ana-1","3":[["mod-ln-regtest","addr-ln-ana-2"]],"4":"text-ptr-ana-2"}},
+        {"id":"ptr-ana-2x","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":2,"2":"ptr-ana-1","3":[["mod-ln-regtest","addr-ln-thief"]],"4":"text-ptr-ana-2x"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"this cMIP","beside":"fork"}
+    },
+    {
+      "id": "C16", "rule": "R1", "also": ["R6"], "core": ["Money, rule 1"],
+      "since_draft_2": "same entry",
+      "about": "An unbroken pointer line: the latest pointer counts.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"ptr-ana-2","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":2,"2":"ptr-ana-1","3":[["mod-ln-regtest","addr-ln-ana-2"]],"4":"text-ptr-ana-2"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-2",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C17", "rule": "R10", "also": ["R3","R4"], "core": ["Money, rule 16"],
+      "since_draft_2": "same entry",
+      "about": "A refund within the payer's limit, on the route's rail Module: it lands on the route the payer's receipt names.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-ben-1","accepts":{"amount":["unit-sat-regtest",3000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[2,"rcp-ben-1"],"by":"this cMIP"},
+      "stand_in": "S-R5"
+    },
+    {
+      "id": "C18", "rule": "R10", "also": ["R3","R7"], "core": ["Money, rule 16"],
+      "since_draft_2": "same entry",
+      "about": "A refund above the payer's limit: the payer's vault entry of that unit on the route's rail Module, never the route.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-ben-1","accepts":{"amount":["unit-sat-regtest",15000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ben-genesis",1],"by":"this cMIP"},
+      "stand_in": "S-R5"
+    },
+    {
+      "id": "C19", "rule": "R10", "also": ["R5"], "core": ["Money, rule 16","Money, rule 11"],
+      "since_draft_2": "same entry",
+      "about": "A route in the payee's own receipt counts for nothing: money back to the payer is answered as any payment to that identity, here the payer's flow.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-ana-1","accepts":{"amount":["unit-sat-regtest",3000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ben-1",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C20", "rule": "R8", "also": ["R10"], "core": ["Money, rule 16","Money, rule 17"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must find none: a refund above the payer's limit, the payer's vault carrying nothing on the route's rail: no entry on this rail; it would land on-chain.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-ben-1","accepts":{"amount":["unit-sat-regtest",15000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on this rail","elsewhere":["mod-onchain-regtest"]},
+      "stand_in": "S-R5"
+    },
+    {
+      "id": "C21", "rule": "R12", "also": ["R10"], "core": ["Money, rule 16","Money, rule 3"],
+      "since_draft_2": "changed: draft 2 gave no entry, Money's rule 16 being open; the pin says the entry of rule 3 does not bound a refund",
+      "about": "A refund where the payer's chain declares no routing: the socket is empty, nothing bounds the refund, and the route stands, by default, whatever the amount.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"]]}]}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-ben-1","accepts":{"amount":["unit-sat-regtest",15000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[2,"rcp-ben-1"],"by":"Money, rule 16","default":"by default"}
+    },
+    {
+      "id": "C22", "rule": "R11", "also": ["R5"], "core": ["Money, rule 5"],
+      "since_draft_2": "same entry",
+      "about": "A receipt paid where this cMIP answers: Money's rule 5(c) holds.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C22","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C22": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"addr-ln-ana","payment":"pay-C22","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"valid","by":"Money, rule 5","routing":{"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"this cMIP"}}
+    },
+    {
+      "id": "C23", "rule": "R11", "also": ["R5","R8"], "core": ["Money, rule 5"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must fail: a receipt of 150,000 paid to the flow, above the limit: not the entry, so not valid; it counts for nothing.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-C23","4":["unit-sat-regtest",150000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-C23": {"word":"valid","amount":["unit-sat-regtest",150000],"entry":"addr-ln-ana","payment":"pay-C23","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",150000],"answers":null,"paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ben-1"},
+      "expected": {"answer":"not valid","by":"Money, rule 5(c)","routing":{"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on this rail","elsewhere":["mod-onchain-regtest"]}}
+    },
+    {
+      "id": "C24", "rule": "R4", "also": ["R11","R8"], "core": ["Money, rule 5"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must fail: a receipt of 90,000 to the flow answering an invoice of 150,000: compared at 150,000, there is no entry on Lightning.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",150000],"4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-C24","4":["unit-sat-regtest",90000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C24": {"word":"valid","amount":["unit-sat-regtest",90000],"entry":"addr-ln-ana","payment":"pay-C24","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",90000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ben-1"},
+      "expected": {"answer":"not valid","by":"Money, rule 5(c)","routing":{"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on this rail","elsewhere":["mod-onchain-regtest"]}}
+    },
+    {
+      "id": "C25", "rule": "R12", "also": [], "core": ["Money, rule 4","Money, rule 3"],
+      "since_draft_2": "same entry",
+      "about": "An invoice made for an agreement whose Terms name no routing: the counting pointer's rails in order, by default.",
+      "acts": [
+        {"id":"ptr-quiet-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-dora","for":"agr-quiet-root","fields":{"0":"agr-quiet-root","1":1,"3":[["mod-ln-regtest","addr-ln-quiet"]],"4":"text-ptr-quiet-1"}},
+        {"id":"inv-quiet-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-dora","for":"agr-quiet-root","fields":{"0":"agr-quiet-root","1":["unit-sat-regtest",5000],"4":"text-inv-quiet-1"}}
+      ],
+      "question": {"ask":"entry","through":"agr-quiet-root","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":"inv-quiet-1","serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-quiet-1",0],"by":"Money, rule 4","default":"by default"},
+      "reading": "INFERRED: Money's rule 4 gives an agreement whose Terms name no routing no default; this reads its rule 3's (a finding for the MOR lead)."
+    },
+    {
+      "id": "C26", "rule": "R12", "also": [], "core": ["Money, rule 3"],
+      "since_draft_2": "no entry, as before",
+      "about": "The chain names another routing cMIP, which this verifier does not hold: unchecked for the entry, naming it.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-other-test",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"unchecked","entry":null,"by":"Money, rule 3","lacking":"cmip-routing-other-test"}
+    },
+    {
+      "id": "C27", "rule": "R8", "also": ["R5"], "core": ["Money, rule 2","Money, rule 17"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must find none: routing declared, no vault, above the limit: nowhere to pay on any rail.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on any rail","elsewhere":[]}
+    },
+    {
+      "id": "C28", "rule": "R5", "also": ["R6"], "core": ["Money, rule 3"],
+      "since_draft_2": "same entry",
+      "about": "Exactly at the limit: still the flow (no larger than the limit).",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",100000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C29", "rule": "R4", "also": ["R7"], "core": ["Money, rule 15"],
+      "since_draft_2": "same entry",
+      "about": "150,000 answering an invoice of 5,000: the larger, what is paid, is compared: the vault, never the flow.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",5000],"4":"text-inv-ana-1"}}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":"inv-ana-1","serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C30", "rule": "R11", "also": [], "core": ["Money, rule 9"],
+      "since_draft_2": "same, not valid; the ground moved: Money's rule 9 answers it before this cMIP is asked",
+      "about": "Must fail: a receipt whose amount says 5,000 where the rail Module's answer states 150,000: not valid by the amount alone.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C30","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C30": {"word":"valid","amount":["unit-sat-regtest",150000],"entry":"addr-ln-ana","payment":"pay-C30","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",150000],"answers":null,"paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"not valid","by":"Money, rule 9"}
+    },
+    {
+      "id": "C31", "rule": "R9", "also": ["R1"], "core": ["Money, rule 1","Identity, rule 16","Identity, rule 17"],
+      "since_draft_2": "same entry",
+      "about": "A fork the owner's later rotation resolves by keeping one side: the line goes on through that side to its latest pointer, and no fork is carried.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"ptr-ana-2","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":2,"2":"ptr-ana-1","3":[["mod-ln-regtest","addr-ln-ana-2"]],"4":"text-ptr-ana-2"}},
+        {"id":"ptr-ana-2x","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":2,"2":"ptr-ana-1","3":[["mod-ln-regtest","addr-ln-thief"]],"4":"text-ptr-ana-2x"}},
+        {"id":"ptr-ana-3","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":3,"2":"ptr-ana-2","3":[["mod-ln-regtest","addr-ln-ana-3"]],"4":"text-ptr-ana-3"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"chain-ana-rotation-1","layer":"Identity","type":"Rotation","type_number":1,"identity":"id-ana","position":1,"keeps":["ptr-ana-1","ptr-ana-2","ptr-ana-3"],"declarations":[]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-3",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C32", "rule": "R12", "also": ["R7"], "core": ["Money, rule 2","Envelopes, §2"],
+      "since_draft_2": "same entry",
+      "about": "Money sent for a bare bake lands where its baker's payments land, by the baker's pointer, vault and routing: 150,000 is above the baker's limit, so the baker's vault.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"bake-ana-1","layer":"Envelopes","type":"Bake","type_number":0,"signer":"id-ana","about":"a bare bake: paid for itself, through no agreement; it reaches a Text act by its own route"}
+      ],
+      "question": {"ask":"entry","for_bake":"bake-ana-1","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C33", "rule": "R10", "also": ["R6"], "core": ["Money, rule 16"],
+      "since_draft_2": "same entry",
+      "about": "Money back to the payer on a rail Module that is not the route's: no payment to the route, so answered as any payment to that identity (here R6's fallback, the payer's vault on-chain).",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-ben-1","accepts":{"amount":["unit-sat-regtest",3000],"rail":"mod-onchain-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ben-genesis",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C34", "rule": "R2", "also": [], "core": ["Money, §3"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must fail: parameters without the limits' key: not shown.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"not shown","entry":null,"by":"this cMIP","reason":"the parameters are outside this cMIP's grammar"}
+    },
+    {
+      "id": "C35", "rule": "R2", "also": [], "core": ["Money, §3"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must fail: a pair whose unit is not a hash (here a number): not shown.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[[7,100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"not shown","entry":null,"by":"this cMIP","reason":"the parameters are outside this cMIP's grammar"}
+    },
+    {
+      "id": "C36", "rule": "R12", "also": ["R10"], "core": ["Money, rule 16","Money, rule 3"],
+      "since_draft_2": "no entry, as before",
+      "about": "A refund where the payer's chain names another routing cMIP: whether anything bounds the refund is that cMIP's; not held, unchecked, naming it.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-other-test",{"0":[["unit-sat-regtest",10000]]}]}]}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-ben-1","accepts":{"amount":["unit-sat-regtest",3000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"unchecked","entry":null,"by":"Money, rule 3","lacking":"cmip-routing-other-test"}
+    },
+    {
+      "id": "C37", "rule": "R4", "also": ["R6"], "core": ["Money, rule 15"],
+      "since_draft_2": "same entry",
+      "about": "An invoice in another unit (10 signet satoshis) answered in regtest satoshis: what is paid, in the unit paid, is compared: the flow.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-signet",10],"4":"text-inv-ana-1"}}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":"inv-ana-1","serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C38", "rule": "R6", "also": ["R8"], "core": ["Money, rule 17"],
+      "since_draft_2": "no entry, as before",
+      "about": "Must find none: a unit paid on a rail Module that does not carry it: no rail of the flow, no vault entry: nowhere.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-signet",100]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-signet",10],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on any rail","elsewhere":[]}
+    },
+    {
+      "id": "C39", "rule": "R7", "also": [], "core": ["Money, §3"],
+      "since_draft_2": "same entry",
+      "about": "Two vault entries of one unit on one rail Module: the first in the list, position 0.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault-a"],["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault-b"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C40", "rule": "R11", "also": ["R5","R6"], "core": ["Money, rule 5"],
+      "since_draft_2": "same entry",
+      "about": "Must fail: a receipt of 5,000 paid to the vault on Lightning, within the limit, where the flow carries Lightning: the entry is the flow's, so not valid.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C40","4":["unit-sat-regtest",5000],"10":[1,"chain-ana-genesis",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C40": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"src-ln-ana-vault","payment":"pay-C40","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[1,"chain-ana-genesis",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"not valid","by":"Money, rule 5(c)","routing":{"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"this cMIP"}}
+    },
+    {
+      "id": "C41", "rule": "R11", "also": ["R10"], "core": ["Money, rule 16","Money, rule 5"],
+      "since_draft_2": "new",
+      "about": "The receipt of a refund within the payer's limit, naming the receipt refunded in paid: the route is where the refund lands, so valid.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"agr-refund-1","layer":"Agreements","type":"Statement","about":"the act of Agreements that makes the refund due; it reaches a Text act by its own route"},
+        {"id":"inv-ben-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ben","fields":{"0":"id-ben","1":["unit-sat-regtest",3000],"2":"id-ana","3":"agr-refund-1"}},
+        {"id":"rcp-ana-refund","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C41","4":["unit-sat-regtest",3000],"10":[2,"rcp-ben-1"],"11":"inv-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}},
+        "proof-C41": {"word":"valid","amount":["unit-sat-regtest",3000],"entry":"addr-ln-ben-refund","payment":"pay-C41","trusted_party":null,"commitment_carried":{"payee":"id-ben","amount":["unit-sat-regtest",3000],"answers":"inv-ben-1","paid":[2,"rcp-ben-1"]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-refund"},
+      "expected": {"answer":"valid","by":"Money, rule 5","routing":{"answer":"shown","qualifier":"as shown","entry":[2,"rcp-ben-1"],"by":"this cMIP"}},
+      "stand_in": "S-R5"
+    },
+    {
+      "id": "C42", "rule": "R11", "also": ["R7","R10"], "core": ["Money, rule 5","Money, rule 16"],
+      "since_draft_2": "new",
+      "about": "The receipt of a refund above the payer's limit, paid into the payer's vault: paid names the payer's chain act and the position, as for any payment to that identity, and Money's rule 5(c) holds.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"agr-refund-1","layer":"Agreements","type":"Statement","about":"the act of Agreements that makes the refund due; it reaches a Text act by its own route"},
+        {"id":"inv-ben-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ben","fields":{"0":"id-ben","1":["unit-sat-regtest",15000],"2":"id-ana","3":"agr-refund-1"}},
+        {"id":"rcp-ana-refund","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C42","4":["unit-sat-regtest",15000],"10":[1,"chain-ben-genesis",1],"11":"inv-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}},
+        "proof-C42": {"word":"valid","amount":["unit-sat-regtest",15000],"entry":"src-ln-ben-vault","payment":"pay-C42","trusted_party":null,"commitment_carried":{"payee":"id-ben","amount":["unit-sat-regtest",15000],"answers":"inv-ben-1","paid":[1,"chain-ben-genesis",1]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-refund"},
+      "expected": {"answer":"valid","by":"Money, rule 5","routing":{"answer":"shown","qualifier":"as shown","entry":[1,"chain-ben-genesis",1],"by":"this cMIP"}}
+    },
+    {
+      "id": "C43", "rule": "R10", "also": ["R11"], "core": ["Money, rule 16"],
+      "since_draft_2": "new",
+      "about": "Must fail, on the stand-in: a refund above the payer's limit paid to the route all the same. The refund lands in the payer's vault, not on the route; that its receipt is then not valid is this text's reading of what bounding means.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"agr-refund-1","layer":"Agreements","type":"Statement","about":"the act of Agreements that makes the refund due; it reaches a Text act by its own route"},
+        {"id":"inv-ben-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ben","fields":{"0":"id-ben","1":["unit-sat-regtest",15000],"2":"id-ana","3":"agr-refund-1"}},
+        {"id":"rcp-ana-refund","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C43","4":["unit-sat-regtest",15000],"10":[2,"rcp-ben-1"],"11":"inv-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}},
+        "proof-C43": {"word":"valid","amount":["unit-sat-regtest",15000],"entry":"addr-ln-ben-refund","payment":"pay-C43","trusted_party":null,"commitment_carried":{"payee":"id-ben","amount":["unit-sat-regtest",15000],"answers":"inv-ben-1","paid":[2,"rcp-ben-1"]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-refund"},
+      "expected": {"answer":"not valid","by":"Money, rule 16, through this cMIP","routing":{"answer":"shown","qualifier":"as shown","entry":[1,"chain-ben-genesis",1],"by":"this cMIP"}},
+      "stand_in": "S-R5",
+      "reading": "INFERRED: the pin does not say what a bound does to the receipt."
+    },
+    {
+      "id": "C44", "rule": "R12", "also": [], "core": ["Money, §3","Money, rule 3"],
+      "since_draft_2": "new",
+      "about": "A routing declaration of three items is outside its form, read as none: the flow, by default, whatever the amount; the chain act is not faulted.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]},true]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"Money, rule 3","default":"by default"}
+    },
+    {
+      "id": "C45", "rule": "R12", "also": [], "core": ["Money, §3","Money, rule 3"],
+      "since_draft_2": "new",
+      "about": "A routing declaration whose first item is not a hash (here a number) is outside its form, read as none: the flow, by default.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":[7,{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"Money, rule 3","default":"by default"}
+    },
+    {
+      "id": "C46", "rule": "R12", "also": ["R5"], "core": ["Money, rule 4"],
+      "since_draft_2": "new",
+      "about": "An agreement as payee, its Terms naming this cMIP and its parameters: this cMIP is asked; within the limit, the agreement's pointer.",
+      "acts": [
+        {"id":"ptr-film-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-dora","for":"agr-film-root","fields":{"0":"agr-film-root","1":1,"3":[["mod-ln-regtest","addr-ln-film"]],"4":"text-ptr-film-1"}},
+        {"id":"inv-film-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-dora","for":"agr-film-root","fields":{"0":"agr-film-root","1":["unit-sat-regtest",5000],"4":"text-inv-film-1"}}
+      ],
+      "question": {"ask":"entry","through":"agr-film-root","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":"inv-film-1","serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-film-1",0],"by":"this cMIP"},
+      "stand_in": "S-R6"
+    },
+    {
+      "id": "C47", "rule": "R12", "also": ["R8"], "core": ["Money, rule 4"],
+      "since_draft_2": "new",
+      "about": "Must find none: the same agreement, above the limit its Terms set. An agreement has no vault (the declarations are an identity's), so there is no entry on any rail.",
+      "acts": [
+        {"id":"ptr-film-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-dora","for":"agr-film-root","fields":{"0":"agr-film-root","1":1,"3":[["mod-ln-regtest","addr-ln-film"]],"4":"text-ptr-film-1"}},
+        {"id":"inv-film-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-dora","for":"agr-film-root","fields":{"0":"agr-film-root","1":["unit-sat-regtest",150000],"4":"text-inv-film-1"}}
+      ],
+      "question": {"ask":"entry","through":"agr-film-root","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":"inv-film-1","serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on any rail","elsewhere":[]},
+      "stand_in": "S-R6"
+    },
+    {
+      "id": "C48", "rule": "R11", "also": [], "core": ["Money, rule 5"],
+      "since_draft_2": "new",
+      "about": "Must fail: a receipt in regtest satoshis to a vault entry in regtest millisatoshis: not valid by Money's rule 5(a), the unit, before this cMIP is asked.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-msat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C48","4":["unit-sat-regtest",150000],"10":[1,"chain-ana-genesis",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C48": {"word":"valid","amount":["unit-sat-regtest",150000],"entry":"src-ln-ana-vault","payment":"pay-C48","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",150000],"answers":null,"paid":[1,"chain-ana-genesis",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"not valid","by":"Money, rule 5(a)"}
+    },
+    {
+      "id": "C49", "rule": "R11", "also": [], "core": ["Money, rule 5"],
+      "since_draft_2": "new",
+      "about": "Must fail: a receipt whose paid names a position the pointer's rails do not have: not valid, before this cMIP is asked.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C49","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-1",3],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C49": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"addr-ln-ana","payment":"pay-C49","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[0,"ptr-ana-1",3]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"not valid","by":"Money, rule 5"}
+    },
+    {
+      "id": "C50", "rule": "R11", "also": [], "core": ["Money, rule 5"],
+      "since_draft_2": "new",
+      "about": "A receipt whose paid names a pointer the verifier does not hold: unchecked, naming it.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C50","4":["unit-sat-regtest",5000],"10":[0,"ptr-unheld",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C50": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"addr-ln-ana","payment":"pay-C50","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[0,"ptr-unheld",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"unchecked","by":"Money, rule 5","lacking":"ptr-unheld"}
+    },
+    {
+      "id": "C51", "rule": "R12", "also": ["R4"], "core": ["Money, rule 12","Money, rule 3"],
+      "since_draft_2": "new",
+      "about": "The payer is an agreement, named by its root in the invoice: the payee's own routing answers, as for any payer: the payee's vault.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",150000],"2":"agr-quiet-root","4":"text-inv-ana-1"}}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":"inv-ana-1","serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C52", "rule": "R2", "also": [], "core": ["Money, §3"],
+      "since_draft_2": "new",
+      "about": "Must fail: parameters null, which the declaration's form allows and this cMIP's grammar does not: not shown, never the flow by default.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",null]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"not shown","entry":null,"by":"this cMIP","reason":"the parameters are outside this cMIP's grammar"}
+    },
+    {
+      "id": "C53", "rule": "R10", "also": [], "core": ["Money, rule 12","Money, rule 16"],
+      "since_draft_2": "new",
+      "about": "Money back on a payment whose invoice names no payer: the payment has no payer in MOR, no route counts, and there is no chain to ask: not shown.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-ben-1","accepts":{"amount":["unit-sat-regtest",3000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"not shown","entry":null,"by":"Money, rule 16","reason":"the payment has no payer in MOR"}
+    },
+    {
+      "id": "C54", "rule": "R10", "also": ["R5"], "core": ["Money, rule 12","Money, rule 16"],
+      "since_draft_2": "new",
+      "about": "A stranger's receipt of the payment, naming the stranger's own route: the payer is the one the invoice names, so the route counts for nothing and money back is answered as any payment to the payer.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-cleo-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-cleo","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-cleo"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"chain-cleo-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-cleo","position":0,"declarations":[]}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-cleo-1","accepts":{"amount":["unit-sat-regtest",3000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ben-1",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C55", "rule": "R1", "also": ["R8"], "core": ["Money, §3"],
+      "since_draft_2": "new",
+      "about": "Must find none: a vault with an entry twice is outside the declaration's form, read as none: above the limit there is nowhere to pay.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on any rail","elsewhere":[]}
+    },
+    {
+      "id": "C56", "rule": "R1", "also": ["R9"], "core": ["Money, §3","Money, rule 1"],
+      "since_draft_2": "new",
+      "about": "A later pointer with a rail twice is not a Money act: the pointer before it counts.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"ptr-ana-2","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":2,"2":"ptr-ana-1","3":[["mod-ln-regtest","addr-ln-ana-2"],["mod-ln-regtest","addr-ln-ana-2"]],"4":"text-ptr-ana-2"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"this cMIP"},
+      "outside_format": "ptr-ana-2"
+    },
+    {
+      "id": "C57", "rule": "R9", "also": ["R6"], "core": ["the frame, §3","Money, rule 1"],
+      "since_draft_2": "new",
+      "about": "Two pointers of version 1: the line is forked from its start, no pointer counts, and there is no flow: within the limit the payment lands in the vault, fork beside the answer.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"ptr-ana-1x","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-thief"]],"4":"text-ptr-ana-1x"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP","beside":"fork"}
+    },
+    {
+      "id": "C58", "rule": "R11", "also": ["R1"], "core": ["Money, rule 5"],
+      "since_draft_2": "new",
+      "about": "A receipt to a pointer a later one has replaced, nothing ordering the payment against the later pointer: Money's rule 5(b) is not shown, the order named, and this cMIP is not asked.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"ptr-ana-2","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":2,"2":"ptr-ana-1","3":[["mod-ln-regtest","addr-ln-ana-2"]],"4":"text-ptr-ana-2"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C58","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C58": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"addr-ln-ana","payment":"pay-C58","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"not shown","by":"Money, rule 5(b)","reason":"the order of the payment against ptr-ana-2"},
+      "reading": "INFERRED: Money's second condition answers, and the third is not asked; read on the chain as it stands now, the third would fail."
+    },
+    {
+      "id": "C59", "rule": "R4", "also": ["R6"], "core": ["Money, rule 15"],
+      "since_draft_2": "new",
+      "about": "An invoice of 150,000 signet satoshis answered with 5,000 regtest satoshis: the larger number is in another unit and is not compared: the flow.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-signet",150000],"4":"text-inv-ana-1"}}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":"inv-ana-1","serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"this cMIP"}
+    },
+    {
+      "id": "C60", "rule": "R7", "also": [], "core": ["Money, rule 5","Money, rule 15"],
+      "since_draft_2": "new",
+      "about": "Above the limit, the vault holding the rail Module in two units: the first entry of the unit paid (position 1), not the first on the rail Module.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-msat-regtest","mod-ln-regtest","src-ln-ana-vault-msat"],["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",1],"by":"this cMIP"}
+    },
+    {
+      "id": "C61", "rule": "R3", "also": ["R7"], "core": ["Money, rule 15"],
+      "since_draft_2": "new",
+      "about": "50,000 regtest millisatoshis where only a limit of 100,000 regtest satoshis is given: a limit is never compared with an amount in another unit, so the unit paid has the limit 0: the vault.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-msat-regtest","mod-ln-regtest","src-ln-ana-vault-msat"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-msat-regtest",50000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP","default":"by this cMIP's default"}
+    },
+    {
+      "id": "C62", "rule": "R4", "also": ["R11"], "core": ["Money, rule 13","the frame, §5"],
+      "since_draft_2": "new",
+      "about": "A receipt within the limit, with a text of its own, answering an invoice the verifier does not hold: the invoice's amount could be the larger, so the entry is unchecked, naming the invoice.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-C62","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-1",0],"11":"inv-unheld","12":"text-rcp-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-C62": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"addr-ln-ana","payment":"pay-C62","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":"inv-unheld","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ben-1"},
+      "expected": {"answer":"unchecked","by":"Money, rule 5(c)","lacking":"inv-unheld","routing":{"answer":"unchecked","entry":null,"by":"this cMIP","lacking":"inv-unheld"}}
+    },
+    {
+      "id": "C63", "rule": "R4", "also": ["R11","R7"], "core": ["Money, rule 13","the frame, §5"],
+      "since_draft_2": "new",
+      "about": "The same, above the limit and paid to the vault: the larger of the two is above the limit whatever the invoice says, so the entry does not rest on it: Money's rule 5(c) holds.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-C63","4":["unit-sat-regtest",150000],"10":[1,"chain-ana-genesis",0],"11":"inv-unheld","12":"text-rcp-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-C63": {"word":"valid","amount":["unit-sat-regtest",150000],"entry":"src-ln-ana-vault","payment":"pay-C63","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",150000],"answers":"inv-unheld","paid":[1,"chain-ana-genesis",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ben-1"},
+      "expected": {"answer":"valid","by":"Money, rule 5","routing":{"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}}
+    },
+    {
+      "id": "C64", "rule": "R11", "also": [], "core": ["Money, rule 9"],
+      "since_draft_2": "new",
+      "about": "A receipt whose proof the rail Module answers pending: unchecked, the Module's word named, and this cMIP is not asked.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C64","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C64": {"word":"pending","amount":["unit-sat-regtest",5000],"entry":"addr-ln-ana","payment":"pay-C64","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"unchecked","by":"Money, rule 9","reason":"the rail Module's word is pending"}
+    },
+    {
+      "id": "C65", "rule": "R11", "also": ["R10"], "core": ["Money, rule 16"],
+      "since_draft_2": "new",
+      "about": "A refund receipt naming a receipt the verifier does not hold: unchecked, naming it.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"agr-refund-1","layer":"Agreements","type":"Statement","about":"the act of Agreements that makes the refund due; it reaches a Text act by its own route"},
+        {"id":"inv-ben-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ben","fields":{"0":"id-ben","1":["unit-sat-regtest",3000],"2":"id-ana","3":"agr-refund-1"}},
+        {"id":"rcp-ana-refund","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C65","4":["unit-sat-regtest",3000],"10":[2,"rcp-unheld"],"11":"inv-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-C65": {"word":"valid","amount":["unit-sat-regtest",3000],"entry":"addr-ln-ben-refund","payment":"pay-C65","trusted_party":null,"commitment_carried":{"payee":"id-ben","amount":["unit-sat-regtest",3000],"answers":"inv-ben-1","paid":[2,"rcp-unheld"]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-refund"},
+      "expected": {"answer":"unchecked","by":"Money, rule 16","lacking":"rcp-unheld"}
+    },
+    {
+      "id": "C66", "rule": "R10", "also": ["R12"], "core": ["Money, rule 11","Money, rule 16"],
+      "since_draft_2": "new",
+      "about": "The payer is an agreement: the receipt made for it, which Agreements answers counts in its name, is the payer's, and its route counts. Its Terms name no routing: nothing bounds the refund, by default.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"agr-quiet-root","4":"text-inv-ana-1"}},
+        {"id":"rcp-quiet-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-dora","for":"agr-quiet-root","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-quiet-refund"]}},
+        {"id":"ptr-quiet-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-dora","for":"agr-quiet-root","fields":{"0":"agr-quiet-root","1":1,"3":[["mod-ln-regtest","addr-ln-quiet"]],"4":"text-ptr-quiet-1"}}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-quiet-1","accepts":{"amount":["unit-sat-regtest",15000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[2,"rcp-quiet-1"],"by":"Money, rule 16","default":"by default"},
+      "reading": "INFERRED: the default read for an agreement as payee, read for one as payer."
+    },
+    {
+      "id": "C67", "rule": "R10", "also": [], "core": ["Money, rule 11","Agreements, 5.5.1"],
+      "since_draft_2": "new",
+      "about": "The payer is an agreement whose Terms the verifier does not hold: whether the receipt made for it is the payer's waits on Agreements' answer: unchecked, naming the Terms.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"agr-unheld-root","4":"text-inv-ana-1"}},
+        {"id":"rcp-unheld-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-dora","for":"agr-unheld-root","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-unheld-refund"]}}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-unheld-1","accepts":{"amount":["unit-sat-regtest",3000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"unchecked","entry":null,"by":"Money, rule 11","lacking":"agr-unheld-root"}
+    },
+    {
+      "id": "C68", "rule": "R1", "also": ["R7"], "core": ["Money, rule 2","Identity, rule 14"],
+      "since_draft_2": "new",
+      "about": "A rotation that replaces the vault and says nothing of the routing: the new vault and the old routing are both in effect: above the limit, the new vault's entry, named by the rotation.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"chain-ana-rotation-1","layer":"Identity","type":"Rotation","type_number":1,"identity":"id-ana","position":1,"keeps":["ptr-ana-1"],"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault-2"]]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-rotation-1",1],"by":"this cMIP"}
+    },
+    {
+      "id": "C69", "rule": "R1", "also": ["R12"], "core": ["Money, §3","Identity, rule 14"],
+      "since_draft_2": "new",
+      "about": "A rotation that writes null in the routing declaration's place removes it: the owner has left this cMIP, and the flow answers, by default.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"chain-ana-rotation-1","layer":"Identity","type":"Rotation","type_number":1,"identity":"id-ana","position":1,"keeps":["ptr-ana-1"],"declarations":[{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":null}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"Money, rule 3","default":"by default"}
+    },
+    {
+      "id": "C70", "rule": "R11", "also": ["R1"], "core": ["Money, rule 5"],
+      "since_draft_2": "new",
+      "about": "A receipt of 50,000 to the flow; a rotation since lowered the limit from 100,000 to 10,000, and nothing orders the payment against it: under the one limit it is the entry, under the other it is not: not shown, on the stand-in.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"chain-ana-rotation-1","layer":"Identity","type":"Rotation","type_number":1,"identity":"id-ana","position":1,"keeps":["ptr-ana-1"],"declarations":[{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C70","4":["unit-sat-regtest",50000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C70": {"word":"valid","amount":["unit-sat-regtest",50000],"entry":"addr-ln-ana","payment":"pay-C70","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",50000],"answers":null,"paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"not shown","by":"Money, rule 5(c)","reason":"the order of the payment against chain-ana-rotation-1"},
+      "stand_in": "S-R4",
+      "reading": "INFERRED: Money's rule 5 names a later pointer and a rotation that changed the vault or left the pointer out, and not one that changed the routing."
+    },
+    {
+      "id": "C71", "rule": "R11", "also": ["R1"], "core": ["Money, rule 5"],
+      "since_draft_2": "new",
+      "about": "The same rotation, a receipt of 5,000: the entry is the same under both limits, so the order changes nothing: Money's rule 5(c) holds.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"chain-ana-rotation-1","layer":"Identity","type":"Rotation","type_number":1,"identity":"id-ana","position":1,"keeps":["ptr-ana-1"],"declarations":[{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C71","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C71": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"addr-ln-ana","payment":"pay-C71","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"valid","by":"Money, rule 5","routing":{"answer":"shown","qualifier":"as shown","entry":[0,"ptr-ana-1",0],"by":"this cMIP"}},
+      "stand_in": "S-R4"
+    },
+    {
+      "id": "C72", "rule": "R11", "also": ["R9"], "core": ["Money, rule 5","Identity, rule 17"],
+      "since_draft_2": "new",
+      "about": "A receipt to a pointer the thief of a signing key made and the owner's rotation left out: Money's rule 5 states two facts, the payment and the standing of the pointer, and no more; this cMIP is not asked.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"ptr-ana-2x","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":2,"2":"ptr-ana-1","3":[["mod-ln-regtest","addr-ln-thief"]],"4":"text-ptr-ana-2x"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"chain-ana-rotation-1","layer":"Identity","type":"Rotation","type_number":1,"identity":"id-ana","position":1,"keeps":["ptr-ana-1"],"declarations":[]},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-C72","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-2x",0],"12":"text-rcp-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-C72": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"addr-ln-thief","payment":"pay-C72","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[0,"ptr-ana-2x",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ben-1"},
+      "expected": {"answer":"shown","by":"Money, rule 5","reason":"two facts: the payment, and ptr-ana-2x left out by chain-ana-rotation-1"}
+    },
+    {
+      "id": "C73", "rule": "R12", "also": ["R11"], "core": ["Money, rule 5","Money, rule 3"],
+      "since_draft_2": "new",
+      "about": "A receipt where the payee's chain names another routing cMIP, not held: Money's rule 5(c) rests on that cMIP's answer, so the receipt is unchecked, naming it.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-other-test",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C73","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C73": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"addr-ln-ana","payment":"pay-C73","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"unchecked","by":"Money, rule 5(c)","lacking":"cmip-routing-other-test","routing":{"answer":"unchecked","entry":null,"by":"Money, rule 3","lacking":"cmip-routing-other-test"}}
+    },
+    {
+      "id": "C74", "rule": "R2", "also": ["R11"], "core": ["Money, rule 5"],
+      "since_draft_2": "new",
+      "about": "A receipt where the parameters are outside this cMIP's grammar: which entry was the one is not shown, so Money's rule 5(c) is not shown, for the same reason.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]],"1":true}]}]},
+        {"id":"rcp-ana-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C74","4":["unit-sat-regtest",5000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ana-1"}}
+      ],
+      "module_answers": {
+        "proof-C74": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"addr-ln-ana","payment":"pay-C74","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":null,"paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-1"},
+      "expected": {"answer":"not shown","by":"Money, rule 5(c)","reason":"the parameters are outside this cMIP's grammar","routing":{"answer":"not shown","entry":null,"by":"this cMIP","reason":"the parameters are outside this cMIP's grammar"}}
+    },
+    {
+      "id": "C75", "rule": "R4", "also": ["R10","R7"], "core": ["Money, rule 16"],
+      "since_draft_2": "new",
+      "about": "A refund of 9,000 answering an invoice of 15,000, the payer's limit being 10,000: the larger, the invoice's, is compared, so the payer's vault, not the route.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"agr-refund-1","layer":"Agreements","type":"Statement","about":"the act of Agreements that makes the refund due; it reaches a Text act by its own route"},
+        {"id":"inv-ben-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ben","fields":{"0":"id-ben","1":["unit-sat-regtest",15000],"2":"id-ana","3":"agr-refund-1"}}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-ben-1","accepts":{"amount":["unit-sat-regtest",9000],"rail":"mod-ln-regtest","invoice":"inv-ben-1","serves":"agr-refund-1"}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":[1,"chain-ben-genesis",1],"by":"this cMIP"},
+      "stand_in": "S-R5"
+    },
+    {
+      "id": "C76", "rule": "R6", "also": [], "core": ["the frame, §5"],
+      "since_draft_2": "new",
+      "about": "Within the limit, on a rail of the flow whose Module's specification the verifier does not hold: whether it carries the unit cannot be read: unchecked, naming the Module, and never the vault in its place.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-unheld-regtest","addr-unheld-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-unheld-regtest","src-unheld-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-unheld-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"unchecked","entry":null,"by":"this cMIP","lacking":"mod-unheld-regtest"}
+    },
+    {
+      "id": "C77", "rule": "R11", "also": ["R4"], "core": ["Money, §3","the frame, §4"],
+      "since_draft_2": "new",
+      "about": "The receipt of C63 with no text of its own: its route to a text runs through the invoice not held, so it is unchecked, naming the invoice, before this cMIP is asked.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-ln-regtest","src-ln-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-C77","4":["unit-sat-regtest",150000],"10":[1,"chain-ana-genesis",0],"11":"inv-unheld"}}
+      ],
+      "module_answers": {
+        "proof-C77": {"word":"valid","amount":["unit-sat-regtest",150000],"entry":"src-ln-ana-vault","payment":"pay-C77","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",150000],"answers":"inv-unheld","paid":[1,"chain-ana-genesis",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ben-1"},
+      "expected": {"answer":"unchecked","by":"Money, §3","lacking":"inv-unheld"}
+    },
+    {
+      "id": "C78", "rule": "R10", "also": ["R11"], "core": ["Money, rule 12","Money, rule 16"],
+      "since_draft_2": "new",
+      "about": "Must fail: the receipt of a refund naming a receipt that answers no invoice: that payment has no payer in MOR, so its route counts for nothing and the refund receipt is not valid, before this cMIP's limits are asked.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-gift","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"12":"text-rcp-ben-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"agr-refund-1","layer":"Agreements","type":"Statement","about":"the act of Agreements that makes the refund due; it reaches a Text act by its own route"},
+        {"id":"inv-ben-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ben","fields":{"0":"id-ben","1":["unit-sat-regtest",3000],"2":"id-ana","3":"agr-refund-1"}},
+        {"id":"rcp-ana-refund","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C78","4":["unit-sat-regtest",3000],"10":[2,"rcp-ben-1"],"11":"inv-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-gift": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-gift","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":null,"paid":[0,"ptr-ana-1",0]}},
+        "proof-C78": {"word":"valid","amount":["unit-sat-regtest",3000],"entry":"addr-ln-ben-refund","payment":"pay-C78","trusted_party":null,"commitment_carried":{"payee":"id-ben","amount":["unit-sat-regtest",3000],"answers":"inv-ben-1","paid":[2,"rcp-ben-1"]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-refund"},
+      "expected": {"answer":"not valid","by":"Money, rule 16"}
+    },
+    {
+      "id": "C79", "rule": "R10", "also": ["R11"], "core": ["Money, rule 13","Money, rule 16"],
+      "since_draft_2": "new",
+      "about": "The receipt of a refund naming a receipt whose invoice the verifier does not hold: who the payer is, so whose chain to read and whether the route counts, is unchecked, naming the invoice.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-unheld","12":"text-rcp-ben-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"agr-refund-1","layer":"Agreements","type":"Statement","about":"the act of Agreements that makes the refund due; it reaches a Text act by its own route"},
+        {"id":"inv-ben-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ben","fields":{"0":"id-ben","1":["unit-sat-regtest",3000],"2":"id-ana","3":"agr-refund-1"}},
+        {"id":"rcp-ana-refund","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C79","4":["unit-sat-regtest",3000],"10":[2,"rcp-ben-1"],"11":"inv-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-unheld","paid":[0,"ptr-ana-1",0]}},
+        "proof-C79": {"word":"valid","amount":["unit-sat-regtest",3000],"entry":"addr-ln-ben-refund","payment":"pay-C79","trusted_party":null,"commitment_carried":{"payee":"id-ben","amount":["unit-sat-regtest",3000],"answers":"inv-ben-1","paid":[2,"rcp-ben-1"]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-refund"},
+      "expected": {"answer":"unchecked","by":"Money, rule 13","lacking":"inv-unheld"}
+    },
+    {
+      "id": "C80", "rule": "R12", "also": [], "core": ["Money, rule 4","Agreements, 5.12.2"],
+      "since_draft_2": "new",
+      "about": "An agreement as payee whose Terms the verifier does not hold: what stands in a routing declaration's place cannot be read: unchecked, naming the Terms, never the default.",
+      "acts": [
+        {"id":"ptr-agr-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-dora","for":"agr-unheld-root","fields":{"0":"agr-unheld-root","1":1,"3":[["mod-ln-regtest","addr-ln-agr"]],"4":"text-ptr-agr-1"}},
+        {"id":"inv-agr-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-dora","for":"agr-unheld-root","fields":{"0":"agr-unheld-root","1":["unit-sat-regtest",5000],"4":"text-inv-agr-1"}}
+      ],
+      "question": {"ask":"entry","through":"agr-unheld-root","accepts":{"amount":["unit-sat-regtest",5000],"rail":"mod-ln-regtest","invoice":"inv-agr-1","serves":null}},
+      "expected": {"answer":"unchecked","entry":null,"by":"Money, rule 4","lacking":"agr-unheld-root"}
+    },
+    {
+      "id": "C81", "rule": "R10", "also": ["R12","R8"], "core": ["Money, rule 16","Money, rule 4"],
+      "since_draft_2": "new",
+      "about": "Must find none: the payer is an agreement whose Terms name this cMIP, and the refund is above the limit they set. The limits read are the payer's, and an agreement has no vault, so there is no entry on any rail.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",200000],"2":"agr-film-root","4":"text-inv-ana-1"}},
+        {"id":"rcp-film-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-dora","for":"agr-film-root","fields":{"0":"mod-ln-regtest","1":"proof-film","4":["unit-sat-regtest",200000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-film-refund"]}},
+        {"id":"ptr-film-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-dora","for":"agr-film-root","fields":{"0":"agr-film-root","1":1,"3":[["mod-ln-regtest","addr-ln-film"]],"4":"text-ptr-film-1"}}
+      ],
+      "module_answers": {
+        "proof-film": {"word":"valid","amount":["unit-sat-regtest",200000],"entry":"addr-ln-ana","payment":"pay-film","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",200000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}}
+      },
+      "question": {"ask":"refund","refund_of":"rcp-film-1","accepts":{"amount":["unit-sat-regtest",150000],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on any rail","elsewhere":[]},
+      "stand_in": "S-R5, S-R6"
+    },
+    {
+      "id": "C82", "rule": "R12", "also": [], "core": ["Money, rule 3","the frame, §5"],
+      "since_draft_2": "new",
+      "about": "The verifier holds the payee's pointer and invoice and not the payee's identity chain: whether it declares a routing cannot be read: unchecked, naming the chain, never the flow by default.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-regtest",20000],"rail":"mod-ln-regtest","invoice":"inv-ana-1","serves":null}},
+      "expected": {"answer":"unchecked","entry":null,"by":"Money, rule 3","lacking":"id-ana"}
+    },
+    {
+      "id": "C83", "rule": "R12", "also": ["R10","R11"], "core": ["Money, rule 16","Money, rule 3"],
+      "since_draft_2": "new",
+      "about": "The receipt of a refund to the route, the payer's chain naming another routing cMIP: whether anything bounds the refund is that cMIP's; not held, the receipt is unchecked, naming it.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[]},
+        {"id":"inv-ana-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ana","fields":{"0":"id-ana","1":["unit-sat-regtest",20000],"2":"id-ben","4":"text-inv-ana-1"}},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-ln-regtest","1":"proof-sale","4":["unit-sat-regtest",20000],"10":[0,"ptr-ana-1",0],"11":"inv-ana-1","13":["mod-ln-regtest","addr-ln-ben-refund"]}},
+        {"id":"ptr-ben-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ben","fields":{"0":"id-ben","1":1,"3":[["mod-ln-regtest","addr-ln-ben"]],"4":"text-ptr-ben-1"}},
+        {"id":"chain-ben-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ben","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ben-vault"],["unit-sat-regtest","mod-ln-regtest","src-ln-ben-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-other-test",{"0":[["unit-sat-regtest",10000]]}]}]},
+        {"id":"agr-refund-1","layer":"Agreements","type":"Statement","about":"the act of Agreements that makes the refund due; it reaches a Text act by its own route"},
+        {"id":"inv-ben-1","layer":"Money","type":"Invoice","type_number":6,"signer":"id-ben","fields":{"0":"id-ben","1":["unit-sat-regtest",3000],"2":"id-ana","3":"agr-refund-1"}},
+        {"id":"rcp-ana-refund","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ana","fields":{"0":"mod-ln-regtest","1":"proof-C83","4":["unit-sat-regtest",3000],"10":[2,"rcp-ben-1"],"11":"inv-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-sale": {"word":"valid","amount":["unit-sat-regtest",20000],"entry":"addr-ln-ana","payment":"pay-sale","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",20000],"answers":"inv-ana-1","paid":[0,"ptr-ana-1",0]}},
+        "proof-C83": {"word":"valid","amount":["unit-sat-regtest",3000],"entry":"addr-ln-ben-refund","payment":"pay-C83","trusted_party":null,"commitment_carried":{"payee":"id-ben","amount":["unit-sat-regtest",3000],"answers":"inv-ben-1","paid":[2,"rcp-ben-1"]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ana-refund"},
+      "expected": {"answer":"unchecked","by":"Money, rule 16","lacking":"cmip-routing-other-test","routing":{"answer":"unchecked","entry":null,"by":"Money, rule 3","lacking":"cmip-routing-other-test"}},
+      "stand_in": "S-R5"
+    },
+    {
+      "id": "C84", "rule": "R4", "also": ["R11","R6"], "core": ["Money, rule 13","the frame, §5"],
+      "since_draft_2": "new",
+      "about": "The receipt of C62, paid on a rail only the vault carries: within the limit or above it, the entry is the vault's, so it does not rest on the invoice not held: Money's rule 5(c) holds.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000]]}]}]},
+        {"id":"rcp-ben-1","layer":"Money","type":"Receipt","type_number":2,"signer":"id-ben","fields":{"0":"mod-onchain-regtest","1":"proof-C84","4":["unit-sat-regtest",5000],"10":[1,"chain-ana-genesis",0],"11":"inv-unheld","12":"text-rcp-ben-1"}}
+      ],
+      "module_answers": {
+        "proof-C84": {"word":"valid","amount":["unit-sat-regtest",5000],"entry":"src-onchain-ana-vault","payment":"pay-C84","trusted_party":null,"commitment_carried":{"payee":"id-ana","amount":["unit-sat-regtest",5000],"answers":"inv-unheld","paid":[1,"chain-ana-genesis",0]}}
+      },
+      "question": {"ask":"receipt","receipt":"rcp-ben-1"},
+      "expected": {"answer":"valid","by":"Money, rule 5","routing":{"answer":"shown","qualifier":"as shown","entry":[1,"chain-ana-genesis",0],"by":"this cMIP"}}
+    },
+    {
+      "id": "C85", "rule": "R8", "also": ["R6"], "core": ["Money, rule 17","the frame, §5"],
+      "since_draft_2": "new",
+      "about": "Must find none: within the limit, in a unit that neither the rail paid nor the vault carries. The pointer's other rail is on a Module whose specification the verifier does not hold: whether the payment would land there cannot be read, so that Module is named, unchecked, and the answer does not say that there is nowhere to pay.",
+      "acts": [
+        {"id":"ptr-ana-1","layer":"Money","type":"Payee pointer","type_number":0,"signer":"id-ana","fields":{"0":"id-ana","1":1,"3":[["mod-ln-regtest","addr-ln-ana"],["mod-unheld-regtest","addr-unheld-ana"]],"4":"text-ptr-ana-1"}},
+        {"id":"chain-ana-genesis","layer":"Identity","type":"Genesis","type_number":0,"identity":"id-ana","position":0,"declarations":[{"spec":"MONEY","kind":0,"kind_name":"vault","value":[["unit-sat-regtest","mod-onchain-regtest","src-onchain-ana-vault"]]},{"spec":"MONEY","kind":2,"kind_name":"routing declaration","value":["cmip-routing-by-unit-limits-draft-3",{"0":[["unit-sat-regtest",100000],["unit-sat-signet",50000]]}]}]}
+      ],
+      "question": {"ask":"entry","through":"id-ana","accepts":{"amount":["unit-sat-signet",10],"rail":"mod-ln-regtest","invoice":null,"serves":null}},
+      "expected": {"answer":"shown","qualifier":"as shown","entry":null,"by":"this cMIP","nowhere":"on this rail","elsewhere":[],"elsewhere_unchecked":["mod-unheld-regtest"]}
+    }
+  ]
+}
