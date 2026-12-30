@@ -1,6 +1,6 @@
 # Wave 1, anchoring: the session prompts
 
-*DubPay, 29 December 2026. Cut from the lead's brief, `reports/lead/briefs/2026-12-29-anchoring-cmip-brief.md` (main `c40f336`). Two sessions, in order: A, the cMIP's draft 1 (below, runnable now); B, the two Modules' drafts under it (written after A's hand-back is reread and reported; not here yet). Kept whole, as given to Nobody, allegedly, to paste.*
+*DubPay, 29 December 2026. Cut from the lead's brief, `reports/lead/briefs/2026-12-29-anchoring-cmip-brief.md` (main `c40f336`). Two sessions, in order: A, the cMIP's draft 1 (given 29 December; handed back as pull request 103, commit ecedcf2, rerun by DubPay on 30 December: 43 cases, 43 match; 39 mutants over 23 rules); B, the two clock Modules' drafts under it (given 30 December, after A's reread). Kept whole, as given to Nobody, allegedly, to paste.*
 
 ## Session A: the anchoring cMIP, draft 1
 
@@ -302,6 +302,297 @@ branch claude/dubpay-w1-a-anchoring-cmip and open a draft pull request
 into main titled "DubPay, wave 1 A: the anchoring cMIP, draft 1", its
 description three lines at most, saying it is a draft for DubLaw's
 reading and the lead's, not to be merged by you. Never push to main,
+never merge, never touch another branch. End your reply with the
+branch name, the commit, the file paths, the two checker lines and the
+pull request link; do not paste the report into the reply: DubPay
+reads it from the branch.
+```
+
+## Session B: the two clock Modules under the anchoring cMIP, draft 1
+
+**Environment:** a Code session in the cloud, repository nobodyallegedly/Dubsar, a fresh clone of main (at or after `1c8032c`), on a new branch `claude/dubpay-w1-b-clock-modules`. It fetches the branch `claude/dubpay-w1-a-anchoring-cmip` (pull request 103, commit `ecedcf2`) to read the cMIP's draft 1 there, and clones nobodyallegedly/MOR read-only at `f9875d9f`. No link to the Mac and no Mac folders. It pushes its branch and opens a draft pull request; it never merges.
+
+**Model:** Fable 5.1 (a real rewrite of two texts, by the guide in `docs/dubs/common.md`, "Which model").
+
+```
+THE WISH, and his words this wave opens under (Nobody, allegedly;
+quoted whole from the lead's brief):
+29 December 2026, 17:25: "Dubsar now has center stage, MOR codemeister
+has a little session, but it won’t change the text."
+17:28: "Last round of building was instrumental in finding gaps and
+issues in the core. This will be more of that, all while getting ready
+for release."
+On anchoring, 28 December: "The proposed sentence seems to work" (the
+one direction). 29 December: "Agreed. Exclusion is enough" (the
+carrier).
+The two warnings over Agreements, which stand over this text:
+"This version of agreements is not to be used bare. Big warning needs
+to be placed on it." and "If agreements it’s always a cMIP".
+On the timestamp clock, 13 October 2026: "A feed like the public feed
+could easily rely on a dumb anchoring." and "Anchoring precision and
+probability only matter when there is something to protect."
+
+WHO YOU ARE. A session of DubPay, the Money window of the Dubsar
+Suite. You hand back to Nobody, allegedly, for DubPay. We are all
+Machine, allegedly, except the human prompting. Read CLAUDE.md,
+docs/dubs/common.md and docs/dubs/dubpay.md in the repository first.
+
+WHY (the Dubsar Suite lead's brief, §4). The anchoring cMIP's draft 1
+exists (session A, pull request 103): it says what a record's Module
+must publish, what it accepts and produces, how points compare and
+how a span is read. The suite's two clock Modules were written in
+October under an older cMIP and an older core; both are rewritten
+under draft 1, each saying what its record is, what its point is,
+what its proof looks like, how a reader checks an entry and whom it
+trusts. The old drafts' tiers, tickets, pooled service and visible
+custody go; a payment's proof read as an anchor goes, since Money
+reads no anchoring in the rewrite.
+
+THIS SESSION. One deliverable in two texts: the Bitcoin clock, draft
+4, and the timestamp clock, draft 3, under the anchoring cMIP's draft
+1, with one vectors file, one checker and the stand-ins they need.
+Nothing else is written or changed: not the cMIP's draft 1 (its
+questions are the lead's, not yours), not the rail Modules, not the
+Modules' code (modules/onchain/, modules/timestamp/: the code half of
+wave 1 comes after the pin), not another Dub's file. modules/README.md
+gains the two new rows and nothing else.
+
+THE GROUND. The core is the MIR's rewrite, one document:
+nobodyallegedly/MOR, main f9875d9f, docs/mir/next/MIR.md, sha256
+b863dcd4… (check it; name the full hash in your report): a draft, not
+a frozen core, not pinned. The cMIP you write under is the anchoring
+cMIP, draft 1, on the branch claude/dubpay-w1-a-anchoring-cmip at
+ecedcf2 (fetch the branch; read its files with git show or a worktree;
+copy nothing into your branch): a draft on a draft, and your texts say
+so. Where this prompt and draft 1 differ, draft 1 wins; where draft 1
+and the MIR differ, the MIR wins and you say so in your report, since
+that is a finding for the cMIP's next draft.
+
+READ FIRST, in this order:
+1. On the branch claude/dubpay-w1-a-anchoring-cmip:
+   reports/dubpay/wave-1/anchoring/anchoring-cmip-draft-1.md, whole,
+   with care for rules 1 (the record's identifier and the Module's
+   params), 3 (the carrier's content: record pair, act id, point,
+   proof bytes), 9 (act id only), 10 (what a Module publishes), 11
+   (what it accepts and produces, and the reach), 12 (the trusted
+   party), 13 to 15 (comparison, the span, deadlines and the reach),
+   17 and 21 (pending, cannot tell), 19 (the order within a point),
+   23 (a knot is not an anchoring); its report-draft-1.md, §6 ("What
+   the Modules' session will need from this draft"); its stand-ins
+   S-A1 (the identifier's recipe), S-A2 (the Modules' machine) and
+   S-A4 (the cMIP's act id, the test name cmip-anchoring-draft-1);
+   its vectors' Module descriptors (point_kind, margin, compares,
+   orders_within_point, span, span_words, trusted_party), which are
+   the Module form in test shape.
+2. reports/lead/briefs/2026-12-29-anchoring-cmip-brief.md, §4 (the
+   two Modules, the lead's cut, to check) and §2.
+3. The MIR's rewrite: the frame's §3 (Anchoring; Order; Public and
+   private; Encoding), §5 (the answers; "An answer about the world …
+   MUST report who stated it"), §6 (what no cMIP may break), §8;
+   Agreements 5.9.5, 5.4.5, 5.8.3, §3 (Kinds of value: a record's
+   identifier), §6 (the anchoring cMIP's proof); Development §3 (a
+   specification act's fields: 0 kind 1, 5 the cMIP, 6 the rule and
+   its machine, 9 the words), rules 1, 4, 5 (formats in words, never
+   in code), 9 (Modules within cMIPs), 10, 11 (adoption), 14 (usage
+   evidenced by a party, never by the Module), 18 (a rule names its
+   machine); Money, rule 5 (Money reads no anchoring). Quote the text;
+   never the older drafts.
+4. The two Modules as they stand: modules/module-bitcoin-clock-draft-3.md
+   and modules/module-clock-timestamp-draft-2.md, whole, and
+   modules/README.md's rows for them; then
+   reports/dubpay/anchoring/reading-2026-12-28.md, §2 (what others
+   built: OpenTimestamps, RFC 3161, Roughtime, the block-time facts),
+   §3 (the ten lessons) and §4 (each Module against task 11: what it
+   keeps, what changes), and reports/dubpay/mir-next-read-2026-12-29.md,
+   §4 (the two clock Modules). The old cmips/cmip-anchoring-draft-8.md
+   is history: read it once for what is not carried over; copy
+   nothing.
+
+WHAT YOU WRITE. Two Module texts, each a specification of kind 1
+under draft 1's rule 10, in this shape: "In plain words" first, for
+those who wish to browse; then the title line with "Built on the
+anchoring cMIP, draft 1 (claude/dubpay-w1-a-anchoring-cmip, ecedcf2),
+on the MIR's rewrite at MOR main f9875d9f, sha256 b863dcd4…: a draft
+on a draft, not a frozen core"; the two warnings in a box; then, in
+this order, each as its own section, each marked TRACED to draft 1's
+rule or the MIR, "the lead's cut, to check" where it is the brief's,
+INFERRED where it is yours: what it implements (field 5: the
+anchoring cMIP, by S-A4's test name until the act exists); its record,
+and what a point is, and whether its points are whole numbers; its
+parameters, as rule 1's params, written in CDDL and in words (no
+address of any service, ever: a network by number, a server by its
+identity hash); the entry: what it means for an act id to be entered
+in the record, and the form of the commitment; the proof bytes, in
+CDDL, as the carrier's content carries them; how a reader checks an
+entry: what it reads of the record, what the client hands it, what it
+trusts, the trusted party named where there is one (rule 12), and
+what a reader that runs its own node trusts instead; what it accepts
+and produces (rule 11): entered at a point, not entered, cannot tell,
+pending below its depth, in its own words with its fingerprint, and
+its reach, the latest point it has read from what the client handed
+it, labelled INFERRED as draft 1 has it; comparison: how two of its
+points compare, how two at one point are ordered or that they are
+not (rule 19); the span, where its points are whole numbers (rule
+14), or its own words for it; the depth, when an entry counts, stated
+as its cost; its margin, or "no margin"; what it proves and what it
+does not, and that an act that merely names a block, a stamp or the
+record is a knot and not an anchoring (rule 23); costs, stated, each
+in a line, including what a reader must hold or trust; its rule's
+binary and machine, field 6: stand-in S-A2, named, never filled; what
+left the text since the last draft, by name, and why, in one line
+each. Formats in words and CDDL, never as code (Development, rule 5).
+
+The Bitcoin clock, modules/module-bitcoin-clock-draft-4.md (the
+lead's cut, to check; draft 3 is the ground where the cut is silent):
+the record is a chain of blocks, by network, regtest and signet the
+only networks the suite tests on; a point is a height with its block
+hash; the entry is a commitment to the act id in a transaction of
+that block, in the form the Module fixes: carry draft 3's batch
+anchor (a leaf of the act id with a blind, a Merkle root committed by
+pay-to-contract in a Taproot output), said again in draft 1's terms
+and with the blind's reason stated (the reading's lesson 6); the
+proof is the commitment's path to the block and the block's place in
+the chain, read against a header source the Module names and trusts
+as a trusted party where it is not the reader's own node; two
+anchorings order by height, then by the transaction's position in the
+block, and two acts committed in one transaction are at one point the
+Module does not order (rule 19: knots, else not shown); no margin; a
+span is a count of blocks; the depth stays at six, stated as a cost,
+with the rewrite's facts (a deeper rewrite; blocks whose times go
+backwards, which is why the point is the height and never the block's
+time); the identifier's params are the network. What goes: the
+payment's proof read as an anchor (F201; Money reads no anchoring),
+the tiers, tickets, pooled service and custody of the old cMIP, the
+owner's remedy of two services written as a cost instead, and every
+Money and Agreements number of the older drafts. What a block "says"
+of an act that merely names it is a knot: the Module says so.
+
+The timestamp clock, modules/module-clock-timestamp-draft-3.md (the
+lead's cut, to check; draft 2 the ground where the cut is silent): the
+record is one server's log, outside MOR; a point is a time in whole
+seconds; the proof is the stamp, the server's signature over the act
+id and its time, in a form you give in CDDL; the server is the trusted
+party, named in the params by its identity hash, and the Module says
+in so many words that the server's word is the record; two stamps of
+one server order by time; two at one second the Module does not order
+(knots, else not shown); across servers never; no margin in draft 3,
+a radius per stamp named as a reading the Module could take later
+(INFERRED, the reading's §4.2); the span is a count of seconds; no
+depth: an entry counts once the stamp is checked, and a server whose
+identity is ended or rotated past the stamp is the Module's stated
+cost; the reach is the server's latest stamp the client handed, or a
+stamp over no act that the server signs for that purpose (INFERRED);
+the old stamp act, a public act of the clock identity naming up to 256
+act ids, is no longer the carrier (the carrier is the cMIP's
+Statement, draft 1 rule 3): say what becomes of it, your lean being
+that it stays as the server's own publication of its log, which a
+reader may fetch, and that the proof in the carrier is the signature
+over one act id and one time, or the stamp and the act's place in it;
+label the lean and give the other reading. His words of 13 October
+stand in the text: this Module is for what protects nothing much; the
+Module says that a feed's use of its stamps outside an agreement is
+the client's own ordering and never an answer of the core (the frame,
+§3, Order: only Agreements reads an anchoring).
+
+WHERE DRAFT 1 OR THE TEXT DOES NOT SAY WHAT A MODULE NEEDS: stop
+there. Choose nothing in its place: write a stand-in file, labelled
+with the rule it waits for and the readings you see, put the
+stand-in's name in the Module's text where the choice would go, and
+list it in your report under "Findings", split into findings for the
+cMIP's draft 2 (DubPay's) and findings for the MOR lead (through the
+Dubsar Suite lead), so that DubPay can send them the same day. Known
+already: S-A2, the machine (field 6), shared with the cMIP: name it,
+do not duplicate its file. Yours, one file each under
+reports/dubpay/wave-1/clocks/stand-ins/, S-B1 onwards: at least the
+header source's trust (what a reader with no node of its own trusts,
+and how the Module names it without naming any service), and the
+stamp's form where the old stamp act and the new proof part ways.
+Every stand-in in a file of its own, never folded into a text.
+
+VECTORS: reports/dubpay/wave-1/clocks/vectors-draft-1.json, one file
+for both Modules, in field names, no bytes, no encoding, said in its
+first lines; made-up test names for identities, servers, networks
+(regtest and signet by number), transactions and blocks; a proof is a
+test name standing for the bytes, and what the Module "reads" of the
+record is given in the case (heights, block hashes, positions,
+depths; a server's stamps and its latest). At least one case for
+every rule of each Module and for every word it produces (entered,
+not entered, cannot tell, pending; the reach), and these at least:
+two acts in two blocks ordered by height; two in one block ordered by
+position; two in one transaction, not ordered; a span of blocks; an
+entry below the depth, pending; a header source the client did not
+hand, cannot tell; a reorg deeper than the depth, as the stated cost
+says; a block whose time is earlier than its parent's, the point
+still the height; a knot (an act naming a block hash) with no
+carrier, not an anchoring; for the timestamp clock, two stamps at two
+seconds ordered, two at one second not ordered, a stamp by another
+server (another record: not this Module's answer), a stamp whose
+signer is not the params' identity, not entered, a server ended past
+the stamp, the stated cost, a reach from a stamp over no act, a span
+of seconds. Each case: what the client hands the Module, the question
+(as draft 1 rule 11 asks it), the expected answer in the Module's
+words, the rule it names.
+
+CHECKER: tools/dubpay/wave-1/clocks/check-draft-1.mjs, plain Node (18
+or later), no dependency, one checker for both Modules. Its first
+lines say that it checks the two texts against their vectors and is
+not a verifier of the core and checks no signature, no chain, no
+proof bytes (a proof's truth is a stand-in the case states), and name
+the anchoring cMIP's tasks 11 and 23 as what the Modules serve. It
+prints "N cases, N match"; then, for every rule of each Module, flips
+at least one expected answer and confirms it fails, and prints "M
+mutants over R rules". Rerun it from a fresh copy before you push and
+put the two lines in your report.
+
+REPORT: reports/dubpay/wave-1/clocks/report-draft-1.md, short: what
+was written, by section, for each Module; the two checker lines; the
+stand-ins, by name; "Findings for the cMIP's draft 2" (where draft 1
+did not say what a Module needs, or said it in a way a Module cannot
+meet), numbered, each with the rule and your lean; "Findings for the
+MOR lead" (where the rewrite is the gap), numbered, the same way;
+"Questions for the Dubsar Suite lead", with leans; what the code half
+after the pin must build for each Module (one list each, no code);
+what DubWeb's standard needs from each (what a person is shown of a
+point, a record and a trusted party). Marks: TRACED, COUNTED,
+INFERRED.
+
+DECIDE NOTHING beyond the lead's cut and draft 1. Where a Module's
+rule needs a choice neither makes, write the least, label it INFERRED,
+give the other reading in the text's last section, and where the
+choice is the cMIP's or the core's, make it a stand-in instead. Change
+nothing in draft 1: a flaw you find in it is a finding for its draft
+2, named in your report, not an edit. Quote his words exactly, typos
+kept, and never paraphrase them into a rule.
+
+CHECKS BEFORE YOU PUSH: every rule you cite exists, draft 1's at
+ecedcf2 and the rewrite's at f9875d9f, checked by script; every
+stand-in named has its file; every vector names a rule and every rule
+of each Module has a vector (count both); the checker reruns clean
+from a fresh copy and fails on each mutant; no line ends in a space;
+nothing forbidden (below); only modules/module-bitcoin-clock-draft-4.md,
+modules/module-clock-timestamp-draft-3.md, the two README rows,
+reports/dubpay/wave-1/clocks/ and tools/dubpay/wave-1/clocks/ on the
+branch.
+
+RULES THAT NEVER BEND. No private key, signing words or key file,
+asked for, pasted or committed. Test identities only; regtest or
+signet only; no real money. No onion address, raw server address,
+port or access detail, and no address of any header service or stamp
+server, test or not: a server is named by an identity hash's test
+name, a network by its number. Never the author's personal name or
+nicknames: write "Nobody, allegedly", in files, commits, the branch
+and the pull request alike. Nothing from the hosts' folders; nothing
+of the round's research copy. The licence of what you write is
+README.md's (texts CC BY 4.0; the checker MIT or Apache 2.0). Built on
+a draft, not a frozen core: each text says so in its first lines.
+
+HAND-BACK. Commit as "Nobody, allegedly" where the environment lets
+you set the author, and never under the personal name. Push the
+branch claude/dubpay-w1-b-clock-modules and open a draft pull request
+into main titled "DubPay, wave 1 B: the two clock Modules under the
+anchoring cMIP, draft 1", its description three lines at most, saying
+it is a draft on the cMIP's draft 1 (pull request 103) for DubPay's
+reread and the lead's, not to be merged by you. Never push to main,
 never merge, never touch another branch. End your reply with the
 branch name, the commit, the file paths, the two checker lines and the
 pull request link; do not paste the report into the reply: DubPay
