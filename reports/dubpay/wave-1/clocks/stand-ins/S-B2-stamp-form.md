@@ -1,3 +1,7 @@
+Fallen, 30 December 2026, on K1 and the Dubsar Suite lead's answer 1: form (a) stands
+
+*What it waited for, answered: (1) K1, the MOR lead's reading, a confirmation needing nothing: allowed; (2) K1 again: the Module's to state, with its cost, which the timestamp clock's rule T10 does; (3) K3, on his word: Development's rule 16 now reads "A cMIP or a Module MAY define act types of its own". Everything below is as wave 1 B wrote it, on the text at `f9875d9f`, kept for the record, forms (b) and (c) with it.*
+
 # S-B2. stand-in: the stamp's form, waits for the MOR lead and for the Dubsar Suite lead's choice
 
 *Stand-in of "Module: Timestamp clock, draft 3" (`modules/module-clock-timestamp-draft-3.md`, rules T3, T4, T6 and T10), DubPay wave 1 B, 30 December 2026. Built on the anchoring cMIP's draft 1 (claude/dubpay-w1-a-anchoring-cmip, ecedcf2), on the MIR's rewrite at MOR main `f9875d9f` (`b863dcd4…`): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided.*

@@ -1,0 +1,2987 @@
+{
+  "about": [
+    "Vectors for the two clock Modules under \"The anchoring cMIP, draft 1\": \"Module: Bitcoin clock, draft 5\" (modules/module-bitcoin-clock-draft-5.md) and \"Module: Timestamp clock, draft 4\" (modules/module-clock-timestamp-draft-4.md). DubPay wave 1 C, 30 December 2026, from vectors-draft-1.json (wave 1 B). Licence: CC BY 4.0 (LICENSE-DOCS).",
+    "Built on the anchoring cMIP, draft 1 (claude/dubpay-w1-a-anchoring-cmip, ecedcf2), on the MIR's rewrite at MOR main 53c5ada3 (docs/mir/next/MIR.md, sha256 c8d255fd…): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\"",
+    "Against vectors-draft-1.json: every case id is kept, and the answers of 30 December change no expected answer. Moved: the ground, the Modules' drafts, test names and paths; and in B14 and T14 the mark on the word for a proof not in its form, INFERRED before, now the Dubsar Suite lead's answer of 30 December on DubPay's question 3, to check. Added: B28 (an act whose block the chain followed no longer carries, K4), T24 and T25 (a key rotated away from; a server ended after the stamp; K1), T26 and T27 (the stamp act as this Module's own act type, a publication and no proof, K3), T28 (a key whose chain act no longer counts, INFERRED).",
+    "No bytes, no encoding. Everything is written in field names and test names: act ids, block hashes, transactions, keys, blinds, identities, servers and proofs are made-up test names standing for bytes; a proof is a test name whose facts (\"proofs\") state what the Module's checks would find in the bytes, since no vector without bytes can hash, tweak or verify. Networks are named by number (2 signet, 3 regtest), servers and header sources by test names standing for identity hashes; no address of any service, test or not.",
+    "What the Module \"reads\" of the record is given in each case under \"handed\": for the Bitcoin clock a header chain by name (\"chains\", blocks from a height to the tip, each with its height, hash, parent, time and the transactions in order) and the header source's name, or \"own node\"; for the timestamp clock the server's identity chain by name (\"server_chains\": which signing keys counting chain acts bound, which is current, whether the identity has ended) and, for the reach, the stamps held; for the publication question, an act of the server by name (\"publications\").",
+    "Each case: the Module, the record (\"records\": the [Module, params] pair each test name stands for, the cMIP's rule 1), what the client hands, the carrier's content as the cMIP's rule 3 gives it (act, point, proof) or the two carriers of an order question, the question as the cMIP's rule 11 asks it (\"question_forms\"), the expected answer in the Module's own words (entered, not entered, cannot tell, pending; ordered or not ordered; a span; a reach; no margin; not an anchoring), the Module's rule it names (\"rule\"), the other rules it touches (\"also\"), and the cMIP's rules it rests on (\"cmip\").",
+    "The Module's words are never the frame's: the cMIP's rule 21 reads them into shown, not shown and unchecked, which no case here expects. \"not this Module's answer\" is the checker's word for a question across two records (the cMIP, rules 13 and 20) and \"the client's own ordering\" for a feed outside any Terms (the frame, §3, Order).",
+    "\"then\", beside a case's expected answer and never in it, names what the verifier does next by the core's own sentence (Agreements, 5.9.5, at 53c5ada3). It is no word of the Module's, and the checker checks only that it names the verifier, the rule and the sentence.",
+    "The Modules' fingerprints are written mod-bitcoin-clock-draft-5 and mod-timestamp-clock-draft-4, test names standing for the act ids of their specification acts (stand-in S-B3); the cMIP's is cmip-anchoring-draft-1 (the cMIP's stand-in S-A4)."
+  ],
+  "cmip": "cmip-anchoring-draft-1",
+  "modules": {
+    "mod-bitcoin-clock-draft-5": {
+      "about": "the Bitcoin clock, draft 5: the record is one Bitcoin network's chain of blocks, as the reader is handed it; a point is a block, [height, block hash]; the height is the whole number; no margin; two points compare by height, two entries in one block by the position of their transactions, two in one transaction not at all; the span is a count of blocks; an entry counts at a depth of six, pending below; the trusted party is the header source where the reader has no node of its own (stand-in S-B1), none with its own node",
+      "text": "modules/module-bitcoin-clock-draft-5.md",
+      "implements": "cmip-anchoring-draft-1",
+      "rules": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "point_kind": "[height: uint, block: hash]",
+      "whole_number": "height",
+      "margin": "none",
+      "compares": "by height",
+      "orders_within_point": "by the position in the block of the transaction carrying the entry; two entries in one transaction are not ordered",
+      "span": "count of blocks, b.height - a.height",
+      "depth": 6,
+      "params": "network, by number: 2 signet, 3 regtest (0 and 1 written, never used)",
+      "trusted_party": "the header source, named by the client beside the answer; \"own node\" where the reader has its own node"
+    },
+    "mod-timestamp-clock-draft-4": {
+      "about": "the timestamp clock, draft 4: the record is one server's log, what the server has signed as stamps; a point is a time in whole seconds since 1970 UTC; no margin; two points compare by time, two at one second are not ordered; the span is a count of seconds; no depth; the server is the trusted party, named in the record's parameters by its identity hash: its word is the record",
+      "text": "modules/module-clock-timestamp-draft-4.md",
+      "implements": "cmip-anchoring-draft-1",
+      "rules": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "point_kind": "uint, seconds since 1970 UTC",
+      "whole_number": "the point itself",
+      "margin": "none",
+      "compares": "by time",
+      "orders_within_point": "not ordered",
+      "span": "count of seconds, b - a",
+      "depth": 0,
+      "params": "server, by identity hash",
+      "trusted_party": "the server, named in the record",
+      "act_types": {
+        "1": "the stamp act: the server's publication of its log, listed in field 3 (Development, rule 16), never the proof"
+      }
+    }
+  },
+  "records": {
+    "rec-regtest": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "params": {
+        "network": 3
+      },
+      "about": "the regtest chain"
+    },
+    "rec-signet": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "params": {
+        "network": 2
+      },
+      "about": "the signet chain"
+    },
+    "rec-server-S1": {
+      "module": "mod-timestamp-clock-draft-4",
+      "params": {
+        "server": "server-S1"
+      },
+      "about": "the log of the test server S1"
+    },
+    "rec-server-S2": {
+      "module": "mod-timestamp-clock-draft-4",
+      "params": {
+        "server": "server-S2"
+      },
+      "about": "the log of the test server S2"
+    }
+  },
+  "question_forms": {
+    "entry": "Is this act id entered at this point of the record, by this proof, on what the client hands of the record? (the cMIP, rule 11)",
+    "order": "In which order are these two entries, by the Module's comparison and its order within a point? (the cMIP, rule 19)",
+    "compare": "Which of these two points is the earlier? (the cMIP, rules 4 and 19)",
+    "span": "What is the span from this point to that one? (the cMIP, rule 14)",
+    "reach": "How far has the record been read, from what the client handed? (the cMIP, rules 11 and 15)",
+    "margin": "Does a point of this record have a margin? (the cMIP, rule 10)",
+    "knot": "Is an act that names the record in its bytes, with no carrier, entered in it? (the cMIP, rule 23)",
+    "feed": "Is a client's ordering of a feed by this record's stamps, outside any Terms, an answer of the core? (the frame, §3, Order)",
+    "publication": "What is this act of the server's, of a type this Module lists in field 3, to a reader who holds no carrier? (the Module's rule T3; the cMIP, rules 3 and 23)"
+  },
+  "chains": {
+    "chain-regtest-A": {
+      "about": "the regtest chain as header source H1 hands it: blocks 100 to 108, from the regtest genesis; block 101's time runs backwards from block 100's",
+      "network": 3,
+      "from_genesis": true,
+      "blocks": [
+        {
+          "height": 100,
+          "hash": "blk-100",
+          "prev": "blk-99",
+          "time": 1700000600,
+          "txs": [
+            "tx-coinbase-100",
+            "tx-7",
+            "tx-8"
+          ]
+        },
+        {
+          "height": 101,
+          "hash": "blk-101",
+          "prev": "blk-100",
+          "time": 1700000900,
+          "txs": [
+            "tx-coinbase-101",
+            "tx-11"
+          ]
+        },
+        {
+          "height": 102,
+          "hash": "blk-102",
+          "prev": "blk-101",
+          "time": 1700001800,
+          "txs": [
+            "tx-coinbase-102",
+            "tx-21",
+            "tx-22",
+            "tx-23"
+          ]
+        },
+        {
+          "height": 103,
+          "hash": "blk-103",
+          "prev": "blk-102",
+          "time": 1700002400,
+          "txs": [
+            "tx-coinbase-103",
+            "tx-31"
+          ]
+        },
+        {
+          "height": 104,
+          "hash": "blk-104",
+          "prev": "blk-103",
+          "time": 1700003000,
+          "txs": [
+            "tx-coinbase-104"
+          ]
+        },
+        {
+          "height": 105,
+          "hash": "blk-105",
+          "prev": "blk-104",
+          "time": 1700003600,
+          "txs": [
+            "tx-coinbase-105"
+          ]
+        },
+        {
+          "height": 106,
+          "hash": "blk-106",
+          "prev": "blk-105",
+          "time": 1700004200,
+          "txs": [
+            "tx-coinbase-106",
+            "tx-61"
+          ]
+        },
+        {
+          "height": 107,
+          "hash": "blk-107",
+          "prev": "blk-106",
+          "time": 1700004800,
+          "txs": [
+            "tx-coinbase-107"
+          ]
+        },
+        {
+          "height": 108,
+          "hash": "blk-108",
+          "prev": "blk-107",
+          "time": 1700005400,
+          "txs": [
+            "tx-coinbase-108"
+          ]
+        }
+      ]
+    },
+    "chain-regtest-B": {
+      "about": "the regtest chain after a rewrite deeper than six: from height 100 on, other blocks",
+      "network": 3,
+      "from_genesis": true,
+      "blocks": [
+        {
+          "height": 100,
+          "hash": "blk2-100",
+          "prev": "blk-99",
+          "time": 1700000600,
+          "txs": [
+            "tx2-coinbase-100"
+          ]
+        },
+        {
+          "height": 101,
+          "hash": "blk2-101",
+          "prev": "blk2-100",
+          "time": 1700001200,
+          "txs": [
+            "tx2-coinbase-101"
+          ]
+        },
+        {
+          "height": 102,
+          "hash": "blk2-102",
+          "prev": "blk2-101",
+          "time": 1700001800,
+          "txs": [
+            "tx2-coinbase-102"
+          ]
+        },
+        {
+          "height": 103,
+          "hash": "blk2-103",
+          "prev": "blk2-102",
+          "time": 1700002400,
+          "txs": [
+            "tx2-coinbase-103"
+          ]
+        },
+        {
+          "height": 104,
+          "hash": "blk2-104",
+          "prev": "blk2-103",
+          "time": 1700003000,
+          "txs": [
+            "tx2-coinbase-104"
+          ]
+        },
+        {
+          "height": 105,
+          "hash": "blk2-105",
+          "prev": "blk2-104",
+          "time": 1700003600,
+          "txs": [
+            "tx2-coinbase-105"
+          ]
+        },
+        {
+          "height": 106,
+          "hash": "blk2-106",
+          "prev": "blk2-105",
+          "time": 1700004200,
+          "txs": [
+            "tx2-coinbase-106"
+          ]
+        },
+        {
+          "height": 107,
+          "hash": "blk2-107",
+          "prev": "blk2-106",
+          "time": 1700004800,
+          "txs": [
+            "tx2-coinbase-107"
+          ]
+        },
+        {
+          "height": 108,
+          "hash": "blk2-108",
+          "prev": "blk2-107",
+          "time": 1700005400,
+          "txs": [
+            "tx2-coinbase-108"
+          ]
+        },
+        {
+          "height": 109,
+          "hash": "blk2-109",
+          "prev": "blk2-108",
+          "time": 1700006000,
+          "txs": [
+            "tx2-coinbase-109"
+          ]
+        },
+        {
+          "height": 110,
+          "hash": "blk2-110",
+          "prev": "blk2-109",
+          "time": 1700006600,
+          "txs": [
+            "tx2-coinbase-110"
+          ]
+        }
+      ]
+    },
+    "chain-regtest-low": {
+      "about": "the regtest chain as a reader behind hands it: blocks 90 to 99, the tip below the point asked about",
+      "network": 3,
+      "from_genesis": true,
+      "blocks": [
+        {
+          "height": 90,
+          "hash": "blk-90",
+          "prev": "blk-89",
+          "time": 1699994600,
+          "txs": [
+            "tx-coinbase-90"
+          ]
+        },
+        {
+          "height": 91,
+          "hash": "blk-91",
+          "prev": "blk-90",
+          "time": 1699995200,
+          "txs": [
+            "tx-coinbase-91"
+          ]
+        },
+        {
+          "height": 92,
+          "hash": "blk-92",
+          "prev": "blk-91",
+          "time": 1699995800,
+          "txs": [
+            "tx-coinbase-92"
+          ]
+        },
+        {
+          "height": 93,
+          "hash": "blk-93",
+          "prev": "blk-92",
+          "time": 1699996400,
+          "txs": [
+            "tx-coinbase-93"
+          ]
+        },
+        {
+          "height": 94,
+          "hash": "blk-94",
+          "prev": "blk-93",
+          "time": 1699997000,
+          "txs": [
+            "tx-coinbase-94"
+          ]
+        },
+        {
+          "height": 95,
+          "hash": "blk-95",
+          "prev": "blk-94",
+          "time": 1699997600,
+          "txs": [
+            "tx-coinbase-95"
+          ]
+        },
+        {
+          "height": 96,
+          "hash": "blk-96",
+          "prev": "blk-95",
+          "time": 1699998200,
+          "txs": [
+            "tx-coinbase-96"
+          ]
+        },
+        {
+          "height": 97,
+          "hash": "blk-97",
+          "prev": "blk-96",
+          "time": 1699998800,
+          "txs": [
+            "tx-coinbase-97"
+          ]
+        },
+        {
+          "height": 98,
+          "hash": "blk-98",
+          "prev": "blk-97",
+          "time": 1699999400,
+          "txs": [
+            "tx-coinbase-98"
+          ]
+        },
+        {
+          "height": 99,
+          "hash": "blk-99",
+          "prev": "blk-98",
+          "time": 1700000000,
+          "txs": [
+            "tx-coinbase-99"
+          ]
+        }
+      ]
+    },
+    "chain-regtest-broken": {
+      "about": "headers that do not chain: block 102 names a parent that is not block 101",
+      "network": 3,
+      "from_genesis": true,
+      "blocks": [
+        {
+          "height": 100,
+          "hash": "blk-100",
+          "prev": "blk-99",
+          "time": 1700000600,
+          "txs": [
+            "tx-coinbase-100",
+            "tx-7",
+            "tx-8"
+          ]
+        },
+        {
+          "height": 101,
+          "hash": "blk-101",
+          "prev": "blk-100",
+          "time": 1700000900,
+          "txs": [
+            "tx-coinbase-101",
+            "tx-11"
+          ]
+        },
+        {
+          "height": 102,
+          "hash": "blk-102",
+          "prev": "blk-elsewhere",
+          "time": 1700001800,
+          "txs": [
+            "tx-coinbase-102",
+            "tx-21",
+            "tx-22",
+            "tx-23"
+          ]
+        },
+        {
+          "height": 103,
+          "hash": "blk-103",
+          "prev": "blk-102",
+          "time": 1700002400,
+          "txs": [
+            "tx-coinbase-103",
+            "tx-31"
+          ]
+        },
+        {
+          "height": 104,
+          "hash": "blk-104",
+          "prev": "blk-103",
+          "time": 1700003000,
+          "txs": [
+            "tx-coinbase-104"
+          ]
+        },
+        {
+          "height": 105,
+          "hash": "blk-105",
+          "prev": "blk-104",
+          "time": 1700003600,
+          "txs": [
+            "tx-coinbase-105"
+          ]
+        },
+        {
+          "height": 106,
+          "hash": "blk-106",
+          "prev": "blk-105",
+          "time": 1700004200,
+          "txs": [
+            "tx-coinbase-106",
+            "tx-61"
+          ]
+        },
+        {
+          "height": 107,
+          "hash": "blk-107",
+          "prev": "blk-106",
+          "time": 1700004800,
+          "txs": [
+            "tx-coinbase-107"
+          ]
+        },
+        {
+          "height": 108,
+          "hash": "blk-108",
+          "prev": "blk-107",
+          "time": 1700005400,
+          "txs": [
+            "tx-coinbase-108"
+          ]
+        }
+      ]
+    },
+    "chain-signet-A": {
+      "about": "the signet chain as header source H2 hands it: blocks 100 to 110, from the signet genesis",
+      "network": 2,
+      "from_genesis": true,
+      "blocks": [
+        {
+          "height": 100,
+          "hash": "sblk-100",
+          "prev": "sblk-99",
+          "time": 1700000600,
+          "txs": [
+            "stx-coinbase-100",
+            "stx-5"
+          ]
+        },
+        {
+          "height": 101,
+          "hash": "sblk-101",
+          "prev": "sblk-100",
+          "time": 1700001200,
+          "txs": [
+            "stx-coinbase-101"
+          ]
+        },
+        {
+          "height": 102,
+          "hash": "sblk-102",
+          "prev": "sblk-101",
+          "time": 1700001800,
+          "txs": [
+            "stx-coinbase-102"
+          ]
+        },
+        {
+          "height": 103,
+          "hash": "sblk-103",
+          "prev": "sblk-102",
+          "time": 1700002400,
+          "txs": [
+            "stx-coinbase-103"
+          ]
+        },
+        {
+          "height": 104,
+          "hash": "sblk-104",
+          "prev": "sblk-103",
+          "time": 1700003000,
+          "txs": [
+            "stx-coinbase-104"
+          ]
+        },
+        {
+          "height": 105,
+          "hash": "sblk-105",
+          "prev": "sblk-104",
+          "time": 1700003600,
+          "txs": [
+            "stx-coinbase-105"
+          ]
+        },
+        {
+          "height": 106,
+          "hash": "sblk-106",
+          "prev": "sblk-105",
+          "time": 1700004200,
+          "txs": [
+            "stx-coinbase-106"
+          ]
+        },
+        {
+          "height": 107,
+          "hash": "sblk-107",
+          "prev": "sblk-106",
+          "time": 1700004800,
+          "txs": [
+            "stx-coinbase-107"
+          ]
+        },
+        {
+          "height": 108,
+          "hash": "sblk-108",
+          "prev": "sblk-107",
+          "time": 1700005400,
+          "txs": [
+            "stx-coinbase-108"
+          ]
+        },
+        {
+          "height": 109,
+          "hash": "sblk-109",
+          "prev": "sblk-108",
+          "time": 1700006000,
+          "txs": [
+            "stx-coinbase-109"
+          ]
+        },
+        {
+          "height": 110,
+          "hash": "sblk-110",
+          "prev": "sblk-109",
+          "time": 1700006600,
+          "txs": [
+            "stx-coinbase-110"
+          ]
+        }
+      ]
+    }
+  },
+  "server_chains": {
+    "server-S1-chain": {
+      "about": "server S1's identity chain as the client holds it: the genesis bound key-S1-1, one counting rotation since bound key-S1-2; not ended",
+      "identity": "server-S1",
+      "keys_bound": [
+        "key-S1-1",
+        "key-S1-2"
+      ],
+      "current_key": "key-S1-2",
+      "ended": false
+    },
+    "server-S1-ended": {
+      "about": "server S1's identity chain after its end: the same keys bound, the ending rotation counting",
+      "identity": "server-S1",
+      "keys_bound": [
+        "key-S1-1",
+        "key-S1-2"
+      ],
+      "current_key": null,
+      "ended": true
+    },
+    "server-S2-chain": {
+      "about": "server S2's identity chain: the genesis bound key-S2-1; not ended",
+      "identity": "server-S2",
+      "keys_bound": [
+        "key-S2-1"
+      ],
+      "current_key": "key-S2-1",
+      "ended": false
+    },
+    "server-S2-ended": {
+      "about": "server S2's identity chain after its end: the genesis bound key-S2-1, no rotation but the ending one, which counts",
+      "identity": "server-S2",
+      "keys_bound": [
+        "key-S2-1"
+      ],
+      "current_key": null,
+      "ended": true
+    },
+    "server-S1-objection": {
+      "about": "server S1's identity chain as the client now holds it: a homeless rotation had bound key-S1-3 and counted, and an old home's objection is now held, so it no longer counts (Identity, rule 45)",
+      "identity": "server-S1",
+      "keys_bound": [
+        "key-S1-1",
+        "key-S1-2"
+      ],
+      "keys_no_longer_bound": [
+        "key-S1-3"
+      ],
+      "current_key": "key-S1-2",
+      "ended": false
+    }
+  },
+  "proofs": {
+    "proof-a": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-a",
+      "blind": "blind-a",
+      "index": 0,
+      "count": 2,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-7",
+      "output": 0,
+      "block": {
+        "hash": "blk-100",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-b": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-b",
+      "blind": "blind-b",
+      "index": 0,
+      "count": 1,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-22",
+      "output": 0,
+      "block": {
+        "hash": "blk-102",
+        "index": 2,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-c": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-c",
+      "blind": "blind-c",
+      "index": 0,
+      "count": 1,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-21",
+      "output": 0,
+      "block": {
+        "hash": "blk-102",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-d": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-d",
+      "blind": "blind-d",
+      "index": 0,
+      "count": 1,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-23",
+      "output": 1,
+      "block": {
+        "hash": "blk-102",
+        "index": 3,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-e": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-e",
+      "blind": "blind-e",
+      "index": 0,
+      "count": 2,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-7",
+      "output": 0,
+      "block": {
+        "hash": "blk-100",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-f": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-f",
+      "blind": "blind-f",
+      "index": 1,
+      "count": 2,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-7",
+      "output": 0,
+      "block": {
+        "hash": "blk-100",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-g": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-g",
+      "blind": "blind-g",
+      "index": 0,
+      "count": 1,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-61",
+      "output": 0,
+      "block": {
+        "hash": "blk-106",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-h": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-h",
+      "blind": "blind-h",
+      "index": 0,
+      "count": 1,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-11",
+      "output": 0,
+      "block": {
+        "hash": "blk-101",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-j": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-j",
+      "blind": "blind-j",
+      "index": 0,
+      "count": 1,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-31",
+      "output": 0,
+      "block": {
+        "hash": "blk-103",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-s": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-s",
+      "blind": "blind-s",
+      "index": 0,
+      "count": 1,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "stx-5",
+      "output": 0,
+      "block": {
+        "hash": "sblk-100",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-malformed": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "not in its form: tx is two transactions, header 79 bytes",
+      "act": "act-a"
+    },
+    "proof-a-leaf-fails": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-a",
+      "blind": "blind-wrong",
+      "index": 0,
+      "count": 2,
+      "leaf_to_root": "fails: the leaf with this blind is not under the root",
+      "root_in_output": "passes",
+      "tx": "tx-7",
+      "output": 0,
+      "block": {
+        "hash": "blk-100",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "proof-a-wrong-index": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-a",
+      "blind": "blind-a",
+      "index": 0,
+      "count": 2,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-7",
+      "output": 0,
+      "block": {
+        "hash": "blk-100",
+        "index": 2,
+        "path_to_root": "fails: tx-7 is not at position 2"
+      }
+    },
+    "proof-a-other-block": {
+      "module": "mod-bitcoin-clock-draft-5",
+      "form": "well-formed",
+      "act": "act-a",
+      "blind": "blind-a",
+      "index": 0,
+      "count": 2,
+      "leaf_to_root": "passes",
+      "root_in_output": "passes",
+      "tx": "tx-7",
+      "output": 0,
+      "block": {
+        "hash": "blk2-100",
+        "index": 1,
+        "path_to_root": "passes"
+      }
+    },
+    "stamp-a": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "well-formed: 64 bytes",
+      "act": "act-a",
+      "time": 1700000100,
+      "signer_key": "key-S1-1",
+      "signature_verifies": true
+    },
+    "stamp-b": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "well-formed: 64 bytes",
+      "act": "act-b",
+      "time": 1700000101,
+      "signer_key": "key-S1-1",
+      "signature_verifies": true
+    },
+    "stamp-c": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "well-formed: 64 bytes",
+      "act": "act-c",
+      "time": 1700000101,
+      "signer_key": "key-S1-1",
+      "signature_verifies": true
+    },
+    "stamp-d": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "well-formed: 64 bytes",
+      "act": "act-d",
+      "time": 1700000160,
+      "signer_key": "key-S1-2",
+      "signature_verifies": true
+    },
+    "stamp-a-by-S2": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "well-formed: 64 bytes",
+      "act": "act-a",
+      "time": 1700000100,
+      "signer_key": "key-S2-1",
+      "signature_verifies": true
+    },
+    "stamp-a-bad-signature": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "well-formed: 64 bytes",
+      "act": "act-a",
+      "time": 1700000100,
+      "signer_key": "key-S1-1",
+      "signature_verifies": false
+    },
+    "stamp-malformed": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "not in its form: 63 bytes",
+      "act": "act-a",
+      "time": 1700000100
+    },
+    "stamp-a-old-key": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "well-formed: 64 bytes",
+      "act": "act-a",
+      "time": 1700000100,
+      "signer_key": "key-S1-1",
+      "signature_verifies": true
+    },
+    "stamp-e-old-key-later": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "well-formed: 64 bytes",
+      "act": "act-e",
+      "time": 1700001000,
+      "signer_key": "key-S1-1",
+      "signature_verifies": true
+    },
+    "stamp-b-key-S1-3": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "well-formed: 64 bytes",
+      "act": "act-b",
+      "time": 1700000300,
+      "signer_key": "key-S1-3",
+      "signature_verifies": true
+    },
+    "stamp-act-as-proof": {
+      "module": "mod-timestamp-clock-draft-4",
+      "form": "not in its form: a stamp act's id and a place in it, not 64 bytes",
+      "act": "act-a",
+      "time": 1700000100,
+      "stamp_act": "stamp-act-S1-1"
+    }
+  },
+  "publications": {
+    "stamp-act-S1-1": {
+      "about": "an act of server S1 of this Module's type 1, the stamp act, in draft 2's form: what the server publishes of its log. Whether the act itself is valid is the verifier's to answer, in the frame's words (Development, rule 16), which no case here expects",
+      "spec": "mod-timestamp-clock-draft-4",
+      "type": 1,
+      "signer": "server-S1",
+      "time": 1700000100,
+      "acts": [
+        "act-a"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "an act entered in block 100, read on the chain header source H1 hands (tip 108): entered at its point, the header source named as the trusted party",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "entered",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "trusted": "header-source-H1"
+      },
+      "rule": "B6",
+      "also": [
+        "B3",
+        "B4",
+        "B5",
+        "B10"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 12",
+        "rule 16"
+      ]
+    },
+    {
+      "id": "B02",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "two acts in two blocks, heights 100 and 102: ordered by height, the lower first",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carriers": [
+        {
+          "record": "rec-regtest",
+          "act": "act-a",
+          "point": [
+            100,
+            "blk-100"
+          ],
+          "proof": "proof-a"
+        },
+        {
+          "record": "rec-regtest",
+          "act": "act-b",
+          "point": [
+            102,
+            "blk-102"
+          ],
+          "proof": "proof-b"
+        }
+      ],
+      "question": {
+        "ask": "order",
+        "acts": [
+          "act-a",
+          "act-b"
+        ]
+      },
+      "expected": {
+        "answer": "ordered",
+        "first": "act-a",
+        "by": "height"
+      },
+      "rule": "B8",
+      "also": [
+        "B1",
+        "B6"
+      ],
+      "cmip": [
+        "rule 19"
+      ]
+    },
+    {
+      "id": "B03",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "two acts in one block, 102, in two transactions at positions 1 and 3: ordered by the position in the block",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carriers": [
+        {
+          "record": "rec-regtest",
+          "act": "act-d",
+          "point": [
+            102,
+            "blk-102"
+          ],
+          "proof": "proof-d"
+        },
+        {
+          "record": "rec-regtest",
+          "act": "act-c",
+          "point": [
+            102,
+            "blk-102"
+          ],
+          "proof": "proof-c"
+        }
+      ],
+      "question": {
+        "ask": "order",
+        "acts": [
+          "act-d",
+          "act-c"
+        ]
+      },
+      "expected": {
+        "answer": "ordered",
+        "first": "act-c",
+        "by": "position in the block"
+      },
+      "rule": "B8",
+      "also": [
+        "B4"
+      ],
+      "cmip": [
+        "rule 19"
+      ]
+    },
+    {
+      "id": "B04",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "two acts in one transaction, two leaves of one batch in block 100: at one point and one position, not ordered by this Module (the cMIP orders them by knots, else not shown)",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carriers": [
+        {
+          "record": "rec-regtest",
+          "act": "act-e",
+          "point": [
+            100,
+            "blk-100"
+          ],
+          "proof": "proof-e"
+        },
+        {
+          "record": "rec-regtest",
+          "act": "act-f",
+          "point": [
+            100,
+            "blk-100"
+          ],
+          "proof": "proof-f"
+        }
+      ],
+      "question": {
+        "ask": "order",
+        "acts": [
+          "act-e",
+          "act-f"
+        ]
+      },
+      "expected": {
+        "answer": "not ordered",
+        "reason": "one transaction: one point and one position"
+      },
+      "rule": "B8",
+      "also": [
+        "B3"
+      ],
+      "cmip": [
+        "rule 19",
+        "rule 5.4.5"
+      ]
+    },
+    {
+      "id": "B05",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "the span from block 100 to block 106: six blocks, b.height - a.height",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "question": {
+        "ask": "span",
+        "from": [
+          100,
+          "blk-100"
+        ],
+        "to": [
+          106,
+          "blk-106"
+        ]
+      },
+      "expected": {
+        "answer": "span",
+        "count": 6,
+        "unit": "blocks"
+      },
+      "rule": "B9",
+      "also": [
+        "B1",
+        "B11"
+      ],
+      "cmip": [
+        "rule 14"
+      ]
+    },
+    {
+      "id": "B06",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "an act entered in block 106 on a chain whose tip is 108: three headers from the block to the tip, fewer than six: pending",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-g",
+        "point": [
+          106,
+          "blk-106"
+        ],
+        "proof": "proof-g"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "pending",
+        "point": [
+          106,
+          "blk-106"
+        ],
+        "depth": 3,
+        "trusted": "header-source-H1"
+      },
+      "rule": "B10",
+      "also": [
+        "B6",
+        "B7"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "B07",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "no chain handed: cannot tell, whatever the proof",
+      "handed": {
+        "chain": null,
+        "header_source": null
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "cannot tell",
+        "reason": "no chain handed"
+      },
+      "rule": "B5",
+      "also": [
+        "B6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 18"
+      ]
+    },
+    {
+      "id": "B08",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "a rewrite deeper than the depth: the chain now handed holds another block at height 100; the proof this Module once answered entered for is not entered on the chain followed: the stated cost of rule B10",
+      "handed": {
+        "chain": "chain-regtest-B",
+        "header_source": "header-source-H1",
+        "earlier_answer_on_old_chain": "entered"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "the block is not on the chain followed",
+        "trusted": "header-source-H1"
+      },
+      "rule": "B10",
+      "also": [
+        "B6",
+        "B5"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17",
+        "rule 4"
+      ]
+    },
+    {
+      "id": "B09",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "block 101's time is earlier than block 100's: the point is the height, never the block's time, so the act in block 100 is first",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carriers": [
+        {
+          "record": "rec-regtest",
+          "act": "act-h",
+          "point": [
+            101,
+            "blk-101"
+          ],
+          "proof": "proof-h"
+        },
+        {
+          "record": "rec-regtest",
+          "act": "act-a",
+          "point": [
+            100,
+            "blk-100"
+          ],
+          "proof": "proof-a"
+        }
+      ],
+      "question": {
+        "ask": "order",
+        "acts": [
+          "act-h",
+          "act-a"
+        ]
+      },
+      "expected": {
+        "answer": "ordered",
+        "first": "act-a",
+        "by": "height"
+      },
+      "rule": "B1",
+      "also": [
+        "B8"
+      ],
+      "cmip": [
+        "rule 19"
+      ]
+    },
+    {
+      "id": "B10",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "an act that names block 100 by its hash in refs, with no carrier: a knot or a reference, not an anchoring; the block says nothing of it",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "act": {
+        "id": "act-k",
+        "refs": [
+          "blk-100"
+        ],
+        "words": "made after block blk-100"
+      },
+      "question": {
+        "ask": "knot",
+        "act": "act-k"
+      },
+      "expected": {
+        "answer": "not an anchoring",
+        "reason": "no carrier: a naming is a knot or a reference"
+      },
+      "rule": "B12",
+      "also": [],
+      "cmip": [
+        "rule 23",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "B11",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "the same entry read by a reader with its own node: entered, no trusted party, \"own node\"",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "own node"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "entered",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "trusted": "own node"
+      },
+      "rule": "B5",
+      "also": [
+        "B6"
+      ],
+      "cmip": [
+        "rule 12"
+      ]
+    },
+    {
+      "id": "B12",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "a signet chain handed for a regtest record: another network's chain, cannot tell; one record per network",
+      "handed": {
+        "chain": "chain-signet-A",
+        "header_source": "header-source-H2"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "cannot tell",
+        "reason": "the chain handed is another network's"
+      },
+      "rule": "B2",
+      "also": [
+        "B5"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 13"
+      ]
+    },
+    {
+      "id": "B13",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "a chain whose tip, 99, is below the point asked about, 100: the record handed does not reach the point, cannot tell",
+      "handed": {
+        "chain": "chain-regtest-low",
+        "header_source": "header-source-H1"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "cannot tell",
+        "reason": "the chain handed does not reach the point"
+      },
+      "rule": "B5",
+      "also": [
+        "B6",
+        "B7"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 18"
+      ]
+    },
+    {
+      "id": "B14",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "a proof not in its form: not entered, \"the proof shows no entry\" (the word: the Dubsar Suite lead, 30 December, on DubPay's question 3, to check)",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-malformed"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "the proof shows no entry",
+        "trusted": "header-source-H1"
+      },
+      "rule": "B4",
+      "also": [
+        "B6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "B15",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "a proof whose leaf, with the blind it carries, is not under the root the output commits to: not entered",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a-leaf-fails"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "the leaf is not under the root",
+        "trusted": "header-source-H1"
+      },
+      "rule": "B3",
+      "also": [
+        "B6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "B16",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "the reach: the last header of the chain handed, block 108",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "question": {
+        "ask": "reach"
+      },
+      "expected": {
+        "answer": "reach",
+        "point": [
+          108,
+          "blk-108"
+        ],
+        "trusted": "header-source-H1"
+      },
+      "rule": "B7",
+      "also": [
+        "B5"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 15"
+      ]
+    },
+    {
+      "id": "B17",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-signet",
+      "about": "the signet record, the second network tested: an act entered in signet block 100 on the chain header source H2 hands (tip 110)",
+      "handed": {
+        "chain": "chain-signet-A",
+        "header_source": "header-source-H2"
+      },
+      "carrier": {
+        "record": "rec-signet",
+        "act": "act-s",
+        "point": [
+          100,
+          "sblk-100"
+        ],
+        "proof": "proof-s"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "entered",
+        "point": [
+          100,
+          "sblk-100"
+        ],
+        "trusted": "header-source-H2"
+      },
+      "rule": "B2",
+      "also": [
+        "B6"
+      ],
+      "cmip": [
+        "rule 1",
+        "rule 11"
+      ]
+    },
+    {
+      "id": "B18",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "headers that do not chain, block 102 naming a parent that is not block 101: the chain cannot be read, cannot tell",
+      "handed": {
+        "chain": "chain-regtest-broken",
+        "header_source": "header-source-H1"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "cannot tell",
+        "reason": "the chain handed cannot be read"
+      },
+      "rule": "B5",
+      "also": [
+        "B6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 18"
+      ]
+    },
+    {
+      "id": "B19",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "an order asked between an entered act (block 100) and a pending one (block 106): this Module orders entries only; no order while one is pending",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carriers": [
+        {
+          "record": "rec-regtest",
+          "act": "act-a",
+          "point": [
+            100,
+            "blk-100"
+          ],
+          "proof": "proof-a"
+        },
+        {
+          "record": "rec-regtest",
+          "act": "act-g",
+          "point": [
+            106,
+            "blk-106"
+          ],
+          "proof": "proof-g"
+        }
+      ],
+      "question": {
+        "ask": "order",
+        "acts": [
+          "act-a",
+          "act-g"
+        ]
+      },
+      "expected": {
+        "answer": "no order",
+        "reason": "act-g: pending"
+      },
+      "rule": "B8",
+      "also": [
+        "B10"
+      ],
+      "cmip": [
+        "rule 19",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "B20",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "a span asked from block 106 back to block 100: the first point is after the second, and the cMIP's rule 14 gives no span for it",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "question": {
+        "ask": "span",
+        "from": [
+          106,
+          "blk-106"
+        ],
+        "to": [
+          100,
+          "blk-100"
+        ]
+      },
+      "expected": {
+        "answer": "no span",
+        "reason": "the first point is after the second"
+      },
+      "rule": "B9",
+      "also": [
+        "B8"
+      ],
+      "cmip": [
+        "rule 14"
+      ]
+    },
+    {
+      "id": "B21",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "a proof whose transaction is not at the position in the block it names: not entered",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a-wrong-index"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "the transaction is not at that position in the block",
+        "trusted": "header-source-H1"
+      },
+      "rule": "B4",
+      "also": [
+        "B6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "B22",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "two carriers for one act at two points, blocks 100 and 102: the Module's comparison gives the earlier, which the cMIP's rule 4 lets stand",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "question": {
+        "ask": "compare",
+        "points": [
+          [
+            102,
+            "blk-102"
+          ],
+          [
+            100,
+            "blk-100"
+          ]
+        ]
+      },
+      "expected": {
+        "answer": "earlier",
+        "point": [
+          100,
+          "blk-100"
+        ]
+      },
+      "rule": "B8",
+      "also": [
+        "B1"
+      ],
+      "cmip": [
+        "rule 4",
+        "rule 19"
+      ]
+    },
+    {
+      "id": "B23",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "the margin: none; a point is exactly its block",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "question": {
+        "ask": "margin"
+      },
+      "expected": {
+        "answer": "no margin"
+      },
+      "rule": "B11",
+      "also": [
+        "B9"
+      ],
+      "cmip": [
+        "rule 10",
+        "rule 14"
+      ]
+    },
+    {
+      "id": "B24",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "an act entered in block 103 on a chain whose tip is 108: six headers from the block to the tip, the block counted: entered, exactly at the depth",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-j",
+        "point": [
+          103,
+          "blk-103"
+        ],
+        "proof": "proof-j"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "entered",
+        "point": [
+          103,
+          "blk-103"
+        ],
+        "trusted": "header-source-H1"
+      },
+      "rule": "B10",
+      "also": [
+        "B6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 16"
+      ]
+    },
+    {
+      "id": "B25",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "a proof whose header is another block's than the point names: not entered, the block is not on the chain followed",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-a",
+        "point": [
+          100,
+          "blk-100"
+        ],
+        "proof": "proof-a-other-block"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "the block is not on the chain followed",
+        "trusted": "header-source-H1"
+      },
+      "rule": "B6",
+      "also": [
+        "B4"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "B26",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "two entries on two records, regtest and signet: two networks never compare; not this Module's answer (the cMIP, rule 13)",
+      "handed": {
+        "chain": "chain-regtest-A",
+        "header_source": "header-source-H1"
+      },
+      "carriers": [
+        {
+          "record": "rec-regtest",
+          "act": "act-a",
+          "point": [
+            100,
+            "blk-100"
+          ],
+          "proof": "proof-a"
+        },
+        {
+          "record": "rec-signet",
+          "act": "act-s",
+          "point": [
+            100,
+            "sblk-100"
+          ],
+          "proof": "proof-s"
+        }
+      ],
+      "question": {
+        "ask": "order",
+        "acts": [
+          "act-a",
+          "act-s"
+        ]
+      },
+      "expected": {
+        "answer": "not this Module's answer",
+        "reason": "two records"
+      },
+      "rule": "B2",
+      "also": [
+        "B8"
+      ],
+      "cmip": [
+        "rule 13",
+        "rule 20"
+      ]
+    },
+    {
+      "id": "B27",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "the reach with no chain handed: cannot tell",
+      "handed": {
+        "chain": null,
+        "header_source": null
+      },
+      "question": {
+        "ask": "reach"
+      },
+      "expected": {
+        "answer": "cannot tell",
+        "reason": "no chain handed"
+      },
+      "rule": "B7",
+      "also": [
+        "B5"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 15"
+      ]
+    },
+    {
+      "id": "B28",
+      "module": "mod-bitcoin-clock-draft-5",
+      "record": "rec-regtest",
+      "about": "an act whose block the chain followed no longer carries: act-b was entered in block 102 of the old chain and nowhere else, and the chain now handed holds another block at 102: not entered, in this Module's words; that the act is unanchored from then is the verifier's, under \"then\" (rule B10, K4)",
+      "handed": {
+        "chain": "chain-regtest-B",
+        "header_source": "header-source-H1",
+        "earlier_answer_on_old_chain": "entered"
+      },
+      "carrier": {
+        "record": "rec-regtest",
+        "act": "act-b",
+        "point": [
+          102,
+          "blk-102"
+        ],
+        "proof": "proof-b"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "the block is not on the chain followed",
+        "trusted": "header-source-H1"
+      },
+      "then": {
+        "who": "the verifier",
+        "rule": "Agreements, 5.9.5",
+        "sentence": "An act is anchored as the task answers from the record as the verifier now holds it: where that record no longer carries the act, the act is unanchored from then, and every answer that rested on its anchoring is read again; at what depth of its record a Module answers anchored is the Module's, and its stated cost."
+      },
+      "rule": "B10",
+      "also": [
+        "B6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17",
+        "rule 4"
+      ]
+    },
+    {
+      "id": "T01",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a stamp of server S1 over act-a at second 1700000100, the chain handed binding the key that signed: entered at that second, the server named",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "entered",
+        "point": 1700000100,
+        "trusted": "server-S1"
+      },
+      "rule": "T6",
+      "also": [
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 12",
+        "rule 16"
+      ]
+    },
+    {
+      "id": "T02",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "two stamps at two seconds, 1700000100 and 1700000101: ordered by time",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carriers": [
+        {
+          "record": "rec-server-S1",
+          "act": "act-b",
+          "point": 1700000101,
+          "proof": "stamp-b"
+        },
+        {
+          "record": "rec-server-S1",
+          "act": "act-a",
+          "point": 1700000100,
+          "proof": "stamp-a"
+        }
+      ],
+      "question": {
+        "ask": "order",
+        "acts": [
+          "act-b",
+          "act-a"
+        ]
+      },
+      "expected": {
+        "answer": "ordered",
+        "first": "act-a",
+        "by": "time"
+      },
+      "rule": "T8",
+      "also": [
+        "T1",
+        "T6"
+      ],
+      "cmip": [
+        "rule 19"
+      ]
+    },
+    {
+      "id": "T03",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "two stamps at one second, 1700000101: at one point, not ordered by this Module (the cMIP orders them by knots, else not shown)",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carriers": [
+        {
+          "record": "rec-server-S1",
+          "act": "act-b",
+          "point": 1700000101,
+          "proof": "stamp-b"
+        },
+        {
+          "record": "rec-server-S1",
+          "act": "act-c",
+          "point": 1700000101,
+          "proof": "stamp-c"
+        }
+      ],
+      "question": {
+        "ask": "order",
+        "acts": [
+          "act-b",
+          "act-c"
+        ]
+      },
+      "expected": {
+        "answer": "not ordered",
+        "reason": "one second: one point"
+      },
+      "rule": "T8",
+      "also": [],
+      "cmip": [
+        "rule 19",
+        "rule 5.4.5"
+      ]
+    },
+    {
+      "id": "T04",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a carrier whose record is server S2's log, under Terms that name server S1's: another record, not this Module's answer under these Terms (the cMIP, rule 20, per anchoring)",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carrier": {
+        "record": "rec-server-S2",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-a-by-S2"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not this Module's answer",
+        "reason": "another record"
+      },
+      "rule": "T2",
+      "also": [
+        "T8"
+      ],
+      "cmip": [
+        "rule 20",
+        "rule 13"
+      ]
+    },
+    {
+      "id": "T05",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a stamp signed by a key of server S2, carried for server S1's record: no key of S1 signed it, not entered",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-a-by-S2"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "no key of the server signed it",
+        "trusted": "server-S1"
+      },
+      "rule": "T2",
+      "also": [
+        "T6",
+        "T10"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "T06",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "the server has ended since the stamp: the key that signed was bound by a counting chain act, and a stamp is no act for an end to reach: entered, the end given beside the answer as the stated cost of rule T10",
+      "handed": {
+        "server_chain": "server-S1-ended"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-d",
+        "point": 1700000160,
+        "proof": "stamp-d"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "entered",
+        "point": 1700000160,
+        "trusted": "server-S1",
+        "note": "the server has ended"
+      },
+      "rule": "T10",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 12"
+      ]
+    },
+    {
+      "id": "T07",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "the reach from a stamp over no act: the server's latest stamp handed is one over null at 1700000900, later than every stamp over an act",
+      "handed": {
+        "server_chain": "server-S1-chain",
+        "stamps": [
+          {
+            "act": "act-a",
+            "time": 1700000100,
+            "signer_key": "key-S1-1",
+            "signature_verifies": true
+          },
+          {
+            "act": null,
+            "time": 1700000900,
+            "signer_key": "key-S1-2",
+            "signature_verifies": true
+          }
+        ]
+      },
+      "question": {
+        "ask": "reach"
+      },
+      "expected": {
+        "answer": "reach",
+        "point": 1700000900,
+        "trusted": "server-S1"
+      },
+      "rule": "T7",
+      "also": [
+        "T3"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 15"
+      ]
+    },
+    {
+      "id": "T08",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "the span from second 1700000100 to second 1700000160: sixty seconds, b - a",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "question": {
+        "ask": "span",
+        "from": 1700000100,
+        "to": 1700000160
+      },
+      "expected": {
+        "answer": "span",
+        "count": 60,
+        "unit": "seconds"
+      },
+      "rule": "T9",
+      "also": [
+        "T1",
+        "T11"
+      ],
+      "cmip": [
+        "rule 14"
+      ]
+    },
+    {
+      "id": "T09",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "no identity chain of the server handed: cannot tell, whatever the proof",
+      "handed": {
+        "server_chain": null
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "cannot tell",
+        "reason": "no chain of the server handed"
+      },
+      "rule": "T5",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 18"
+      ]
+    },
+    {
+      "id": "T10",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a signature that does not verify under any key the server's chain bound: not entered",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-a-bad-signature"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "no key of the server signed it",
+        "trusted": "server-S1"
+      },
+      "rule": "T6",
+      "also": [
+        "T4"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "T11",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "an act that names server S1 and a time in its words, with no carrier: a knot or a reference, not an anchoring; the server's log says nothing of it",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "act": {
+        "id": "act-n",
+        "refs": [],
+        "words": "stamped by server-S1 at 1700000100"
+      },
+      "question": {
+        "ask": "knot",
+        "act": "act-n"
+      },
+      "expected": {
+        "answer": "not an anchoring",
+        "reason": "no carrier: a naming is a knot or a reference"
+      },
+      "rule": "T12",
+      "also": [],
+      "cmip": [
+        "rule 23",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "T12",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a client sorts a feed by server S1's stamps with no Terms naming the record: the client's own ordering, no task asked, no answer of the core or of this Module",
+      "handed": {
+        "server_chain": "server-S1-chain",
+        "stamps": [
+          {
+            "act": "act-a",
+            "time": 1700000100,
+            "signer_key": "key-S1-1",
+            "signature_verifies": true
+          },
+          {
+            "act": "act-b",
+            "time": 1700000101,
+            "signer_key": "key-S1-1",
+            "signature_verifies": true
+          }
+        ]
+      },
+      "question": {
+        "ask": "feed",
+        "terms": null
+      },
+      "expected": {
+        "answer": "the client's own ordering",
+        "reason": "no Terms name the record: no task asked"
+      },
+      "rule": "T12",
+      "also": [],
+      "cmip": [
+        "rule 22"
+      ]
+    },
+    {
+      "id": "T13",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a stamp under key-S1-1, which a counting rotation has since replaced by key-S1-2: the key was bound by a counting chain act, and a rotation cannot leave a stamp out: entered, the rotation given beside the answer as the stated cost of rule T10",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-a-old-key"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "entered",
+        "point": 1700000100,
+        "trusted": "server-S1",
+        "note": "the server has rotated since"
+      },
+      "rule": "T10",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 12"
+      ]
+    },
+    {
+      "id": "T14",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a proof not in its form, 63 bytes: not entered, \"the proof shows no entry\" (the word: the Dubsar Suite lead, 30 December, on DubPay's question 3, to check)",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-malformed"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "the proof shows no entry",
+        "trusted": "server-S1"
+      },
+      "rule": "T4",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "T15",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a carrier whose point, 1700000200, is not the time the server signed with act-a, 1700000100: the signature is over another pair, not entered",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000200,
+        "proof": "stamp-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "no key of the server signed it",
+        "trusted": "server-S1"
+      },
+      "rule": "T3",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "T16",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a carrier whose point is not a whole number of seconds: no point of this record, the proof shows no entry",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000100.5,
+        "proof": "stamp-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "the proof shows no entry",
+        "trusted": "server-S1"
+      },
+      "rule": "T1",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 10",
+        "rule 11"
+      ]
+    },
+    {
+      "id": "T17",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "an order asked across two servers' records: two records never compare; not this Module's answer (the cMIP, rule 13)",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "carriers": [
+        {
+          "record": "rec-server-S1",
+          "act": "act-a",
+          "point": 1700000100,
+          "proof": "stamp-a"
+        },
+        {
+          "record": "rec-server-S2",
+          "act": "act-a",
+          "point": 1700000100,
+          "proof": "stamp-a-by-S2"
+        }
+      ],
+      "question": {
+        "ask": "order",
+        "acts": [
+          "act-a",
+          "act-a"
+        ]
+      },
+      "expected": {
+        "answer": "not this Module's answer",
+        "reason": "two records"
+      },
+      "rule": "T8",
+      "also": [
+        "T2"
+      ],
+      "cmip": [
+        "rule 13",
+        "rule 20"
+      ]
+    },
+    {
+      "id": "T18",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "two points, 1700000160 and 1700000100: the earlier is the lower",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "question": {
+        "ask": "compare",
+        "points": [
+          1700000160,
+          1700000100
+        ]
+      },
+      "expected": {
+        "answer": "earlier",
+        "point": 1700000100
+      },
+      "rule": "T8",
+      "also": [
+        "T1"
+      ],
+      "cmip": [
+        "rule 4",
+        "rule 19"
+      ]
+    },
+    {
+      "id": "T19",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "the margin: none; a point is exactly the second the server wrote",
+      "handed": {
+        "server_chain": "server-S1-chain"
+      },
+      "question": {
+        "ask": "margin"
+      },
+      "expected": {
+        "answer": "no margin"
+      },
+      "rule": "T11",
+      "also": [
+        "T9"
+      ],
+      "cmip": [
+        "rule 10",
+        "rule 14"
+      ]
+    },
+    {
+      "id": "T20",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "the reach from the latest stamp over an act, no stamp over no act handed: 1700000160",
+      "handed": {
+        "server_chain": "server-S1-chain",
+        "stamps": [
+          {
+            "act": "act-a",
+            "time": 1700000100,
+            "signer_key": "key-S1-1",
+            "signature_verifies": true
+          },
+          {
+            "act": "act-d",
+            "time": 1700000160,
+            "signer_key": "key-S1-2",
+            "signature_verifies": true
+          }
+        ]
+      },
+      "question": {
+        "ask": "reach"
+      },
+      "expected": {
+        "answer": "reach",
+        "point": 1700000160,
+        "trusted": "server-S1"
+      },
+      "rule": "T7",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 15"
+      ]
+    },
+    {
+      "id": "T21",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "server S2's identity chain handed for server S1's record: another identity's chain, cannot tell",
+      "handed": {
+        "server_chain": "server-S2-chain"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-a"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "cannot tell",
+        "reason": "the chain handed is another identity's"
+      },
+      "rule": "T5",
+      "also": [
+        "T2"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 18"
+      ]
+    },
+    {
+      "id": "T22",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "the reach with no stamp of the server handed: cannot tell",
+      "handed": {
+        "server_chain": "server-S1-chain",
+        "stamps": []
+      },
+      "question": {
+        "ask": "reach"
+      },
+      "expected": {
+        "answer": "cannot tell",
+        "reason": "no stamp of the server handed"
+      },
+      "rule": "T7",
+      "also": [
+        "T5"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 15"
+      ]
+    },
+    {
+      "id": "T23",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a stamp whose signature does not verify, handed among the stamps for the reach: it gives no reach; the reach is the latest that verifies",
+      "handed": {
+        "server_chain": "server-S1-chain",
+        "stamps": [
+          {
+            "act": "act-a",
+            "time": 1700000100,
+            "signer_key": "key-S1-1",
+            "signature_verifies": true
+          },
+          {
+            "act": null,
+            "time": 1700009999,
+            "signer_key": "key-S1-2",
+            "signature_verifies": false
+          }
+        ]
+      },
+      "question": {
+        "ask": "reach"
+      },
+      "expected": {
+        "answer": "reach",
+        "point": 1700000100,
+        "trusted": "server-S1"
+      },
+      "rule": "T7",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 15"
+      ]
+    },
+    {
+      "id": "T24",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "the stated cost of rule T10 in one case: a stamp under key-S1-1, which the server has since rotated away from, at a time later than a stamp already signed under key-S1-2: every bound key counts, so it is entered, the rotation given beside the answer as the chain's fact (this Module's statement under K1)",
+      "handed": {
+        "server_chain": "server-S1-chain",
+        "stamps": [
+          {
+            "act": null,
+            "time": 1700000900,
+            "signer_key": "key-S1-2",
+            "signature_verifies": true
+          }
+        ]
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-e",
+        "point": 1700001000,
+        "proof": "stamp-e-old-key-later"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "entered",
+        "point": 1700001000,
+        "trusted": "server-S1",
+        "note": "the server has rotated since"
+      },
+      "rule": "T10",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 12"
+      ]
+    },
+    {
+      "id": "T25",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S2",
+      "about": "a second server, S2, which never rotated and ended after the stamp: the key its genesis bound signed, and an end reaches acts by their binding, never a stamp: entered, the end given beside the answer as the chain's fact (this Module's statement under K1)",
+      "handed": {
+        "server_chain": "server-S2-ended"
+      },
+      "carrier": {
+        "record": "rec-server-S2",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-a-by-S2"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "entered",
+        "point": 1700000100,
+        "trusted": "server-S2",
+        "note": "the server has ended"
+      },
+      "rule": "T10",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 12"
+      ]
+    },
+    {
+      "id": "T26",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a reader's publication case: the server's stamp act, type 1, the one act type this Module lists in field 3, names act-a at 1700000100, and no carrier is held: the reader finds there what the server says it stamped and when, and nothing is entered by it",
+      "handed": {
+        "server_chain": "server-S1-chain",
+        "publication": "stamp-act-S1-1"
+      },
+      "question": {
+        "ask": "publication",
+        "act": "act-a"
+      },
+      "expected": {
+        "answer": "not an anchoring",
+        "reason": "no carrier: the stamp act is the server's publication, not a proof",
+        "listed": {
+          "act": "act-a",
+          "time": 1700000100
+        }
+      },
+      "rule": "T3",
+      "also": [
+        "T4",
+        "T5"
+      ],
+      "cmip": [
+        "rule 3",
+        "rule 23"
+      ]
+    },
+    {
+      "id": "T27",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a carrier whose proof is the stamp act's id and a place in it, form (b) of the fallen S-B2, though that act names act-a at that very second: the proof is not the server's signature, 64 bytes: not entered, \"the proof shows no entry\"",
+      "handed": {
+        "server_chain": "server-S1-chain",
+        "publication": "stamp-act-S1-1"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-a",
+        "point": 1700000100,
+        "proof": "stamp-act-as-proof"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "the proof shows no entry",
+        "trusted": "server-S1"
+      },
+      "rule": "T4",
+      "also": [
+        "T3",
+        "T6"
+      ],
+      "cmip": [
+        "rule 3",
+        "rule 11",
+        "rule 17"
+      ]
+    },
+    {
+      "id": "T28",
+      "module": "mod-timestamp-clock-draft-4",
+      "record": "rec-server-S1",
+      "about": "a stamp under key-S1-3, bound by a homeless rotation that counted until an old home's objection was held (Identity, rule 45): the chain now handed does not count it, so no key of the server signed the stamp: not entered, where it once was; what follows is the verifier's, under \"then\" (INFERRED, wave 1 C's: rule T6 and Agreements, 5.9.5, read together)",
+      "handed": {
+        "server_chain": "server-S1-objection",
+        "earlier_answer_on_old_chain": "entered"
+      },
+      "carrier": {
+        "record": "rec-server-S1",
+        "act": "act-b",
+        "point": 1700000300,
+        "proof": "stamp-b-key-S1-3"
+      },
+      "question": {
+        "ask": "entry"
+      },
+      "expected": {
+        "answer": "not entered",
+        "reason": "no key of the server signed it",
+        "trusted": "server-S1"
+      },
+      "then": {
+        "who": "the verifier",
+        "rule": "Agreements, 5.9.5",
+        "sentence": "An act is anchored as the task answers from the record as the verifier now holds it: where that record no longer carries the act, the act is unanchored from then, and every answer that rested on its anchoring is read again; at what depth of its record a Module answers anchored is the Module's, and its stated cost."
+      },
+      "rule": "T10",
+      "also": [
+        "T6"
+      ],
+      "cmip": [
+        "rule 11",
+        "rule 17"
+      ]
+    }
+  ]
+}
