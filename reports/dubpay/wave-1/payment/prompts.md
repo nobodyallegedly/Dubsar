@@ -445,3 +445,67 @@ branch name, the commit, the file paths, the two checker lines, the
 citations count and the pull request link; do not paste the report
 into the reply: DubPay reads it from the branch.
 ```
+
+## Session F: the payment cMIP, draft 2 (NOT READY: waits on the MOR lead's answers to findings 1, 4, 6 and 7 of 16:58, and on session E's findings for draft 2)
+
+*Skeleton kept by DubPay on 30 December, 17:25, on his word that the one-pass-a-day wait is lifted for the holiday budget. Not to be shared until the two slots below are filled; the Environment and Model lines are final.*
+
+**Environment:** a Code session in the cloud, repository nobodyallegedly/Dubsar, a fresh clone of main (at or after the commit that merges session E), on a new branch `claude/dubpay-w1-f-payment-cmip-draft-2`. It clones nobodyallegedly/MOR read-only at `dcde58a7`. No link to the Mac and no Mac folders. It pushes its branch and opens a draft pull request; it never merges.
+
+**Model:** Opus 5.5 (a pass that places answers already given, by the guide in `docs/dubs/common.md`, "Which model").
+
+```
+THE WISH (as session D's, quoted whole).
+
+WHO YOU ARE. A session of DubPay (as session D's).
+
+WHY. Draft 1 (main dafd075) is in and reread; its eight questions
+were answered by the Dubsar Suite lead on 30 December, 16:58; four
+of its findings went to the MOR lead the same minute and came back
+[to fill: the MOR lead's answers to findings 1, 4, 6 and 7, each
+quoted with its time]; the two rail Modules were rewritten under it
+(session E, [branch, commit]) and named what did not fit [to fill:
+E's findings for draft 2, numbered]. Draft 2 places all of it and
+changes nothing else.
+
+THIS SESSION. One deliverable: payment-cmip-draft-2.md beside draft
+1 (draft 1 stays), vectors-draft-2.json, check-draft-2.mjs, the
+stand-ins as they stand (S-P1 with the freshness question closed:
+the Module's), report-draft-2.md. Nothing else.
+
+THE GROUND. The MIR at dcde58a7 (sha, lines, as session D's); the
+two mechanical lines moved since, named as session E's prompt names
+them; draft 1 as the text; the two rail Modules' draft 4 as the
+Modules read against rule 4.
+
+WHAT TO PLACE, each with its label:
+1. The Dubsar Suite lead's answers of 16:58, to check, one to eight:
+   relabel each INFERRED line of draft 1 that they confirm (rules 5,
+   7, 10, 14, part 9, part 12's line for the rewrite, the checker's
+   "not asked"); no wording changes but the label.
+2. Rule 3's ground: Money's §2, "the payment cMIP reads them from
+   the specification, never from the Module's code", in place of
+   Development's rule 20.
+3. [to fill] The MOR lead's answer to finding 1 (a held Module that
+   is no specification: not valid or unchecked): rules 2 and 3 and
+   the vectors C06 and the cases on "no specification".
+4. [to fill] Finding 4 (the entry the Module states, for a vault):
+   rule 10's second case and rule 4(e), (j).
+5. [to fill] Finding 6 (a receipt that is neither side's): rule 14's
+   last sentences, C11 and the push-rail cases.
+6. [to fill] Finding 7 (field 14 for a cMIP with no needs): part 6.
+7. [to fill] Session E's findings for draft 2, by number: rule 4's
+   lines as the Modules met them; the nonce in the on-chain proof
+   named in rule 6's carriers; the trusted party by role (S-B1) in
+   rule 4(g) and rule 9.
+8. Part 13: items answered struck with their answer named; items
+   still open kept.
+
+VECTORS, CHECKER, REPORT: as session D's, draft 2's numbers; every
+case of draft 1 kept or marked fallen with the answer that fell it;
+the citations script rerun against the pin and against draft 2.
+
+DECIDE NOTHING; CHECKS; RULES THAT NEVER BEND; HAND-BACK: as session
+D's, with the branch and title "DubPay, wave 1 F: the payment cMIP,
+draft 2".
+```
