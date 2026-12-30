@@ -299,7 +299,7 @@ He (12:55): "You can shoot the questions" The lead asked the first: DubWeb's fiv
 
 He (12:59): "Making ghe list public would solve it. Or maybe, is there a way to dump it once, encrypted with a key the relay has, then periodically update it."
 
-- *The lead's answer, 13:01:* there is, in MOR's own words: the relay holds a bare key (Envelopes, §2: a key no identity publishes, a device's, supplied by the one who will open with it); the phone's sealed list is delivered to it as to any recipient, one more capsule of the same sealed container, locked to the relay's bare key beside his own encryption key; when the list changes, the new list is published again (nothing is updated) and the relay takes the latest in the phone's chain. No second copy, no identity for the relay, no pairing channel for the list; the relay fetches it from his home as it fetches anything. The cost: a private key on the relay's disk, which opens every list sent to it; the same hashes at rest as the phone handing them, plus the key. Against making the list public: it cannot be undone, and the people cMIP sealed it for a reason.
+- *The lead's answer, 13:01:* there is, in MOR's own words: the relay holds a bare key (Envelopes, §2: a key no identity publishes, a device's, supplied by the one who will open with it); the phone's sealed list is delivered to it as to any recipient, locked to the relay's bare key (*corrected 29 December from DubWeb's design note: Envelopes seals a container to identities or to one bare key, never both, so it is a second sealed container of the same act, not a second capsule; still no second act*); when the list changes, the new list is published again (nothing is updated) and the relay takes the latest in the phone's chain. No second copy, no identity for the relay, no pairing channel for the list; the relay fetches it from his home as it fetches anything. The cost: a private key on the relay's disk, which opens every list sent to it; the same hashes at rest as the phone handing them, plus the key. Against making the list public: it cannot be undone, and the people cMIP sealed it for a reason.
 - *Arrived at (to check):* his second way, as the lead reads it: the follow list sealed to the relay's bare key, published again when it changes. To confirm by him.
 
 ## 29 December 2026, 17:18: the rewrite is the text to read
@@ -339,3 +339,12 @@ He: "Dubsar will need to draft a document that explains how to interact with the
 He (11:41): "Credit by signature alone. The core takes nothing"
 
 - *Arrived at (to check):* the composition of documents credits by signature alone; no Agreements cMIP, no earning layer, and nothing of it enters the core. A Text format cMIP (task 4) and the chapter-forking Module; the document beside the four.
+
+## 30 December 2026, 11:49–11:51: the three answers for DubWeb
+
+The lead restated the three (merging drafts to main as drafts, with the common file's line; the labels on the relay; where the list's container lives), each with its lean.
+
+He: "Merge what needs to be merged. Accept the labels. The less the better as long as it”s all safe. Where… at my home is fine. It’s likely to be on the same server is that an issue?"
+
+- *Arrived at (to check):* drafts merge to main as drafts in the text half, labelled, their stand-ins beside them, final still one stranger's read (the common file's line); the relay holds the labels of his follow list, on a machine of his own, no hashes-only act; the list's container lives at his home. His rule for the fetch-relay's design: the less the better, as long as it is all safe. His question on the home and the fetch-relay sharing one server: the lead's answer at 11:5x, below.
+- *The lead's:* one server is no issue in MOR's terms; two programs on it, the home public and the fetch-relay bound to a private address behind its read gate, the fetch-relay's address never written anywhere public; the one cost named: a compromise of that server exposes both, the bare key and the labels being the exposure the fetch-relay adds to what the home already holds; if the server is down, the phone asks homes directly, as the apps already can.
