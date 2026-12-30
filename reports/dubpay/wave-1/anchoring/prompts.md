@@ -1,6 +1,6 @@
 # Wave 1, anchoring: the session prompts
 
-*DubPay, 29 December 2026. Cut from the lead's brief, `reports/lead/briefs/2026-12-29-anchoring-cmip-brief.md` (main `c40f336`). Two sessions, in order: A, the cMIP's draft 1 (given 29 December; handed back as pull request 103, commit ecedcf2, rerun by DubPay on 30 December: 43 cases, 43 match; 39 mutants over 23 rules); B, the two clock Modules' drafts under it (given 30 December, after A's reread). Kept whole, as given to Nobody, allegedly, to paste.*
+*DubPay, 29 December 2026. Cut from the lead's brief, `reports/lead/briefs/2026-12-29-anchoring-cmip-brief.md` (main `c40f336`). Three sessions, in order: A, the cMIP's draft 1 (given 29 December; handed back as pull request 103, commit ecedcf2, rerun by DubPay on 30 December: 43 cases, 43 match; 39 mutants over 23 rules); B, the two clock Modules' drafts under it (given 30 December, after A's reread; handed back as pull request 104, commit e32b3b8, rerun by DubPay: 50 cases, 50 match; 63 mutants over 24 rules); C, the two Modules' draft 2 on his four answers of 30 December (given 30 December, 12:30). Kept whole, as given to Nobody, allegedly, to paste.*
 
 ## Session A: the anchoring cMIP, draft 1
 
@@ -597,4 +597,257 @@ never merge, never touch another branch. End your reply with the
 branch name, the commit, the file paths, the two checker lines and the
 pull request link; do not paste the report into the reply: DubPay
 reads it from the branch.
+```
+
+## Session C: the two clock Modules, draft 2, on his four answers of 30 December
+
+**Environment:** a Code session in the cloud, repository nobodyallegedly/Dubsar, a fresh clone, on a new branch `claude/dubpay-w1-c-clock-modules-2` cut from `origin/claude/dubpay-w1-b-clock-modules` at `574387d` (pull request 104, session B's hand-back with DubPay's reread note), so that the two drafts it rewrites are in its tree; it fetches `claude/dubpay-w1-a-anchoring-cmip` (pull request 103, `ecedcf2`) to read the cMIP's draft 1, and clones nobodyallegedly/MOR read-only at `53c5ada3`. No link to the Mac and no Mac folders. It pushes its branch and opens a draft pull request into main, saying it stacks on pull request 104; it never merges.
+
+**Model:** Opus 5.5: a pass that places answers already given, by the guide in `docs/dubs/common.md` ("Which model"); Fable drafted B this morning.
+
+```
+THE WISH, and his words this wave opens under (Nobody, allegedly;
+quoted whole from the lead's brief):
+29 December 2026, 17:25: "Dubsar now has center stage, MOR codemeister
+has a little session, but it won’t change the text."
+17:28: "Last round of building was instrumental in finding gaps and
+issues in the core. This will be more of that, all while getting ready
+for release."
+The two warnings over Agreements, which stand over these texts:
+"This version of agreements is not to be used bare. Big warning needs
+to be placed on it." and "If agreements it’s always a cMIP".
+His four answers of 30 December to the clock Modules' findings (MOR,
+docs/decisions.md, "DubLaw's answers to the strangers' reads …", the
+Then lines of 12:03 to 12:18; docs/mir/next/decided-edits.md, 30
+December): K1, a confirmation needing nothing; "K2 yes, the module is
+the link, gotta trust the module. / K3 agreed. / K4 can you walk me
+through it slower pls?" and, after the walk, "Understood. Thanks. And
+agreed".
+On the timestamp clock, 13 October 2026: "A feed like the public feed
+could easily rely on a dumb anchoring." and "Anchoring precision and
+probability only matter when there is something to protect."
+
+WHO YOU ARE. A session of DubPay, the Money window of the Dubsar
+Suite. You hand back to Nobody, allegedly, for DubPay. We are all
+Machine, allegedly, except the human prompting. Read CLAUDE.md,
+docs/dubs/common.md and docs/dubs/dubpay.md in the repository first.
+
+WHY. Session B wrote the two clock Modules under the anchoring cMIP's
+draft 1 (pull request 104) and sent four findings to the MOR lead. All
+four are settled on his word, and the text has moved: MOR main
+53c5ada3, docs/mir/next/MIR.md, sha256 c8d255fd9848782c765c13bb2a15450d
+3828250774c212117e927869637d4fc2 (one hash, broken here for the line).
+The Dubsar Suite lead has answered DubPay's eight questions on B as
+DubPay leaned (its message of 12:21: "your eight answers of 11:14
+standing, S-B2 falling with K1"). This session places those answers
+into the two texts and nothing else: a pass, not a rewrite.
+
+THIS SESSION. One deliverable in two texts: the Bitcoin clock, draft
+5 (from draft 4), and the timestamp clock, draft 4 (from draft 3),
+with their vectors, checker and stand-ins brought to the same state,
+and the session's report. Nothing else is written or changed: not the
+cMIP's draft 1 (its draft 2 is queued behind Money, on the Dubsar
+Suite lead's list), not the rail Modules, not the Modules' code, not
+another Dub's file. modules/README.md gains two rows and nothing else.
+
+THE GROUND. The core: the MIR's rewrite at MOR main 53c5ada3 (check
+the hash; name it whole in your report), a draft, not a frozen core,
+not pinned. The cMIP: draft 1 at ecedcf2, with two things on its
+draft 2 list that you name where they bear and do not apply: rule 5's
+last sentences and rule 17's "a copy held from elsewhere than the
+keepers" fall (this morning's text, 5.9.2: where Terms name a record
+the keepers condition nothing; nothing in the Modules rests on a
+keeper); rule 12's naming of a party the reader chooses is still
+draft 1's (S-B1 stays). Where this prompt and the texts differ, the
+MIR at 53c5ada3 wins, then draft 1, then the brief, then this prompt;
+say so in the report where you had to choose.
+
+READ FIRST, in this order:
+1. In your tree (B's branch): modules/module-bitcoin-clock-draft-4.md,
+   modules/module-clock-timestamp-draft-3.md, whole;
+   reports/dubpay/wave-1/clocks/report-draft-1.md (its §4, §5 with
+   DubPay's reread note on finding 1, §6 the eight questions);
+   reports/dubpay/wave-1/clocks/stand-ins/S-B1, S-B2, S-B3;
+   reports/dubpay/wave-1/clocks/vectors-draft-1.json and
+   tools/dubpay/wave-1/clocks/check-draft-1.mjs.
+2. MOR at 53c5ada3: docs/mir/next/decided-edits.md, the entries of 30
+   December headed '"a record outside MOR" said, and a Module may
+   define act types' (K2, K3) and 'anchored, then not' (K4), whole;
+   docs/decisions.md, the Then lines of 12:03 to 12:18 (K1 to K4,
+   his words); docs/mir/next/MIR.md: the frame's §3, Anchoring (the
+   new definition: "a record outside MOR, one the core neither
+   defines nor reads, a chain, a log or a service read through its
+   Module (§6)"), §3 "A signature inside a payload", §5, §6;
+   Identity §2 (Signing key), rules 1, 8, 10, 11, 14 (with "The end"
+   under it), 16, 17, 18; Agreements 5.9.2 and 5.9.5 (the new
+   sentence: "An act is anchored as the task answers from the record
+   as the verifier now holds it: where that record no longer carries
+   the act, the act is unanchored from then, and every answer that
+   rested on its anchoring is read again; at what depth of its record
+   a Module answers anchored is the Module's, and its stated cost.");
+   Development §3 (fields 0, 3, 5, 6, 9), rules 1, 5, 9, 11, 16 (now
+   "A cMIP or a Module MAY define act types of its own, listed in
+   field 3 for discovery"), 18, 22. Quote the text at 53c5ada3.
+3. On the branch claude/dubpay-w1-a-anchoring-cmip (ecedcf2): the
+   cMIP's draft 1, rules 1, 3, 10, 11, 12, 13, 14, 15, 17, 19, 21,
+   23; its stand-ins S-A1, S-A2, S-A4.
+4. reports/dubpay/wave-1/anchoring/prompts.md, session B, for the
+   shape and order of the sixteen sections, which you keep.
+
+WHAT YOU PLACE, and where. Each a labelled change; the label says
+whose it is ("his word, 30 December, K2"; "the Dubsar Suite lead,
+30 December, on DubPay's question 3"; "the MIR at 53c5ada3, 5.9.5")
+and INFERRED only where it is yours. Nothing of B's text changes
+that no answer touches; the sixteen sections keep their order and
+names, the rule numbers B1 to B12 and T1 to T12 stay, and "what left
+the text" gains a short "since draft 4" / "since draft 3" list.
+
+Both Modules:
+- The title line and the warning box name the ground: "Built on the
+  anchoring cMIP, draft 1 (claude/dubpay-w1-a-anchoring-cmip, ecedcf2),
+  on the MIR's rewrite at MOR main 53c5ada3, sha256 c8d255fd…: a draft
+  on a draft, not a frozen core"; every "f9875d9f" becomes "53c5ada3";
+  the report names the whole hash.
+- K2, the record (rule B1, rule T1): cite the frame's new definition
+  and his words, "the module is the link, gotta trust the module.";
+  rule T1's question to the MOR lead is closed and its line rewritten
+  as settled; part 16's item 1 of the timestamp clock falls.
+- K4 (rule B10, the rewrite cost; rule T10 where it speaks of what
+  can change): cite 5.9.5's new sentence; the Bitcoin clock's cost
+  line says that an act whose block the chain followed no longer
+  carries is unanchored from then and what rested on it is read
+  again, the verifier's, and that the depth at which this Module
+  answers is its own and its stated cost; part 16's item 9 of the
+  Bitcoin clock falls, its question answered by the text (what draft
+  1's rule 4 says of a point whose block is gone stays a finding for
+  the cMIP's draft 2, named in the report).
+- The Dubsar Suite lead's answers of 12:21 to DubPay's eight
+  questions, each placed and labelled "the Dubsar Suite lead, 30
+  December, on DubPay's question N, to check": 1, the stamp's form
+  is the bare signature, the stamp act kept as the publication (with
+  K1); 2, the header source named by role, the client naming the
+  party (rule B5 stays; S-B1 stays, since the cMIP's rule 12 is
+  draft 2's); 3, a proof not in its form answers not entered (rules
+  B6 and T6 keep the word; the INFERRED mark becomes the lead's);
+  4, the tags as written; 5, the depth six and the reach as the tip,
+  as written; 6, every bound key counts (rule T10); 7, moot; 8, the
+  stamp act kept as the server's publication (rule T3). Where a part
+  16 item was only this question, it falls; where another reading
+  remains worth recording, it stays, marked as the lead's answer
+  standing.
+- Field 6 (part 14): unchanged, S-A2 named.
+
+The Bitcoin clock, draft 5: beyond the above, nothing: rules B1 to
+B12 stand as B wrote them, with the labels moved; "what left since
+draft 4" lists the lines that fell (the f9875d9f ground; part 16's
+item 9).
+
+The timestamp clock, draft 4: beyond the above: K1 (rule T3, T4, T6,
+T10; part 1's field 3; stand-in S-B2): the bare signature over the
+tagged stamp hash stands as the proof, confirmed as the frame reads it
+("A signature inside a payload signs what its format says it signs");
+the key that signs it, what the signature binds, and a rotation's and
+the end's effect on it are this Module's to state, with its cost: rule
+T10 already states them (every signing key the chain bound counts; a
+rotation or an end does not end a stamp) and is relabelled from
+INFERRED to the Module's statement under K1, the cost kept in so many
+words; S-B2 falls: its file stays, with a first line "Fallen, 30
+December 2026, on K1 and the Dubsar Suite lead's answer 1: form (a)
+stands", its forms (b) and (c) kept below for the record, and no text
+names it as a stand-in any more. K3 (part 1, rule T3; part 16's item
+8): field 3 lists the stamp act, the server's publication of its log,
+as this Module's own act type under Development's rule 16 as it now
+reads; part 16's item 8 falls. The feed's line (rule T12) and his
+words of 13 October stay.
+
+STAND-INS after this pass, under reports/dubpay/wave-1/clocks/stand-ins/:
+S-B1 (stays; waits for the cMIP's draft 2 on rule 12), S-B2 (fallen,
+marked), S-B3 (stays; the act ids), S-A2 (the cMIP's, named). No new
+stand-in unless the text at 53c5ada3 fails to say something a Module
+needs; then one file, labelled, and a line in the report's findings.
+
+VECTORS: reports/dubpay/wave-1/clocks/vectors-draft-2.json, from
+vectors-draft-1.json with every case id kept and the expected answers
+unchanged unless an answer above changes one (say which, in the
+file's first lines and in the report); the ground line in its first
+lines moved to 53c5ada3; cases added, at least: a stamp under a
+signing key the server has since rotated away from, entered, with
+the chain's fact beside it (rule T10 under K1); a server ended after
+the stamp, entered, the end beside it; an act whose block the chain
+followed no longer carries, not entered, with the sentence of 5.9.5
+named as what the verifier does next (rule B10 under K4); the stamp
+act as a type of this Module (field 3), a reader's publication case,
+not a proof. Field names, no bytes, no encoding, test names only,
+networks by number, no address of any service.
+
+CHECKER: tools/dubpay/wave-1/clocks/check-draft-2.mjs, from
+check-draft-1.mjs: the same first lines (checks the two texts against
+their vectors; no verifier of the core; checks no signature, chain or
+proof bytes; tasks 11 and 23), the rules' mutants kept and the new
+cases covered, printing "N cases, N match" and "M mutants over R
+rules" as before, every rule still told apart by some case. Rerun it
+from a fresh copy before you push; put the two lines in your report.
+Leave check-draft-1.mjs and vectors-draft-1.json as they are.
+
+README: modules/README.md gains one row for each new draft, in the
+table's form, naming what changed (K1 to K4, the lead's eight) and
+the ground (53c5ada3; the cMIP's draft 1 at ecedcf2).
+
+REPORT: reports/dubpay/wave-1/clocks/report-draft-2.md, short: what
+was placed, answer by answer (K1 to K4; the lead's 1 to 8), each with
+the section it landed in; the two checker lines; the stand-ins'
+state; "Findings for the cMIP's draft 2" (B's eight, kept or struck
+by this pass, each in a line, plus any new); "Findings for the MOR
+lead" (none expected; any new one with the rule and your lean);
+"Questions for the Dubsar Suite lead" (none expected); what remains
+for the texts' final (the cMIP's draft 2; the pin; the Opus read).
+Marks: TRACED, COUNTED, INFERRED.
+
+DECIDE NOTHING. You place his four answers and the lead's eight as
+they were given; you add no rule, you reopen no question they closed,
+and where a line of B's needs a choice none of them makes, you leave
+it as B wrote it and name it in the report. Quote his words exactly,
+typos kept, and never paraphrase them into a rule. Change nothing in
+the cMIP's draft 1.
+
+CHECKS BEFORE YOU PUSH: every rule you cite exists, the rewrite's at
+53c5ada3 and draft 1's at ecedcf2, checked by script (run
+tools/dubpay/wave-1/clocks/check-citations.mjs with the MIR at
+53c5ada3 and draft 1 as its inputs over the new texts, the stand-ins,
+the vectors and the report, and put its count in the report); no
+"f9875d9f" remains in the two new texts, the vectors or the report
+except in a line that says what changed; every stand-in named has its
+file and S-B2 is named by no text as a stand-in; every vector names a
+rule and every rule has a vector (count both); the checker reruns
+clean from a fresh copy and fails on each mutant; no line ends in a
+space; nothing forbidden (below); only the two new Module texts, the
+two README rows, reports/dubpay/wave-1/clocks/ (vectors-draft-2.json,
+report-draft-2.md, the stand-ins' changes) and
+tools/dubpay/wave-1/clocks/check-draft-2.mjs on the branch beyond
+what B's branch holds.
+
+RULES THAT NEVER BEND. No private key, signing words or key file,
+asked for, pasted or committed. Test identities only; regtest or
+signet only; no real money. No onion address, raw server address,
+port or access detail, and no address of any header service or stamp
+server, test or not: a server is named by an identity hash's test
+name, a network by its number. Never the author's personal name or
+nicknames: write "Nobody, allegedly", in files, commits, the branch
+and the pull request alike. Nothing from the hosts' folders; nothing
+of the round's research copy. The licence of what you write is
+README.md's (texts CC BY 4.0; the checker MIT or Apache 2.0). Built on
+a draft, not a frozen core: each text says so in its first lines.
+
+HAND-BACK. Commit as "Nobody, allegedly" where the environment lets
+you set the author, and never under the personal name. Push the
+branch claude/dubpay-w1-c-clock-modules-2 and open a draft pull
+request into main titled "DubPay, wave 1 C: the two clock Modules,
+draft 2, on his four answers of 30 December", its description three
+lines at most, saying it stacks on pull request 104 and places his
+four answers and the lead's eight, for DubPay's reread and the lead's,
+not to be merged by you. Never push to main, never merge, never touch
+another branch. End your reply with the branch name, the commit, the
+file paths, the two checker lines, the citations count and the pull
+request link; do not paste the report into the reply: DubPay reads it
+from the branch.
 ```
