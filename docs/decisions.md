@@ -387,3 +387,13 @@ He (17:03): "We have room for more, double token allocations until the 4th, so d
 
 - *Arrived at (to check):* token allocations are doubled until 4 January; DubWeb proceeds now rather than waiting for the anchoring cMIP's draft 2.
 - *The lead's:* DubWeb writes the standard's next draft on the anchoring cMIP's draft 1 and the pin's four changes, a touch-up when draft 2 lands; the specification card's design note (his words of 28 December); the batch-signing design for Kišib and Edubba (his "Agreed", 30 December, 12:20). DubLaw starts the reading of the shapes of collective (item 13a, step 1) in its window, DubPay reading for the treasury, beside tomorrow's passes.
+
+## 30 December 2026, 17:27 and after: the day's rule set aside for today, in the Dubs' windows
+
+His words to the Dubs, relayed by each Dub in its report to the lead; the lead did not see the exchanges whole, so each line stands as the Dub quoted it, and nothing is read into them beyond what the Dub read.
+
+- To DubWeb (17:27, as DubWeb relayed it, 17:28): "What is stoping you?" DubWeb read it as his word to start item 13a, step 2, the collective's window, without waiting for the lead's; the lead agreed (17:29).
+- To DubLaw (17:27, as DubLaw relayed it): "We can bypass the rule today, we have budget". DubLaw read it as the one-pass-a-day rule set aside for today, and gave B-next and C4-next, then the two touches, the same day.
+- To DubPay (as DubPay relayed it, 17:45): "We have holiday budget (double tokens until the 4th) no need to wait tomorrow". DubPay read it as lifting the one-pass-a-day wait and not the lead's order of the texts; the lead kept the order (the payment cMIP's draft 2 waits for the morning's four, the anchoring cMIP's draft 2 for its nine).
+
+- *Arrived at (to check):* the rule of one pass per text per day is set aside for 30 December by his word, under the doubled tokens (his 17:03); the order of the texts and the rule that nothing merges before the lead's read stand.
