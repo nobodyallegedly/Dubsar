@@ -2,7 +2,7 @@
 // It checks that the two texts (reports/dublaw/wave-1/C4/buyers-contest-draft-4.md, bakers-contest-draft-4.md), the body
 // part they ask for (part 8a: BC-9, BC-11; stand-ins.md, "The obligation part the kinds ask for") and their vectors agree.
 // It is NOT a verifier of the core: it applies those texts' rules as code, with the rewrite's rules 5.1.4, 5.3.1, 5.5.3,
-// 5.6.1, 5.6.2, 5.7.7, 5.8.3, 5.8.4, 5.9.4, 5.9.5, 5.11.5, 5.12.2 and 5.13.1, Money's rules 7, 9, 11, 12, 13 and 16,
+// 5.6.1, 5.6.2, 5.7.7, 5.8.3, 5.8.4, 5.9.4, 5.9.5, 5.11.5, 5.12.2 and 5.13.1, Money's rules 4, 7, 9, 11, 12, 13 and 16,
 // Identity's rule 17, Development's rule 8 and the frame's §4 and §5 beneath, as shortcuts over JSON, never over bytes.
 // Every answer of another socket (the spot's, the body's words, a power's, the anchoring's, Money's rail Module) is an input
 // given by hand in the vectors' env; the checker computes none of them. A count it prints says that text and vectors
@@ -16,7 +16,9 @@
 // expectations, as draft 3's did.
 // 30 December 2026: DubLaw's answers to the stranger's read placed (reports/dublaw/wave-1/C4/answers-to-the-read.md: D1, D3, D4,
 // D5, D7, D8; report.md, "The answers pass"). Then the scoping pass of the same day: his word of 30 December and the answers
-// pass's questions placed (answers-to-the-read.md, its last section; report.md, "The scoping pass").
+// pass's questions placed (answers-to-the-read.md, "The answers pass's questions, answered"; report.md, "The scoping pass").
+// Then the last touch, the same day: the scoping pass's questions placed (answers-to-the-read.md, "The scoping pass's
+// questions, answered"; report.md, "The last touch").
 // Usage, from the repository root: node tools/dublaw/wave-1/contests/check.mjs [vector files...]; exit 0 only where all pass.
 // No dependency. Author: Nobody, allegedly. This script: MIT or Apache 2.0, at your choice (README.md, tools); the texts: CC BY 4.0.
 import { readFileSync } from 'node:fs';
@@ -163,6 +165,9 @@ function bodyEntry(T, holder, ctx) {
 const money = (ctx, id) => ({ proof: 'valid', rule5: 'counts', purpose: 'shown', ...((ctx.env.money && (ctx.env.money[id] || ctx.env.money['*'])) || {}) });
 // the assent in whose name a holder fills: the holder's own assent to T, or the assent made for the agreement the holder is
 const assentOf = (holder, T, ctx) => Object.values(ctx.acts).find((a) => a.type === 'Statement' && kindWord(a.kind) === 'assent' && a.terms === T.id && (a.for ? a.for === holder : (a.signer === holder && a.for == null)));
+// Money rule 4: "one that carries `for` and whose `payee` is not the root `for` names is invalid"; read before rule 7, which
+// passes an invoice signed by its payee whatever its `for` names
+const rule4 = (I) => I.for == null || I.for === I.payee;
 // Money rule 7: signed by its payee, or made for the payee agreement (`for` naming the root its `payee` names)
 const rule7 = (I, ctx) => I.signer === I.payee || (isId(I.payee) && !ctx.isIdentity(I.payee) && isId(I.for) && I.for === I.payee);
 const disownedBy = (R, I, ctx) => Object.values(ctx.acts).find((a) => a.type === 'Rotation' && a.signer === I.payee && (a.disowns || []).includes(R.paid));
@@ -182,6 +187,7 @@ function ownObligation(holder, T, ctx, C) {
   if (m.proof === 'invalid') return ans('not met', 'BC-11', qualOf(T), `the rail Module answers invalid on ${R.id}'s proof: the receipt counts for nothing (Money, rule 9)`);
   if (m.rule5 === 'not shown') return ans('not shown', 'BC-11', ['as shown'], `whether ${R.id} counts under Money's rule 5 is not shown (the order against a later pointer)`);
   if (m.rule5 !== 'counts') return ans('not met', 'BC-11', qualOf(T), `${R.id} does not count under Money's rule 5 (the entry paid)`);
+  if (!rule4(I)) return ans('not shown', 'BC-11', ['as shown'], `the invoice ${I.id} is invalid by Money's rule 4 (its \`for\` names ${I.for}, its \`payee\` ${I.payee}): the purpose of ${R.id}, which answers it, is not shown, and met is not shown from it (task 18: "where Money answers the purpose not shown, met is not shown from that receipt")`);
   if (!rule7(I, ctx)) return ans('not met', 'BC-11', qualOf(T), `the invoice ${I.id} is invalid by Money's rule 7`);
   if (m.purpose === 'not shown') return ans('not shown', 'BC-11', ['as shown'], `Money answers the payment's purpose not shown (rule 11: no receipt is the payer's): met is not shown from ${R.id} (task 18)`);
   const rot = disownedBy(R, I, ctx);
@@ -276,6 +282,7 @@ function buyerChecks(C, T, ctx) {
   if (!isId(R.answers)) return ans('not valid', 'BC-4', [], 'the receipt is not shown to be the payment for this assent: it answers no invoice (Money, rule 13: shown, answering nothing)');
   const I = acts[R.answers];
   if (!I) return ans('unchecked', 'BC-4', [], 'the invoice the receipt answers is not held (Money, rule 13)');
+  if (!rule4(I)) return ans('not valid', 'BC-4', [], `the receipt is not shown to be the payment for this assent: its invoice is invalid by Money's rule 4 (its \`for\` names ${I.for}, its \`payee\` ${I.payee}, which is not that root)`, { note: `the invoice ${I.id} is invalid by Money's rule 4` });
   if (!rule7(I, ctx)) return ans('not valid', 'BC-4', [], 'the receipt is not shown to be the payment for this assent: its invoice is invalid by Money\'s rule 7 (its signer is neither its payee nor acting for a payee agreement, `for` naming the root its `payee` names)');
   if (I.serves !== A.id) return ans('not valid', 'BC-4', [], I.serves === T.id ? 'the receipt is not shown to be the payment for this assent: its invoice serves the Terms only' : 'the receipt is not shown to be the payment for this assent: its invoice serves another act');
   if (money(ctx, R.id).purpose === 'not shown') return ans('not shown', 'BC-4', ['as shown'], 'Money answers the payment\'s purpose not shown (rule 11: no receipt is the payer\'s, the invoice naming no `payer`, on a rail whose proof binds no purpose): the receipt is not shown to be the payment for this assent');
@@ -416,11 +423,11 @@ function obligation(C, T, ctx, KIND, matterAns, standAns) {
   }
   if (afterEnding(C, T, ctx)) return ans('not shown', 'BC-9', qualOf(T), 'shown after the act at which the dissolution stands (5.4.3): the contest is shown, and the part reads no obligation from it (5.4.4, 5.8.1)', { note: 'after the dissolution: no obligation opens' });
   const D = Object.values(acts).find((X) => X.type === 'Statement' && kindCmip(X.kind) === 'kind:test-decision' && (X.relies_on || []).includes(C.id));
+  // nothing counts under Terms that name a record before it is anchored, a decision included (5.9.5), a window set or none; then
   // the window first: a contest anchored outside it is no obligation, and a decision on it decides nothing
   const assent = C.relies_on[0]; const a0 = point(ctx, assent); const a1 = point(ctx, C.id);
-  const notAnchored = ans('not shown', '5.9.5', ['as anchored'], 'the contest or the assent it names is not yet anchored to the record: its place in the window is not shown');
+  if (recordOf(T) && (a0 == null || a1 == null)) return ans('not shown', '5.9.5', ['as anchored'], `the contest or the assent it names is not yet anchored to the record: nothing counts under Terms that name a record before it is anchored, a decision included${win != null ? '; its place in the window is not shown' : ''}`);
   if (win != null) {
-    if (a0 == null || a1 == null) return notAnchored;
     if (a1 < a0 || a1 > a0 + win) return ans('not shown', 'BC-9', ['as anchored'], `anchored outside contest_window of the assent's anchoring (${assent}, ${a0} to ${a0 + win}, both included): no obligation is read from it`, D ? { note: `a decision ${D.id} is held and decides nothing: the contest is anchored outside contest_window and is no obligation` } : {});
   }
   // decided? `favours` is read only where the decision counts under its power
@@ -444,7 +451,6 @@ function obligation(C, T, ctx, KIND, matterAns, standAns) {
   if (rel) notes.push(`a release ${rel.L.id} is held and counts for nothing: ${rel.why}`);
   const heldNote = notes.length ? { note: notes.join('; ') } : {};
   if (!recordOf(T)) return ans('not met', 'BC-9', ['as shown'], 'no record and no window: an open obligation not met until a decision or the release of the one owed; the agreement is not dissolved (5.4.3)', heldNote);
-  if (a0 == null || a1 == null) return notAnchored;
   if (win == null) return ans('not met', 'BC-9', q, 'no window set: undecided, an open obligation not met; the agreement is not dissolved (5.4.3)', heldNote);
   return ans('not met', 'BC-9', ['as anchored'], `undecided, anchored inside contest_window of the assent's anchoring (${assent}, ${a0} to ${a0 + win}, both included): an open obligation not met; the agreement is not dissolved (5.4.3)`, heldNote);
 }

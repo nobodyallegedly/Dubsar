@@ -406,3 +406,101 @@ ALL: 117 cases, 116 match; ...
 ```
 
 The vectors were edited by a scratch script and written back in the form they were stored in, so that the diff shows only the changes above; neither the scripts nor the copies are committed.
+
+## The last touch, 30 December 2026
+
+*One session of DubLaw's, on this branch from `604d18f`. It places DubLaw's answers to the scoping pass's four questions (`answers-to-the-read.md`, "The scoping pass's questions, answered"). It adds no rule of its own; where an answer left a choice, the one taken is named below. The parts above are records and are not edited. Marks as above.*
+
+**In plain words.** Four things. First, the price: where an agreement has one, a buyer owes it from the moment she fills her place, whether or not anyone sent her an invoice. Until she pays, her contest is shown but does not count. The clause that said otherwise is out. Second, an invoice made out in one agreement's name but payable to anyone else is invalid, and a payment that answers it leaves open whether she has paid. Third, the plain words now say what the rule already said: a contest made too late opens no obligation, and a decision for her does not change that. Fourth, where the agreement names a record, nothing counts before it is anchored there: while her assent is not anchored, a judge's decision changes nothing. Five cases are new, and no old answer changed. Six things came up beside the four. They are questions below, and nothing was changed for them.
+
+### The ground, and the counts (COUNTED)
+
+The core: MOR main `dcde58a7`, `docs/mir/next/MIR.md`, sha256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, 1,946 lines, computed by this session and equal to the brief's. Task 18's row was read at `21b5e29a`; it is the only line that differs between the two. Nothing in MOR's repository was changed.
+
+| `check.mjs`, from the repository root | Cases | Questions | Match | Exit |
+|---|---|---|---|---|
+| before any change (`604d18f`) | 117 (87 and 30) | 173 (133 and 40) | all | 0 |
+| after the touch | 122 (92 and 30) | 180 (140 and 40) | all | 0 |
+
+- The four probes match and the two built-in plants are caught, before and after.
+- **Nothing else moved:** the 173 questions asked before have the same answer, qualifier, rule and note.
+- **Two wrong expectations, planted in a copy:** `b-never-invoiced`'s `counts`, *shown* for *not shown*; `b-invoice-rule-4`'s `paid`, *not met* for *not shown*. Both print DIFFER: 120 of 122, exit 1.
+- **The struck clause's reading, restored in a copy** (a filling under a price, no invoice held, no obligation): `b-never-invoiced` differs and no other case does: 121 of 122, exit 1.
+- **Each change undone alone, in a copy:** rule 4 taken out of BC-4, or out of the payer's obligation, moves `b-invoice-rule-4`; the anchoring read before a decision only where a window is set moves `b-decided-assent-not-anchored-no-window`. No other case differs.
+- **The order of reading, in copies:** the window read after the decision and the release moves `b-decided-outside-window` and `b-released-outside-window`; the anchoring read after them, the two cases whose assent is not anchored. No other case differs.
+- **Against `604d18f`:** this checker matches 117 of 117 of its vectors. Its checker matches 120 of these 122; the two that differ are `b-invoice-rule-4` and `b-decided-assent-not-anchored-no-window`. The other three new cases hold what the checker answered already.
+- **The vectors' form:** with the five cases, the note and the two rule numbers taken out again, the file equals `604d18f`'s byte for byte. The diff is one line changed and 852 added.
+- **The quotations:** the buyer's text gains one, Money's rule 4, word for word at `dcde58a7`; the baker's gains none.
+
+A count says applied, never works.
+
+### Each item, with the files and lines
+
+Lines are those of the files in this touch's commit; a case is given by its first line. *Buyer's* and *baker's* are the two texts; *vectors B* is `vectors/buyers-contest.json`; *checker* is `tools/dublaw/wave-1/contests/check.mjs`.
+
+| Item | What was placed | Where |
+|---|---|---|
+| 1, the clause | Struck from BC-2. Neither text says it anywhere else (COUNTED: 0). BC-11 and KC-8 are as they were | buyer's 67 |
+| 1, why the price is owed | The price is a statement of the Terms (5.10.2), the body's cMIP reads it as owed, and an invoice asks what it asks (Money, rule 8) and is not the source of the obligation | buyer's 67, and 71 for its marks |
+| 1, the case | `b-never-invoiced`: `paid` not met, BC-11; `counts` not shown, BC-2; both as anchored. `b-before-paying` keeps its answers | vectors B 12528 |
+| 2, rule 4 | Quoted beside rule 7 in BC-4. The matter is not valid; the purpose is not shown, and met is not shown from the receipt, by task 18's row, quoted there. The checker reads rule 4 in both places | buyer's 73, 49, 138; checker 168 to 170, 190, 285 |
+| 2, the case | `b-invoice-rule-4`: `matter` not valid, BC-4, with the note "the invoice I1 is invalid by Money's rule 4"; `paid` not shown, BC-11, as shown | vectors B 12664 |
+| 3 | One sentence in the plain words, and the same clause in what a client shows | buyer's 23, 102 |
+| 4 (a) | `b-released-outside-window`: not shown, BC-9, as anchored | buyer's 101; vectors B 12855 |
+| 4 (b) | `b-decided-assent-not-anchored`: not shown, 5.9.5, as anchored | buyer's 101; vectors B 13037 |
+| 4 (c) | `b-decided-assent-not-anchored-no-window`: the same. The sentence in BC-9. The checker reads the anchoring before a decision, a window set or none; the window still comes before the decision | buyer's 101; vectors B 13209; checker 426 to 429 |
+| D16 | Part 11's counts: the buyer's 92, being 58, 24, 2, 3 and 5; the baker's 30, unchanged. By code, against draft 3's files and each pass's commit, draft 4's renames counted as carried: the names added are those five, none is gone, none stands twice | buyer's 121; baker's 101; vectors B 7, 52 |
+| Line 5 | "Last touch, 30 December 2026: the scoping pass's questions placed (answers-to-the-read.md)" | buyer's 5; baker's 5; checker 5, 19 to 21 |
+
+The baker's vectors, `stand-ins.md` and `answers-to-the-read.md` are untouched.
+
+### Where an answer left a choice, and which was taken
+
+1. **`matter` "invalid for the invoice"** is *not valid*, BC-4, as for rule 7: the invoice is the invalid act, not her contest. The case's `note`, which the checker compares, names the invoice and the rule.
+2. **Rule 4 is read before rule 7.** An invoice made for one agreement and naming another's root in `payee` breaks both rules; read after rule 7, `paid` would be not met. The scoping pass's own scratch case, which rule 7 passes (signed by its payee, `for` naming an agreement), now answers the same, not valid and not shown, where it answered valid and met (COUNTED). It is not among the five, so no vector holds it.
+3. **Why the price is owed** was said in neither text. It is said once, in BC-2, where the clause stood.
+4. **Rule 4 was added wherever the text lists what BC-4 reads:** part 5 (49) and F6 (138). Otherwise those two places would leave out what BC-4 now says.
+5. **The struck clause's reading** was restored as its words stood, of a *filling*. Read of any assent with no invoice, as the scoping pass leaned, it moves `b-before-paying`'s `paid` too: 120 of 122.
+6. **The spot's answer in (b) and (c)** names her by hand, as in `b-decided`, so that the question reaches the anchoring (question 4).
+7. **The five cases stand together,** after the scoping pass's, so that the change shows as added lines and nothing else.
+8. **Marks.** Two readings are DubLaw's, INFERRED, and marked so in the text: that the price is owed from the filling, invoiced or not; and that a receipt answering an invoice invalid by rule 4 has its purpose not shown.
+
+### Questions for DubLaw: found in the touch, nothing changed for them
+
+Every answer given here was run as a scratch case (COUNTED). The first three weigh most: in each the checker answers what the texts do not say, or say otherwise.
+
+1. **An invoice invalid by rule 7: is her own obligation not met, or not shown?** For the matter the two rules now read alike, not valid. For her own obligation they do not. By rule 4 it is not shown, so her contest counts, since 5.13.1 bars only on *not met*. By rule 7 alone the checker answers not met, as it did before, so her contest does not count (`b-invoice-rule-7`, asked `paid` and `counts`). She holds a receipt in both. BC-11 names neither rule, Money says nothing of a receipt that answers an invalid invoice, and no vector asks. *Lean:* not shown for both, said in BC-11, with a case.
+2. **A release not yet anchored.** BC-9 now says that nothing counts under Terms that name a record before it is anchored. The checker holds a decision to that, and not a release: `b-released-with-power`, with the release not anchored, still answers met, as anchored, as it did before. *Lean:* the release read as the decision is, the obligation staying not met until it is anchored: the checker and a case, no word of the text.
+3. **Terms with no price.** BC-2 says that a filling with no obligation of its own has standing, and that this kind meets it only where the Terms carry no price. No case contests under such Terms (COUNTED: 0 of 92). `b-never-invoiced` with the price taken out still answers `paid` not met and `counts` not shown, against those words: the checker looks for a receipt, never at the price. With her own obligation given by hand as none, as the baker's `k-claimant-filling` gives it, `counts` is shown. *Lean:* that case, by hand, since what the words give a filling is the body's cMIP's to say.
+4. **What else rests on her assent's anchoring.** Asked `counts` and `paid` as well, (b) and (c) answer shown and met, both as anchored, though the assent these rest on is not anchored. `counts` follows the spot's answer, given by hand; where the spot names no filling before the assent is anchored, `counts` is not shown, BC-2, and `obligation` not shown, BC-9, both as shown. *Lean:* `paid` not shown, 5.9.5, until the assent is anchored; `counts` left to the spot's cMIP.
+5. **A record and no window, everything anchored.** (c) is the only case with a record and no window. Undecided and anchored, such a contest answers not met, as anchored, by BC-9's general words, and no case holds it. *Lean:* a case.
+6. **`stand-ins.md`, line 36,** says that the kind reads "the knots, rule 7, the payer from `payer`". It now reads rule 4 too. The file is not among those this touch changes. *Lean:* "rules 4 and 7" there.
+
+### Commands and output
+
+```
+$ git show dcde58a7:docs/mir/next/MIR.md | sha256sum      (in MOR's repository, read only)
+f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d  -
+$ node tools/dublaw/wave-1/contests/check.mjs > run.txt; echo $?; tail -3 run.txt      (at 604d18f, before any change)
+0
+buyers-contest-draft-4.md: 87 cases, 87 match (133 questions, 133 match); ...
+bakers-contest-draft-4.md: 30 cases, 30 match (40 questions, 40 match); ...
+ALL: 117 cases, 117 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+$ node tools/dublaw/wave-1/contests/check.mjs > run.txt; echo $?; tail -3 run.txt      (after the touch)
+0
+buyers-contest-draft-4.md: 92 cases, 92 match (140 questions, 140 match); ...
+bakers-contest-draft-4.md: 30 cases, 30 match (40 questions, 40 match); ...
+ALL: 122 cases, 122 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+$ node check-clause-restored.mjs <the two vector files> > run.txt; echo $?; grep -E '^(DIFFER|ALL)' run.txt      (a copy, the struck clause's reading restored)
+1
+DIFFER  b-never-invoiced [counts C1]: shown (as anchored), BC-2: a filling the spot's cMIP (fp:buyer-spot-draft-1) names (5.13.1), ...; the holder's own obligation: none ...
+DIFFER  b-never-invoiced [paid C1]: none, BC-11: ...
+ALL: 122 cases, 121 match; ...
+$ node tools/dublaw/wave-1/contests/check.mjs planted.json <the baker's vectors> > run.txt; echo $?; grep -E '^(DIFFER|ALL)' run.txt      (a copy of the buyer's vectors, two wrong expectations planted)
+1
+DIFFER  b-never-invoiced [counts C1]: not shown (as anchored), BC-2: ...
+DIFFER  b-invoice-rule-4 [paid C1]: not shown (as shown), BC-11: the invoice I1 is invalid by Money's rule 4 ...
+ALL: 122 cases, 120 match; ...
+```
+
+The texts and the vectors were edited by scratch scripts, each replacement made only where its old words stood exactly once; neither the scripts nor the copies are committed.
