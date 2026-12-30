@@ -915,7 +915,7 @@ MIR.md, sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d,
 (main, reports/dubpay/wave-1/anchoring/anchoring-cmip-draft-1.md,
 merged ecedcf2) as the texts' cMIP; the two clock texts as they
 stand, with C's report; the on-chain rail Module's draft 4 on E's
-branch, [commit], for the five lines; the Dubsar Suite lead's two
+branch, 3588518, for the five lines; the Dubsar Suite lead's two
 answers of 14:59, each labelled "the Dubsar Suite lead's answer, 30
 December, to check" where a line rests on it. Two mechanical lines
 moved on MOR's main after the pin (Agreements, task 18's row,
