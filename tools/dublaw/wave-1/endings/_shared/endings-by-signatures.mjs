@@ -1,5 +1,6 @@
 // DubLaw, wave 1, session B: the three endings by signatures on the MIR's rewrite, as code.
-// Built on the MIR's rewrite (MOR 1fd7fd55, docs/mir/next/MIR.md, sha256 1e887822...), a draft, not a frozen core.
+// Built on the MIR's rewrite (MOR main dcde58a7, docs/mir/next/MIR.md,
+// sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d), a draft, not a frozen core.
 // "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it's always a cMIP"
 //
 // THIS IS NOT A VERIFIER OF THE CORE. It checks that each text and its vectors agree, in word, qualifier, rule,
@@ -7,13 +8,24 @@
 //
 // COMPARED, ALWAYS: the condition checked under; every attempt put, with its word, its qualifier and its rule; the
 // Terms' own word and rule where they are invalid or unchecked; every act left out and every attempt not put, with
-// the rule; the order beneath, with its rule; and the path: every rule that fired against the case's `rules` tags,
-// both ways ("tagged but not applied", "applied but not tagged").
+// the rule; the order beneath, with its rule; how many keepers the answer rests on, and which, or whose keepers
+// condition nothing; and the path: every rule that fired against the case's `rules` tags, both ways ("tagged but not
+// applied", "applied but not tagged").
 // COMPARED WHERE THE EXPECTATION GIVES THEM: the names counted, who is lacking, how many short, the rule of the
-// ground, every `why`, which attempt dissolves, which are set aside, a fork's tips, the keepers an answer rests on,
-// the fillings no answer reaches.
+// ground, every `why`, which attempt dissolves, which are set aside, a fork's tips, the fields at which the acts of a
+// party agreement's signers differ, the fillings no answer reaches.
 // NOT COMPARED: a key the expectation leaves out; the order of the tags; the prose (`about`, the file's head); and
-// what no rule here reads: `given.gone`, and the keepers' answer for the agreement's own Terms (`at_keepers` of the root).
+// what no rule here reads: `given.gone`, and the keepers' answer for the agreement's own Terms (`at_keepers` of the
+// root). For a closing pointer 5.4.4 reads those Terms from any copy whose act id is the root the pointer names (KN-04);
+// for the Statements no case asks it.
+//
+// THE KEEPERS are a gate only under Terms that name keepers and no record (5.9.2, 5.9.3). Where Terms name a record, the
+// anchoring alone says what counts (5.9.5): the path then holds 5.9.2, and the answer says that the keepers condition
+// nothing, in place of how many it rests on.
+// THE GUARD ON `role` (an assent that fills a spot is no signature on a pointer, 5.4.4) has three cases: KN-34, EK-33
+// and MJ-31. It fires in each, and in none does it alone decide: the filling's holder is no signer the new Terms name
+// either. KN-44 is not one of them: its act is made for an agreement, and the comparison of the payloads at field 12
+// (5.12.2) decides it.
 //
 // THE PATH (`trace`): the rules in the order they fired, each once. A rule fires where its own condition holds and
 // something of the answer comes from it: a word, a ground, a qualifier, a name credited or refused, an act left out or
@@ -49,26 +61,25 @@ const known = (parties) =>
     .map(({ p, pos }) => ({ pos, name: p.signer ?? p.agreement, isAgreement: !!p.agreement }));
 
 // The three ways of counting. `select` answers who is counted and how many; parameters out of form are returned as
-// { need, rule }: the Terms are invalid, naming the need and the cMIP, on the rule that text rests on: 5.9.4 for k of n
-// (a need the Terms do not supply), the frame, §6 for the majority (parameters the cMIP does not take; INFERRED).
-// `unheld` is the rule where the verifier does not hold the cMIP's declaration and the parameters are in question.
+// { need }: the Terms are invalid, naming the need and the cMIP, in both cMIPs on 5.9.4 ("Terms whose socket carries
+// parameters the cMIP named does not take are invalid"), with the frame's §6, which that sentence cites, beside it.
 export const MODES = {
   'the-default-ending-condition-read': {
     prefix: 'D', label: DEFAULT_LABEL, isDefault: true,
     select(parties) { const named = known(parties); return { named, k: named.length }; },
   },
   'ending-majority-known-parties': {
-    prefix: 'MJ', label: 'ending-majority-known-parties', isDefault: false, unheld: 'the frame, §5',
+    prefix: 'MJ', label: 'ending-majority-known-parties', isDefault: false,
     select(parties, params) {
-      if (!isNone(params)) return { need: 'no parameters: the socket holds parameters this cMIP does not take', rule: 'the frame, §6' };
+      if (!isNone(params)) return { need: 'no parameters: the socket holds parameters this cMIP does not take' };
       const named = known(parties);
       return { named, k: Math.floor(named.length / 2) + 1 }; // more than half; a half is no majority
     },
   },
   'ending-k-of-n-named': {
-    prefix: 'KN', label: 'ending-k-of-n-named', isDefault: false, unheld: '5.9.4',
+    prefix: 'KN', label: 'ending-k-of-n-named', isDefault: false,
     select(parties, params) {
-      const bad = (why) => ({ need: why, rule: '5.9.4' });
+      const bad = (why) => ({ need: why });
       if (!params || typeof params !== 'object' || Array.isArray(params)) return bad('a map of named and k');
       const keys = Object.keys(params).sort().join(',');
       if (keys !== 'k,named') return bad('a map of exactly named and k');
@@ -93,10 +104,11 @@ const refsOf = (a) => [a.terms, a.for, a.continues, a.settlement,
 
 const prevKey = (a) => isNone(a.previous) ? '[]' : String(a.previous);
 
-// The payload fields that one signing shares (5.12.2): 1 terms, 2 kind, 3 content, 9 settlement,
-// 10 resolves, 11 continues, 12 role; and the same `for`.
-const signingKey = (s) => JSON.stringify([s.terms, s.kind, s.content ?? null, s.settlement ?? null,
-  s.resolves ?? null, s.continues ?? null, s.role ?? null, s.for ?? null]);
+// The payload fields that one signing shares (5.12.2), by number; and the same `for`.
+const SIGNING = { 1: 'terms', 2: 'kind', 3: 'content', 9: 'settlement', 10: 'resolves', 11: 'continues', 12: 'role' };
+const differAt = (a, b) => Object.keys(SIGNING).map(Number)
+  .filter((n) => JSON.stringify(a[SIGNING[n]] ?? null) !== JSON.stringify(b[SIGNING[n]] ?? null));
+const hasRole = (a) => a.role !== undefined && a.role !== null;
 
 export function evaluate(c, textName) {
   const acts = new Map(c.acts.map((a) => [a.id, a]));
@@ -129,14 +141,15 @@ export function evaluate(c, textName) {
   }
   const r = (n) => mode.isDefault ? '5.4.2(e)' : `${mode.prefix}-R${n}`;
 
-  // Parameters out of form (KN-R3, MJ-R3) make the Terms invalid, naming the need and the cMIP; unchecked where the
-  // verifier does not hold the cMIP's declaration.
+  // Parameters out of form (KN-R3, MJ-R3) make the Terms invalid, naming the need and the cMIP (5.9.4; the frame, §6);
+  // unchecked where the verifier does not hold the cMIP's declaration (5.9.4).
   const sel = mode.select(R.parties, cond?.params);
   if (sel.need) {
     t(r(3));
     res.terms = g.declaration_held === false
-      ? { answer: 'unchecked', rule: t(mode.unheld), why: "the cMIP's declaration is not held" }
-      : { answer: 'invalid', rule: t(sel.rule), need: sel.need, cmip: mode.label };
+      ? { answer: 'unchecked', rule: t('5.9.4'), why: "the cMIP's declaration is not held" }
+      : { answer: 'invalid', rule: t('5.9.4'), need: sel.need, cmip: mode.label };
+    if (res.terms.answer === 'invalid') t('the frame, §6');
     return res;
   }
   const { named, k } = sel;
@@ -148,26 +161,37 @@ export function evaluate(c, textName) {
   const fillings = holders.filter((h) => !knownOfR.has(h));
   if (fillings.length) { t('5.11.4'); res.fillings_not_reached = fillings; }
 
-  // Keepers (5.9.2, 5.9.3): which the answer rests on.
-  const keepersOf = (T) => T.keeper ?? [];
-  const reached = (T) => keepersOf(T).filter((kp) => !(g.keepers_unreachable ?? []).includes(kp));
-  if (keepersOf(R).length) { t('5.9.3'); res.rests_on_keepers = { count: reached(R).length, which: reached(R) }; }
+  // The keepers that are a gate: those of Terms that name keepers and no record (5.9.2). Where Terms name a record, it
+  // governs (5.9.5) and the keepers they name condition nothing (5.9.2): the path and the answer say so.
+  const gateOf = (T) => {
+    const keepers = T.keeper ?? [];
+    if (!keepers.length || !T.anchoring) return keepers;
+    t('5.9.2');
+    res.keepers_condition_nothing ??= [];
+    if (!res.keepers_condition_nothing.includes(T.id)) res.keepers_condition_nothing.push(T.id);
+    return [];
+  };
+  const isDead = (kp) => (g.keepers_unreachable ?? []).includes(kp);
+  const notReached = (gate) => `${gate.filter(isDead).join(', ') || 'a keeper'} could not be reached`;
+  // How many keepers the answer rests on, and which (5.9.3): said only where they are a gate.
+  const gateR = gateOf(R);
+  if (gateR.length) { t('5.9.3'); const which = gateR.filter((kp) => !isDead(kp)); res.rests_on_keepers = { count: which.length, which }; }
 
-  // The standing of an act: at the keepers (5.9.2), anchored where a record is named (5.9.5); the two grounds are read
-  // alike. `out`: left out, with the rule; `unsure`: what leaves it unchecked, each with its rule.
-  const standing = (a, { keeper, anchoring }) => {
-    const at = keepersOf({ keeper }).length ? g.at_keepers?.[a.id] ?? 'at every keeper' : null;
+  // The standing of an act: at the keepers where they are a gate (5.9.2), anchored where a record is named (5.9.5); the
+  // two grounds are read alike. `out`: left out, with the rule; `unsure`: what leaves it unchecked, each with its rule.
+  const standing = (a, { gate, anchoring }) => {
+    const at = gate.length ? g.at_keepers?.[a.id] ?? 'at every keeper' : null;
     const an = anchoring ? g.anchored?.[a.id] ?? 'not anchored' : null;
     if (at === 'not shown' || at === 'not valid') return { out: `${at} at the keepers`, rule: '5.9.2', unsure: [] };
     if (an === 'not anchored') return { out: 'not anchored to the record the Terms name', rule: '5.9.5', unsure: [] };
     const unsure = [];
-    if (at === 'unchecked') unsure.push({ why: 'a keeper it would be fetched from could not be reached (5.9.2)', rule: '5.9.2' });
+    if (at === 'unchecked') unsure.push({ why: `${notReached(gate)}, and it would be fetched from there (5.9.2)`, rule: '5.9.2' });
     if (an === 'unchecked') unsure.push({ why: 'the anchoring task gives no answer for it (5.9.5)', rule: '5.9.5' });
     return { unsure };
   };
-  // Where the acts of an attempt stand: a pointer's at its own Terms' keepers (5.4.4) and, since the old agreement's
-  // record orders an attempt against it (5.4.5), anchored to the record R names; the Statements' at R's own.
-  const placeOf = (att) => ({ keeper: att.type === 'pointer' ? att.T.keeper : R.keeper, anchoring: R.anchoring });
+  // Where the acts of an attempt stand: a pointer's at its own Terms' keepers, never at R's (5.4.4), and, since the old
+  // agreement's record orders an attempt against it (5.4.5), anchored to the record R names; the Statements' at R's own.
+  const placeOf = (att) => ({ gate: att.type === 'pointer' ? gateOf(att.T) : gateR, anchoring: R.anchoring });
 
   // "Shown after" (5.8.3): a path of knots from b back to a; an act named and not held makes it unchecked.
   const memo = new Map();
@@ -188,9 +212,18 @@ export function evaluate(c, textName) {
     memo.set(key, v); return v;
   };
 
-  // A signer's line within one agreement (5.6.1): a fork where two acts name the same previous (5.6.2);
-  // resolved by a resolve of that line naming every tip (5.7.4). Returns the tips left out, by act id.
-  const forkedTips = (agr) => {
+  // A signer's line within one agreement (5.6.1): a fork where two acts name the same previous (5.6.2); resolved by a
+  // resolve of that line naming every tip (5.7.4). It is read under that agreement's own Terms, for two such acts are not
+  // always a fork:
+  //   keepers and no record: "An act not at the keepers makes no fork (rule 5.9.2), and an unreachable keeper leaves the
+  //   question unchecked" (5.6.2);
+  //   a record: "an act not anchored where the Terms name a record is no tip, and two anchored acts are no fork (rule
+  //   5.9.5)" (5.7.2), the record ordering them.
+  // Returns each set of acts of one signer that name one previous: `tips`, the fork's, none where there is no fork;
+  // `open`, the acts for which the question is unchecked; `rules` and `why`, what makes it no fork, or leaves it open.
+  const linesOf = (agr) => {
+    const T = acts.get(agr);
+    const gate = gateOf(T);
     const within = c.acts.filter((a) => a.id === agr || (a.act === 'Statement' && a.terms === agr));
     const groups = new Map();
     for (const a of within) {
@@ -198,16 +231,36 @@ export function evaluate(c, textName) {
       const key = a.signer + '|' + prevKey(a);
       groups.set(key, [...(groups.get(key) ?? []), a]);
     }
-    const forks = [];
+    const lines = [];
     for (const [, grp] of groups) {
       if (grp.length < 2) continue;
-      const tips = grp.map((a) => a.id);
-      const resolve = within.find((a) => a.kind === 'resolve' && a.signer === grp[0].signer && prevKey(a) === prevKey(grp[0])
-        && tips.every((id) => (a.resolves ?? []).includes(id)) && tips.includes(a.continues));
-      forks.push({ signer: grp[0].signer, tips, resolve: resolve ?? null });
+      const ids = (xs) => xs.map((a) => a.id);
+      const line = { signer: grp[0].signer, acts: ids(grp), tips: [], open: [], resolve: null, rules: [], why: null };
+      lines.push(line);
+      if (T.anchoring) {
+        line.rules = ['5.7.2', '5.9.5'];
+        line.why = `${line.signer}'s acts ${line.acts.join(', ')} are no fork: one not anchored is no tip, and two anchored are ordered by the record (5.7.2)`;
+        continue;
+      }
+      const at = (a) => (gate.length ? g.at_keepers?.[a.id] : null);
+      const far = grp.filter((a) => at(a) === 'unchecked');
+      const here = grp.filter((a) => !['unchecked', 'not shown', 'not valid'].includes(at(a)));
+      if (here.length >= 2) line.tips = ids(here);
+      else {
+        line.rules = ['5.6.2', '5.9.2'];
+        if (here.length + far.length >= 2) {
+          line.open = ids([...here, ...far]);
+          line.why = `whether ${line.signer}'s line forks is unchecked: ${notReached(gate)}, and ${ids(far).join(', ')} would be fetched from there (5.6.2)`;
+        } else line.why = `${line.signer}'s acts ${line.acts.join(', ')} are no fork: an act not at the keepers makes none (5.6.2)`;
+      }
+      const rivals = line.tips.length ? line.tips : line.open;
+      line.resolve = within.find((a) => rivals.length && a.kind === 'resolve' && a.signer === line.signer && prevKey(a) === prevKey(grp[0])
+        && rivals.every((id) => (a.resolves ?? []).includes(id)) && rivals.includes(a.continues)) ?? null;
     }
-    return forks;
+    return lines;
   };
+  // Whether the fork question leaves this act unchecked: open, and no resolve that continues it either way.
+  const isOpen = (line, id) => !!line && line.open.includes(id) && line.resolve?.continues !== id;
 
   // What is left out is said, with why (5.4.2(a)): once for each act.
   const leftOut = (actId, why, rule) => { if (!res.left_out.some((x) => x.act === actId)) res.left_out.push({ act: actId, why, rule }); };
@@ -225,16 +278,18 @@ export function evaluate(c, textName) {
     if (T.completion) return { answer: 'unchecked', why: `whether ${T.id} is complete is unchecked: its completion socket names ${T.completion.cmip}, and no answer of it is held (task 19)` };
     t('5.3.1');
     if (T.for) return { answer: 'not shown', rule: t('5.12.1'), why: 'its Terms carry `for` and their completion socket is empty: the default does not reach them (5.3.1, 5.12.1)' };
-    const forks = forkedTips(T.id);
+    const lines = linesOf(T.id);
+    const place = { gate: gateOf(T), anchoring: T.anchoring };
     const signed = new Set(); const maybe = new Set();
     for (const a of own) {
-      if (a.for || (a.role !== undefined && a.role !== null)) continue; // made for an agreement, or a filling: no signer's assent
-      const f = forks.find((x) => x.tips.includes(a.id));
-      if (f && f.resolve?.continues !== a.id) { tipOut(a, f); continue; } // neither tip counts toward the completion (5.6.2)
-      const st = standing(a, T);
+      if (a.for || hasRole(a)) continue; // made for an agreement, or a filling: no signer's assent
+      const f = lines.find((x) => x.acts.includes(a.id));
+      if (f?.tips.includes(a.id) && f.resolve?.continues !== a.id) { tipOut(a, f); continue; } // neither tip counts toward the completion (5.6.2)
+      const st = standing(a, place);
       if (st.out) { leftOut(a.id, st.out, t(st.rule)); continue; }
       st.unsure.forEach((u) => t(u.rule));
-      (st.unsure.length ? maybe : signed).add(a.signer);
+      if (f) f.rules.forEach(t);
+      (st.unsure.length || isOpen(f, a.id) ? maybe : signed).add(a.signer);
     }
     const signers = known(T.parties).filter((x) => !x.isAgreement).map((x) => x.name);
     const lacking = signers.filter((n) => !signed.has(n) && !maybe.has(n)).sort();
@@ -252,6 +307,8 @@ export function evaluate(c, textName) {
     t('5.5.1'); t('5.12.2'); // an act made for an agreement is read under 5.12.2, held or not
     const xT = acts.get(x);
     if (!xT || xT.act !== 'Terms') { return { credits: [{ name: x, unsure: true }], notes: [`${x}'s Terms are not held: whether ${s.id} counts in its name is unchecked (5.12.2)`] }; }
+    // 5.5.1(b) said this in a sentence of its own until 30 December; it is out of the core, who may act under a power being
+    // the power's cMIP's answer (task 20). No case reaches the line: left as the answers pass had it, a question in the report.
     if (!known(xT.parties).some((y) => y.name === s.signer)) { return { credits: [], notes: [`${s.signer} is no known party of ${x}: ${s.id} is not valid in its name (5.5.1(b))`] }; }
     const dis = g.dissolved?.[x];
     if (dis) {
@@ -268,12 +325,12 @@ export function evaluate(c, textName) {
     }
     // No power of that sort: x signs by every one of its signers, one signing (5.12.2).
     const signers = known(xT.parties).filter((y) => !y.isAgreement).map((y) => y.name);
-    const same = group.filter((o) => o.for === x && signingKey(o) === signingKey(s));
+    const same = group.filter((o) => o.for === x && !differAt(o, s).length);
     const whole = signers.every((sg) => same.some((o) => o.signer === sg));
     if (whole) return { credits: [{ name: x, unsure: false }], notes: [`${x} signs by every one of its signers, one signing (5.12.2)`] };
-    const differing = group.filter((o) => o.for === x && signingKey(o) !== signingKey(s));
-    return { credits: [], notes: [differing.length
-      ? `${x}'s signers' acts are not one signing: their payloads differ at the fields 5.12.2 names, so ${x} is not shown to have signed`
+    const fields = [...new Set(group.filter((o) => o.for === x).flatMap((o) => differAt(o, s)))].sort((a, b) => a - b);
+    return { credits: [], differ: fields.length ? { [x]: fields } : {}, notes: [fields.length
+      ? `${x}'s signers' acts are not one signing: their payloads differ at field ${fields.join(', ')}, which 5.12.2 names, so ${x} is not shown to have signed`
       : `${x} is not shown to have signed: not every one of its signers made the act (5.12.2)`] };
   };
 
@@ -289,12 +346,13 @@ export function evaluate(c, textName) {
   if (pool.length) attempts.push({ id: 'statements', type: 'statements', sigActs: pool, agreement: rootId, sort: null });
   t('5.4.2(a)');
 
-  const forksR = forkedTips(rootId);
+  const linesR = linesOf(rootId);
 
   const count = (att) => {
-    const out = { definite: new Map(), maybe: new Map(), notes: [], unsureWhy: [], stopped: [] };
+    const out = { definite: new Map(), maybe: new Map(), notes: [], unsureWhy: [], stopped: [], differ: {} };
+    const lines = att.type === 'pointer' ? linesOf(att.id) : linesR;
     // The forks that touch an act of this attempt; one among acts of no attempt changes nothing here.
-    const forks = (att.type === 'pointer' ? forkedTips(att.id) : forksR).filter((f) => att.sigActs.some((s) => f.tips.includes(s.id)));
+    const forks = lines.filter((f) => att.sigActs.some((s) => f.tips.includes(s.id)));
     const tipsOut = new Set(); const setAside = new Set();
     for (const f of forks) {
       if (f.resolve) { t('5.7.4'); for (const id of f.tips) if (id !== f.resolve.continues) setAside.add(id); }
@@ -314,17 +372,26 @@ export function evaluate(c, textName) {
       if (st.out) { leftOut(s.id, st.out, t(st.rule)); continue; }
       for (const u of st.unsure) { unsure = true; t(u.rule); out.unsureWhy.push(`${s.id}: ${u.why}`); }
       if (tipsOut.has(s.id) || setAside.has(s.id)) { tipOut(s, forks.find((f) => f.tips.includes(s.id))); if (tipsOut.has(s.id)) out.stopped.push(s); continue; }
-      if (s.role !== undefined && s.role !== null) { t('5.4.4'); out.notes.push(`${s.id} fills a spot: a filling is no signer of the pointer (5.4.4)`); continue; }
+      // Two acts of one signer that name one previous and are no fork, or whether they are is unchecked (5.6.2, 5.7.2).
+      const line = lines.find((l) => !l.tips.length && l.acts.includes(s.id));
+      if (line) line.rules.forEach(t);
+      if (isOpen(line, s.id)) { unsure = true; out.unsureWhy.push(`${s.id}: ${line.why}`); }
+      else if (line) out.notes.push(line.why);
+      // The guard on `role` (KN-34, EK-33, MJ-31): an act that counts in its signer's own name. One made for an agreement goes
+      // on: whether its signers' acts are one signing is asked first, `role` compared (KN-44).
+      if (!s.for && hasRole(s)) { t('5.4.4'); out.notes.push(`${s.id} fills a spot: a filling is no signer of the pointer (5.4.4)`); continue; }
       if (fillingsOfT.includes(s.signer) && !pointerNames.has(s.signer)) { t('5.4.4'); out.notes.push(`${s.signer} holds a filling of ${att.id}: never a signer of the pointer (5.4.4)`); continue; }
       kept.push({ s, unsure });
     }
     const group = kept.map((e) => e.s);
     for (const { s, unsure } of kept) {
       const sort = att.type === 'pointer' ? 'assent' : s.kind.cmip;
-      const { credits, notes } = creditsOf(s, sort, att.type === 'pointer', group);
+      const { credits, notes, differ } = creditsOf(s, sort, att.type === 'pointer', group);
       out.notes.push(...notes);
+      Object.assign(out.differ, differ);
       for (const cr of credits) {
         const name = cr.name;
+        if (s.for && hasRole(s)) { t('5.4.4'); out.notes.push(`${s.id} fills a spot in ${name}'s name: a filling is no signer of the pointer (5.4.4)`); continue; }
         if (pointerNames && !pointerNames.has(name)) { t('5.4.4'); out.notes.push(`${name} is no party the pointer's Terms name: no signature on the pointer (5.4.4)`); continue; }
         // A signature in any other name is not counted (R1); a known party who also fills a spot is counted once, as known.
         if (!namedNames.has(name)) {
@@ -374,20 +441,22 @@ export function evaluate(c, textName) {
         continue;
       }
       // A pointer is put to the condition once its Terms are complete (5.4.4, 5.3.1); until then it is not put. Where
-      // whether they are is unchecked, so is the answer, and the attempt is not put.
+      // whether they are is unchecked, so is the answer, the verifier's (the frame, §5), and the attempt is not put: no count
+      // is asked of it, so R11 does not speak.
       const comp = completionOf(att.T, att.sigActs);
       if (comp.answer !== 'valid') {
         const more = comp.lacking ? { lacking: comp.lacking } : {};
-        if (comp.answer === 'unchecked') { unchecked(); more.answer = 'unchecked'; evaluated.push({ att, state: 'unchecked' }); }
-        notPut(['5.4.4'], comp.why, more);
+        const beside = comp.rule ? [comp.rule] : [];
+        if (comp.answer === 'unchecked') { beside.push('the frame, §5'); more.answer = 'unchecked'; evaluated.push({ att, state: 'unchecked' }); }
+        notPut(['5.4.4', ...beside], comp.why, more);
         continue;
       }
     }
     const cnt = count(att);
-    // An attempt none of whose acts remain is not put: a pointer's whose Terms act the count left out, or the Statements all left out.
+    // "an attempt none of whose acts remain is not put" (5.4.2(a)): a pointer's whose Terms act the count left out, or the Statements all left out.
     const gone = res.left_out.filter((x) => att.type === 'pointer' ? x.act === att.id : att.sigActs.some((s) => s.id === x.act));
     if (gone.length === (att.type === 'pointer' ? 1 : att.sigActs.length)) {
-      notPut(['5.4.2(a)', ...new Set(gone.map((x) => x.rule))], 'none of its acts remain: nothing of the attempt is put');
+      notPut(['5.4.2(a)', ...new Set(gone.map((x) => x.rule))], 'none of its acts remain: the attempt is not put');
       continue;
     }
     const a = { names: named_sorted(cnt.definite) };
@@ -411,16 +480,17 @@ export function evaluate(c, textName) {
         a.lacking = [...namedNames].filter((n) => !cnt.definite.has(n)).sort();
       } else {
         a.answer = 'not valid'; a.rule = t(r(9));
-        a.qualifier = R.anchoring ? 'as anchored' : null; // the frame, §5: an answer that rests on the anchoring the Terms name
+        a.qualifier = R.anchoring ? 'as anchored' : null; // 5.4.2(c); the frame, §5: an answer that rests on the anchoring the Terms name
         a.short = k - cnt.definite.size;
         if (att.type === 'pointer') {
           const inT = known(att.T.parties).filter((x) => namedNames.has(x.name));
           if (new Set(inT.map((x) => x.name)).size < k) { a.rule_ground = t(r(10)); a.ground = `the Terms carrying the pointer name fewer than ${k} of the parties counted: no later assent to them can meet it`; }
         }
-        a.not_dissolved = R.anchoring ? 'as anchored' : 'as shown';
+        a.not_dissolved = R.anchoring ? 'as anchored' : 'as shown'; // 5.4.2(c)
       }
       evaluated.push({ att, state: 'not met', cnt });
     }
+    if (Object.keys(cnt.differ).length) a.differ_at = cnt.differ;
     a.notes = cnt.notes;
     res.attempts[att.id] = a;
   }
@@ -473,7 +543,8 @@ export function evaluate(c, textName) {
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 // Compare what the checker got with what the vector expects; returns the differences. Words, qualifiers and rules are
-// compared always, one left out of the expectation being read as none; every other key where the expectation gives it.
+// compared always, and so is what the answer rests on of the keepers, one left out of the expectation being read as none;
+// every other key where the expectation gives it.
 export function compare(got, exp) {
   const diffs = [];
   const show = (x) => JSON.stringify(x ?? null);
@@ -491,7 +562,7 @@ export function compare(got, exp) {
   };
   const byAct = (xs) => Object.fromEntries((xs ?? []).map((x) => [x.act, x]));
   const { terms, left_out, not_put, attempts, beneath, ...rest } = exp;
-  keys('', got, rest, ['checked_under']);
+  keys('', got, rest, ['checked_under', 'rests_on_keepers', 'keepers_condition_nothing']);
   if (terms || got.terms) keys('terms.', got.terms, terms, ['answer', 'rule']);
   entries('left_out', byAct(got.left_out), byAct(left_out), ['rule']);
   entries('not_put', got.not_put, not_put, ['answer', 'rule']);
@@ -519,9 +590,12 @@ export function run(file, vectors, textName) {
     if (got.terms) words[got.terms.answer] = (words[got.terms.answer] ?? 0) + 1;
     for (const tg of got.trace) rules[tg] = (rules[tg] ?? 0) + 1;
     const ben = got.beneath ? `; beneath: ${got.beneath.order}${got.beneath.dissolves ? ' ' + got.beneath.dissolves : ''}${got.beneath.tips ? ' ' + got.beneath.tips.join('/') : ''} (${got.beneath.rule})` : '';
+    const rk = got.rests_on_keepers;
+    const kp = (rk ? `; rests on ${rk.count} keeper${rk.count === 1 ? '' : 's'}${rk.which.length ? ': ' + rk.which.join(', ') : ''} (5.9.3)` : '')
+      + (got.keepers_condition_nothing ? `; a record named: the keepers of ${got.keepers_condition_nothing.join(', ')} condition nothing (5.9.2)` : '');
     const lo = got.left_out.length ? `; left out: ${got.left_out.map((x) => x.act).join(', ')}` : '';
     const np = Object.entries(got.not_put).map(([id, x]) => `; not put: ${id}${x.answer ? ', ' + x.answer : ''} (${x.rule})`).join('');
-    console.log(`${diffs.length ? 'MISMATCH' : 'match   '} ${c.id}: ${answers.join('; ') || '(no attempt)'}${ben}${lo}${np}; path: ${got.trace.join('; ')}${diffs.length ? '\n    ' + diffs.join('\n    ') : ''}`);
+    console.log(`${diffs.length ? 'MISMATCH' : 'match   '} ${c.id}: ${answers.join('; ') || '(no attempt)'}${ben}${kp}${lo}${np}; path: ${got.trace.join('; ')}${diffs.length ? '\n    ' + diffs.join('\n    ') : ''}`);
     diffs.length ? bad++ : ok++;
   }
   console.log(`\npassed ${ok}, failed ${bad}, total ${vectors.cases.length}.`);

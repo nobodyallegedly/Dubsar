@@ -47,3 +47,11 @@ Where `given.kind` gives no answer for a kind, the vectors read the kind's cMIP 
 **The other test cMIPs the vectors name**, each a working name (the section "The spec hash"), each answer taken as given: `test-power` (task 20; `given.power`: valid, not valid, ended), `test-spot` (task 22; `given.fillings`), `test-ending-cmip` (task 21; a cMIP the verifier does not hold, EK-14 only). None is written; each would declare its task in field 2 the same way.
 
 **To swap**: when a kind's cMIP is written in Dubsar, name it in place of `test-kind-ends` in the vectors, read its answer from its text, and delete this section; `test-kind-note` may stay a test name for a kind that would not dissolve, since the vectors need one.
+
+## The anchoring: the record's answers, given by hand, waits for vectors that carry carriers (task 11)
+
+**The rule it waits for.** TRACED. Agreements, 5.9.5: "Where Terms name a record, a verifier MUST count an act under them only once that act is anchored to it, as the anchoring task answers (task 11)"; "A Statement that carries an act's anchoring is read by the anchoring task (task 11) and is not an act this rule counts". How an act is anchored is the anchoring cMIP's to say, and its draft 1 is in: DubPay's, `reports/dubpay/wave-1/anchoring/anchoring-cmip-draft-1.md` (Dubsar pull request 103), itself a draft on a draft.
+
+**What stands in.** The vectors give task 11's answers by hand, in `given.anchored`: for each act, a plain number, "not anchored" or "unchecked" (EK-28, EK-29, EK-34 to EK-37; MJ-25, MJ-26, MJ-32 to MJ-34; KN-40, KN-41, KN-47 to KN-49, KN-51, KN-52). The numbers are points as a Module whose points are whole numbers gives them, no margin declared (that draft's rule 14: "For a Module whose points are whole numbers and that declares no margin, this cMIP defines the span from a point `a` to a point `b`, where `a` is not after `b`, as the count of points `b − a`"). They are read here for their order and for sameness, never as a span.
+
+**To swap**: when the vectors carry the carriers, a Statement of the kind that cMIP defines beside each anchored act, the numbers give way to the Module's answers, and this section falls whole.

@@ -1,9 +1,10 @@
 {
  "text": "the-default-ending-condition-read",
  "title": "The default ending condition, read: vectors (draft 2 of ending-every-known-party)",
- "built_on": "The MIR's rewrite (MOR 1fd7fd55, docs/mir/next/MIR.md, sha256 1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd), a draft, not a frozen core. Not pinned. \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" \"If agreements it’s always a cMIP\"",
+ "built_on": "The MIR's rewrite (MOR main dcde58a7, docs/mir/next/MIR.md, sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d), a draft, not a frozen core. Not pinned. \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" \"If agreements it’s always a cMIP\"",
  "no_bytes": "No bytes. Acts are written as maps in the rewrite's field names, each name standing for the field number the model lists (Agreements, §3); only the fields the text's rules, or the grammar beneath them, read are written (`body`, `authors` beyond the first and the rest are left out or fixed; a `completion` not written is an empty socket). A party is written {signer}, {role: socket} or {agreement}, for the forms [0, hash], [1, map] and [2, root] of §3. A cMIP is named by a working name, not by its fingerprint (stand-ins.md, \"The spec hash\"). No case depends on an encoding.",
  "identities": "Every identity is a made-up test name (test-ana, test-ben ...), standing for an identity hash (stand-ins.md, \"The test identities\"); agreement roots and act ids are labels (R, T2, agr-x ...); records are labels (rec-1); keepers are labels (test-keeper-1). No real identity, key, relay or server.",
+ "points": "The numbers in given.anchored are points of the record as a Module whose points are whole numbers gives them, no margin declared (the anchoring cMIP's draft 1, rule 14, Dubsar pull request 103; stand-ins.md, \"The anchoring\"): read here for their order and for sameness, never as a span.",
  "licence": "CC BY 4.0 (LICENSE-DOCS), as every document of this repository. Author: Nobody, allegedly.",
  "struck": "EK-15 and EK-16 of draft 1 (a counter signature after the completion; one unordered against it): the counter signature left the core (his word of 28 December: \"Drop it. Signing a contract cannot be back tracked only the contract clauses can free the signer from any pending obligations\"; rule 5.3.2: an assent is never taken back by its signer). EK-13 and EK-14 are re-expressed as boundaries of the default; EK-17 and EK-23 as a mandate, since `for` names an agreement and never a signer.",
  "model": {
@@ -41,9 +42,9 @@
    }
   },
   "acts": "Terms: id, signer, parties, authors (positions from 0, as the bytes count them; displayed from 1, the frame, Appendix B), previous ([] on Terms), and where present closing_pointer, completion and condition (each a socket {cmip, params}; absent: the socket is empty), keeper, anchoring (the record, by a label), powers ([{sort, cmip}]: sort assent, or a kind's cMIP; sort 1 is not written, and never reused), relies_on. Statement: id, signer, terms, kind (assent | resolve | {cmip, params}: a socket, task 23; kind 1 is not written, and never reused), previous ([] for the signer's first act within the agreement), and where present for (the root of the agreement the act is made for: never a signer, the frame §4), relies_on, content, role, resolves, continues. `under` has left the core and is not written.",
-  "given": "Other sockets' answers, taken as inputs and never computed, but for one default of the core's: completion[Terms id] = task 19's answer for the Terms carrying a pointer (absent: where their completion socket is empty, the default of 5.3.1, read from the assents held; where it names a cMIP, unchecked, and the pointer is not put, 5.4.4); kind[cMIP] = task 23's answer for a Statement kind, 'would dissolve' or 'would not dissolve' (absent: the kind's cMIP is not held, so unchecked); power[act id] = task 20's answer for an act made for an agreement under a power of its sort, 'valid', 'not valid' or 'ended' (absent: unchecked); at_keepers[act id] = the keepers' answer for an act under Terms that name keepers: 'at every keeper' (absent), 'not shown' (at none, 5.9.3), 'not valid' (at some but not enough, 5.9.3) or 'unchecked' (a keeper could not be reached, 5.9.2); keepers_unreachable = the keepers the verifier could not reach; anchored[act id] = task 11's answer where the Terms name a record: the point of the record, a number, 'not anchored' or 'unchecked' (absent: not anchored); dissolved[root] = that a party agreement is dissolved (5.4), with the acts made for it shown before and after its dissolution (5.5.3); fillings = task 22's answer, the fillings that count; cmip_held = false where the verifier does not implement the condition's cMIP (5.4.2(g)); declaration_held = false where it does not hold the cMIP's declaration (5.9.4); gone = parties gone for good (a fact outside the acts, which no verifier sees: it changes no answer and is written so that the stated cost of 5.4.2 can be read).",
+  "given": "Other sockets' answers, taken as inputs and never computed, but for one default of the core's: completion[Terms id] = task 19's answer for the Terms carrying a pointer (absent: where their completion socket is empty, the default of 5.3.1, read from the assents held; where it names a cMIP, unchecked, and the pointer is not put, 5.4.4); kind[cMIP] = task 23's answer for a Statement kind, 'would dissolve' or 'would not dissolve' (absent: the kind's cMIP is not held, so unchecked); power[act id] = task 20's answer for an act made for an agreement under a power of its sort, 'valid', 'not valid' or 'ended' (absent: unchecked); at_keepers[act id] = the keepers' answer for an act, asked only under Terms that name keepers and no record (5.9.2; task 24), and written under Terms that name both to show that it changes nothing (EK-36, EK-37): 'at every keeper' (absent), 'not shown' (at none, 5.9.3), 'not valid' (at some but not enough, 5.9.3) or 'unchecked' (a keeper could not be reached, 5.9.2); keepers_unreachable = the keepers the verifier could not reach; anchored[act id] = task 11's answer where the Terms name a record: the point of the record, a number, 'not anchored' or 'unchecked' (absent: not anchored); dissolved[root] = that a party agreement is dissolved (5.4), with the acts made for it shown before and after its dissolution (5.5.3); fillings = task 22's answer, the fillings that count; cmip_held = false where the verifier does not implement the condition's cMIP (5.4.2(g)); declaration_held = false where it does not hold the cMIP's declaration (5.9.4); gone = parties gone for good (a fact outside the acts, which no verifier sees: it changes no answer and is written so that the stated cost of 5.4.2 can be read).",
   "ask": "{of: root}: Do these acts meet the ending condition of the agreement whose root this is (task 21)? The verifier assembles the attempts of 5.4.2(a), says what it left out and why, puts each attempt to the condition alone, and orders the attempts that meet it by 5.4.5. Whether the agreement is dissolved is 5.4.3's and is not asked: the condition met is not yet dissolved.",
-  "expect": "checked_under (the default of 5.4.2(e), \"by default\"); left_out: what the verifier left out under 5.4.2(a), each with its reason and rule; not_put: an attempt not put to the condition, with the rule and, where given, why: a pointer whose Terms are not shown complete (5.4.4), or whose own Terms act is left out (5.4.2(a), with 5.9.2 or 5.9.5); attempts: for each attempt, by the id of the Terms carrying the pointer or 'statements' for the Statements read together, the answer in the frame's words, its qualifier (null, as shown or as anchored), the rule it names, the names whose signatures were counted, and where the answer is an absence what is lacking (the default: the parties lacking; a cMIP: how many short, and rule_ground where the pointer's own Terms rule it out); beneath: the verifier's ordering of the attempts (5.4.5), the grammar's and never the condition's; terms: where the Terms are invalid under 5.9.4; rests_on_keepers: how many keepers the answers under Terms that name keepers rest on, and which (5.9.3); fillings_not_reached: the fillings no answer reaches (5.11.4).",
+  "expect": "checked_under (the default of 5.4.2(e), \"by default\"); left_out: what the verifier left out under 5.4.2(a), each with its reason and rule; not_put: an attempt not put to the condition, with the rule and, where given, why: a pointer whose Terms are not shown complete (5.4.4), or whose own Terms act is left out, or the Statements where every one is left out (5.4.2(a), with 5.9.2 or 5.9.5); attempts: for each attempt, by the id of the Terms carrying the pointer or 'statements' for the Statements read together, the answer in the frame's words, its qualifier (null, as shown or as anchored), the rule it names, the names whose signatures were counted, and where the answer is an absence what is lacking (the default: the parties lacking; a cMIP: how many short, and rule_ground where the pointer's own Terms rule it out); beneath: the verifier's ordering of the attempts (5.4.5), the grammar's and never the condition's; terms: where the Terms are invalid under 5.9.4; rests_on_keepers: how many keepers the answers under Terms that name keepers and no record rest on, and which (5.9.3); keepers_condition_nothing: the Terms that name keepers and a record, the record governing and the keepers conditioning nothing (5.9.2, 5.9.5); fillings_not_reached: the fillings no answer reaches (5.11.4).",
   "rules": "Beside each expectation, `rules`: every rule that fires on the path to these answers, no more and no fewer; the checker compares them both ways (a rule tagged and not applied, a rule applied and not tagged)."
  },
  "cases": [
@@ -3517,6 +3518,404 @@
       ]
      }
     },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-36",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.5",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "The Terms name a keeper and a record. Ben's ending Statement is anchored, and at none of the keepers named: it counts, from any copy whose act id the record commits to, the record governing and the keepers conditioning nothing (5.9.5, 5.9.2). Both have signed: valid, by default, as anchored; no count of keepers is named.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "keeper": [
+      "test-keeper-1"
+     ],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ben": "not shown"
+    },
+    "anchored": {
+     "R": 1,
+     "e-ana": 2,
+     "e-ben": 3
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    },
+    "keepers_condition_nothing": [
+     "R"
+    ]
+   }
+  },
+  {
+   "id": "EK-37",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.5",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.4.5"
+   ],
+   "about": "The same Terms, a keeper and a record named. Both ending Statements are at the keeper, and neither is anchored: left out, as unanchored (5.9.5); being at the keeper changes nothing (5.9.2). None of the acts of the attempt remain: it is not put (5.4.2(a)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "keeper": [
+      "test-keeper-1"
+     ],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ana": "at every keeper",
+     "e-ben": "at every keeper"
+    },
+    "anchored": {
+     "R": 1
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "e-ana",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     },
+     {
+      "act": "e-ben",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     }
+    ],
+    "not_put": {
+     "statements": {
+      "rule": "5.4.2(a), 5.9.5",
+      "why": "none of its acts remain: the attempt is not put"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "keepers_condition_nothing": [
+     "R"
+    ]
+   }
+  },
+  {
+   "id": "EK-38",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.3",
+    "5.4.2(a)",
+    "5.9.2",
+    "5.4.5"
+   ],
+   "about": "The Terms name a keeper and no record, and both ending Statements are at none of the keepers named: every Statement is left out (5.9.2). \"an attempt none of whose acts remain is not put\" (5.4.2(a)). The answer rests on one keeper, and names it (5.9.3).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ana": "not shown",
+     "e-ben": "not shown"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "e-ana",
+      "why": "not shown at the keepers",
+      "rule": "5.9.2"
+     },
+     {
+      "act": "e-ben",
+      "why": "not shown at the keepers",
+      "rule": "5.9.2"
+     }
+    ],
+    "not_put": {
+     "statements": {
+      "rule": "5.4.2(a), 5.9.2",
+      "why": "none of its acts remain: the attempt is not put"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "rests_on_keepers": {
+     "count": 1,
+     "which": [
+      "test-keeper-1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EK-39",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.12.1",
+    "5.4.5"
+   ],
+   "about": "New Terms made for an agreement: T2 carries `for` naming agr-x, points to the agreement, and Ana and Ben both assent to it. Its completion socket is empty: \"Terms that carry `for` are not reached by\" the default (5.3.1), and \"where that socket is empty, nothing answers, and the Terms are not shown as that agreement's\" (5.12.1). T2 is not shown complete, and is not put (5.4.4), though every known party of the agreement has signed it.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "for": "agr-x"
+    },
+    {
+     "id": "a-ana-T2",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "not_put": {
+     "T2": {
+      "rule": "5.4.4, 5.12.1",
+      "why": "its Terms carry `for` and their completion socket is empty: the default does not reach them (5.3.1, 5.12.1)"
+     }
+    },
+    "attempts": {},
     "beneath": {
      "order": "none met",
      "rule": "5.4.5"

@@ -436,3 +436,123 @@ Nothing below is changed.
 No bytes and no vectors with bytes. Nothing sent to the MOR lead: item 12's finding, item 4's question and the two wording notes are DubLaw's to send. MOR's repository, `docs/`, `answers-to-the-read.md`, `reports/dublaw/wave-1/C4/` and `reports/dublaw/wave-1/B/stranger/` untouched. Nothing merged; draft 2 stays draft 2. Before the push the whole diff was read for private keys, signing words, addresses, ports and personal names: none appears. To rerun, from the repository root: `node tools/dublaw/wave-1/endings/<text>/check.mjs`, for the three texts.
 
 *Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*
+
+## The scoping pass, 30 December 2026
+
+*A session's, for DubLaw: his word of 30 December on keepers and records, and DubLaw's answers to the seven questions of the pass above (`answers-to-the-read.md`, "The answers pass's questions, answered"), placed in the three texts, their vectors and their checkers. The sections above are the record and are not edited. Marks: TRACED, COUNTED, INFERRED, as the texts use them. Author: Nobody, allegedly.*
+
+**In plain words.** A keeper is the relay an agreement's acts are fetched from. The texts used to say that an act away from the keepers never counts. His word of 30 December narrows that to agreements that name keepers and no record. Where an agreement names a record, a blockchain for one, an act counts once it is anchored there, from any copy, and the keepers condition nothing. The three texts and their checker now read it so. An agreement whose keeper has died can still be left, by new Terms that point to it: that case, KN-04, was named as friction and is now settled by the core's own words. The checker has also stopped seeing a fork in acts the core says make none. All 122 cases pass, fourteen of them new, and no rule is added. Two things want DubLaw's eye before the lead reads the texts as final: the checker still applies a condition the core dropped on 30 December (question 1), and the core moved in one more chapter than the task lists (question 2).
+
+### The ground
+
+- The core: `docs/mir/next/MIR.md` at MOR main `dcde58a7`, SHA-256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, 1,946 lines, computed by the session and equal to the task's. A draft, not a frozen core: `PINS.md` on Dubsar's main names this commit under the heading "The core text: the MIR, not pinned yet".
+- What moved in it since `f9875d9f`, COUNTED by diff, part by part: Agreements in fifteen lines, the frame in two, Development in four, Money throughout, Identity in two. Text and Envelopes did not move. The entries of 30 December in MOR's `docs/mir/next/decided-edits.md` were read before any text was touched.
+- The branch at `23e5cf1`; nothing was pushed to it since.
+
+### The counts, before and after (COUNTED)
+
+| Text | Before (`23e5cf1`) | After | Words before | Words after |
+|---|---|---|---|---|
+| the default | 33 of 33, exit 0 | 37 of 37, exit 0 | not shown 13, unchecked 2, valid 20 | not shown 13, unchecked 2, valid 21 |
+| k of n | 44 of 44, exit 0 | 51 of 51, exit 0 | invalid 2, not shown 1, not valid 13, unchecked 4, valid 26 | invalid 2, not shown 1, not valid 13, unchecked 5, valid 30 |
+| the majority | 31 of 31, exit 0 | 34 of 34, exit 0 | invalid 1, not valid 13, unchecked 2, valid 18 | invalid 1, not valid 13, unchecked 3, valid 19 |
+
+The rules applied, by number of cases. Before: the lines printed under "after" in the pass above, run again at `23e5cf1` and equal. After:
+
+```
+the default   5.11.4 1, 5.12.1 1, 5.12.2 8, 5.3.1 14, 5.3.2 1, 5.4.2(a) 35, 5.4.2(e) 35, 5.4.2(g) 1, 5.4.4 16, 5.4.5 35, 5.5.1 31, 5.5.3 1, 5.6.2 2, 5.7.2 1, 5.7.3 1, 5.7.4 1, 5.8.3 4, 5.9.2 6, 5.9.3 4, 5.9.5 6, KN-R2 1, KN-R7 1, the frame, §5 2
+k of n        5.11.4 2, 5.12.2 8, 5.3.1 21, 5.4.2(a) 47, 5.4.2(e) 1, 5.4.2(g) 1, 5.4.4 24, 5.4.5 47, 5.5.1 42, 5.6.2 4, 5.7.2 4, 5.7.3 1, 5.7.4 1, 5.8.3 5, 5.9.2 8, 5.9.3 7, 5.9.4 3, 5.9.5 7, KN-R1 2, KN-R10 3, KN-R11 4, KN-R2 41, KN-R3 3, KN-R7 25, KN-R9 12, the frame, §6 2
+the majority  5.11.4 2, 5.12.2 5, 5.3.1 11, 5.3.2 2, 5.4.2(a) 32, 5.4.2(g) 1, 5.4.4 13, 5.4.5 32, 5.5.1 30, 5.6.2 2, 5.7.2 1, 5.7.3 1, 5.7.4 1, 5.8.3 3, 5.9.2 4, 5.9.3 2, 5.9.4 1, 5.9.5 5, MJ-R1 3, MJ-R10 3, MJ-R11 2, MJ-R2 30, MJ-R3 1, MJ-R7 16, MJ-R9 12, the frame, §5 1, the frame, §6 1
+```
+
+Under the new checker, the vectors as they stood at `23e5cf1` pass in 105 cases of 108. The other three are MJ-15, KN-30 and KN-31, whose ground his word of 12:23 moved: 5.9.4, with the frame's §6 beside it. No old case changes its answer's word. The tags go from 665 to 750, the new ones written by hand before the checker first ran on them. A count says applied, never works.
+
+### Each item, and where
+
+Lines are the files' own after this pass. "Checker" is `tools/dublaw/wave-1/endings/_shared/endings-by-signatures.mjs`; "vectors" is the text's file under `vectors/`.
+
+**Part one: his word of 30 December**
+
+| Item | What was done | Where |
+|---|---|---|
+| 1, the keeper's scope | Every sentence on acts at the keepers, or on how many keepers an answer rests on, says "where the Terms name keepers and no record". 5.9.5 is quoted for Terms that name both. The two stated costs, 5.9.2's words and task 24's row are quoted in none of the three texts, so nothing there was to be re-quoted | default l.56-57, 70-71, 119, 167; k of n l.47, 74, 83-84, 86, 202, 221-222; majority l.40, 67, 76, 79, 178; the rows of EK-12, 30, 31, KN-15, 16, 42, MJ-13, 27 |
+| 2, the dead keeper | 5.4.4 re-quoted to its end. KN-04 is a pass, settled, TRACED to 5.4.4 and to the ledger's entry. The majority text held none of 5.4.4's old words | k of n l.74, 194, 204, its vectors l.351; default l.57, 166; majority l.67 |
+| 3, the checker | The keeper test runs only under Terms that name keepers and no record. Elsewhere the path holds 5.9.2, and the output says "a record named: the keepers of R condition nothing (5.9.2)" in place of a count | checker l.22-24, 164-194, 565, 593-595 |
+| 4, two cases each | (a) an act anchored and at none of the keepers: EK-36, MJ-33, KN-48, valid, as anchored. (b) acts at the keeper and not anchored: EK-37, MJ-34, KN-49, not put (5.4.2(a), 5.9.5) | default's vectors l.3527-3721, rows l.114-115; majority's l.3314-3522, rows l.164-165; k of n's l.4946-5168, rows l.184-185 |
+| 5, B1 | Not valid, as anchored where the Terms name a record, cites 5.4.2(c) beside the frame's §5 | k of n l.84, 90, 222; majority l.77, 83; default l.73; checker l.483 |
+| 5, B2 | One sentence: a known party who also fills a spot is counted once (5.3.2). MJ-08 already holds such a signer, so no case was added | majority l.73; k of n l.80; default l.47, INFERRED before, now TRACED |
+| 5, C2 | MJ-R3 and KN-R3 rest on 5.9.4's new sentence, the frame's §6 beside it. The question for the MOR lead in §11 is marked settled in both | majority l.34, 55, 75, 83, 147, 170, 182, its vectors l.9, 45, 47, 1494-1497, 1561; k of n l.41, 62, 82, 90, 166-167, 194, 217, its vectors l.9, 2956-2959, 3041-3044; checker l.63-98, 144-154 |
+| 5, C4 | "an attempt none of whose acts remain is not put" quoted, TRACED | default l.56; k of n l.74; majority l.67; checker l.456-461 |
+| 5, C5 | "among the acts of one attempt of (a)" quoted | default l.41, 43, 55, 69 |
+| 5, K4 | One sentence: an answer as anchored is read again where the record no longer carries the act (5.9.5). No case | default l.69; k of n l.83; majority l.76 |
+| 6, the built-on line | The line as the task words it, and a line of its own for what was checked when, where `f9875d9f` now stands alone | l.13 and 15 of each text; l.4 of each vectors file; checker l.2-3; the end of each `check.mjs` head |
+
+**Part two: the seven answers**
+
+| Answer | What was done | Where |
+|---|---|---|
+| 1, the forks that are none | The checker reads two acts from one `previous` by 5.6.2 and 5.7.2, and so does R6 (b), the same words in both cMIPs. Four cases: the rival act at no keeper (KN-50), not anchored (KN-51), both anchored (KN-52), all valid; its keeper out of reach (KN-53), unchecked, naming it | checker l.215-263, 281-292, 353-379; k of n l.74, majority l.67, default l.56; k of n's vectors l.5170-5649, rows l.186-189 |
+| 2 | Done in part one | |
+| 3, R11 | Both cite the frame's §5, and neither lists the completion of a pointer's Terms. The same words | k of n l.86; majority l.79 |
+| 4, KN-44 | test-xb is a signer agr-x names and holds no filling. The two payloads differ at field 12, and that decides. The checker's first lines name KN-34, EK-33 and MJ-31 as the cases of the guard on `role` | k of n's vectors l.4447-4580; k of n l.194; checker l.25-28, 107-111, 328-334, 380-382, 394; the head of each `check.mjs` |
+| 5, four routes | A completion socket whose cMIP gives no answer: MJ-35, unchecked, not put. A pointer's Terms act at none of its keepers: KN-54, not put. Every Statement left out: EK-38, not put. New Terms carrying `for`: EK-39, not put (5.4.4, 5.12.1) | majority's vectors l.3524-3609, row l.166; k of n's l.5651-5753, row l.190; default's l.3723-3923, rows l.116-117 |
+| 6, the heading | Nothing to change: each text already cites the entry as the ledger heads it | |
+| 7, the small ones | KN-02's row has its fourth cell. The built-on line names the four rules of 29 December and the nine lines of the morning of 30 December | k of n l.203; l.13 of each text |
+| W1's pointer | A section, "The anchoring", in `stand-ins.md`, and a line for it in each text's list of stand-ins. The vectors' heads say what their plain numbers are | `stand-ins.md` l.51-57; default l.133, k of n l.129, majority l.122; `points`, l.7 of each vectors file |
+
+Checked by script: all 122 table rows agree with the checker's output; every quotation of the core of twelve characters or more in the three texts stands word for word at `dcde58a7`, but for the one named in question 9; the blocks "Beneath" and R11 are the same words in both cMIPs, prefix and name apart.
+
+### Choices, where an answer or his word left one
+
+1. **KN-44.** Xb's act still carries `role`, and T2 still has the spot it names, since a `role` that names no role is invalid (5.11.2). What is gone is the filling. The guard on `role` would still have set the act aside first, so for an act made for an agreement the checker now compares the payloads before it asks the guard. A new key in the expectation, `differ_at`, names the field.
+2. **KN-53.** The keepers' socket asks one of the two keepers. With both asked, the one out of reach would leave every act unchecked by itself (5.9.2), and the case would not show the fork.
+3. **The cases (b)** leave both Statements unanchored, so that none of the attempt's acts remain and it is not put. With one of them anchored, it would be put with one signature.
+4. **A declaration not held.** R3 and R11 cite both 5.9.4 and the frame's §5. The third answer asked for the frame's §5 because MJ-R3 then rested on the frame; C2 has since put the case in 5.9.4 itself.
+5. **An unchecked completion** (MJ-35) is answered on 5.4.4 and the frame's §5, not on R11: no count is asked, and R11 no longer lists it.
+6. **Whose Terms a fork is read under.** Those of the agreement whose line it is: in the line of the new Terms, the new Terms' keepers or record. The answer does not say.
+7. **The scope's words** are 5.4.3's. Where 5.9.5 is quoted, the text says "both keepers and a record", as that rule does.
+8. **What is compared.** The keepers an answer rests on, and "the keepers condition nothing", are now compared in every case, whether or not the expectation gives them.
+9. **The built-on line** names Identity's two lines, which the task's list leaves out, because the line says COUNTED. It no longer calls 5.11.5 and 5.13.1 rules "this text cites": none of the three texts cites either.
+10. **`stand-ins.md`** had no section on the anchoring, so W1's pointer is a new one, in that file's three parts.
+
+### The plants
+
+In copies outside the repository; nothing of them is in it.
+
+| Two wrong expectations, planted in the vectors | What the checker said |
+|---|---|
+| KN-48 "not valid", with no qualifier; KN-53's `why` naming the wrong keeper | exit 1, 49 of 51: `attempt statements.answer: got "valid", expected "not valid"`; `attempt statements.why`: got "test-keeper-2 could not be reached", where test-keeper-1 was planted |
+| EK-37 left to 5.9.2; EK-36 with a count of keepers | exit 1, 35 of 37: `not_put statements.rule: got "5.4.2(a), 5.9.5", expected "5.4.2(a), 5.9.2"`; `rests_on_keepers: got null, expected {"count":1,"which":["test-keeper-1"]}` |
+
+| Changed in a copy of the checker | The cases that move |
+|---|---|
+| **The keeper test applied under Terms that name a record** | EK-36, MJ-33 and KN-48, the three cases (a), and no other |
+| The same, and the count of keepers named there too | those three, with EK-37, MJ-34 and KN-49 |
+| **Part two's item 1 undone** | KN-50, KN-51, KN-52 and KN-53, and no other |
+| Only 5.6.2's exception undone; only 5.7.2's | KN-50 and KN-53; KN-51 and KN-52 |
+| Field 12 dropped from the comparison of payloads | KN-44 (the same plant at `23e5cf1` moves none) |
+| New Terms carrying `for` read by the default; a completion socket's cMIP read as the default | EK-39; MJ-35 |
+| An attempt put though none of its acts remain | EK-37, EK-38, MJ-34 and KN-49 |
+| A pointer put though its Terms act is left out | EK-28, MJ-25, KN-40 and KN-54 |
+| The guard on `role` removed | none (question 3) |
+| 5.5.1(b)'s old condition removed | none (question 1) |
+
+### Found, not foreseen by the answers: questions for DubLaw
+
+Nothing below is changed.
+
+1. **The checker still applies a condition the core has dropped.** Until 30 December, 5.5.1(b) asked that whoever acts for an agreement be a known party of it. It now reads "who may act under a power being that power's cMIP's answer (task 20)" (C8). The task names C8 in the ground and asks for no change on it, so the checker's line stands, with a comment that says so (l.310-312). No case of the 122 reaches it, and none moves without it; the texts do not say it. By hand: a delegate who is no party of agr-x, under a power that answers valid, is not valid with the line and valid without it. *Lean*: take the line out, with one case for the delegate.
+2. **Identity moved too.** The task lists Agreements, the frame, Development and Money "and no other". By diff, two lines of Identity moved as well, the `declaration` line of §3 and a row of §7 (`decided-edits.md`, 30 December, "a chain act that carries one pair of specification and kind twice is not an Identity act"). The endings do not meet them. Is the built-on line right to name them?
+3. **The guard on `role` alone decides no case.** It fires in KN-34, EK-33 and MJ-31, but there the filling's holder is no signer the new Terms name either, so the answer is the same without it. A case where it would decide, by hand: Ben, a signer T2 names, whose one act on T2 carries `role`; not valid with the guard, valid without. Should it be drawn?
+4. **New Terms that name keepers and no record, under an agreement that names a record.** The checker asks both: a pointer anchored to the old agreement's record but at none of its own Terms' keepers is left out (5.9.2). 5.9.5 says that an anchored act counts from any copy, and does not say which of the two Terms decides here. No case holds it. *Lean*: as it stands, since the pointer counts only once the new Terms are complete, and that is read under them.
+5. **The default read's "unchecked"** (§4, l.71) still lists the completion of a pointer's Terms, which the third answer took out of R11 in the two cMIPs. The same reason holds there. Drop it?
+6. **Two readings that 5.4.2(a)'s new words do not reach** stay INFERRED in the three texts: a pointer whose Terms act is left out is not put, even where an assent to it remains (KN-54); and where only assents are left out, the attempt is put with fewer signatures. Is the first a question of the letter for the MOR lead?
+7. **`stand-ins.md`, beyond W1's pointer.** Two test cMIPs the new cases name, `test-completion` (MJ-35) and `test-keepers` (KN-53), are in no section of it. Its head still names `1fd7fd55` and `f9875d9f`. May both be put right?
+8. **Five cases give a completion though no socket names a cMIP**: EK-02, EK-24, MJ-02, KN-03 and KN-26. With the socket empty, the answer is 5.3.1's default and nobody's to give. Should the five write the socket?
+9. **Small, seen and left.** Item 7 of `answers-to-the-read.md` still says "the three rules"; the seventh answer says it is corrected to four. The default read's §3 (l.59) puts 5.4.5's sentence in quotation marks and not word for word: "B is shown after A where B meets…", where the rule has "one, B, is shown after the other, A, where B meets…".
+
+### Not done
+
+No bytes, and no vectors with bytes. Nothing sent to the MOR lead. MOR's repository was read and not written; `docs/`, `PINS.md`, `answers-to-the-read.md`, `reports/dublaw/stand-ins.md`, `reports/dublaw/wave-1/C4/` and `reports/dublaw/wave-1/B/stranger/` are untouched. Nothing merged; draft 2 stays draft 2, and whether the texts are final is the lead's to say. Before the push the whole diff was read for private keys, signing words, addresses, ports and personal names: none appears. To rerun, from the repository root: `node tools/dublaw/wave-1/endings/<text>/check.mjs`, for the three texts.
+
+*Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*
