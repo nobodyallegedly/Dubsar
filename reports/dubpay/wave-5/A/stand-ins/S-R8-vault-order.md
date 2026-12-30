@@ -1,4 +1,16 @@
-# S-R8. stand-in: the order of a vault's entries, waits for the encoding
+# S-R8. FALLEN on the pin: Money, §3: a vault is a list, and `paid` names an entry by its position. (stand-in: the order of a vault's entries)
+
+*Kept for the record: draft 3 rests on it no more. DubPay, wave 1 H, 30 December 2026, for draft 3 of this cMIP (`../routing-draft-3.md`). Built on the MIR's rewrite as pinned at MOR main dcde58a7 (docs/mir/next/MIR.md) and the payment cMIP's draft 1 (main dafd075): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided. Licence: CC BY 4.0.*
+
+**What fell it.** `entries = [+ vault-entry]` is a list, in the order its owner wrote it; `paid` names an entry of it "by its position in `entries`", and "A position counts from 0" (Money, §3). Only the very same entry twice is outside the form. Two entries of one unit on one rail Module, with two sources, are two entries: R7 needs their order, and the bytes give it.
+
+That R7 takes the first is this cMIP's own rule, not the core's.
+
+**In draft 3:** R7. Case C39 stands as it was; C49 is new.
+
+## For the record: the file as drafts 1 and 2 had it
+
+**S-R8. stand-in: the order of a vault's entries, waits for the encoding**
 
 *Stand-in of "Routing by unit limits, draft 2" (`../routing-draft-2.md`), DubPay W5-A2, 30 November 2026. Built on Money draft 15 (d0f77ae1), a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided. Licence: CC BY 4.0.*
 
