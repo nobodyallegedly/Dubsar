@@ -1,0 +1,20 @@
+# S-E2. stand-in: the request message's bytes under the new contract hash, wait for the MOR lead at the test by fire, with S-E1
+
+*Stand-in of "Module: On-chain Bitcoin rail, draft 4" (`modules/module-onchain-rail-draft-4.md`, rule O8, and rule O7, step 3), DubPay wave 1 E, 30 December 2026. Built on the payment cMIP's draft 1 (main dafd075), on the MIR's rewrite at MOR main `dcde58a7` (`f2360d96…`): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubPay's proposal; nothing here is decided.*
+
+**Label:** stand-in: the request message's tag and the exact bytes the payee's request key signs; waits for the MOR lead at the test by fire, fixed with S-E1 (the contract hash), which it signs over (the frame, §3, Hashes in an act, and A signature inside a payload; Development, rule 22; the cMIP, rule 6).
+
+**What the core and the cMIP fix (TRACED):** "A signature inside a payload signs what its format says it signs, and nothing of the frame's" (the frame, §3); every tag begins `MOR/` (Development, rule 22). The cMIP's rule 6: on a request rail "the payee's side puts it into what it issues for the payment, so that the payer pays only against it", and a Module whose field 13 holds 0 and 1 is one whose "rule refuses a proof whose carried commitment is not the one it is handed". The request is this Module's carrier of the payee's side's word (rule O8), draft 3's `request-message` re-read to the contract.
+
+**What the Module writes (DubPay's, to check):** `request-message = tagged-hash( REQUEST-TAG, contract )` at N confirmations, `tagged-hash( REQUEST-TAG, contract ‖ confirmations )` where more are named, the number as 8 bytes, most significant first; a BIP 340 Schnorr signature over it with the address's `request` key, x-only (rule O8); verified at step 3 of rule O7 over the contract recomputed from the commitment handed and the proof's nonce.
+
+**What waits, with the readings this session sees (INFERRED):**
+
+1. **The tag's text.** Lean: `MOR/module/onchain-rail/request`, this Module's own, beside S-E1's contract tag; draft 3's was `MOR/module/onchain/request`, under the old core, and the new text gets a new tag so that no request of draft 3 verifies under draft 4. Other reading: keep draft 3's tag, since the code half's crate carries it; against it, a request over the old commitment must not pass as one over the contract.
+2. **What is signed: the contract, or the commitment and the nonce.** Lean: the contract, one hash, so that the payee's side signs exactly what the output is tweaked by and the verifier checks one thing twice, in the signature and in the tweak. Other reading: the commitment and the nonce raw, `commitment ‖ nonce ‖ confirmations`, so that the request can be checked without computing the contract; against it, two forms of one fact.
+3. **The confirmations' bytes.** Lean: absent at N, 8 bytes big-endian where more are named, as draft 3 had it, so that the common request is one hash and a request naming N and one naming nothing are the same request. Other reading: always present, 8 bytes, N written out; one form, one more case where a request writes N and the proof's `request` item is the bare signature.
+4. **Whether BIP 340's message is the tagged hash itself or the hash is signed as a 32-byte message.** Lean: the 32-byte tagged hash is the message BIP 340 signs, as BIP 340 allows any 32-byte message; the signature's own challenge hash is BIP 340's. Other reading: sign the preimage, `contract ‖ confirmations`, with BIP 340's variable-length message; against it, one more way to write one message.
+
+**Rests on:** the frame, §3; Development, rule 22; the cMIP, rule 6; the Module's rules O7 (step 3), O8 and O11; S-E1; BIP 340.
+
+**On the swap:** when the MOR lead fixes the tag and the bytes with S-E1, rule O8's lines name them and the vectors' `request` test names become signatures over bytes; no rule of the Module changes. If the confirmations' bytes change, rule O6's `request` item changes in form, and this file records that it did.

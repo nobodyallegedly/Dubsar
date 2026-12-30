@@ -1,0 +1,5195 @@
+{
+  "about": [
+    "Vectors for the two rail Modules under the payment cMIP, draft 1: the Lightning rail, draft 4 (modules/module-lightning-rail-draft-4.md) and the on-chain Bitcoin rail, draft 4 (modules/module-onchain-rail-draft-4.md). DubPay, wave 1 E, 30 December 2026. Built on the payment cMIP's draft 1 (main dafd075, reports/dubpay/wave-1/payment/payment-cmip-draft-1.md), on the MIR's rewrite at MOR main dcde58a7, sha256 f2360d96..., 1,946 lines: a draft on a draft, not a frozen core. Licence CC BY 4.0.",
+    "Every byte string is a test name, never bytes: invoices (inv-ln-...), preimages (pre-...), payment hashes (hash-...), node keys (node-...), Taproot keys (key-...), request keys (reqkey-...), script trees (tree-...), nonces (nonce-...), contracts (contract-...), signatures (sig-...), transactions (tx-...), branches (branch-...), headers and block hashes (block-...), act ids (ptr-..., chain-..., inv-..., rcpt-...), identities (id-...), units (unit-...), Modules (mod-...), the cMIP (cmip-...), endpoints (endpoint-...) and header sources (hs-...). Hashes a verifier would compute are stand-ins: the commitment handed is a test name, the contract a test name made from a commitment and a nonce (the contracts table).",
+    "What the Module reads of the rail is given in each case as a stand-in ('reads'): for Lightning, the invoice's decoded fields (its validity as BOLT 11, its network by prefix, its amount in millisatoshi, its h or d, the recovered node key, its n field, its even feature bits, its payment hash, whether the preimage hashes to it); for the chain, the request (which key signed it, over which contract, naming which confirmations), the key and the tweak, the transaction's output (which key it pays, under which contract and tree, its value), the block (branch to root, canonical index, headers chaining and meeting their targets) and the chain the client hands (its network, its source, whether it can be read as that network's, whether the block is on it, whether the proof's later headers match it, how many headers stand from the block). The checker decodes no invoice and checks no signature, no chain, no tweak and no proof bytes: it applies the two texts' rules to these stand-ins.",
+    "Networks by number: 0 Bitcoin, 1 testnet, 2 signet, 3 regtest. Only 2 and 3 appear. Every amount is a test amount in a test unit; no real money. Made-up identities and entries. No address of any node, endpoint, explorer, server, header service or wallet: a node by a test key name, an endpoint by a test name, a header source by a test name, a network by its number.",
+    "Each case gives: the Module; the rules it tests (the first is the one its mutant names); what the client hands the Module; the entry's bytes (an entries-table name); the amount [unit, value]; the commitment the verifier hands (a commitments-table name), with whether the proof carries it stated in 'reads'; the proof as the case states it; what the Module reads of the rail; the question; and the expected answer in the Module's own shape (the cMIP's rule 4(j)): word, fingerprint, trusted party or none, amount [unit, value] or null, entry (the address or source bytes matched) or null, payment (the rail's identity of the payment) or null, and the reason. 'payments' asks which payment each of several proofs is and how many payments they are (the cMIP, rule 12; rules L9 and O9). 'binds' asks the Module's kind and what its proof binds, from its specification's fields 11 and 13 (rules L2 and O2). 'who_paid' asks what the Module never answers: the checker's own word for it is 'not asked' (the Dubsar Suite lead's answer 8, 30 December, to check)."
+  ],
+  "ground": {
+    "mir": {
+      "repository": "nobodyallegedly/MOR",
+      "commit": "dcde58a7150de1757c5a1a4db41133a91279ad3e",
+      "path": "docs/mir/next/MIR.md",
+      "sha256": "f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d",
+      "lines": 1946
+    },
+    "cmip": {
+      "commit": "dafd075",
+      "path": "reports/dubpay/wave-1/payment/payment-cmip-draft-1.md",
+      "test_name": "cmip-payment-draft-1"
+    },
+    "stand_ins": {
+      "S-P1": "reports/dubpay/wave-1/payment/stand-ins/S-P1-payment-commitment-bytes-and-tag.md",
+      "S-P2": "reports/dubpay/wave-1/payment/stand-ins/S-P2-units-act-ids.md",
+      "S-P3": "reports/dubpay/wave-1/payment/stand-ins/S-P3-module-and-cmip-act-ids.md",
+      "S-A2": "reports/dubpay/wave-1/anchoring/stand-ins/S-A2-modules-machine.md",
+      "S-B1": "reports/dubpay/wave-1/clocks/stand-ins/S-B1-header-source-trust.md",
+      "S-E1": "reports/dubpay/wave-1/rails/stand-ins/S-E1-contract-hash-tag-bytes-nonce.md",
+      "S-E2": "reports/dubpay/wave-1/rails/stand-ins/S-E2-request-message-bytes.md",
+      "S-E3": "reports/dubpay/wave-1/rails/stand-ins/S-E3-testnet-successor.md"
+    }
+  },
+  "modules": {
+    "mod-lightning-rail-draft-4": {
+      "text": "modules/module-lightning-rail-draft-4.md",
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 0,
+        "13": [
+          0,
+          1
+        ]
+      },
+      "words": [
+        "valid",
+        "invalid",
+        "pending",
+        "unknown"
+      ],
+      "trusted_party": "none, always: the node's signature and the preimage prove themselves",
+      "rules": {
+        "L1": "the rail, and its networks",
+        "L2": "its kind, and what its proof binds",
+        "L3": "the units",
+        "L4": "the address form",
+        "L5": "the source form, and a fresh address",
+        "L6": "the proof form",
+        "L7": "how its rule checks a proof",
+        "L8": "where the commitment rides",
+        "L9": "which payment a proof is",
+        "L10": "what its answer states",
+        "L11": "the depth, stated as a cost",
+        "L12": "the margin, stated as a cost",
+        "L13": "the refund route",
+        "L14": "what it proves, and what it does not"
+      }
+    },
+    "mod-onchain-rail-draft-4": {
+      "text": "modules/module-onchain-rail-draft-4.md",
+      "kind_number": 1,
+      "fields": {
+        "5": "cmip-payment-draft-1",
+        "11": 0,
+        "13": [
+          0,
+          1
+        ]
+      },
+      "words": [
+        "valid",
+        "invalid",
+        "pending",
+        "unknown"
+      ],
+      "trusted_party": "none where the chain handed is the reader's own node's; the header source, by the name the client gives, otherwise (stand-in S-B1)",
+      "N": 6,
+      "rules": {
+        "O1": "the rail, and its networks",
+        "O2": "its kind, and what its proof binds",
+        "O3": "the units",
+        "O4": "the address form",
+        "O5": "the source form, and a fresh address",
+        "O6": "the proof form",
+        "O7": "how its rule checks a proof",
+        "O8": "where the commitment rides",
+        "O9": "which payment a proof is",
+        "O10": "what its answer states",
+        "O11": "the depth, stated as a cost",
+        "O12": "the margin, stated as a cost",
+        "O13": "the refund route",
+        "O14": "what it proves, and what it does not"
+      }
+    }
+  },
+  "units": {
+    "unit-sat-regtest": {
+      "network": 3,
+      "part": "sat",
+      "note": "the satoshi of regtest, whole; worth nothing, never a satoshi (stand-in S-P2)"
+    },
+    "unit-sat-signet": {
+      "network": 2,
+      "part": "sat",
+      "note": "the satoshi of signet, whole; worth nothing, never a satoshi (stand-in S-P2)"
+    },
+    "unit-msat-regtest": {
+      "network": 3,
+      "part": "msat",
+      "note": "a millisatoshi unit that no Module of this draft carries: here only so that rule L3 has a case"
+    }
+  },
+  "identities": {
+    "id-alice": "the payee",
+    "id-bob": "the payer of inv-001 and of inv-oc-001",
+    "id-carol": "a third party"
+  },
+  "acts": {
+    "ptr-alice-v1": {
+      "type": "payee pointer",
+      "payee": "id-alice",
+      "version": 1,
+      "rails": [
+        [
+          "mod-lightning-rail-draft-4",
+          "addr-ln-alice-flow"
+        ],
+        [
+          "mod-onchain-rail-draft-4",
+          "addr-onchain-alice-signet"
+        ],
+        [
+          "mod-lightning-rail-draft-4",
+          "addr-ln-alice-signet"
+        ],
+        [
+          "mod-onchain-rail-draft-4",
+          "addr-onchain-alice-tree"
+        ],
+        [
+          "mod-onchain-rail-draft-4",
+          "addr-onchain-alice-regtest"
+        ]
+      ],
+      "note": "positions count from 0; the cMIP matches the entry the Module states against paid's position (rule 10); the Modules never read this act"
+    },
+    "chain-alice-genesis": {
+      "type": "genesis, carrying a vault declaration",
+      "identity": "id-alice",
+      "entries": [
+        [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ln-alice-vault"
+        ],
+        [
+          "unit-sat-signet",
+          "mod-onchain-rail-draft-4",
+          "src-onchain-alice-vault"
+        ]
+      ]
+    },
+    "inv-001": {
+      "type": "invoice",
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "payer": "id-bob"
+    },
+    "inv-003": {
+      "type": "invoice",
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        2100
+      ],
+      "payer": "id-bob"
+    },
+    "inv-oc-001": {
+      "type": "invoice",
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "payer": "id-bob"
+    },
+    "inv-oc-002": {
+      "type": "invoice",
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "payer": "id-bob"
+    },
+    "inv-oc-003": {
+      "type": "invoice",
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-regtest",
+        50000
+      ],
+      "payer": "id-bob"
+    },
+    "inv-oc-004": {
+      "type": "invoice",
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        200
+      ],
+      "payer": "id-bob"
+    },
+    "inv-oc-005": {
+      "type": "invoice",
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        5000000
+      ],
+      "payer": "id-bob"
+    },
+    "rcpt-ln-001": {
+      "type": "receipt, the payer's (id-bob), of the payment of case L01",
+      "refund_route": [
+        "mod-lightning-rail-draft-4",
+        "addr-ln-bob-route"
+      ]
+    },
+    "rcpt-oc-001": {
+      "type": "receipt, the payer's (id-bob), of the payment of case O04",
+      "refund_route": [
+        "mod-onchain-rail-draft-4",
+        "addr-onchain-bob-route"
+      ]
+    }
+  },
+  "entries": {
+    "addr-ln-alice-flow": {
+      "form": "ln-address",
+      "network": 3,
+      "node": "node-alice-flow",
+      "endpoint": "endpoint-alice-test"
+    },
+    "src-ln-alice-vault": {
+      "form": "ln-address",
+      "network": 3,
+      "node": "node-alice-vault"
+    },
+    "addr-ln-alice-signet": {
+      "form": "ln-address",
+      "network": 2,
+      "node": "node-alice-signet"
+    },
+    "addr-ln-bob-route": {
+      "form": "ln-address",
+      "network": 3,
+      "node": "node-bob"
+    },
+    "addr-onchain-alice-signet": {
+      "form": "onchain-address",
+      "network": 2,
+      "key": "key-alice-flow",
+      "request": "reqkey-alice-flow",
+      "endpoint": "endpoint-alice-test"
+    },
+    "src-onchain-alice-vault": {
+      "form": "onchain-address",
+      "network": 2,
+      "key": "key-alice-vault",
+      "request": "reqkey-alice-vault-online"
+    },
+    "addr-onchain-alice-tree": {
+      "form": "onchain-address",
+      "network": 2,
+      "key": "key-alice-nobody",
+      "request": "reqkey-alice-flow",
+      "tree": "tree-alice-scripts"
+    },
+    "addr-onchain-alice-regtest": {
+      "form": "onchain-address",
+      "network": 3,
+      "key": "key-alice-regtest",
+      "request": "reqkey-alice-regtest"
+    },
+    "addr-onchain-bob-route": {
+      "form": "onchain-address",
+      "network": 2,
+      "key": "key-bob",
+      "request": "reqkey-bob"
+    }
+  },
+  "commitments": {
+    "cmt-ln-001": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "answers": "inv-001",
+      "paid": [
+        0,
+        "ptr-alice-v1",
+        0
+      ]
+    },
+    "cmt-ln-002": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-regtest",
+        50000
+      ],
+      "answers": null,
+      "paid": [
+        1,
+        "chain-alice-genesis",
+        0
+      ]
+    },
+    "cmt-ln-003": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        2100
+      ],
+      "answers": "inv-003",
+      "paid": [
+        0,
+        "ptr-alice-v1",
+        2
+      ]
+    },
+    "cmt-ln-other": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "answers": null,
+      "paid": [
+        0,
+        "ptr-alice-v1",
+        0
+      ]
+    },
+    "cmt-ln-refund": {
+      "payee": "id-bob",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "answers": null,
+      "paid": [
+        2,
+        "rcpt-ln-001"
+      ]
+    },
+    "cmt-oc-001": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "answers": "inv-oc-001",
+      "paid": [
+        0,
+        "ptr-alice-v1",
+        1
+      ]
+    },
+    "cmt-oc-002": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        250000
+      ],
+      "answers": null,
+      "paid": [
+        1,
+        "chain-alice-genesis",
+        1
+      ]
+    },
+    "cmt-oc-tree": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "answers": "inv-oc-002",
+      "paid": [
+        0,
+        "ptr-alice-v1",
+        3
+      ]
+    },
+    "cmt-oc-regtest": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-regtest",
+        50000
+      ],
+      "answers": "inv-oc-003",
+      "paid": [
+        0,
+        "ptr-alice-v1",
+        4
+      ]
+    },
+    "cmt-oc-floor": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        200
+      ],
+      "answers": "inv-oc-004",
+      "paid": [
+        0,
+        "ptr-alice-v1",
+        1
+      ]
+    },
+    "cmt-oc-large": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        5000000
+      ],
+      "answers": "inv-oc-005",
+      "paid": [
+        1,
+        "chain-alice-genesis",
+        1
+      ]
+    },
+    "cmt-oc-other": {
+      "payee": "id-alice",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "answers": null,
+      "paid": [
+        0,
+        "ptr-alice-v1",
+        1
+      ]
+    },
+    "cmt-oc-refund": {
+      "payee": "id-bob",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "answers": null,
+      "paid": [
+        2,
+        "rcpt-oc-001"
+      ]
+    }
+  },
+  "contracts": {
+    "contract-001": {
+      "commitment": "cmt-oc-001",
+      "nonce": "nonce-001"
+    },
+    "contract-001b": {
+      "commitment": "cmt-oc-001",
+      "nonce": "nonce-002"
+    },
+    "contract-002": {
+      "commitment": "cmt-oc-002",
+      "nonce": "nonce-003"
+    },
+    "contract-tree": {
+      "commitment": "cmt-oc-tree",
+      "nonce": "nonce-004"
+    },
+    "contract-regtest": {
+      "commitment": "cmt-oc-regtest",
+      "nonce": "nonce-005"
+    },
+    "contract-floor": {
+      "commitment": "cmt-oc-floor",
+      "nonce": "nonce-006"
+    },
+    "contract-large": {
+      "commitment": "cmt-oc-large",
+      "nonce": "nonce-007"
+    },
+    "contract-refund": {
+      "commitment": "cmt-oc-refund",
+      "nonce": "nonce-008"
+    },
+    "contract-other": {
+      "commitment": "cmt-oc-other",
+      "nonce": "nonce-009"
+    }
+  },
+  "contracts_note": "contract = tagged-hash(CONTRACT-TAG, commitment || nonce) (rule O5; stand-in S-E1): here a test name per (commitment, nonce) pair; the checker recomputes it by looking the pair up, as a verifier would compute it from the commitment it handed and the proof's nonce.",
+  "cases": [
+    {
+      "id": "L01",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L7",
+        "L10",
+        "L1"
+      ],
+      "title": "A proof valid: h the commitment, signed by the pointer's node, the preimage matching",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "entry": "addr-ln-alice-flow",
+        "payment": "hash-001",
+        "reason": "step 10: the node named signed it, h is the commitment handed, the amount is the value times 1,000, the preimage is the payment hash's"
+      }
+    },
+    {
+      "id": "L02",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L11",
+        "L7",
+        "L6"
+      ],
+      "title": "No preimage: pending",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "pending",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "entry": "addr-ln-alice-flow",
+        "payment": null,
+        "reason": "step 8: no preimage, the payment is not shown settled"
+      }
+    },
+    {
+      "id": "L03",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L8",
+        "L2"
+      ],
+      "title": "h is not the commitment handed: invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-other",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 5: the description hash is not the commitment handed; the proof carries another commitment than the receipt says"
+      }
+    },
+    {
+      "id": "L04",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L8"
+      ],
+      "title": "A plain description d, no h, though SHA-256 of d would equal the commitment: invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": null,
+        "d": "desc-001",
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true,
+        "d_hash_equals_commitment": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 5: the invoice carries a plain description and no description hash"
+      }
+    },
+    {
+      "id": "L05",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L7",
+        "L2"
+      ],
+      "title": "Signed by another node than the entry's: invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-mallory",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-mallory",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 4: the key that signed the invoice is not the address's node"
+      }
+    },
+    {
+      "id": "L06",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L3",
+        "L7"
+      ],
+      "title": "The invoice's millisatoshis are not the value times 1,000: invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-006",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100001,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 6: the invoice's amount is 2,100,001 millisatoshi, not 2,100 times 1,000"
+      }
+    },
+    {
+      "id": "L07",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L1",
+        "L7"
+      ],
+      "title": "An invoice of another network than the address's (lntbs on a regtest address): invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-007",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 2,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 3: the invoice's network, 2, is not the address's, 3"
+      }
+    },
+    {
+      "id": "L08",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L7"
+      ],
+      "title": "An unknown even feature bit required: unknown",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-008",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14,
+          30
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "unknown",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "entry": "addr-ln-alice-flow",
+        "payment": null,
+        "reason": "step 7: the invoice requires feature bit 30, which this Module does not know"
+      }
+    },
+    {
+      "id": "L09",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L6"
+      ],
+      "title": "A keysend payment, the payer's own preimage and no invoice of the payee's node: no MOR payment",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "keysend",
+        "preimage": "pre-keysend",
+        "payment_hash": "hash-keysend"
+      },
+      "reads": {
+        "note": "nothing is read: the bytes are not an ln-proof"
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 1: not in the proof form; a keysend payment has no invoice of the payee's node and is no MOR payment on this Module"
+      }
+    },
+    {
+      "id": "L10",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L9"
+      ],
+      "title": "Two proofs of one payment hash, the node having issued the invoice again for the same hash: one payment",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proofs": [
+        {
+          "proof": {
+            "form": "ln-proof",
+            "invoice": "inv-ln-001",
+            "preimage": "pre-001"
+          },
+          "reads": {
+            "invoice_valid": true,
+            "network": 3,
+            "msat": 2100000,
+            "h": "cmt-ln-001",
+            "d": null,
+            "node": "node-alice-flow",
+            "n": null,
+            "features_even": [
+              8,
+              14
+            ],
+            "payment_hash": "hash-001",
+            "preimage_matches": true
+          }
+        },
+        {
+          "proof": {
+            "form": "ln-proof",
+            "invoice": "inv-ln-001-again",
+            "preimage": "pre-001"
+          },
+          "reads": {
+            "invoice_valid": true,
+            "network": 3,
+            "msat": 2100000,
+            "h": "cmt-ln-001",
+            "d": null,
+            "node": "node-alice-flow",
+            "n": null,
+            "features_even": [
+              8,
+              14
+            ],
+            "payment_hash": "hash-001",
+            "preimage_matches": true
+          }
+        }
+      ],
+      "question": "payments",
+      "expected": {
+        "payments": 1,
+        "identities": [
+          "hash-001"
+        ],
+        "reason": "rule L9: the payment hash, once the preimage is held; two proofs with one payment hash are one payment (the cMIP, rule 12)"
+      }
+    },
+    {
+      "id": "L11",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L5",
+        "L7"
+      ],
+      "title": "A payment to a vault entry: the source's node issued the invoice; the entry stated is the source's bytes",
+      "client_hands": "nothing",
+      "entry": "src-ln-alice-vault",
+      "amount": [
+        "unit-sat-regtest",
+        50000
+      ],
+      "commitment": "cmt-ln-002",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-011",
+        "preimage": "pre-011"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 50000000,
+        "h": "cmt-ln-002",
+        "d": null,
+        "node": "node-alice-vault",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-011",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          50000
+        ],
+        "entry": "src-ln-alice-vault",
+        "payment": "hash-011",
+        "reason": "step 10; the entry stated is the source, the ln-address the vault entry carries, which the cMIP matches against paid's position (rule 10)"
+      }
+    },
+    {
+      "id": "L12",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L13"
+      ],
+      "title": "A refund to the payer's route: the payer's node issued the invoice under the refund commitment",
+      "client_hands": "nothing",
+      "entry": "addr-ln-bob-route",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-refund",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-012",
+        "preimage": "pre-012"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-refund",
+        "d": null,
+        "node": "node-bob",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-012",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "entry": "addr-ln-bob-route",
+        "payment": "hash-012",
+        "reason": "step 10, the route's address as the entry: the payer of the receipt refunded stands as payee of the refund (Money, rule 16; the cMIP, rule 15)"
+      }
+    },
+    {
+      "id": "L13",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L3"
+      ],
+      "title": "A signet address paid with an amount in the regtest unit: invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-signet",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-003",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-013",
+        "preimage": "pre-013"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 2,
+        "msat": 2100000,
+        "h": "cmt-ln-003",
+        "d": null,
+        "node": "node-alice-signet",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-013",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 3: the amount's unit is the regtest satoshi, not the unit of the address's network, 2"
+      }
+    },
+    {
+      "id": "L14",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L4"
+      ],
+      "title": "The entry's bytes are not an ln-address (an onchain-address): invalid",
+      "client_hands": "nothing",
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 1: the entry is not an ln-address"
+      }
+    },
+    {
+      "id": "L15",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L6"
+      ],
+      "title": "Bytes that do not decode as an ln-proof: invalid, not in the proof form",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "bytes-not-ln-proof"
+      },
+      "reads": {
+        "note": "nothing is read: the bytes are not an ln-proof"
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 1: not in the proof form (the cMIP, rule 7)"
+      }
+    },
+    {
+      "id": "L16",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L7"
+      ],
+      "title": "Not a valid BOLT 11 invoice (its checksum fails): invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-016-bad",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": false,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 2: not a valid BOLT 11 invoice"
+      }
+    },
+    {
+      "id": "L17",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L7"
+      ],
+      "title": "The preimage is not the payment hash's: invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001",
+        "preimage": "pre-wrong"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": false
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 9: the SHA-256 of the preimage is not the invoice's payment hash"
+      }
+    },
+    {
+      "id": "L18",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L11"
+      ],
+      "title": "An invoice past its expiry, its preimage shown: valid, the expiry never read",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true,
+        "expired": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "entry": "addr-ln-alice-flow",
+        "payment": "hash-001",
+        "reason": "step 10: the expiry is not read, the core has no clock"
+      }
+    },
+    {
+      "id": "L19",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L12"
+      ],
+      "title": "An overpayment: the payer paid 3,000,000 millisatoshi against an invoice of 2,100,000; the invoice's amount alone counts",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true,
+        "msat_paid": 3000000
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "entry": "addr-ln-alice-flow",
+        "payment": "hash-001",
+        "reason": "step 10; the amount stated is the invoice's, 2,100 satoshis; what the payer paid beyond it is not in the proof"
+      }
+    },
+    {
+      "id": "L20",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L2"
+      ],
+      "title": "The Module's kind and what its proof binds, read from fields 11 and 13",
+      "question": "binds",
+      "expected": {
+        "kind": 0,
+        "binds": [
+          0,
+          1
+        ],
+        "from": "the specification act's fields 11 and 13, never the Module's code or words (Money, §2; the cMIP, rule 3)"
+      }
+    },
+    {
+      "id": "L21",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L14"
+      ],
+      "title": "Who paid? Never this Module's answer",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "who_paid",
+      "expected": {
+        "word": "not asked",
+        "reason": "the payer is read from the invoice's payer and from nothing in the proof (Money, rule 12; the cMIP, rule 14); a Lightning proof carries nothing of the payer"
+      }
+    },
+    {
+      "id": "L22",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L3"
+      ],
+      "title": "An amount in a millisatoshi unit this Module does not carry: invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-msat-regtest",
+        2100000
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-001",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 3: the amount's unit is not the unit of the address's network; this Module carries one unit per network, whole satoshis"
+      }
+    },
+    {
+      "id": "L23",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L14"
+      ],
+      "title": "The payee paid its own invoice from its own node: valid; the Module reads nothing of who paid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-023",
+        "preimage": "pre-023"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": null,
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-023",
+        "preimage_matches": true,
+        "paid_by": "the payee's own node, which the Module does not read"
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          2100
+        ],
+        "entry": "addr-ln-alice-flow",
+        "payment": "hash-023",
+        "reason": "step 10: the proof is the payee's node's invoice and its preimage, which the payee holds from the start; what the receipt is worth is Money's and Agreements'"
+      }
+    },
+    {
+      "id": "L24",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L7"
+      ],
+      "title": "The invoice's n field names another key than the one its signature recovers: invalid",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proof": {
+        "form": "ln-proof",
+        "invoice": "inv-ln-024",
+        "preimage": "pre-001"
+      },
+      "reads": {
+        "invoice_valid": true,
+        "network": 3,
+        "msat": 2100000,
+        "h": "cmt-ln-001",
+        "d": null,
+        "node": "node-alice-flow",
+        "n": "node-other",
+        "features_even": [
+          8,
+          14
+        ],
+        "payment_hash": "hash-001",
+        "preimage_matches": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-lightning-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 2: where the invoice carries n, it must be the recovered key"
+      }
+    },
+    {
+      "id": "L25",
+      "module": "mod-lightning-rail-draft-4",
+      "rules": [
+        "L9"
+      ],
+      "title": "Two proofs of one invoice, neither with a preimage: no payment",
+      "client_hands": "nothing",
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-regtest",
+        2100
+      ],
+      "commitment": "cmt-ln-001",
+      "proofs": [
+        {
+          "proof": {
+            "form": "ln-proof",
+            "invoice": "inv-ln-001"
+          },
+          "reads": {
+            "invoice_valid": true,
+            "network": 3,
+            "msat": 2100000,
+            "h": "cmt-ln-001",
+            "d": null,
+            "node": "node-alice-flow",
+            "n": null,
+            "features_even": [
+              8,
+              14
+            ],
+            "payment_hash": "hash-001",
+            "preimage_matches": true
+          }
+        },
+        {
+          "proof": {
+            "form": "ln-proof",
+            "invoice": "inv-ln-001-again"
+          },
+          "reads": {
+            "invoice_valid": true,
+            "network": 3,
+            "msat": 2100000,
+            "h": "cmt-ln-001",
+            "d": null,
+            "node": "node-alice-flow",
+            "n": null,
+            "features_even": [
+              8,
+              14
+            ],
+            "payment_hash": "hash-001",
+            "preimage_matches": true
+          }
+        }
+      ],
+      "question": "payments",
+      "expected": {
+        "payments": 0,
+        "identities": [],
+        "reason": "rule L9: a proof without a preimage shows no payment"
+      }
+    },
+    {
+      "id": "O01",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O6",
+        "O7",
+        "O11"
+      ],
+      "title": "A request valid and no paid: pending, the payment not made",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": null,
+        "output": null,
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "pending",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": null,
+        "reason": "step 5: no paid, the payment is not made"
+      }
+    },
+    {
+      "id": "O02",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7",
+        "O11"
+      ],
+      "title": "Paid without block: pending, not shown mined",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "pending",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 7: no block, the transaction is not shown mined"
+      }
+    },
+    {
+      "id": "O03",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O11",
+        "O7"
+      ],
+      "title": "Mined, four headers of six on the chain followed: pending, confirmed 4 times, not 6",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 4
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 4
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "pending",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 10: confirmed 4 times, not 6"
+      }
+    },
+    {
+      "id": "O04",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7",
+        "O10",
+        "O11"
+      ],
+      "title": "Six headers, the block on the chain the reader's own node holds: valid, no party",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 12: the request verifies over the contract, the output pays the key under it with the amount, the block is on the chain followed with six headers; the chain is the reader's own node's"
+      }
+    },
+    {
+      "id": "O05",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O8",
+        "O7"
+      ],
+      "title": "The output pays the key tweaked by another contract (another commitment, another nonce), the request verifying: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-005",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-other",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 6: paid to an address not tweaked by this payment's contract"
+      }
+    },
+    {
+      "id": "O06",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O12",
+        "O7"
+      ],
+      "title": "The output's value is not the amount (an underpayment of 49,000 against 50,000): invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-006",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 49000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 6: the output's value is not the amount's value; the coins reach the key all the same"
+      }
+    },
+    {
+      "id": "O07",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O9",
+        "O7"
+      ],
+      "title": "A twin index where the tree repeats a node (CVE-2012-2459): invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 4,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": false,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 8: the index is not the transaction's one canonical position"
+      }
+    },
+    {
+      "id": "O08",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7",
+        "O11"
+      ],
+      "title": "A block not on the chain followed, its own six headers carrying work: unknown",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": false,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "unknown",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 9: the block is not on the chain followed"
+      }
+    },
+    {
+      "id": "O09",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7"
+      ],
+      "title": "No chain handed: unknown",
+      "client_hands": {
+        "chain": null,
+        "note": "an offline client"
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "unknown",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 9: no chain of the address's network is handed"
+      }
+    },
+    {
+      "id": "O10",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7",
+        "O10"
+      ],
+      "title": "A header source named by the client: valid, the answer carrying the party",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": {
+            "role": "header source",
+            "name": "hs-test-alpha"
+          },
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": {
+          "role": "header source",
+          "name": "hs-test-alpha"
+        },
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 12; the chain handed is a header source's, named by the client and carried with the answer (Money, rule 10; stand-in S-B1)"
+      }
+    },
+    {
+      "id": "O11",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O11"
+      ],
+      "title": "Pending on a header source's chain: the party carried with pending too",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": {
+            "role": "header source",
+            "name": "hs-test-alpha"
+          },
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 2
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 2
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "pending",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": {
+          "role": "header source",
+          "name": "hs-test-alpha"
+        },
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 10: confirmed 2 times, not 6; the chain is the header source's"
+      }
+    },
+    {
+      "id": "O12",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O11"
+      ],
+      "title": "More than k headers (seven of six): invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 7
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 7
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 11: the proof carries more than k headers"
+      }
+    },
+    {
+      "id": "O13",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O11",
+        "O8"
+      ],
+      "title": "A request naming twenty confirmations, twenty headers on the chain followed: valid, counted at twenty",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 20
+        }
+      },
+      "entry": "src-onchain-alice-vault",
+      "amount": [
+        "unit-sat-signet",
+        5000000
+      ],
+      "commitment": "cmt-oc-large",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-007",
+        "request": {
+          "sig": "sig-013",
+          "confirmations": 20
+        },
+        "paid": {
+          "tx": "tx-013",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 20
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-vault-online",
+          "over_contract": "contract-large",
+          "confirmations": 20
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-vault",
+          "under_contract": "contract-large",
+          "with_tree": null,
+          "value": 5000000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          5000000
+        ],
+        "entry": "src-onchain-alice-vault",
+        "payment": [
+          "tx-013",
+          0
+        ],
+        "reason": "step 12: k is 20, the number the request names"
+      }
+    },
+    {
+      "id": "O14",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O11"
+      ],
+      "title": "A request naming twenty confirmations, six headers: pending, confirmed 6 times, not 20",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "src-onchain-alice-vault",
+      "amount": [
+        "unit-sat-signet",
+        5000000
+      ],
+      "commitment": "cmt-oc-large",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-007",
+        "request": {
+          "sig": "sig-013",
+          "confirmations": 20
+        },
+        "paid": {
+          "tx": "tx-013",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-vault-online",
+          "over_contract": "contract-large",
+          "confirmations": 20
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-vault",
+          "under_contract": "contract-large",
+          "with_tree": null,
+          "value": 5000000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "pending",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          5000000
+        ],
+        "entry": "src-onchain-alice-vault",
+        "payment": [
+          "tx-013",
+          0
+        ],
+        "reason": "step 10: confirmed 6 times, not 20"
+      }
+    },
+    {
+      "id": "O15",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O11",
+        "O7"
+      ],
+      "title": "A request naming three confirmations, fewer than N: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-015",
+          "confirmations": 3
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": 3
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 3: the request names fewer than N confirmations"
+      }
+    },
+    {
+      "id": "O16",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O9"
+      ],
+      "title": "Mined again in another block after a reorganisation before k: the same payment, once",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proofs": [
+        {
+          "proof": {
+            "form": "onchain-proof",
+            "nonce": "nonce-001",
+            "request": {
+              "sig": "sig-001"
+            },
+            "paid": {
+              "tx": "tx-001",
+              "output": 0,
+              "block": {
+                "index": 3,
+                "branch": "branch-001",
+                "headers": 2
+              }
+            }
+          },
+          "reads": {
+            "request": {
+              "signed_by": "reqkey-alice-flow",
+              "over_contract": "contract-001",
+              "confirmations": null
+            },
+            "key_on_curve": true,
+            "tweak_ok": true,
+            "tx_well_formed": true,
+            "output": {
+              "pays_key": "key-alice-flow",
+              "under_contract": "contract-001",
+              "with_tree": null,
+              "value": 50000
+            },
+            "branch_to_root": true,
+            "index_canonical": true,
+            "headers_chain": true,
+            "headers_meet_target": true
+          },
+          "note": "in the block the network left behind"
+        },
+        {
+          "proof": {
+            "form": "onchain-proof",
+            "nonce": "nonce-001",
+            "request": {
+              "sig": "sig-001"
+            },
+            "paid": {
+              "tx": "tx-001",
+              "output": 0,
+              "block": {
+                "index": 7,
+                "branch": "branch-001-again",
+                "headers": 6
+              }
+            }
+          },
+          "reads": {
+            "request": {
+              "signed_by": "reqkey-alice-flow",
+              "over_contract": "contract-001",
+              "confirmations": null
+            },
+            "key_on_curve": true,
+            "tweak_ok": true,
+            "tx_well_formed": true,
+            "output": {
+              "pays_key": "key-alice-flow",
+              "under_contract": "contract-001",
+              "with_tree": null,
+              "value": 50000
+            },
+            "branch_to_root": true,
+            "index_canonical": true,
+            "headers_chain": true,
+            "headers_meet_target": true
+          },
+          "note": "in the block that replaced it"
+        }
+      ],
+      "question": "payments",
+      "expected": {
+        "payments": 1,
+        "identities": [
+          [
+            "tx-001",
+            0
+          ]
+        ],
+        "reason": "rule O9: the output the transaction created, in whichever block holds it (the cMIP, rule 12)"
+      }
+    },
+    {
+      "id": "O17",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O11",
+        "O7"
+      ],
+      "title": "A rewrite deeper than k: a proof once valid, its block no longer on the chain followed now: unknown",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": false,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        },
+        "note": "the network's chain now passes another way at the block's height; a verifier that still held the old chain would answer valid on it"
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true,
+        "once_valid": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "unknown",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 9: the block is not on the chain followed; the Module answers from the chain handed now and keeps no earlier answer (the frame, §5); the rewrite is the rail's stated cost"
+      }
+    },
+    {
+      "id": "O18",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O4",
+        "O5"
+      ],
+      "title": "An address with a tree: the root is TapBranch(tree, contract); valid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-tree",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-tree",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-004",
+        "request": {
+          "sig": "sig-018"
+        },
+        "paid": {
+          "tx": "tx-018",
+          "output": 1,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-tree",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-nobody",
+          "under_contract": "contract-tree",
+          "with_tree": "tree-alice-scripts",
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-tree",
+        "payment": [
+          "tx-018",
+          1
+        ],
+        "reason": "step 12: the output pays the key tweaked by the branch of the tree and the contract"
+      }
+    },
+    {
+      "id": "O19",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O12"
+      ],
+      "title": "An amount below the floor (200 satoshis): the wallet cannot broadcast it; no payment made, pending",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        200
+      ],
+      "commitment": "cmt-oc-floor",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-006",
+        "request": {
+          "sig": "sig-019"
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-floor",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": null,
+        "output": null,
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true,
+        "below_floor": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "pending",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          200
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": null,
+        "reason": "step 5: no paid; the network relays no Taproot output below 330 satoshis, so the payment cannot be made; the floor is the network's and not a rule of this Module"
+      }
+    },
+    {
+      "id": "O20",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O12",
+        "O7"
+      ],
+      "title": "An overpayment (60,000 against 50,000): no payment under this Module, though the coins reach the key",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-020",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 60000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 6: the output's value is not the amount's value"
+      }
+    },
+    {
+      "id": "O21",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O13"
+      ],
+      "title": "A refund to the payer's route: the route's request key signed, the output pays the route's key under the refund commitment's contract",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-bob-route",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-refund",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-008",
+        "request": {
+          "sig": "sig-021"
+        },
+        "paid": {
+          "tx": "tx-021",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-bob",
+          "over_contract": "contract-refund",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-bob",
+          "under_contract": "contract-refund",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-bob-route",
+        "payment": [
+          "tx-021",
+          0
+        ],
+        "reason": "step 12, the route's address as the entry: the payer of the receipt refunded stands as payee of the refund (Money, rule 16; the cMIP, rule 15)"
+      }
+    },
+    {
+      "id": "O22",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O9",
+        "O5"
+      ],
+      "title": "A second transaction paying the same commitment under another nonce: another payment, another address",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proofs": [
+        {
+          "proof": {
+            "form": "onchain-proof",
+            "nonce": "nonce-001",
+            "request": {
+              "sig": "sig-001"
+            },
+            "paid": {
+              "tx": "tx-001",
+              "output": 0,
+              "block": {
+                "index": 3,
+                "branch": "branch-001",
+                "headers": 6
+              }
+            }
+          },
+          "reads": {
+            "request": {
+              "signed_by": "reqkey-alice-flow",
+              "over_contract": "contract-001",
+              "confirmations": null
+            },
+            "key_on_curve": true,
+            "tweak_ok": true,
+            "tx_well_formed": true,
+            "output": {
+              "pays_key": "key-alice-flow",
+              "under_contract": "contract-001",
+              "with_tree": null,
+              "value": 50000
+            },
+            "branch_to_root": true,
+            "index_canonical": true,
+            "headers_chain": true,
+            "headers_meet_target": true
+          }
+        },
+        {
+          "proof": {
+            "form": "onchain-proof",
+            "nonce": "nonce-002",
+            "request": {
+              "sig": "sig-022"
+            },
+            "paid": {
+              "tx": "tx-022",
+              "output": 0,
+              "block": {
+                "index": 3,
+                "branch": "branch-001",
+                "headers": 6
+              }
+            }
+          },
+          "reads": {
+            "request": {
+              "signed_by": "reqkey-alice-flow",
+              "over_contract": "contract-001b",
+              "confirmations": null
+            },
+            "key_on_curve": true,
+            "tweak_ok": true,
+            "tx_well_formed": true,
+            "output": {
+              "pays_key": "key-alice-flow",
+              "under_contract": "contract-001b",
+              "with_tree": null,
+              "value": 50000
+            },
+            "branch_to_root": true,
+            "index_canonical": true,
+            "headers_chain": true,
+            "headers_meet_target": true
+          }
+        }
+      ],
+      "question": "payments",
+      "expected": {
+        "payments": 2,
+        "identities": [
+          [
+            "tx-001",
+            0
+          ],
+          [
+            "tx-022",
+            0
+          ]
+        ],
+        "reason": "rule O9: two outputs are two payments; the nonce makes two contracts and two addresses of one commitment (rule O5)"
+      }
+    },
+    {
+      "id": "O23",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O5",
+        "O9"
+      ],
+      "title": "Two payments with one nonce reused: two payments and one address, the stated cost",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proofs": [
+        {
+          "proof": {
+            "form": "onchain-proof",
+            "nonce": "nonce-001",
+            "request": {
+              "sig": "sig-001"
+            },
+            "paid": {
+              "tx": "tx-001",
+              "output": 0,
+              "block": {
+                "index": 3,
+                "branch": "branch-001",
+                "headers": 6
+              }
+            }
+          },
+          "reads": {
+            "request": {
+              "signed_by": "reqkey-alice-flow",
+              "over_contract": "contract-001",
+              "confirmations": null
+            },
+            "key_on_curve": true,
+            "tweak_ok": true,
+            "tx_well_formed": true,
+            "output": {
+              "pays_key": "key-alice-flow",
+              "under_contract": "contract-001",
+              "with_tree": null,
+              "value": 50000
+            },
+            "branch_to_root": true,
+            "index_canonical": true,
+            "headers_chain": true,
+            "headers_meet_target": true
+          }
+        },
+        {
+          "proof": {
+            "form": "onchain-proof",
+            "nonce": "nonce-001",
+            "request": {
+              "sig": "sig-001"
+            },
+            "paid": {
+              "tx": "tx-023",
+              "output": 1,
+              "block": {
+                "index": 3,
+                "branch": "branch-001",
+                "headers": 6
+              }
+            }
+          },
+          "reads": {
+            "request": {
+              "signed_by": "reqkey-alice-flow",
+              "over_contract": "contract-001",
+              "confirmations": null
+            },
+            "key_on_curve": true,
+            "tweak_ok": true,
+            "tx_well_formed": true,
+            "output": {
+              "pays_key": "key-alice-flow",
+              "under_contract": "contract-001",
+              "with_tree": null,
+              "value": 50000
+            },
+            "branch_to_root": true,
+            "index_canonical": true,
+            "headers_chain": true,
+            "headers_meet_target": true
+          },
+          "note": "the same contract-001: the client reused nonce-001"
+        }
+      ],
+      "question": "payments",
+      "expected": {
+        "payments": 2,
+        "identities": [
+          [
+            "tx-001",
+            0
+          ],
+          [
+            "tx-023",
+            1
+          ]
+        ],
+        "reason": "rule O9: two outputs are two payments; one nonce and one commitment give one contract and one address, linked on the chain (rule O5, stated cost)"
+      }
+    },
+    {
+      "id": "O24",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O8",
+        "O2"
+      ],
+      "title": "The request signed by another key than the entry's request key: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-mallory"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-mallory",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 3: the request's signature does not verify under the address's request key"
+      }
+    },
+    {
+      "id": "O25",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O8",
+        "O2"
+      ],
+      "title": "The request signed over another contract (another commitment) than the one recomputed from the commitment handed and the proof's nonce: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-025"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-other",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 3: the request is for another contract; the proof carries another commitment than the receipt says (the cMIP, rule 6)"
+      }
+    },
+    {
+      "id": "O26",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O3"
+      ],
+      "title": "A signet address paid with an amount in the regtest unit: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-regtest",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 2: the amount's unit is not the unit of the address's network"
+      }
+    },
+    {
+      "id": "O27",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O4"
+      ],
+      "title": "The entry's bytes are not an onchain-address (an ln-address): invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-ln-alice-flow",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 1: the entry is not an onchain-address"
+      }
+    },
+    {
+      "id": "O28",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O6"
+      ],
+      "title": "Bytes that do not decode as an onchain-proof: invalid, not in the proof form",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "bytes-not-onchain-proof"
+      },
+      "reads": {
+        "note": "nothing is read: the bytes are not an onchain-proof"
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 1: not in the proof form (the cMIP, rule 7)"
+      }
+    },
+    {
+      "id": "O29",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7"
+      ],
+      "title": "The declared key is not the x coordinate of a point on the curve: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": false,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 4: key is not on the curve, or the tweak fails"
+      }
+    },
+    {
+      "id": "O30",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7"
+      ],
+      "title": "tx is 64 bytes long, or not one transaction without witness: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-030-64-bytes",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": false,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 6: tx is not exactly one transaction serialised without witness, or is 64 bytes long"
+      }
+    },
+    {
+      "id": "O31",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7"
+      ],
+      "title": "The proof's headers do not chain, a header not naming the one before it: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": false,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 8: a header does not name the one before it"
+      }
+    },
+    {
+      "id": "O32",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O1",
+        "O7"
+      ],
+      "title": "A regtest chain handed for a signet address: unknown, no chain of the address's network",
+      "client_hands": {
+        "chain": {
+          "network": 3,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "unknown",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 9: no chain of the address's network, 2, is handed; the chain handed is network 3's"
+      }
+    },
+    {
+      "id": "O33",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O1",
+        "O7"
+      ],
+      "title": "On regtest the chain handed starts anywhere: valid",
+      "client_hands": {
+        "chain": {
+          "network": 3,
+          "source": "own node",
+          "starts_at_genesis": false,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        },
+        "note": "the first header handed is not a genesis block: a regtest chain, any start"
+      },
+      "entry": "addr-onchain-alice-regtest",
+      "amount": [
+        "unit-sat-regtest",
+        50000
+      ],
+      "commitment": "cmt-oc-regtest",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-005",
+        "request": {
+          "sig": "sig-033"
+        },
+        "paid": {
+          "tx": "tx-033",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-regtest",
+          "over_contract": "contract-regtest",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-regtest",
+          "under_contract": "contract-regtest",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          50000
+        ],
+        "entry": "addr-onchain-alice-regtest",
+        "payment": [
+          "tx-033",
+          0
+        ],
+        "reason": "step 12: a regtest chain is whatever the test made, and any start is accepted"
+      }
+    },
+    {
+      "id": "O34",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7",
+        "O1"
+      ],
+      "title": "A chain handed for signet that does not start at signet's genesis block: unknown, it cannot be read as the network's chain",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": false,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        },
+        "note": "a header service handed headers from a later start; signet is network 2, not regtest"
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "unknown",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 9: the chain handed cannot be read as the network's, its first header not the genesis block"
+      }
+    },
+    {
+      "id": "O35",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7"
+      ],
+      "title": "The block on the chain followed, but a later header of the proof differs from the chain's at its height: unknown",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": false,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "unknown",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 9: a later header of the proof differs from the chain's header at its height"
+      }
+    },
+    {
+      "id": "O36",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O2"
+      ],
+      "title": "The Module's kind and what its proof binds, read from fields 11 and 13",
+      "question": "binds",
+      "expected": {
+        "kind": 0,
+        "binds": [
+          0,
+          1
+        ],
+        "from": "the specification act's fields 11 and 13, never the Module's code or words (Money, §2; the cMIP, rule 3)"
+      }
+    },
+    {
+      "id": "O37",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O14"
+      ],
+      "title": "Who paid? Never this Module's answer, though the proof carries the coins that paid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "who_paid",
+      "expected": {
+        "word": "not asked",
+        "reason": "the payer is read from the invoice's payer and from nothing in the proof (Money, rule 12; the cMIP, rule 14); the transaction's inputs are a stated cost, never an answer"
+      }
+    },
+    {
+      "id": "O38",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O14"
+      ],
+      "title": "The payee paid its own address from its own coins under its own request: valid; the Module reads nothing of whose coins paid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-038",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true,
+        "inputs": "the payee's own coins, which the Module does not read"
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-038",
+          0
+        ],
+        "reason": "step 12: the rule reads of the transaction its one output, never whose coins it spends; what the receipt is worth is Money's and Agreements'"
+      }
+    },
+    {
+      "id": "O39",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O5",
+        "O7"
+      ],
+      "title": "A payment to a vault entry: the source's key tweaked, its online request key signing; the entry stated is the source's bytes",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "src-onchain-alice-vault",
+      "amount": [
+        "unit-sat-signet",
+        250000
+      ],
+      "commitment": "cmt-oc-002",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-003",
+        "request": {
+          "sig": "sig-039"
+        },
+        "paid": {
+          "tx": "tx-039",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-vault-online",
+          "over_contract": "contract-002",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-vault",
+          "under_contract": "contract-002",
+          "with_tree": null,
+          "value": 250000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "valid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          250000
+        ],
+        "entry": "src-onchain-alice-vault",
+        "payment": [
+          "tx-039",
+          0
+        ],
+        "reason": "step 12; the entry stated is the source, the onchain-address the vault entry carries, which the cMIP matches against paid's position (rule 10)"
+      }
+    },
+    {
+      "id": "O40",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7",
+        "O2"
+      ],
+      "title": "The output pays another key than the entry's, under the right contract: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-040",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-mallory",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 6: the output does not pay the entry's key under the contract"
+      }
+    },
+    {
+      "id": "O41",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O9"
+      ],
+      "title": "Two proofs without paid: no payment",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proofs": [
+        {
+          "proof": {
+            "form": "onchain-proof",
+            "nonce": "nonce-001",
+            "request": {
+              "sig": "sig-001"
+            }
+          },
+          "reads": {
+            "request": {
+              "signed_by": "reqkey-alice-flow",
+              "over_contract": "contract-001",
+              "confirmations": null
+            },
+            "key_on_curve": true,
+            "tweak_ok": true,
+            "tx_well_formed": null,
+            "output": null,
+            "branch_to_root": true,
+            "index_canonical": true,
+            "headers_chain": true,
+            "headers_meet_target": true
+          }
+        },
+        {
+          "proof": {
+            "form": "onchain-proof",
+            "nonce": "nonce-001",
+            "request": {
+              "sig": "sig-001"
+            }
+          },
+          "reads": {
+            "request": {
+              "signed_by": "reqkey-alice-flow",
+              "over_contract": "contract-001",
+              "confirmations": null
+            },
+            "key_on_curve": true,
+            "tweak_ok": true,
+            "tx_well_formed": null,
+            "output": null,
+            "branch_to_root": true,
+            "index_canonical": true,
+            "headers_chain": true,
+            "headers_meet_target": true
+          }
+        }
+      ],
+      "question": "payments",
+      "expected": {
+        "payments": 0,
+        "identities": [],
+        "reason": "rule O9: a proof without paid shows no payment"
+      }
+    },
+    {
+      "id": "O42",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O11"
+      ],
+      "title": "The proof carries six headers, the chain followed holds three from the block (a verifier behind): pending, confirmed 3 times, not 6",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 3
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "pending",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-signet",
+          50000
+        ],
+        "entry": "addr-onchain-alice-signet",
+        "payment": [
+          "tx-001",
+          0
+        ],
+        "reason": "step 10: the chain followed holds 3 headers from the block, not 6"
+      }
+    },
+    {
+      "id": "O43",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7"
+      ],
+      "title": "The branch does not give the first header's Merkle root: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-wrong",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": false,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 8: the branch, from the txid at index, does not give the header's Merkle root"
+      }
+    },
+    {
+      "id": "O44",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7"
+      ],
+      "title": "A header's hash above the target its bits state: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": false
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 8: a header's hash is above the target its own bits state"
+      }
+    },
+    {
+      "id": "O45",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O5",
+        "O8"
+      ],
+      "title": "The proof's nonce is not the one the contract was made with: the recomputed contract differs; invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-002",
+        "request": {
+          "sig": "sig-001"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 3: the contract recomputed from the commitment handed and the proof's nonce is contract-001b, and the request is over contract-001"
+      }
+    },
+    {
+      "id": "O46",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O8"
+      ],
+      "title": "The request signed over the same commitment under another nonce (contract-001b), the proof's nonce and the output being contract-001's: invalid",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-signet",
+      "amount": [
+        "unit-sat-signet",
+        50000
+      ],
+      "commitment": "cmt-oc-001",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-001",
+        "request": {
+          "sig": "sig-046"
+        },
+        "paid": {
+          "tx": "tx-001",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-flow",
+          "over_contract": "contract-001b",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-flow",
+          "under_contract": "contract-001",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "invalid",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": null,
+        "entry": null,
+        "payment": null,
+        "reason": "step 3: the request is over contract-001b, not the contract recomputed, contract-001; the nonce is signed with the commitment (stand-in S-E2)"
+      }
+    },
+    {
+      "id": "O47",
+      "module": "mod-onchain-rail-draft-4",
+      "rules": [
+        "O7",
+        "O1"
+      ],
+      "title": "A regtest address, a signet chain handed: unknown",
+      "client_hands": {
+        "chain": {
+          "network": 2,
+          "source": "own node",
+          "starts_at_genesis": true,
+          "headers_chain_and_meet_targets": true,
+          "block_on_chain": true,
+          "proofs_later_headers_match": true,
+          "headers_from_block": 6
+        }
+      },
+      "entry": "addr-onchain-alice-regtest",
+      "amount": [
+        "unit-sat-regtest",
+        50000
+      ],
+      "commitment": "cmt-oc-regtest",
+      "proof": {
+        "form": "onchain-proof",
+        "nonce": "nonce-005",
+        "request": {
+          "sig": "sig-033"
+        },
+        "paid": {
+          "tx": "tx-033",
+          "output": 0,
+          "block": {
+            "index": 3,
+            "branch": "branch-001",
+            "headers": 6
+          }
+        }
+      },
+      "reads": {
+        "request": {
+          "signed_by": "reqkey-alice-regtest",
+          "over_contract": "contract-regtest",
+          "confirmations": null
+        },
+        "key_on_curve": true,
+        "tweak_ok": true,
+        "tx_well_formed": true,
+        "output": {
+          "pays_key": "key-alice-regtest",
+          "under_contract": "contract-regtest",
+          "with_tree": null,
+          "value": 50000
+        },
+        "branch_to_root": true,
+        "index_canonical": true,
+        "headers_chain": true,
+        "headers_meet_target": true
+      },
+      "question": "answer",
+      "expected": {
+        "word": "unknown",
+        "fingerprint": "mod-onchain-rail-draft-4",
+        "trusted_party": "none",
+        "amount": [
+          "unit-sat-regtest",
+          50000
+        ],
+        "entry": "addr-onchain-alice-regtest",
+        "payment": [
+          "tx-033",
+          0
+        ],
+        "reason": "step 9: no chain of the address's network, 3, is handed"
+      }
+    }
+  ]
+}
