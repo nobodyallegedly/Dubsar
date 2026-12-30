@@ -498,7 +498,12 @@ WHAT TO PLACE, each with its label:
    lines as the Modules met them; the nonce in the on-chain proof
    named in rule 6's carriers; the trusted party by role (S-B1) in
    rule 4(g) and rule 9.
-8. Part 13: items answered struck with their answer named; items
+8. Rule 15 quotes Money's rule 16 short of its second half: add
+   "the routing answer of rule 3 not bounding it; whether anything
+   bounds it is the payer's routing cMIP's (task 16)", and the line
+   that this cMIP decides nothing of the bound: the payer's routing
+   cMIP does (the routing draft 3's R10).
+9. Part 13: items answered struck with their answer named; items
    still open kept.
 
 VECTORS, CHECKER, REPORT: as session D's, draft 2's numbers; every

@@ -1,6 +1,6 @@
 # Routing: the wave 1 pass, session prompt
 
-*DubPay, 30 December 2026. Cut by DubPay on the Dubsar Suite lead's word of 17:22 ("Routing's pass tonight, Opus 5.5, beside E; conversion's after it. They rest on draft 1 and the pin, as you say; name both, and the two mechanical lines."), his word of 17:19 lifting the one-pass-a-day wait ("We have holiday budget (double tokens until the 4th) no need to wait tomorrow"). One session, H; kept whole, as given to Nobody, allegedly, to paste.*
+*DubPay, 30 December 2026. Cut by DubPay on the Dubsar Suite lead's word of 17:22 ("Routing's pass tonight, Opus 5.5, beside E; conversion's after it. They rest on draft 1 and the pin, as you say; name both, and the two mechanical lines."), his word of 17:19 lifting the one-pass-a-day wait ("We have holiday budget (double tokens until the 4th) no need to wait tomorrow"). One session, H; kept whole, as given to Nobody, allegedly, to paste, with the Dubsar Suite lead's two corrections of 17:36 placed in items 8 and 11 (the refund bounded by the payer's routing cMIP, rule 16's second half; an agreement payee's routing set by its Terms, rule 4).*
 
 ## Session H: the routing cMIP, draft 3, on the pin and the payment cMIP's draft 1
 
@@ -184,18 +184,36 @@ read's or the rewrite read's, INFERRED where it is yours:
    answers none, no payer in MOR and no rule that reads the payer
    applies (Money, rule 12).
 8. The refund route (R10; R11's mention; S-R5, S-R10): Money's rule
-   16 as pinned, quoted: a refund receipt names the receipt refunded
-   in `paid`, the third case `[ 2, receipt ]`, and rule 5 reads the
-   route "as if the payer had named the route as its own entry, the
-   payer standing, for the refund, as payee of the refund: conditions
-   (a) and (b) are met by the route, and (c) does not apply". So this
-   cMIP is not asked of a refund: R10 becomes the one line that says
-   so, TRACED, and draft 2's chain read for the refund, "the refund
-   goes to the receipt's signer", and the refund's own routing fall;
-   S-R5 falls; the refund cases of the vectors expect "not asked" (the
-   checker's own word, as the payment cMIP's checker uses it) with
-   Money, rule 16 as the ground. Give the other reading (routing
-   asked of a refund on the payer's chain) in part 13, not taken.
+   16 as pinned, its sentence quoted whole: "A payment to a refund
+   route is read by rule 5 as if the payer had named the route as its
+   own entry, the payer standing, for the refund, as payee of the
+   refund: conditions (a) and (b) are met by the route, and (c) does
+   not apply, the routing answer of rule 3 not bounding it; whether
+   anything bounds it is the payer's routing cMIP's (task 16)." So a
+   routing cMIP is asked of a refund, a different question (the
+   Dubsar Suite lead, 30 December, 17:36, to check): not which entry,
+   but whether its limits bound a refund to the route the payer's
+   receipt names. R10 is re-grounded on that sentence, one rule with
+   its case and its stand-in, and does not fall. DubPay's lean, to
+   check, as the answer: the chain read is the payer's, the payer
+   standing as payee of the refund; the route the payer's receipt
+   names stands as the flow's entry for the refund; the amount
+   compared is the refund's, in its unit (R4), against the payer's
+   limits (R3); within the limit the refund lands on the route;
+   above it, in the payer's vault, the first entry of the payer's
+   vault whose unit is the refund's and whose rail Module is the
+   route's (R7), and where the payer's vault has none, fail closed
+   (R8); where the payer's chain holds no routing declaration, the
+   socket is empty and nothing bounds the refund, the route standing
+   as the flow by default. Draft 2's "the refund goes to the
+   receipt's signer" falls: the refund's payee is the payer of the
+   receipt refunded, read from its invoice's `payer` (the payment
+   cMIP, rule 15). S-R5 becomes this rule's stand-in, narrowed to
+   what the pin leaves open: what bounding a refund means, and
+   whether the payer's vault stands in for a refund above the limit;
+   list it as a finding for the MOR lead, worded that narrowly. Give
+   the other reading (a refund never bounded, the route alone) in
+   part 13, not taken.
 9. The entry (R6, R7, R11): a receipt's `paid` is `[ 0, pointer,
    rail position ]` or `[ 1, chain act, entry position ]`, positions
    from 0 in the bytes and displayed from 1 (M1); rule 5's three
@@ -215,16 +233,26 @@ read's or the rewrite read's, INFERRED where it is yours:
     with an amount in another, said in R3 or R4; S-R3 (which units a
     rail carries) now points at the payment cMIP's rule 4(c) and
     S-P2, and falls as a stand-in of this text.
-11. The agreement as payee (R12; S-R6): a pointer made for an
+11. The agreement as payee (R12; S-R6): not a missing socket (the
+    Dubsar Suite lead, 30 December, 17:36, to check). Rule 3 ends
+    "For an agreement, rule 4", and rule 4 says: "the three
+    declarations are an identity's (§2), and what stands in their
+    place for an agreement is its Terms'. Where a payment to an
+    agreement lands is set by the rules that agreement designs,
+    through its Terms and the cMIPs they name: this part specifies no
+    single way." Cite that, whole. For an agreement payee this cMIP
+    says what it needs named, its parameters (the limits, in their
+    own form), and leaves the naming to the Terms: how Terms name a
+    routing cMIP and its parameters in a declaration's place is the
+    Terms' body cMIP's and Agreements', not this text's, and S-R6
+    narrows to exactly that (the form of the naming), waiting on
+    Agreements and the composing body cMIP. A pointer made for an
     agreement carries `for` naming the root (Money, rule 1) and its
-    `payee` is that root (rule 4); task 16 is "Asked through the
-    routing declaration of the payee's identity chain", and an
-    agreement has no identity chain: say what follows for an
-    agreement payee (DubPay's lean: no routing declaration, the
-    socket empty, the flow by default, the pointer's `rails` in
-    order), label it INFERRED, give the other reading, and list it
-    as a finding for the MOR lead if the pin does not say it; S-R6
-    narrows to that or falls, say which.
+    `payee` is that root (rule 4), as before. The only open edge: the
+    default where an agreement's Terms name no routing; that alone is
+    placed INFERRED (the counting pointer's `rails` in order, as rule
+    3's empty socket) and listed as a finding for the MOR lead,
+    worded that narrowly.
 12. "As the chain stood" (R1, R9; S-R4): rule 5(b) as pinned, with no
     anchoring behind it (Money reads no anchoring); custody is task
     17's and this cMIP names it and decides nothing of it; R9's fork
@@ -243,8 +271,9 @@ read's or the rewrite read's, INFERRED where it is yours:
     the suite's version).
 16. Part 13: every item of draft 2 kept, struck or answered with the
     pin's words; what left since draft 2, by name, one line each
-    (the refund's routing; the declaration's old form; the claim; the
-    old numbers); the two mechanical lines named here too.
+    (the refund to the receipt's signer; the declaration's old form;
+    the claim; the old numbers); the two mechanical lines named here
+    too.
 17. Stand-ins (part 10): S-R1 to S-R10 as above, each file's first
     line saying fallen, narrowed or standing and on what; S-R8 (the
     vault's order) and S-R9 (the bare bake) re-read on the pin and
@@ -266,9 +295,13 @@ rewritten to expect not valid where a missing route is what it
 tests; never a case that passes on a missing field); the one `to`
 becomes `payer`; the rail Module's answer in the payment cMIP's
 shape; the question in task 16's accepts. Added, at least: a refund
-receipt, this cMIP not asked (Money, rule 16); a routing declaration
-outside its form, read as none, the flow by default; an agreement as
-payee (item 11), as you place it; a vault entry of another unit than
+within the payer's limit, landing on the route; a refund above it,
+in the payer's vault entry of that unit and rail Module; a refund
+whose payer's chain holds no routing declaration, unbounded; a
+routing declaration outside its form, read as none, the flow by
+default; an agreement payee whose Terms name this cMIP and its
+parameters (the naming a test name, S-R6), and one whose Terms name
+no routing, the default (item 11); a vault entry of another unit than
 the receipt's, not valid by rule 5(a) before this cMIP is asked; a
 `paid` position the list lacks, not valid; a `paid` naming an act not
 held, unchecked; a payer that is an agreement, the routing answer
@@ -296,8 +329,8 @@ words and what did not; the checker's two lines and the citations
 line; the stand-ins, fallen, narrowed and standing; "Findings for the
 payment cMIP's draft 2" (where draft 1 does not say what this cMIP
 needs of it), numbered, each with the rule and your lean; "Findings
-for the MOR lead" (where the pin is the gap: item 11 at least, if the
-text does not say), numbered, the same way; "Questions for the Dubsar
+for the MOR lead" (where the pin is the gap: item 8's and item 11's
+narrow edges at least), numbered, the same way; "Questions for the Dubsar
 Suite lead", with leans; what conversion's pass, next, can take from
 this one (the vectors' shapes; the name-to-number table; the unit
 line). Marks: TRACED, COUNTED, INFERRED.
