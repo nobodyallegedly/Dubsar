@@ -348,3 +348,11 @@ He: "Merge what needs to be merged. Accept the labels. The less the better as lo
 
 - *Arrived at (to check):* drafts merge to main as drafts in the text half, labelled, their stand-ins beside them, final still one stranger's read (the common file's line); the relay holds the labels of his follow list, on a machine of his own, no hashes-only act; the list's container lives at his home. His rule for the fetch-relay's design: the less the better, as long as it is all safe. His question on the home and the fetch-relay sharing one server: the lead's answer at 11:53, below.
 - *The lead's:* one server is no issue in MOR's terms; two programs on it, the home public and the fetch-relay bound to a private address behind its read gate, the fetch-relay's address never written anywhere public; the one cost named: a compromise of that server exposes both, the bare key and the labels being the exposure the fetch-relay adds to what the home already holds; if the server is down, the phone asks homes directly, as the apps already can.
+
+## 30 December 2026, 12:01–12:04: the list's bare-key copy goes straight to the fetch-relay
+
+DubWeb's draft 2 of the fetch-relay's design (Dubsar PR 106) found that a sealed container to a bare key names no recipient and no signer, so his home cannot tell his list's container from a stranger's: "one setting" at the home would be a new kind of allowlist entry, a pickup tag on the lodge. The lead put the smaller way to him: the bare-key copy of the follow list never goes to the home; the phone hands it to the fetch-relay over the pairing that already gates reading; the home is untouched; the copy sealed to himself reaches his home as today; the one cost, the fetch-relay accepts this one thing from the paired phone.
+
+He: "Agreed"
+
+- *Arrived at (to check):* the follow list's bare-key copy goes straight from the phone to the fetch-relay over the pairing; nothing changes at the home; "at my home is fine" of 11:51 is superseded for that copy. The fetch-relay accepts one lodge, the list, from the paired phone, and nothing else from anyone.
