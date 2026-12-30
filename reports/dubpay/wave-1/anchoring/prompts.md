@@ -892,10 +892,10 @@ December, 14:59: yes to C's lean, write the format in rule T3, each
 entry with its stamp's signature, null allowed); and whether answer 6
 stands (C's question 2; the lead's answer 2 of 14:59: yes). Since
 then the on-chain rail Module was rewritten under the payment cMIP's
-draft 1 (session E, pull request 116, commit 3588518): the Bitcoin clock names that Module
-in five lines (the networks' numbers; the canonical position; the
-tweak; the chain followed; "why six"), which now point at its draft
-3. This pass places the two answers and re-points the five lines.
+draft 1 (session E, pull request 116, commit 3588518): the Bitcoin
+clock names that Module in five lines (the networks' numbers; the
+canonical position; the tweak; the chain followed; "why six"), which
+now point at its draft 3. This pass places the two answers and re-points the five lines.
 Nothing else: the anchoring cMIP's draft 2 waits on the MOR lead's
 nine, and both texts are reread on it then.
 
