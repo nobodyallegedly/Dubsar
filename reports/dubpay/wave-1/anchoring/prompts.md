@@ -852,11 +852,11 @@ request link; do not paste the report into the reply: DubPay reads it
 from the branch.
 ```
 
-## Session G: the two clock Modules' pass on the stamp format and the on-chain rail's draft 4 (NOT READY until session E hands back: one slot, E's commit)
+## Session G: the two clock Modules' pass on the stamp format and the on-chain rail's draft 4
 
-*Cut by DubPay on 30 December, 17:40, on the Dubsar Suite lead's word of 17:22 ("The timestamp clock's draft 3 on the stamp format (my answer 1 of 14:59, S-B2 fallen) and the Bitcoin clock's citations may run tonight, Opus 5.5, a pass, since nothing of them waits on the nine"). The Bitcoin clock's citations are its five lines naming the on-chain rail Module, which session E rewrites, so this session runs after E's hand-back is reread. In file terms the timestamp clock's next draft is draft 5 and the Bitcoin clock's draft 6.*
+*Cut by DubPay on 30 December, 17:40, on the Dubsar Suite lead's word of 17:22 ("The timestamp clock's draft 3 on the stamp format (my answer 1 of 14:59, S-B2 fallen) and the Bitcoin clock's citations may run tonight, Opus 5.5, a pass, since nothing of them waits on the nine"). The Bitcoin clock's citations are its five lines naming the on-chain rail Module, which session E rewrites, so this session runs after E's hand-back is reread (E handed back as pull request 116, reread and completed by DubPay at 18:20, commit `3588518`; its stand-ins are S-E1 to S-E3). In file terms the timestamp clock's next draft is draft 5 and the Bitcoin clock's draft 6.*
 
-**Environment:** a Code session in the cloud, repository nobodyallegedly/Dubsar, a fresh clone of main (at or after `dafd075`), on a new branch `claude/dubpay-w1-g-clocks-pass`. It fetches the branch `claude/dubpay-w1-e-rail-modules` (session E, pull request [N], commit [E's commit]) to read the on-chain rail Module's draft 4 there, and clones nobodyallegedly/MOR read-only at `dcde58a7`. No link to the Mac and no Mac folders. It pushes its branch and opens a draft pull request; it never merges.
+**Environment:** a Code session in the cloud, repository nobodyallegedly/Dubsar, a fresh clone of main (at or after `dafd075`), on a new branch `claude/dubpay-w1-g-clocks-pass`. It fetches the branch `claude/dubpay-w1-e-rail-modules` (session E, pull request 116, commit `3588518`) to read the on-chain rail Module's draft 4 there, and clones nobodyallegedly/MOR read-only at `dcde58a7`. No link to the Mac and no Mac folders. It pushes its branch and opens a draft pull request; it never merges.
 
 **Model:** Opus 5.5 (a pass that places answers already given, by the guide in `docs/dubs/common.md`, "Which model").
 
@@ -892,7 +892,7 @@ December, 14:59: yes to C's lean, write the format in rule T3, each
 entry with its stamp's signature, null allowed); and whether answer 6
 stands (C's question 2; the lead's answer 2 of 14:59: yes). Since
 then the on-chain rail Module was rewritten under the payment cMIP's
-draft 1 (session E, [commit]): the Bitcoin clock names that Module
+draft 1 (session E, pull request 116, commit 3588518): the Bitcoin clock names that Module
 in five lines (the networks' numbers; the canonical position; the
 tweak; the chain followed; "why six"), which now point at its draft
 3. This pass places the two answers and re-points the five lines.
