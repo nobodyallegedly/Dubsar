@@ -4,7 +4,8 @@
  "kind": "kind:test-bakers-contest",
  "author": "Nobody, allegedly",
  "licence": "CC BY 4.0",
- "built_on": "The MIR's rewrite (MOR 1fd7fd55, docs/mir/next/MIR.md, sha256 1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd), a draft, not a frozen core: its frame, its Agreements part (rules 5.x.y; tasks 11, 18, 20, 21, 22, 23), its Money part (rules 7, 9, 11, 12, 13, 15, 16), its Identity part (rule 17) and its Development part (the specification act's fields 2 and 14; rule 8), cited by rule.",
+ "built_on": "The MIR's rewrite (MOR main dcde58a7, docs/mir/next/MIR.md, sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d), a draft, not a frozen core: its frame, its Agreements part (rules 5.x.y; tasks 11, 18, 20, 21, 22, 23), its Money part (rules 7, 9, 11, 12, 13, 15, 16), its Identity part (rule 17) and its Development part (the specification act's fields 2 and 14; rule 8), cited by rule.",
+ "points": "The plain numbers in env.anchor are the points of a Module whose points are whole numbers and that declares no margin, read by rule 14 of the anchoring cMIP's draft 1 (DubPay, Dubsar pull request 103, reports/dubpay/wave-1/anchoring/anchoring-cmip-draft-1.md): the span from a point a to a point b, where a is not after b, is the count b - a, and the point at a span s from a is a + s.",
  "warning": "This version of agreements is not to be used bare. Big warning needs to be placed on it. (Nobody, allegedly) If agreements it's always a cMIP",
  "fields": {
   "note": "JSON, not bytes. `id`, `type` and `signer` stand for what the frame gives every act (its act id; the inside's `spec` and `type`; the outside's `signer`). Payload fields by the rewrite's names; their keys in the rewrite's formats are listed here so that a reader can match them (Agreements, §3; Money, §3).",
@@ -37,7 +38,7 @@
    "role": 12
   },
   "for": "the inside's field 11 on Terms and Statements alike (the frame, §4; Agreements, §2)",
-  "forms": "`previous` is [] or [act id] (5.6.1); `kind` is \"assent\" (0), \"contest\" (2), \"resolve\" (3) or {cmip, params} (a socket, task 23); `amount` is {unit, value} for Money's [unit, value]; a party is {signer}, {role: {cmip, params}} (its spot socket) or {agreement}; a power is {sort, cmip, params}; Money's acts carry Money's names (payee, amount, to, serves; rail, proof, amount, paid, answers, refund_route), `paid` a string naming a payee pointer's entry; a Rotation act with `disowns` stands for Identity's rotation naming disowned acts at its field 5; an Envelopes act with what: \"bake\" and a Text act carry nothing more."
+  "forms": "`previous` is [] or [act id] (5.6.1); `kind` is \"assent\" (0), \"contest\" (2), \"resolve\" (3) or {cmip, params} (a socket, task 23); `amount` is {unit, value} for Money's [unit, value]; a party is {signer}, {role: {cmip, params}} (its spot socket) or {agreement}; a power is {sort, cmip, params}; Money's acts carry Money's names (payee, amount, payer, serves; rail, for its `rail module`, proof, amount, paid, answers, text, refund_route), `paid` a string naming a payee pointer's entry, the first case of Money's `paid`; a Rotation act with `disowns` stands for Identity's rotation naming disowned acts at its field 5; an Envelopes act with what: \"bake\" and a Text act carry nothing more."
  },
  "identities": "Every identity, record, kind, cMIP and fingerprint here is a made-up test name (*.test, fp:*, kind:test-*, record:test-*, stand-in:*): stand-ins.md, \"The test identities\". No real person, key or money.",
  "identifiers_note": "identifiers: every value in this file that is an identity (the hash of a genesis act). A checker reads a `for` naming one as naming an act that begins no agreement, held through the identity's chain (the frame, §4: not valid), and Money's `payee` naming one as an identity and not an agreement's root (rule 7); never by the form of the name.",
@@ -47,6 +48,7 @@
  "questions": "counts: does the contest count as an act of the agreement (KC-2, KC-5, KC-8; 5.13.1)? matter: what the kind answers about what it states (KC-1, KC-3, KC-4). reaches: whom it reaches (KC-6). readers: which cMIPs may read it (KC-9). decides: what it never does (KC-7). obligation: that it opens none (KC-9).",
  "draft_4": "Draft 3's 26 cases (Dubsar d621458) carried, re-expressed in the rewrite's field names (bake and bake_at for envelope and envelope_at; previous as a list; a socket kind), expectations renumbered (report.md), the readers without a release kind (spec C3, item 23), a claimant's standing (once labelled Q1; settled on his word of 29 December); new: a known party after the dissolution with a record, the Terms not complete, one signing with differing bytes.",
  "answers_pass": "30 December 2026: DubLaw's answers to the stranger's read placed (answers-to-the-read.md; report.md, \"The answers pass\"). One case added: k-claimant-filling-after-dissolution. No other expectation changed.",
+ "scoping_pass": "30 December 2026: his word of 30 December and DubLaw's answers to the answers pass's questions placed in the text (answers-to-the-read.md; report.md, \"The scoping pass\"). Here the commit, the reading of the plain numbers and the names of Money's fields only: no case added, no expectation changed.",
  "env_defaults": {
   "kinds_held": [
    "kind:test-bakers-contest",

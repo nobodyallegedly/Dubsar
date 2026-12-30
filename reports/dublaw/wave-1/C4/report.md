@@ -290,3 +290,119 @@ ALL: 114 cases, 114 match; answer words given: disputed, fork, invalid, met, not
 ```
 
 The vectors were edited by a scratch script and written back in the form they were stored in, so that the diff shows only the cases above; neither the script nor the planted copies are committed.
+
+## The scoping pass, 30 December 2026
+
+*One session of DubLaw's, on this branch from `6a22bdb`. It places his word of 30 December on keepers and records, and DubLaw's answers to the nine questions of the answers pass (`answers-to-the-read.md`, its last section). It adds no rule of its own; where an answer left a choice, the one it leans to was taken and is named below. The parts above are records and are not edited. Marks as above.*
+
+**In plain words.** A keeper is a relay an agreement names, where its acts are kept and fetched. His word of 30 December says when it matters. Where the agreement names a record, the record alone decides what counts: a contest written in it counts wherever the copy was found. Only where the agreement names keepers and no record must a contest be at the keepers. Both texts now say so, and a new case walks it. The second change is about time: the window for a contest is read before any judge's decision, so a contest made too late, though still shown, opens no obligation, and a decision on it decides nothing. A named party who also buys is counted once, as a named party. Three cases are new, and one old answer changed, in its qualifier and not in its word. The last pass's first question, who may sign for an agreement, was closed by his "Yes pls": the judge and the band's manager stand as they were, and both texts cite the rule. Four things came up that the answers did not foresee; they stand below as questions, and nothing was changed for them.
+
+### The ground, and the counts (COUNTED)
+
+The core: MOR main `dcde58a7`, `docs/mir/next/MIR.md`, sha256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, 1,946 lines, computed by this session and equal to the brief's. Nothing in MOR's repository was changed.
+
+What moved since `f9875d9f`, by `diff`, part by part: the frame 2 lines, Agreements 15, Development 4, and Money throughout, as the brief says (Money: 61 lines gone, 104 in their place); and **two lines of Identity, which the brief does not name** (373 and 680 at `dcde58a7`: a chain act that carries one pair of specification and kind twice is not an Identity act). Neither text cites them, and no answer rests on them.
+
+| `check.mjs`, from the repository root | Cases | Questions | Match | Exit |
+|---|---|---|---|---|
+| before any change (`6a22bdb`) | 114 (84 and 30) | 170 (130 and 40) | all | 0 |
+| after the pass | 117 (87 and 30) | 173 (133 and 40) | all | 0 |
+
+- The four probes match and the two built-in plants are caught, before and after.
+- **Two more wrong expectations, planted in a copy:** `b-keepers-and-record`, *not shown* for *shown*; `b-decided-outside-window`, *not met* for *not shown*. Both print DIFFER: 115 of 117, exit 1.
+- **The old order, in a copy:** with the decision read before the window, `b-decided-outside-window` differs and no other does: 116 of 117, exit 1.
+- **Nothing else moved:** of the 170 questions asked before, 169 have the same answer, qualifier and rule. The one that moved is `b-own-not-met`'s `counts`, as anchored for as shown (item 3).
+- **This checker on the vectors as they stood at `6a22bdb`** matches 110 of 114. The four that differ are `b-own-not-met` and the three cases whose invoice named its payer in `to`.
+- **Each change undone alone, in a copy:** the qualifier moves `b-own-not-met`; the keepers read as a gate beside a record, `b-keepers-and-record`; the filling read before the known party, `b-known-party-holds-filling`; the payer read from `to`, the three cases that name one. No other case differs.
+- **Money:** no expectation changed for a Money rule. No vector holds a receipt with neither `answers` nor `text`, or an invoice with neither `serves` nor `text`, and none gives rule 5 any word but `counts`.
+- **The quotations:** the two texts and `stand-ins.md` hold 313 quoted passages. 210 stand word for word at `dcde58a7` and none only at `f9875d9f`; 52 stand in MOR's ledger, its `decided-edits.md`, the anchoring cMIP's draft 1 or task 18's row at `21b5e29a`. The other 51 were read one by one: the texts' own names and words, draft 3's, the suite's, and his words of 29 December in Dubsar's `docs/decisions.md`.
+
+A count says the text and its vectors agree, nothing more.
+
+### Each item, with the files and lines
+
+Lines are those of the files in this pass's commit; a case is given by its first line. *Buyer's* and *baker's* are the two texts; *vectors B* and *vectors K* their files; *checker* is `tools/dublaw/wave-1/contests/check.mjs`.
+
+**Part one, his word of 30 December**
+
+| Item | What was placed | Where |
+|---|---|---|
+| 1, the stated where | At the keepers where the Terms name keepers and no record (5.9.2); where they name a record, once anchored to it, from any copy whose act id the record commits to, the keepers conditioning nothing (5.9.5). Quoted as they read at `dcde58a7` | buyer's 95, and 54, 58, 150; baker's 83, and 54, 58 |
+| 1, "how many keepers and which" | Neither text says it (COUNTED: 0), so there was nothing to scope | |
+| 2, keepers and a record | `b-keepers-and-record`, new: shown, BC-2, as anchored. `env.at_no_keeper`, in that case only. The checker reads it for the trace of `counts` and for nothing else: one of its lines holds the word "keeper", none before (COUNTED) | vectors B 12207, 45; checker 209, 471; `stand-ins.md` 94, 98 |
+| 3, B2 | A known party who also holds a filling is counted once, as a known party (5.3.2). No case held such a signer (COUNTED): `b-known-party-holds-filling`, new: shown, BC-2, as anchored, no filling named | buyer's 66; baker's 63; vectors B 12367; checker 207, 219 (a trace) |
+| 3, C2 | 5.9.4's sentence for the Terms' sockets; the frame's §6 for a Statement's own `kind` socket, which both kinds answer with `null` | buyer's 54; baker's 54 |
+| 3, C4 | Neither text says that an act or an attempt is "not put" (COUNTED: 0), so there was nothing to cite | |
+| 3, K4 | An answer as anchored is read again where the record no longer carries the act (5.9.5, quoted); no case | buyer's 71; baker's 63 |
+| 3, Money | `payer` for `to`; the payer an identity, or an agreement by its root (§2, rules 11 and 12; task 18's row at `21b5e29a`); a receipt with neither `answers` nor `text` not valid (§3); `paid`'s three cases (§3); a receipt whose `amount` is not the proof's not valid (rule 9) | buyer's 73, 104, and wherever the field was named, 9, 23, 85, 111, 113, 121, 126, 146; vectors B 3722, 7583, 9387 (the invoices), 7748, 7901 (words), and the legend; checker 13, 194, 262, 281, 288, 305 |
+| 3, W5 and W8 (in `stand-ins.md`, "The payment's proof, narrowed" and "What of Money still has no form here") | What Money's text now gives, struck and cited by rule: `paid`'s forms and the route to a text (§3), the word where a condition of rule 5 fails, rule 9's amount, rule 4's invoice, how a refund is placed (rule 16). What stays by hand is named | `stand-ins.md` 30 to 36; 96; 104, 107, 109 |
+| 4, the built-on line | `dcde58a7` with its sha256 and the places that moved; `f9875d9f` in the history line only | buyer's 9, 11; baker's 9, 11; `stand-ins.md` 3; vectors B and K 7; checker 10 |
+
+**Part two, DubLaw's answers**
+
+| Item | What was placed | Where |
+|---|---|---|
+| 1 | 5.5.1(b), "who may act under a power being that power's cMIP's answer (task 20)", TRACED, wherever a decision or the manager's act counts under a power. F22 and KF12, new: raised and settled, the ledger's entry cited by heading and date | buyer's 70, 77, 101, 149; baker's 63, 69, 122; checker 127, 342; `stand-ins.md` 117 |
+| 2 | The window first. `b-decided-outside-window`, new: not shown, BC-9, as anchored, the decision named beside the answer as deciding nothing | buyer's 101; vectors B 10937; checker 419 to 425 |
+| 3 | The standing takes the qualifier of the not met it rests on (the frame, §5): `b-own-not-met`, `counts`, as anchored | buyer's 67; vectors B 8709; checker 230 |
+| 4 | The exception, in the answer's words | buyer's 77 (BC-8), 145 (F18), 67 (BC-2) |
+| 5 | "with no contest of hers that the body part reads as an obligation (BC-9)" | buyer's 23 |
+| 6 | Both words cited to the ledger, by heading and date | buyer's 128, 129 |
+| 7 | Done in part one, item 4 | |
+| 8 | The three old wordings | vectors B 8709, 8257; checker 230 |
+| 9 | "only where the Terms' power of the release's sort answers valid" | buyer's 101 |
+| D16 | Part 11's counts: the buyer's 87, being 58, 24, 2 and 3; the baker's 30, unchanged. By code against the files at `06057ca` and draft 3's: the names added are those three, none is gone, none stands twice | buyer's 121; baker's 101; vectors B and K 51 (`scoping_pass`) |
+| The anchoring | `stand-ins.md` points to the anchoring cMIP's draft 1 (pull request 103) and quotes its rule 14; the plain numbers are the points of a whole-number Module with no margin, said in the vectors' first lines | `stand-ins.md` 13, 18, 22, 24; vectors B and K 8 (`points`) |
+
+Under each title, line 5: "Scoping pass, 30 December 2026: his word of 30 December and the answers pass's questions placed (answers-to-the-read.md)". The checker's header says the same at 18 and 19.
+
+### Where an answer left a choice, and which was taken
+
+1. **The built-on line's place.** The brief says under the warning box; it stays under the title and above the box, where `docs/dubs/cmip-form.md` puts it and where it stood. The history is a line of its own beneath it, so that `1fd7fd55` and `f9875d9f` stand nowhere else in the two texts.
+2. **`21b5e29a`** is cited in BC-4 and named in the built-on line. Every other word of Money is cited at `dcde58a7`.
+3. **Names in the vectors.** `to` becomes `payer` on the three invoices that carry it. Receipts keep `rail`, the legend saying that it stands for Money's `rail module`: renaming it would touch all 89 receipts for no answer.
+4. **B2's case names no filling** with the standing, the party being counted as a party. The checker answered so before; its trace now says why.
+5. **K4 stands once in each text,** beside the words it qualifies: BC-2's and KC-2's traced lines.
+6. **Item 2, the reason** is held in the case's `note`, which the checker compares, as the answers pass did for a decision that does not count under its power.
+7. **Item 2, what else is read after the window:** a release, and a contest whose assent is not yet anchored where a window is set. Both follow from the answer's own reason, that what is no obligation has nothing to be decided. No case walks either (question 4).
+8. **Item 3 is written in BC-2 alone.** The answer names BC-2 and the checker, and KC-2 reads "word for word as BC-2".
+9. **Item 6.** The ledger has both words, so `removed-from-the-core.md` is cited no more: conversion under "MOR stops at what it can compute: a payment to a disowned pointer is an unsettled dispute; conversion is an agreement above Money", 11 December; the vow under "The header's lines, one by one", 29 November.
+10. **Item 9.** The words of `b-released-no-power` quote spec C3's item 24 and stay.
+11. **W9's section,** struck by DubLaw, is touched in its last sentence only: the commit (`dcde58a7` for `cade276d`), and the places that now cite the rule.
+
+### Questions for DubLaw: found in the pass, nothing changed for them
+
+1. **A filling under a price, never invoiced: no obligation, or one not met?**
+   - Item 4 makes BC-2 say that such a filling "never had an obligation either". BC-11 says that where "no such receipt is held" the payer's obligation is **not met**, invoice held or not.
+   - *In a scratch case* (a price, the spot's cMIP naming her filling by hand, no invoice, no receipt; COUNTED): `paid` not met, BC-11, and so `counts` not shown, BC-2. She is barred, where BC-2's new words say that she never had an obligation. With the buyer's spot of wave four there is no filling before the payment, so only another spot's cMIP reaches it.
+   - *Lean:* a clause in BC-11, that where no invoice serving the assent is held the part reads no obligation of the payer's. In a copy of the checker this moves one answer, `b-before-paying`'s `paid` (COUNTED).
+2. **An invoice made for an agreement that is not its payee.** Money's rule 4 at `dcde58a7`, new on 30 December, makes invalid an invoice "that carries `for` and whose `payee` is not the root `for` names". BC-4 names rule 7 alone, and so does the checker, which passes any invoice signed by its payee, whatever its `for` names (a scratch case: `matter` valid, `paid` met; COUNTED). No vector holds one. *Lean:* rule 4 beside rule 7 in BC-4 and in the checker, with a case.
+3. **The plain words on a late contest.** The buyer's "In plain words" says where the window starts, and not that a contest anchored after it opens no obligation. Part 8a asks a client to show that much (line 102). Neither says what BC-9 now says, that a judge's decision for her does not change it. *Lean:* one sentence in the plain words, and the same clause in what line 102 asks a client to show.
+4. **What else the window's order reaches, with no case.** Each run as a scratch case (COUNTED):
+   - (a) a release on a contest outside the window: met before this pass, now not shown, BC-9;
+   - (b) an assent not yet anchored, a window set, a decision held: the decision's answer before, now not shown, 5.9.5;
+   - (c) the same with a record and no window: still the decision's answer, not met, as anchored, although nothing counts under such Terms before it is anchored (5.9.5).
+   - *Lean:* (a) and (b) stand, each with a case; (c) reads not shown, 5.9.5, as (b) does, with a case.
+
+### Commands and output
+
+```
+$ sha256sum <MOR>/docs/mir/next/MIR.md      (MOR at dcde58a7)
+f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d
+$ node tools/dublaw/wave-1/contests/check.mjs > run.txt; echo $?; tail -3 run.txt      (at 6a22bdb, before any change)
+0
+buyers-contest-draft-4.md: 84 cases, 84 match (130 questions, 130 match); ...
+bakers-contest-draft-4.md: 30 cases, 30 match (40 questions, 40 match); ...
+ALL: 114 cases, 114 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+$ node tools/dublaw/wave-1/contests/check.mjs > run.txt; echo $?; tail -3 run.txt      (after the pass)
+0
+buyers-contest-draft-4.md: 87 cases, 87 match (133 questions, 133 match); ...
+bakers-contest-draft-4.md: 30 cases, 30 match (40 questions, 40 match); ...
+ALL: 117 cases, 117 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+$ node check-old-order.mjs <the two vector files> > run.txt; echo $?; grep -E '^(DIFFER|ALL)' run.txt      (a copy, the decision read before the window)
+1
+DIFFER  b-decided-outside-window [obligation C1]: not met (as anchored), BC-9: decided for the contest by D1 (favours party 3): not met until a receipt the refund's cMIP reads shows the amount paid, or the release of the one owed; ground the decision
+ALL: 117 cases, 116 match; ...
+```
+
+The vectors were edited by a scratch script and written back in the form they were stored in, so that the diff shows only the changes above; neither the scripts nor the copies are committed.
