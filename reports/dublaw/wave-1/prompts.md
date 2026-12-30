@@ -8,6 +8,7 @@
 | C3 → C4 | the baker's and the buyer's contests on the rewrite, draft 4 | **given, 29 December, 17:55**, side by side with B (the lead's word of 17:48); **in**: Dubsar PR 97 (`claude/dublaw-w1-c4-contests`), 111 cases, checked by DubLaw at 19:20, F1 and Q1 struck |
 | B-read, C4-read | the stranger's reads of B and C4, one each | **given, 29 December, 19:40** (the lead's word of 19:01), Fable 5.1, the stranger told nothing of the sessions' reasoning, reading against the vectors and the rewrite at `f9875d9f` |
 | B-answers, C4-answers | the answers to the two reads placed in the texts, one session each | **given, 30 December, 07:40**, Opus 5.5 (a pass placing answers already given); the reads are in (PRs 101, 102), DubLaw's answers beside each text (`answers-to-the-read.md`); **in**: B at `beb7bde` (108 cases, 33/44/31, exit 0), C4 at `e41b4b0` (114 of 114, exit 0), rerun by DubLaw at 11:20; the passes' questions (seven and nine) answered by DubLaw at `23e5cf1` and `06057ca`, the next pass on each text to place them (named at MOR main `0c80fb9c` at 11:20, `cade276d` at 11:45, `dcde58a7` since the pin of 12:27), with his word of 30 December on keepers and records |
+| C4-touch | the scoping pass's four questions placed in the two contests, one short session | **given, 30 December, 20:20**, below: C4's scoping pass is in (e912787, 117 of 117, exit 0, checked by DubLaw); its four questions answered at 604d18f, the BC-2 clause of the last answers' item 4 withdrawn by DubLaw as wrong (the price is the Terms' statement, 5.10.2; BC-11 stands) |
 | the collective's shapes (plan 13a, step 1) | a reading in DubLaw's window, no session: his four parts in the rewrite's sockets, three shapes, the cMIPs that exist or are to write | **done, 30 December, 19:10**: `reports/dublaw/collective/shapes-2026-12-30.md`, PR 111, merged (main `b217776`). The lead's answers to its §6 (17:19): 1, panel one shows the root and the words' title and says a collective has no name of Identity's; 2, a limit parameter per sort in the holders' power cMIP's cut; 3, the fourth shape (members who vote) is read when the three are built; 4, the window states a power's end. The five to write, in the lead's order: the holders' power cMIP, DubLaw's, its brief the lead's after the scoping passes; the composing body (D3/W6); the membership spot; the two kinds and the completion for Terms made for an agreement with them |
 | B-next, C4-next | the scoping pass: the passes' answers and his word of 30 December placed, one session each; the last pass before each text is final (`docs/dubs/common.md`, Final: the stranger's read done, every disagreement answered, no second read by the lead's word of 11:24) | **given, 30 December, 19:40**, on his word of 17:27 ("We can bypass the rule today, we have budget"), the day's rule set aside for today by him; written 12:30, below; the lead's read of B and C4 is in (11:24: checkers rerun, answers complete, diffs clean; "Final after the scoping pass each"; they merge under the rule for a final text, his word on drafts not needed). W9 struck in C4-next on his word of 11:45 (the lead, 11:49); both name MOR main `dcde58a7` (PR 836, the MOR lead's pin of the text, `f2360d96…`, 1,946 lines: C1, the keepers' scope, C8, the five clauses B1, B2, C2, C4, C5, K2 to K4 and Money's encoding), the lead's word of 12:44; re-checked at giving all the same. The two low questions and the two wording notes come after Money's items (the MOR lead, via the lead, 11:49) |
 | the anchoring cMIP, DubLaw's reading | reading against DubLaw's deadlines | **done, 30 December, 12:05**: draft 1 is in (DubPay, Dubsar PR 103); DubLaw's reading note, `reports/dublaw/wave-1/anchoring-draft-1-read-2026-12-30.md` (PR 105): one thing to widen (rule 15's base of a span), two lines moved by his word of the morning, W1 repointed |
@@ -518,6 +519,48 @@ WHAT TO WRITE
 - The two texts, with "Scoping pass, <the date you run>: his word of 30 December and the answers pass's questions placed (answers-to-the-read.md)" under each title, below the earlier line; draft 4 stays draft 4.
 - The vectors in the form they are stored in, the diff showing the cases above and no re-serialization noise; the checker as above. Rerun: every case passes, exit 0; the four probes match; plant two wrong expectations in a copy and show they are caught; show, in a copy, that reading the decision before the window (the old order) moves the new case of item 2 and no other.
 - Appended to report.md, a section "The scoping pass, <the date you run>": the counts before and after; each item with the files and lines touched; where an answer or his word left you a choice, which you took; anything you found that the answers did not foresee, as a question for DubLaw, not a change.
+
+WHERE, AND HOW
+
+Work on the branch claude/dublaw-w1-c4-contests itself; commit as the author "Nobody, allegedly" <nobody@invalid>; push to it (draft pull request 97 follows); never merge, never touch another branch, never write under reports/dublaw/wave-1/B/ or reports/dublaw/wave-1/C4/stranger/. Marks as the texts use them: TRACED, COUNTED, INFERRED. Before pushing, read the whole diff: no key, signing words, address, port or personal name; the author is "Nobody, allegedly". A count says applied, never works. End your reply with the commit and the pull request link; do not paste the texts. Not pushed is not delivered.
+
+WHAT NEVER HAPPENS
+
+No private key, signing words or key file; test identities only; no real money; no onion address, server address or port; nothing from the hosts' folders or the round's research copy; nothing changed in MOR's repository; no answer in words the frame does not list; nothing rested on the counter signature, a clock, `under`, a report block, a keeper's order or a witness act.
+```
+
+---
+
+## Prompt C4-touch: the last touch on the two contests (written and given 30 December 2026, 20:20, on his word of 17:27)
+
+Environment: a cloud Code session on `nobodyallegedly/Dubsar`, a fresh clone of `main` with the branch `claude/dublaw-w1-c4-contests` fetched and checked out (it continues that branch and draft pull request 97); `nobodyallegedly/MOR` cloned beside it, read only, at the pin. Nothing on his Mac.
+Model: Opus 5.5 (a pass that places answers already given).
+
+```
+You are a session of DubLaw, the Dubsar Suite's window for Agreements, in the Dubsar repository. One short task: place DubLaw's answers to the scoping pass's four questions in the two contests of wave 1, session C4, on their own branch, and rerun the checker. You add no rule of your own. This is the last touch before the lead reads the texts as final; the texts keep their names.
+
+The stint's wish, his words (Nobody, allegedly, 10 December 2026, MOR's ledger): "We’re working towards a final draft." His warning, kept in every text's box: "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". Today's one-pass-per-day rule is set aside by his word of 30 December, 17:27: "We can bypass the rule today, we have budget".
+
+THE GROUND
+
+- The core text: MOR main dcde58a7, docs/mir/next/MIR.md, sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d; compute, check, stop if it differs; the one later line, task 18's row at 21b5e29a, as the texts already cite it. You never edit MOR's repository.
+- The branch: claude/dublaw-w1-c4-contests at 604d18f (or later: take its head), reports/dublaw/wave-1/C4/: the two texts, stand-ins.md, vectors/ (87 and 30 cases), report.md (its last section, "The scoping pass, 30 December 2026", holds the four questions under "Questions for DubLaw"), answers-to-the-read.md (its last section, "The scoping pass's questions, answered", is your list of changes), and the checker tools/dublaw/wave-1/contests/check.mjs.
+
+Run the checker once as it is before you change anything; record the counts (117 of 117 expected).
+
+THE FOUR, in the numbering of "The scoping pass's questions, answered"
+
+1. Strike from BC-2 the clause "a filling under Terms with a price that was never invoiced never had an obligation either", and every echo of it in either text; BC-11 stands unchanged; KC-8's exception stays as it is (a filling which never had an obligation: Terms with no price whose words give it none). One case in the buyer's file, the pass's scratch case: a filling the spot's cMIP names by hand, a price, no invoice, no receipt: `paid` not met (BC-11), `counts` not shown (BC-2). b-before-paying keeps its answer. Where a text says why the holder owes the price, it says: the price is a statement of the Terms (5.10.2), the body's cMIP reads it as owed, and an invoice asks what it asks (Money, rule 8), not the source of the obligation.
+2. In BC-4 and in the checker, Money's rule 4 beside rule 7: an invoice that carries `for` and whose `payee` is not the root `for` names is invalid; a receipt answering it has its purpose not shown, and met is not shown from it (task 18's row, quoted). One case: an invoice made for one agreement naming another's root in `payee`; `matter` invalid for the invoice, `paid` not shown.
+3. One sentence in the buyer's "In plain words", and the same clause in what its line 102 asks a client to show: a contest anchored after the window opens no obligation, and a decision for her does not change it.
+4. Three cases from the pass's scratch cases: (a) a release on a contest outside the window: not shown, BC-9; (b) an assent not yet anchored, a window set, a decision held: not shown, 5.9.5; (c) the same with a record and no window: not shown, 5.9.5, with the sentence in BC-9 that nothing counts under Terms that name a record before it is anchored, a decision included.
+
+Also: part 11's counts (D16) updated by code for the five cases; the vectors written back in the form they are stored in, no re-serialization noise; under each title, line 5 gains "Last touch, 30 December 2026: the scoping pass's questions placed (answers-to-the-read.md)". Nothing else changes.
+
+WHAT TO WRITE
+
+- The two texts, the vectors and the checker as above. Rerun: every case passes, exit 0 (122 expected); the four probes match; plant two wrong expectations in a copy and show they are caught; show, in a copy, that restoring the struck clause's reading (no obligation where no invoice is held) moves the new case of item 1 and no other.
+- Appended to report.md, a section "The last touch, 30 December 2026": the counts before and after; each item with files and lines; any choice you took; anything found, as a question for DubLaw, not a change.
 
 WHERE, AND HOW
 
