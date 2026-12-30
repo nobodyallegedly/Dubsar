@@ -378,3 +378,12 @@ He (12:20): "Agreed on the aproach for kišib. " and "For the app, the setup use
 He: "Maybe we can look into batching strangers reads where possible. I am just afraid we might do too many of them."
 
 - *Arrived at (to check):* one stranger's read per set, not per text: a set is what is put forward as final together and read against one ground (a cMIP with the Modules under it; two rivals on one socket; the standard with the statement); a pass that places answers already given gets no new read; a second read only where the answers changed a text's shape, and then of that text alone. Written into `docs/dubs/common.md`, "Final", in place of "one per deliverable" (his word of 1 December).
+
+## 30 December 2026, 17:02–17:03: the delay, and the tokens until the 4th
+
+He (17:02): "Does the delay totally stops Dubsar?" The lead: no; two draft 2s wait, the anchoring cMIP's on its nine since 07:05, the payment cMIP's until the morning as DubPay's cadence had it anyway.
+
+He (17:03): "We have room for more, double token allocations until the 4th, so dub web can proceed"
+
+- *Arrived at (to check):* token allocations are doubled until 4 January; DubWeb proceeds now rather than waiting for the anchoring cMIP's draft 2.
+- *The lead's:* DubWeb writes the standard's next draft on the anchoring cMIP's draft 1 and the pin's four changes, a touch-up when draft 2 lands; the specification card's design note (his words of 28 December); the batch-signing design for Kišib and Edubba (his "Agreed", 30 December, 12:20). DubLaw starts the reading of the shapes of collective (item 13a, step 1) in its window, DubPay reading for the treasury, beside tomorrow's passes.
