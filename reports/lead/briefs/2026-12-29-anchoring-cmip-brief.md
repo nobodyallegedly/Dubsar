@@ -45,3 +45,7 @@ Each Module's specification: kind 1; field 5 this cMIP; field 6 its rule's binar
 - **DubWeb** takes "as anchored", "per anchoring" and the carrier into the standard's next draft, and the record line A4 into the header's display.
 - **Final**: one stranger's read, Opus 5.5, of the cMIP with its vectors; then the lead merges and tells him.
 - **Stand-ins**: the record identifier's recipe (to the MOR lead at the pin); the Modules' machine (field 6); the freeze suite's version. Nothing else is known to wait.
+
+## 6. Added 30 December, 11:1x: the text moved under the brief
+
+On his word of the morning (MOR's ledger, 30 December, 07:21–07:44; Dubsar's `docs/decisions.md`): where Terms name a record, the record governs counting, an anchored act counts from any copy whose act id the record commits to, and the keepers named condition nothing, being where acts are lodged and looked for; the keeper is a gate only under Terms that name keepers and no record. So §2's line that the carrier is "at the keepers like any act within the agreement (5.9.2)" is superseded: the carrier is read wherever held, and SHOULD be lodged at the keepers the Terms name so that others find it (draft 1's question 3, the lead's answer of 07:05, now the text's reading). Draft 2 is written on the text as it stands when it is cut, named by commit and sha; Money's encoding findings are entering the text the same day.
