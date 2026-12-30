@@ -450,7 +450,7 @@ into the reply: DubPay reads it from the branch.
 
 *Skeleton kept by DubPay on 30 December, 17:25, on his word that the one-pass-a-day wait is lifted for the holiday budget. Not to be shared until the two slots below are filled; the Environment and Model lines are final.*
 
-**Environment:** a Code session in the cloud, repository nobodyallegedly/Dubsar, a fresh clone of main (at or after the commit that merges session E), on a new branch `claude/dubpay-w1-f-payment-cmip-draft-2`. It clones nobodyallegedly/MOR read-only at `dcde58a7`. No link to the Mac and no Mac folders. It pushes its branch and opens a draft pull request; it never merges.
+**Environment:** a Code session in the cloud, repository nobodyallegedly/Dubsar, a fresh clone of main (at or after `6668f4d`, session E merged as a draft), on a new branch `claude/dubpay-w1-f-payment-cmip-draft-2`. It clones nobodyallegedly/MOR read-only at `dcde58a7`. No link to the Mac and no Mac folders. It pushes its branch and opens a draft pull request; it never merges.
 
 **Model:** Opus 5.5 (a pass that places answers already given, by the guide in `docs/dubs/common.md`, "Which model").
 
@@ -494,10 +494,25 @@ WHAT TO PLACE, each with its label:
 5. [to fill] Finding 6 (a receipt that is neither side's): rule 14's
    last sentences, C11 and the push-rail cases.
 6. [to fill] Finding 7 (field 14 for a cMIP with no needs): part 6.
-7. [to fill] Session E's findings for draft 2, by number: rule 4's
-   lines as the Modules met them; the nonce in the on-chain proof
-   named in rule 6's carriers; the trusted party by role (S-B1) in
-   rule 4(g) and rule 9.
+7. Session E's nine findings for draft 2 (reports/dubpay/wave-1/
+   rails/report-draft-1.md, §4), each placed with E's lean unless
+   the lead's answers of 18:13 say otherwise: (1) rule 6's "carried
+   commitment" read as "carries or binds, as the Module's words say",
+   the on-chain proof carrying no commitment bytes; (2) rules 10 and
+   15: for a refund the entry matched is the route's address in the
+   payer's receipt refunded (the MOR lead's word on E's finding 3
+   placed where it lands); (3) rule 4(j): the trusted party as the
+   client named it, the Module's answer carrying it and never picking
+   it (S-B1); (4) rule 12: the rail's identity decides, the invoice's
+   bytes do not; (5) rule 9: the verifier answers from the chain the
+   client hands now and keeps no earlier answer (the frame, §5); (6)
+   rule 4(l): the margin and what the rail can read of it are the
+   Module's to say; (7) rule 4(c): one unit per network per Module, a
+   Module reading a finer unit says how it rounds or refuses the
+   fraction (the lead, 18:13: "the finer unit F's"); (8) part 9's
+   display shape gains "the proof shows: <what the Module's words
+   name>", client conformance, for DubWeb's principle 10; (9) rule
+   3's ground, as item 2 above.
 8. Rule 15 quotes Money's rule 16 short of its second half: add
    "the routing answer of rule 3 not bounding it; whether anything
    bounds it is the payer's routing cMIP's (task 16)", and the line
@@ -514,3 +529,5 @@ DECIDE NOTHING; CHECKS; RULES THAT NEVER BEND; HAND-BACK: as session
 D's, with the branch and title "DubPay, wave 1 F: the payment cMIP,
 draft 2".
 ```
+
+*After F (the lead, 18:13): one pass on the two rail Modules, Opus 5.5, placing what F changes in rule 4 and the lead's answer 7 to E's questions ("the cost stays in the plain words, not only in part 16": the payee-alone proof into each Module's "In plain words"); then the stranger's read of the set, the cMIP's draft 2 with the two Modules, one read, Fable 5.1, when the set is final.*
