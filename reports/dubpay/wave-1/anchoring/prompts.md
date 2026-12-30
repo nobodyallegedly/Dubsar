@@ -851,3 +851,174 @@ file paths, the two checker lines, the citations count and the pull
 request link; do not paste the report into the reply: DubPay reads it
 from the branch.
 ```
+
+## Session G: the two clock Modules' pass on the stamp format and the on-chain rail's draft 4 (NOT READY until session E hands back: one slot, E's commit)
+
+*Cut by DubPay on 30 December, 17:40, on the Dubsar Suite lead's word of 17:22 ("The timestamp clock's draft 3 on the stamp format (my answer 1 of 14:59, S-B2 fallen) and the Bitcoin clock's citations may run tonight, Opus 5.5, a pass, since nothing of them waits on the nine"). The Bitcoin clock's citations are its five lines naming the on-chain rail Module, which session E rewrites, so this session runs after E's hand-back is reread. In file terms the timestamp clock's next draft is draft 5 and the Bitcoin clock's draft 6.*
+
+**Environment:** a Code session in the cloud, repository nobodyallegedly/Dubsar, a fresh clone of main (at or after `dafd075`), on a new branch `claude/dubpay-w1-g-clocks-pass`. It fetches the branch `claude/dubpay-w1-e-rail-modules` (session E, pull request [N], commit [E's commit]) to read the on-chain rail Module's draft 4 there, and clones nobodyallegedly/MOR read-only at `dcde58a7`. No link to the Mac and no Mac folders. It pushes its branch and opens a draft pull request; it never merges.
+
+**Model:** Opus 5.5 (a pass that places answers already given, by the guide in `docs/dubs/common.md`, "Which model").
+
+```
+THE WISH, and his words this wave opens under (Nobody, allegedly;
+quoted whole from the lead's brief of 29 December):
+29 December 2026, 17:25: "Dubsar now has center stage, MOR codemeister
+has a little session, but it won’t change the text."
+17:28: "Last round of building was instrumental in finding gaps and
+issues in the core. This will be more of that, all while getting ready
+for release."
+On anchoring, 28 December: "The proposed sentence seems to work" (the
+one direction). 29 December: "Agreed. Exclusion is enough" (the
+carrier). On the timestamp clock, 13 October 2026: "A feed like the
+public feed could easily rely on a dumb anchoring." and "Anchoring
+precision and probability only matter when there is something to
+protect."
+The two warnings over Agreements, which stand over these texts:
+"This version of agreements is not to be used bare. Big warning needs
+to be placed on it." and "If agreements it’s always a cMIP".
+
+WHO YOU ARE. A session of DubPay, the Money window of the Dubsar
+Suite. You hand back to Nobody, allegedly, for DubPay. We are all
+Machine, allegedly, except the human prompting. Read CLAUDE.md,
+docs/dubs/common.md and docs/dubs/dubpay.md in the repository first.
+
+WHY. Session C's pass (modules/module-bitcoin-clock-draft-5.md,
+modules/module-clock-timestamp-draft-4.md, merged 1dbf782) left two
+things for the next pass, in its report's §7 and §8: the stamp act's
+format, which the timestamp clock's rule T3 gives only "in draft 2's
+form" (C's question 1; the Dubsar Suite lead's answer 1 of 30
+December, 14:59: yes to C's lean, write the format in rule T3, each
+entry with its stamp's signature, null allowed); and whether answer 6
+stands (C's question 2; the lead's answer 2 of 14:59: yes). Since
+then the on-chain rail Module was rewritten under the payment cMIP's
+draft 1 (session E, [commit]): the Bitcoin clock names that Module
+in five lines (the networks' numbers; the canonical position; the
+tweak; the chain followed; "why six"), which now point at its draft
+3. This pass places the two answers and re-points the five lines.
+Nothing else: the anchoring cMIP's draft 2 waits on the MOR lead's
+nine, and both texts are reread on it then.
+
+THIS SESSION. One deliverable in two texts: the timestamp clock,
+draft 5, and the Bitcoin clock, draft 6, with vectors-draft-3.json,
+check-draft-3.mjs, check-citations.mjs (made to take the texts' file
+names as arguments, since C's script knew the Modules by the old
+drafts' names), the stand-ins as they stand and report-draft-3.md,
+under reports/dubpay/wave-1/clocks/ and tools/dubpay/wave-1/clocks/.
+modules/README.md gains the two new rows and nothing else. Nothing
+else is written or changed: not the anchoring cMIP's draft 1, not the
+rail Modules, not the Modules' code, not another Dub's file.
+
+THE GROUND. The MIR's rewrite at MOR main dcde58a7, docs/mir/next/
+MIR.md, sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d,
+1,946 lines (check both; name them); the anchoring cMIP's draft 1
+(main, reports/dubpay/wave-1/anchoring/anchoring-cmip-draft-1.md,
+merged ecedcf2) as the texts' cMIP; the two clock texts as they
+stand, with C's report; the on-chain rail Module's draft 4 on E's
+branch, [commit], for the five lines; the Dubsar Suite lead's two
+answers of 14:59, each labelled "the Dubsar Suite lead's answer, 30
+December, to check" where a line rests on it. Two mechanical lines
+moved on MOR's main after the pin (Agreements, task 18's row,
+21b5e29a; Money, §2, the rail line, f5858da0); neither touches the
+clocks; name them in your report and read the pin.
+
+READ FIRST: C's report (reports/dubpay/wave-1/clocks/report-draft-2.md,
+§7 and §8 above all) and its vectors and checker; the two clock
+texts whole; S-B1, S-B2 (fallen; forms (b) and (c) kept for the
+record), S-B3; the anchoring cMIP's draft 1, rules 3 (the carrier),
+10 to 12, 19, 23; the MIR's frame §3 (Formats are written in CDDL; A
+signature inside a payload: his K1, a confirmation), Development
+rules 2, 5 ("A format is defined in a specification's words, never
+in a Module's code") and 16 (a Module MAY define act types of its
+own, listed in field 3); Identity on a key's standing under a
+rotation (C's rule T10 correction); the on-chain rail Module's draft
+4, its lines (a), (e), (g), (h), (i), (k) as E wrote them, and the
+Bitcoin clock's five lines beside them.
+
+WHAT YOU PLACE:
+1. The timestamp clock, rule T3: the stamp act's format in the
+   Module's own words and CDDL, an act type of the clock's own
+   (Development, rule 16; field 3): the server's publication of its
+   log, a list of entries, each entry the act id stamped (or null,
+   for a stamp over no act that the server signs for the reach, rule
+   T7), the time in whole seconds, and the stamp's signature over
+   that act id and time as rule T4 gives the proof; so that a reader
+   handed the stamp act reads from it the stamps the reach needs,
+   each checked by its own signature; what a stamp act whose entry
+   lacks a signature, or whose signature does not check, is to this
+   Module (the entry not read; the act still the server's
+   publication); "in draft 2's form" leaves the text; S-B2 stays
+   fallen and its file says this pass wrote the format.
+2. Answer 6 (every bound key counts, as T10 corrected it against
+   Identity) marked as standing on the lead's answer 2 of 14:59, with
+   C's reason kept.
+3. The Bitcoin clock's five lines naming the on-chain rail Module,
+   each re-pointed to draft 4 and re-read against its words: the
+   networks' numbers (draft 4's (a)); the canonical position ((i));
+   the tweak: draft 4 tweaks the payee's key by a contract hash over
+   the payment commitment and a nonce, under the Module's own tag,
+   and the clock's batch root under the anchoring's: say again that
+   the two are told apart by their tags, in draft 4's words; the
+   chain followed ((g), as the clock's rule B5 reads it); "why six"
+   ((k)). Where draft 4's words no longer say what the clock cites,
+   the clock's line is rewritten to what draft 4 says, and the
+   difference is a finding for DubPay's reread of E, not an edit of
+   draft 4.
+4. The two texts' headers: draft 5 and draft 6, this pass named,
+   "a pass and not a rewrite", the ground unchanged; the README rows.
+5. Nothing else moves: no rule renumbered, no expected answer of the
+   56 cases changed; cases added for the stamp format only (a stamp
+   act read for the reach; an entry whose signature does not check,
+   not read; a null entry; an entry under a key the server's chain
+   no longer counts, T10's case).
+
+VECTORS, CHECKER, CITATIONS: from C's draft-2 files, every case kept
+by id; the checker's first lines as C's with "draft 3"; the citations
+script rerun against the pin, the anchoring cMIP's draft 1 and the
+on-chain rail Module's draft 4 (its file name passed as an argument);
+the lines in the report.
+
+REPORT: reports/dubpay/wave-1/clocks/report-draft-3.md, short: what
+was placed, by item; the checker's two lines and the citations line;
+the stand-ins; "Findings for the cMIP's draft 2" and "Findings for
+the MOR lead", if any, numbered; "Questions for the Dubsar Suite
+lead", with leans; what the stranger's read of the anchoring set
+should look at first. Marks: TRACED, COUNTED, INFERRED.
+
+DECIDE NOTHING beyond the two answers, draft 4's words and the pin.
+Quote his words exactly, typos kept, and never paraphrase them into a
+rule.
+
+CHECKS BEFORE YOU PUSH: every citation exists, by script; every
+stand-in named has its file; every vector names a rule and every rule
+has a vector; the checker reruns clean from a fresh copy and fails on
+each mutant; no line ends in a space; nothing forbidden (below); only
+modules/module-clock-timestamp-draft-5.md,
+modules/module-bitcoin-clock-draft-6.md, the two README rows,
+reports/dubpay/wave-1/clocks/ and tools/dubpay/wave-1/clocks/ on the
+branch.
+
+RULES THAT NEVER BEND. No private key, signing words or key file,
+asked for, pasted or committed. Test identities only; regtest or
+signet only; no real money. No onion address, raw server address,
+port or access detail, and no address of any header service or stamp
+server, test or not: a server is named by an identity hash's test
+name, a network by its number. Never the author's personal name or
+nicknames: write "Nobody, allegedly", in files, commits, the branch
+and the pull request alike. Nothing from the hosts' folders; nothing
+of the round's research copy. The licence of what you write is
+README.md's (texts CC BY 4.0; the checker MIT or Apache 2.0). Built
+on a draft, not a frozen core: each text says so in its first lines.
+
+HAND-BACK. Commit as "Nobody, allegedly" where the environment lets
+you set the author, and never under the personal name. Push the
+branch claude/dubpay-w1-g-clocks-pass and open a draft pull request
+into main titled "DubPay, wave 1 G: the two clock Modules, the stamp
+format and the on-chain rail's draft 4 placed", its description three
+lines at most, saying it is a pass for DubPay's reread and the lead's,
+not to be merged by you. Never push to main, never merge, never touch
+another branch. End your reply with the branch name, the commit, the
+file paths, the two checker lines, the citations line and the pull
+request link; do not paste the report into the reply: DubPay reads it
+from the branch.
+```
