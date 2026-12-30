@@ -1,0 +1,4992 @@
+{
+  "about": [
+    "Vectors for \"The anchoring cMIP, draft 1\" (reports/dubpay/wave-1/anchoring/anchoring-cmip-draft-1.md). DubPay wave 1 A, 29 December 2026. Licence: CC BY 4.0 (LICENSE-DOCS).",
+    "Built on the MIR's rewrite at MOR main f9875d9f (docs/mir/next/MIR.md, sha256 b863dcd4…), a draft, not a frozen core. In the words of Nobody, allegedly: \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\"",
+    "No bytes, no encoding. Acts are written in the rewrite's field names: Agreements §3's tables for Terms (parties, authors, body, relies_on, keeper, anchoring, condition, previous) and Statements (terms, kind, content, previous, relies_on, settlement); the frame's common fields (refs; `for` is the inside's field 11 where present). Act ids, record identifiers, Module fingerprints and cMIP fingerprints are short test names standing for hashes; identities are made-up test names; records are made-up test records on regtest or signet; no address of any service.",
+    "A Terms act's \"anchoring\" holds a test name for the 32 bytes of field 9; the \"records\" table gives the [Module, parameters] pair each name stands for (rule 1, stand-in S-A1). A carrier's content is the four-item array of rule 3: [record pair, act id, point, proof]; \"proof:…\" is a test name for the Module's proof bytes.",
+    "Notation, not an act's fields: \"at\" lists the keepers an act was fetched from (rule 5.9.2; empty, held from elsewhere only); \"held\": \"private, not opened\" marks a private act without its key; \"held_modules\" lists the Modules the verifier holds and has adopted; \"module_answers\" stands for the Module's own word on each proof (entered, not entered, pending, cannot tell: rule 11), which no vector without bytes can compute; \"module_positions\" stands for the Module's order within one point; \"reach\" stands for the latest point the Module has read (rule 15). A Receipt is Money's act, listed with the fields the case needs.",
+    "Each case: its acts, the question, the expected answer in the frame's words (shown, not shown, unchecked; the qualifiers as anchored and per anchoring), the rule of the cMIP it names (\"rule\"), other rules it touches (\"also\"), and the core's lines it rests on (\"core\"). \"invalid\" and \"not asked\" in an expected answer are the verifier's answer under Agreements' own rules and the checker's word for a task that is not asked (rule 22), never this cMIP's own words.",
+    "The cMIP's fingerprint is written cmip-anchoring-draft-1, a test name standing for the act id of its specification act (stand-in S-A4)."
+  ],
+  "cmip": "cmip-anchoring-draft-1",
+  "question_forms": {
+    "anchoring": "Is this act anchored to the record the Terms name, and at which point of it? (task 11)",
+    "order": "In which order are these two acts, by the record the Terms name? (task 11, rule 5.4.5)",
+    "span": "What is the span from one point to another on the Terms' record? (rule 14)",
+    "deadline": "Does this act meet a deadline written as a span from the Terms' own anchoring? (rule 15)",
+    "reach": "Is any of these acts anchored by this point, and how far is the record read? (rule 15)",
+    "payment_place": "Where does a payment stand among the agreement's acts? (rule 9, 5.10.1)",
+    "counts_under_terms": "Does this carrier count for anything under the Terms? (rule 5)",
+    "kind": "What does a Statement of this kind state, and which cMIPs read it? (task 23, rules 6 and 8)",
+    "who_stated": "Who stated the entry this answer rests on? (rule 12)"
+  },
+  "modules": {
+    "mod-chain-test": {
+      "about": "a made-up chain Module: the record is a chain of blocks on regtest or signet; a point is a block height, a whole number; no margin; two anchorings compare by height and, at one height, by the Module's position in the block; the trusted party is the header source where it is not the reader's own node",
+      "implements": "cmip-anchoring-draft-1",
+      "point_kind": "uint",
+      "margin": "none",
+      "compares": true,
+      "orders_within_point": true,
+      "span": "count",
+      "trusted_party": "header-source-test"
+    },
+    "mod-stamp-test": {
+      "about": "a made-up time-stamping Module: the record is one server's log; a point is the server's time in whole seconds; no margin; two stamps compare by time; two at one second are not ordered by the Module; the server is the trusted party",
+      "implements": "cmip-anchoring-draft-1",
+      "point_kind": "uint",
+      "margin": "none",
+      "compares": true,
+      "orders_within_point": false,
+      "span": "count",
+      "trusted_party": "stamp-server-test"
+    },
+    "mod-sundial-test": {
+      "about": "a made-up Module whose points are labels that do not compare and whose words give no span",
+      "implements": "cmip-anchoring-draft-1",
+      "point_kind": "label",
+      "margin": "none",
+      "compares": false,
+      "orders_within_point": false,
+      "span": "none",
+      "trusted_party": "sundial-keeper-test"
+    },
+    "mod-waterclock-test": {
+      "about": "a made-up Module whose points are pairs [day, mark], compared by day; its words give their own span, \"days apart\", and no order at one point",
+      "implements": "cmip-anchoring-draft-1",
+      "point_kind": "pair",
+      "margin": "none",
+      "compares": "by first item",
+      "orders_within_point": false,
+      "span": "module",
+      "span_words": "days apart, by the first item of the point",
+      "trusted_party": "waterclock-keeper-test"
+    },
+    "mod-foreign-test": {
+      "about": "a made-up Module whose field 5 names another cMIP, not this one",
+      "implements": "cmip-other-test",
+      "point_kind": "uint",
+      "margin": "none",
+      "compares": true,
+      "orders_within_point": false,
+      "span": "count",
+      "trusted_party": "nobody-named"
+    }
+  },
+  "records": {
+    "rec-A": {
+      "module": "mod-chain-test",
+      "params": {
+        "network": "regtest"
+      }
+    },
+    "rec-A2": {
+      "module": "mod-chain-test",
+      "params": {
+        "network": "signet"
+      }
+    },
+    "rec-B": {
+      "module": "mod-stamp-test",
+      "params": {
+        "server": "stamp-server-test"
+      }
+    },
+    "rec-S": {
+      "module": "mod-sundial-test",
+      "params": null
+    },
+    "rec-W": {
+      "module": "mod-waterclock-test",
+      "params": null
+    },
+    "rec-F": {
+      "module": "mod-foreign-test",
+      "params": null
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "about": "the carrier's pair recomputes to the Terms' identifier: the Terms' record; the act anchored at 115, the Terms at 100; a second carrier whose pair names the same Module with other parameters is another record and gives no earlier point",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-x",
+          "type": "Statement",
+          "signer": "ben-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "signet"
+              }
+            },
+            "st-1",
+            50,
+            "proof:x"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered",
+        "proof:x": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "record": "rec-A",
+        "point": 115,
+        "terms_point": 100,
+        "counts_from": 115,
+        "stated_by": "mod-chain-test"
+      },
+      "rule": "R1",
+      "also": [
+        "R16"
+      ],
+      "core": [
+        "Agreements §3, Kinds of value",
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C02",
+      "about": "a carrier whose pair names the same Module with other parameters (signet, not regtest): another record; per anchoring, nothing counts under these Terms by it",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "signet"
+              }
+            },
+            "st-1",
+            50,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored",
+        "per_anchoring": {
+          "record": "rec-A2",
+          "point": 50
+        },
+        "counts_under_terms": "nothing"
+      },
+      "rule": "R1",
+      "also": [
+        "R20"
+      ],
+      "core": [
+        "5.9.5",
+        "the frame §5"
+      ]
+    },
+    {
+      "id": "C03",
+      "about": "Terms that do not name the Module in relies_on: the pair is read from the carrier all the same; nothing of validity rests on relies_on",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "record": "rec-A",
+        "point": 115,
+        "stated_by": "mod-chain-test"
+      },
+      "rule": "R2",
+      "core": [
+        "5.1.3",
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C04",
+      "about": "a Statement of the anchoring kind with content not in the carrier's form (a map, not the four-item array): no carrier is read; the act stays not yet anchored, the Statement shown",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": {
+            "record": {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "act": "st-1",
+            "point": 115,
+            "proof": "proof:1"
+          },
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored",
+        "might_show": [
+          "car-1"
+        ]
+      },
+      "rule": "R3",
+      "core": [
+        "Agreements §3, Statement",
+        "the frame §5"
+      ]
+    },
+    {
+      "id": "C05",
+      "about": "two carriers for one act at two points, 105 and 100: the earlier stands",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            90,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            105,
+            "proof:1"
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-2",
+          "type": "Statement",
+          "signer": "ben-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            100,
+            "proof:2"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered",
+        "proof:2": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "record": "rec-A",
+        "point": 100,
+        "stated_by": "mod-chain-test"
+      },
+      "rule": "R4",
+      "core": [
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C06",
+      "about": "two carriers for one act at two points of a Module whose points do not compare: anchored, the point not shown, both named",
+      "held_modules": [
+        "mod-sundial-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-sundial-test"
+          ],
+          "anchoring": "rec-S",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-sundial-test",
+              "params": null
+            },
+            "terms-1",
+            "noon",
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-sundial-test",
+              "params": null
+            },
+            "st-1",
+            "dusk",
+            "proof:1"
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-2",
+          "type": "Statement",
+          "signer": "ben-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-sundial-test",
+              "params": null
+            },
+            "st-1",
+            "dawn",
+            "proof:2"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered",
+        "proof:2": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "record": "rec-S",
+        "point": "not shown",
+        "points_named": [
+          "dusk",
+          "dawn"
+        ],
+        "stated_by": "mod-sundial-test"
+      },
+      "rule": "R4",
+      "core": [
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C07",
+      "about": "a carrier signed by a stranger with no standing in the agreement counts for the task",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "stranger-test",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "stranger-test",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "record": "rec-A",
+        "point": 115,
+        "stated_by": "mod-chain-test"
+      },
+      "rule": "R5",
+      "core": [
+        "the frame §3, Anchoring",
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C08",
+      "about": "Terms name a keeper; the carrier is held from elsewhere only: evidence, shown; the act not yet anchored, the copy named as what might show it",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "keeper": [
+            "keeper-k1"
+          ],
+          "previous": [],
+          "at": [
+            "keeper-k1"
+          ]
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": [],
+          "at": [
+            "keeper-k1"
+          ]
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": [],
+          "at": [
+            "keeper-k1"
+          ]
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": [],
+          "at": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored",
+        "might_show": [
+          "car-1"
+        ],
+        "evidence": [
+          "car-1"
+        ]
+      },
+      "rule": "R5",
+      "core": [
+        "5.9.2",
+        "5.9.3",
+        "the frame §5"
+      ]
+    },
+    {
+      "id": "C09",
+      "about": "the carrier itself, asked whether it counts under the Terms: it counts for nothing under them, an attempt to dissolve least of all; shown as a carrier",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "counts_under_terms",
+        "act": "car-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "counts_under_terms": "nothing",
+        "attempt": false
+      },
+      "rule": "R5",
+      "also": [
+        "R23"
+      ],
+      "core": [
+        "5.9.5",
+        "5.4.2(a)"
+      ]
+    },
+    {
+      "id": "C10",
+      "about": "the carrier names the anchored act in refs too: a knot for order; the anchoring is read from content, and the same",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": [],
+          "refs": [
+            "st-1"
+          ]
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "record": "rec-A",
+        "point": 115,
+        "stated_by": "mod-chain-test",
+        "read_from": "content"
+      },
+      "rule": "R6",
+      "core": [
+        "the frame §4, refs",
+        "5.8.1",
+        "5.7.6"
+      ]
+    },
+    {
+      "id": "C11",
+      "about": "a carrier whose refs name a second act, which no carrier anchors: refs anchor nothing; that act is not yet anchored",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "st-2",
+          "type": "Statement",
+          "signer": "alice",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": [],
+          "refs": [
+            "st-2"
+          ]
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-2"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored"
+      },
+      "rule": "R6",
+      "core": [
+        "the frame §4, refs",
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C12",
+      "about": "under task 23: what the kind states, that it would dissolve nothing, that it is no contest, and who reads it",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "kind",
+        "act": "car-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "states": "the act named in content is entered in the record named in content at the point named, with the proof",
+        "dissolves": false,
+        "contest": false,
+        "read_by": [
+          "cmip-anchoring-draft-1"
+        ]
+      },
+      "rule": "R6",
+      "core": [
+        "task 23",
+        "5.4.2(a)",
+        "5.13.1"
+      ]
+    },
+    {
+      "id": "C13",
+      "about": "this cMIP named in a condition socket, a task it does not declare: the Terms are invalid, naming the cMIP and task 21 (Development, rule 8)",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "condition": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "invalid",
+        "reason": "Development rule 8: named in a socket of task 21, which it does not declare",
+        "names": [
+          "cmip-anchoring-draft-1",
+          "task 21"
+        ]
+      },
+      "rule": "R7",
+      "core": [
+        "Development rule 8",
+        "Development §3, field 2"
+      ]
+    },
+    {
+      "id": "C14",
+      "about": "a carrier made within Terms that name no record: the kind's answer is not shown, naming the need, a record; it anchors nothing",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "kind",
+        "act": "car-1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "need": "a record (Terms field 9)"
+      },
+      "rule": "R8",
+      "core": [
+        "5.9.4",
+        "task 23",
+        "5.9.6"
+      ]
+    },
+    {
+      "id": "C15",
+      "about": "a payment's place: through the Statement naming its receipt in settlement, anchored at 120; the receipt's own carrier at 90 places it nowhere",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "receipt-1",
+          "type": "Receipt",
+          "layer": "Money",
+          "signer": "bob",
+          "rail": "rail-test",
+          "paid": "payee-pointer-test",
+          "amount": [
+            "unit-test",
+            1000
+          ]
+        },
+        {
+          "id": "st-pay",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": [],
+          "settlement": "receipt-1"
+        },
+        {
+          "id": "car-pay",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-pay",
+            120,
+            "proof:p"
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-rcpt",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "receipt-1",
+            90,
+            "proof:r"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:p": "entered",
+        "proof:r": "entered"
+      },
+      "question": {
+        "ask": "payment_place",
+        "receipt": "receipt-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "through": "st-pay",
+        "point": 120
+      },
+      "rule": "R9",
+      "core": [
+        "5.10.1",
+        "Money rule 5"
+      ]
+    },
+    {
+      "id": "C16",
+      "about": "the record's Module is held, but its field 5 names another cMIP: not a Module under this cMIP; unchecked, naming it",
+      "held_modules": [
+        "mod-foreign-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-foreign-test"
+          ],
+          "anchoring": "rec-F",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-foreign-test",
+              "params": null
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-foreign-test",
+              "params": null
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "lacking": "mod-foreign-test works under cmip-other-test, not under this cMIP"
+      },
+      "rule": "R10",
+      "core": [
+        "Development rule 9",
+        "Development §3, field 5"
+      ]
+    },
+    {
+      "id": "C17",
+      "about": "the Module is handed the proof and answers not entered: not yet anchored, the carrier named",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:bad"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:bad": "not entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored",
+        "module_word": "not entered",
+        "stated_by": "mod-chain-test"
+      },
+      "rule": "R11",
+      "also": [
+        "R17"
+      ],
+      "core": [
+        "5.9.5",
+        "the frame §5"
+      ]
+    },
+    {
+      "id": "C18",
+      "about": "who stated the entry: the Module, and through it its trusted party, named",
+      "held_modules": [
+        "mod-stamp-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-stamp-test"
+          ],
+          "anchoring": "rec-B",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "terms-1",
+            1700000000,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "st-1",
+            1700000600,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "who_stated",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "stated_by": "mod-stamp-test",
+        "trusted_party": "stamp-server-test"
+      },
+      "rule": "R12",
+      "core": [
+        "the frame §5, rules on every answer"
+      ]
+    },
+    {
+      "id": "C19",
+      "about": "two acts under two agreements whose Terms name different records: their order is per anchoring, each record named, never one point against the other",
+      "held_modules": [
+        "mod-chain-test",
+        "mod-stamp-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        },
+        {
+          "id": "terms-2",
+          "type": "Terms",
+          "signer": "cy",
+          "parties": [
+            [
+              0,
+              "cy"
+            ],
+            [
+              0,
+              "dee"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-stamp-test"
+          ],
+          "anchoring": "rec-B",
+          "previous": []
+        },
+        {
+          "id": "car-terms-2",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-2",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "terms-2",
+            1700000000,
+            "proof:t2"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-2",
+          "type": "Statement",
+          "signer": "dee",
+          "terms": "terms-2",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-2",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-2",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "st-2",
+            1700000600,
+            "proof:2"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered",
+        "proof:t2": "entered",
+        "proof:2": "entered"
+      },
+      "question": {
+        "ask": "order",
+        "acts": [
+          "st-1",
+          "st-2"
+        ]
+      },
+      "expected": {
+        "answer": "per anchoring",
+        "records": [
+          "rec-A",
+          "rec-B"
+        ],
+        "order": "none"
+      },
+      "rule": "R13",
+      "also": [
+        "R20"
+      ],
+      "core": [
+        "5.9.5",
+        "the frame §5"
+      ]
+    },
+    {
+      "id": "C20",
+      "about": "the span on a whole-number Module with no margin: from 100 to 106, six points",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered"
+      },
+      "question": {
+        "ask": "span",
+        "terms": "terms-1",
+        "from": 100,
+        "to": 106
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "span": 6,
+        "counted_by": "cmip-anchoring-draft-1"
+      },
+      "rule": "R14",
+      "core": [
+        "the brief §3, item 5"
+      ]
+    },
+    {
+      "id": "C21",
+      "about": "the span on a Module that declares another point kind and gives its own span: the Module's, in its words",
+      "held_modules": [
+        "mod-waterclock-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-waterclock-test"
+          ],
+          "anchoring": "rec-W",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-waterclock-test",
+              "params": null
+            },
+            "terms-1",
+            [
+              3,
+              "second mark"
+            ],
+            "proof:t"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered"
+      },
+      "question": {
+        "ask": "span",
+        "terms": "terms-1",
+        "from": [
+          3,
+          "second mark"
+        ],
+        "to": [
+          6,
+          "first mark"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "span": "the Module's: days apart, by the first item of the point",
+        "counted_by": "mod-waterclock-test"
+      },
+      "rule": "R14",
+      "core": [
+        "the brief §3, item 5"
+      ]
+    },
+    {
+      "id": "C22",
+      "about": "the span on a Module that declares another point kind and gives no span: not shown, naming the Module",
+      "held_modules": [
+        "mod-sundial-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-sundial-test"
+          ],
+          "anchoring": "rec-S",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-sundial-test",
+              "params": null
+            },
+            "terms-1",
+            "noon",
+            "proof:t"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered"
+      },
+      "question": {
+        "ask": "span",
+        "terms": "terms-1",
+        "from": "noon",
+        "to": "dusk"
+      },
+      "expected": {
+        "answer": "not shown",
+        "reason": "mod-sundial-test gives no span"
+      },
+      "rule": "R14",
+      "core": [
+        "the brief §3, item 5"
+      ]
+    },
+    {
+      "id": "C23",
+      "about": "a deadline as a span of 30 from the Terms' own anchoring at 100: the point 130; a delivery anchored at 125 meets it",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-deliv",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-d",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-deliv",
+            125,
+            "proof:d"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:d": "entered"
+      },
+      "question": {
+        "ask": "deadline",
+        "terms": "terms-1",
+        "span": 30,
+        "act": "st-deliv"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "deadline_point": 130,
+        "act_point": 125,
+        "met": true
+      },
+      "rule": "R15",
+      "core": [
+        "5.9.5",
+        "5.4.2(d)"
+      ]
+    },
+    {
+      "id": "C24",
+      "about": "the same deadline; a delivery anchored at 131 is after it",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-deliv",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-d",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-deliv",
+            131,
+            "proof:d"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:d": "entered"
+      },
+      "question": {
+        "ask": "deadline",
+        "terms": "terms-1",
+        "span": 30,
+        "act": "st-deliv"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "deadline_point": 130,
+        "act_point": 131,
+        "met": false
+      },
+      "rule": "R15",
+      "core": [
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C25",
+      "about": "the record's reach: read to 130, no delivery anchored by 110: not shown, as anchored, naming the reach; never that nothing came after",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-deliv",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered"
+      },
+      "reach": {
+        "mod-chain-test": 130
+      },
+      "question": {
+        "ask": "reach",
+        "terms": "terms-1",
+        "by": 110,
+        "acts": [
+          "st-deliv"
+        ]
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reach": 130,
+        "anchored_by": [],
+        "absence": "as far as the record is read",
+        "stated_by": "mod-chain-test"
+      },
+      "rule": "R15",
+      "core": [
+        "the frame §3, Order, stated cost",
+        "the frame §5"
+      ]
+    },
+    {
+      "id": "C26",
+      "about": "a deadline as a span from unanchored Terms: not yet anchored",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "st-deliv",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-d",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-deliv",
+            125,
+            "proof:d"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:d": "entered"
+      },
+      "question": {
+        "ask": "deadline",
+        "terms": "terms-1",
+        "span": 30,
+        "act": "st-deliv"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored",
+        "of": "terms-1"
+      },
+      "rule": "R15",
+      "core": [
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C27",
+      "about": "Terms anchored at 120 after an act made under them, anchored at 115: the act counts from 120, the later",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            120,
+            "proof:t"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "record": "rec-A",
+        "point": 115,
+        "terms_point": 120,
+        "counts_from": 120,
+        "stated_by": "mod-chain-test"
+      },
+      "rule": "R16",
+      "core": [
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C28",
+      "about": "no carrier held for the act: not yet anchored",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored",
+        "might_show": []
+      },
+      "rule": "R17",
+      "core": [
+        "5.9.5",
+        "the frame §5"
+      ]
+    },
+    {
+      "id": "C29",
+      "about": "the Module's own answer is pending, its depth not reached: not yet anchored, the depth named",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:young"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:young": "pending"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored",
+        "module_word": "pending",
+        "stated_by": "mod-chain-test"
+      },
+      "rule": "R17",
+      "core": [
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C30",
+      "about": "the Terms themselves have no carrier: unanchored; everything under them not shown, not yet anchored",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "point": 115,
+        "terms_point": "not yet anchored",
+        "counts_from": "not shown: the Terms are not yet anchored"
+      },
+      "rule": "R17",
+      "also": [
+        "R16"
+      ],
+      "core": [
+        "5.9.5"
+      ]
+    },
+    {
+      "id": "C31",
+      "about": "the record's Module is not held: unchecked, naming it",
+      "held_modules": [],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "lacking": "mod-chain-test, not held"
+      },
+      "rule": "R18",
+      "core": [
+        "the frame §5",
+        "Development rule 10"
+      ]
+    },
+    {
+      "id": "C32",
+      "about": "the Module cannot tell, its outside source unreadable or short of the point: unchecked",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:far"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:far": "cannot tell"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "lacking": "mod-chain-test cannot tell: its source does not reach the point or cannot be read",
+        "module_word": "cannot tell"
+      },
+      "rule": "R18",
+      "core": [
+        "the frame §5"
+      ]
+    },
+    {
+      "id": "C33",
+      "about": "the carrier is private and not opened: unchecked",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": [],
+          "held": "private, not opened"
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "lacking": "car-1 is private and not opened"
+      },
+      "rule": "R18",
+      "core": [
+        "the frame §3, Public and private"
+      ]
+    },
+    {
+      "id": "C34",
+      "about": "two acts at one point, ordered by the Module within the point (position in the block): st-2 first",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "st-2",
+          "type": "Statement",
+          "signer": "alice",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-2",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-2",
+            115,
+            "proof:2"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered",
+        "proof:2": "entered"
+      },
+      "module_positions": {
+        "proof:1": 7,
+        "proof:2": 2
+      },
+      "question": {
+        "ask": "order",
+        "acts": [
+          "st-1",
+          "st-2"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "order": [
+          "st-2",
+          "st-1"
+        ],
+        "ground": "the Module's order within the point"
+      },
+      "rule": "R19",
+      "core": [
+        "5.4.5"
+      ]
+    },
+    {
+      "id": "C35",
+      "about": "two acts at one point of a Module that does not order within a point; st-2 names st-1 in relies_on: st-2 after st-1, shown, from the knot, no qualifier",
+      "held_modules": [
+        "mod-stamp-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-stamp-test"
+          ],
+          "anchoring": "rec-B",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "terms-1",
+            1700000000,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "st-2",
+          "type": "Statement",
+          "signer": "alice",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": [],
+          "relies_on": [
+            "st-1"
+          ]
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "st-1",
+            1700000600,
+            "proof:1"
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-2",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "st-2",
+            1700000600,
+            "proof:2"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered",
+        "proof:2": "entered"
+      },
+      "question": {
+        "ask": "order",
+        "acts": [
+          "st-1",
+          "st-2"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "none",
+        "order": [
+          "st-1",
+          "st-2"
+        ],
+        "ground": "knot"
+      },
+      "rule": "R19",
+      "core": [
+        "5.4.5",
+        "5.8.4",
+        "5.8.3"
+      ]
+    },
+    {
+      "id": "C36",
+      "about": "two acts at one point of a Module that does not order within a point, and no knot: not shown",
+      "held_modules": [
+        "mod-stamp-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-stamp-test"
+          ],
+          "anchoring": "rec-B",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "terms-1",
+            1700000000,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "st-2",
+          "type": "Statement",
+          "signer": "alice",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "st-1",
+            1700000600,
+            "proof:1"
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-2",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "st-2",
+            1700000600,
+            "proof:2"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered",
+        "proof:2": "entered"
+      },
+      "question": {
+        "ask": "order",
+        "acts": [
+          "st-1",
+          "st-2"
+        ]
+      },
+      "expected": {
+        "answer": "not shown",
+        "reason": "one point; the Module does not order within it; no knot"
+      },
+      "rule": "R19",
+      "core": [
+        "5.4.5",
+        "5.8.3"
+      ]
+    },
+    {
+      "id": "C37",
+      "about": "two acts at two points: ordered by the record, the earlier point first",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "st-2",
+          "type": "Statement",
+          "signer": "alice",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            118,
+            "proof:1"
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-2",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-2",
+            115,
+            "proof:2"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered",
+        "proof:2": "entered"
+      },
+      "question": {
+        "ask": "order",
+        "acts": [
+          "st-1",
+          "st-2"
+        ]
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "order": [
+          "st-2",
+          "st-1"
+        ],
+        "ground": "points"
+      },
+      "rule": "R19",
+      "core": [
+        "5.4.5"
+      ]
+    },
+    {
+      "id": "C38",
+      "about": "an act anchored on a record the Terms do not name (another Module): per anchoring, naming that record and its point; nothing counts under these Terms by it",
+      "held_modules": [
+        "mod-chain-test",
+        "mod-stamp-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-stamp-test",
+              "params": {
+                "server": "stamp-server-test"
+              }
+            },
+            "st-1",
+            1700000600,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored",
+        "per_anchoring": {
+          "record": "rec-B",
+          "point": 1700000600
+        },
+        "counts_under_terms": "nothing"
+      },
+      "rule": "R20",
+      "core": [
+        "5.9.5",
+        "the frame §5"
+      ]
+    },
+    {
+      "id": "C39",
+      "about": "the Module answers in a word of another shape, \"valid\": read into none of this cMIP's answers; unchecked, naming the Module; never given as the verifier's word",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:odd"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:odd": "valid"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "lacking": "mod-chain-test answered \"valid\", a word this cMIP does not read",
+        "module_word": "valid"
+      },
+      "rule": "R21",
+      "core": [
+        "the frame §5, rules on every answer"
+      ]
+    },
+    {
+      "id": "C40",
+      "about": "the Terms' condition socket leans, in its parameters, on a record the Terms do not name: the Terms are invalid (5.9.6), and the task is not asked",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "condition": [
+            "cmip-cond-test",
+            {
+              "record": "rec-B",
+              "deadline": 130
+            }
+          ],
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "invalid",
+        "reason": "5.9.6: the condition leans on rec-B, which the Terms do not name",
+        "task_asked": false
+      },
+      "rule": "R22",
+      "core": [
+        "5.9.6",
+        "5.9.4"
+      ]
+    },
+    {
+      "id": "C41",
+      "about": "Terms that name no record: the task is not asked; nothing is anchored; order is by knots alone",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        }
+      ],
+      "module_answers": {},
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "not asked",
+        "reason": "the Terms name no record (5.9.6); order by knots alone (5.8.3)"
+      },
+      "rule": "R22",
+      "core": [
+        "5.9.6",
+        "5.8.3"
+      ]
+    },
+    {
+      "id": "C42",
+      "about": "an act that names the Terms, which name the record, in refs, and has no carrier: a knot, shown after the Terms, and no anchoring",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": [],
+          "refs": [
+            "terms-1"
+          ]
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "qualifier": "as anchored",
+        "reason": "not yet anchored",
+        "knot": "shown after terms-1, from refs (5.8.4); a knot is no anchoring"
+      },
+      "rule": "R23",
+      "core": [
+        "the frame §3, Anchoring",
+        "the frame §4, refs",
+        "5.8.4"
+      ]
+    },
+    {
+      "id": "C43",
+      "about": "every answer word is one of the frame's: the Module says \"entered\", the answer says shown, as anchored, and names the Module as the one that stated it",
+      "held_modules": [
+        "mod-chain-test"
+      ],
+      "acts": [
+        {
+          "id": "terms-1",
+          "type": "Terms",
+          "signer": "alice",
+          "parties": [
+            [
+              0,
+              "alice"
+            ],
+            [
+              0,
+              "bob"
+            ]
+          ],
+          "authors": [
+            0
+          ],
+          "body": [
+            "text-1",
+            [
+              "cmip-body-test",
+              null
+            ]
+          ],
+          "relies_on": [
+            "mod-chain-test"
+          ],
+          "anchoring": "rec-A",
+          "previous": []
+        },
+        {
+          "id": "car-terms",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "terms-1",
+            100,
+            "proof:t"
+          ],
+          "previous": []
+        },
+        {
+          "id": "st-1",
+          "type": "Statement",
+          "signer": "bob",
+          "terms": "terms-1",
+          "kind": 0,
+          "previous": []
+        },
+        {
+          "id": "car-1",
+          "type": "Statement",
+          "signer": "anna-anchors",
+          "terms": "terms-1",
+          "kind": [
+            "cmip-anchoring-draft-1",
+            null
+          ],
+          "content": [
+            {
+              "module": "mod-chain-test",
+              "params": {
+                "network": "regtest"
+              }
+            },
+            "st-1",
+            115,
+            "proof:1"
+          ],
+          "previous": []
+        }
+      ],
+      "module_answers": {
+        "proof:t": "entered",
+        "proof:1": "entered"
+      },
+      "question": {
+        "ask": "anchoring",
+        "act": "st-1"
+      },
+      "expected": {
+        "answer": "shown",
+        "qualifier": "as anchored",
+        "module_word": "entered",
+        "stated_by": "mod-chain-test",
+        "frame_word": true
+      },
+      "rule": "R21",
+      "also": [
+        "R23"
+      ],
+      "core": [
+        "the frame §5",
+        "the frame §6"
+      ]
+    }
+  ]
+}
