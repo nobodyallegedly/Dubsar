@@ -372,3 +372,9 @@ He (12:17): "Let’s really think with the options we already had. We had the pu
 He (12:20): "Agreed on the aproach for kišib. " and "For the app, the setup used to be one long window, I’d rather have multiple panels and then a summary at the end for approval."
 
 - *Arrived at (to check):* Kišib's batch signing as the lead described it (one ask over the list shown whole, header lines, in sequence order, stopping at the first failure, no standing yes). The collective's setup in the app is several panels, one per part, then a summary at the end for approval; not one long window as before.
+
+## 30 December 2026, 15:03: batching the strangers' reads
+
+He: "Maybe we can look into batching strangers reads where possible. I am just afraid we might do too many of them."
+
+- *Arrived at (to check):* one stranger's read per set, not per text: a set is what is put forward as final together and read against one ground (a cMIP with the Modules under it; two rivals on one socket; the standard with the statement); a pass that places answers already given gets no new read; a second read only where the answers changed a text's shape, and then of that text alone. Written into `docs/dubs/common.md`, "Final", in place of "one per deliverable" (his word of 1 December).
