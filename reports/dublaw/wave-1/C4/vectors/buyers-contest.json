@@ -44,8 +44,9 @@
  "env_note": "env holds what the verifier holds beside the acts, every entry an input given by hand (stand-ins.md, \"The test identities\"): kinds_held and cmips_held, the cMIPs it implements; spec, what a held cMIP's specification act declares at field 2 (Development); spot, task 22's answers by cMIP then holder (answer; for a filling its proof and the Terms that proof names, 5.11.5); power, task 20's answers by cMIP then act id; anchor, task 11's answers under the record the Terms name, by act id, a plain number for the point, absence for not anchored (stand-ins.md, \"The anchoring\"); body, task 18's answers on the obligations to a holder other than contests, by cMIP then holder (\"*\" any), to_holder met / not met / none and met_by, the act that is the body's ground for the last one met; own, where given, the holder's own obligation by hand (else computed, BC-11); money, Money's answers on a receipt by id (\"*\" any): proof, the rail Module's word (valid, invalid, pending, unknown; rule 9), rule5 (counts, not valid, not shown), purpose (shown, not shown; rule 11); dissolved, the ending condition's answer by hand: by, the acts that met it (task 21, with 5.4.3 allowing it), at, the act at which the dissolution stands (5.4.3). Nothing here computes an ending condition, a spot's answer, a power's answer, a rail's proof or an anchoring.",
  "stand_ins": "stand-ins.md, every section. F1 and Q1 were stand-ins until his word of 29 December (5.13.1: a holder barred only by an obligation answered not met; 5.11.5: the tie ends only once there has been an obligation); no expectation carries a stand_in label since DubLaw's check that evening.",
  "checker": "tools/dublaw/wave-1/contests/check.mjs, run from the repository root: it checks that this text and these vectors agree; it is no verifier of the core (docs/dubs/common.md: a count is not a check).",
- "questions": "counts: does the contest count as an act of the agreement (BC-2, BC-8; 5.13.1, 5.11.5), in its signer's name or in the name of the agreement its `for` names? matter: what the kind's own check answers (BC-1, BC-3 to BC-5, BC-7), with the payer where asked. reaches: whom it reaches (BC-6). readers: which cMIPs may read it (BC-10). decides: what it never does (BC-7). decision: does a decision under a power of the Terms count against the dissolution (5.5.3)? obligation and paid: the body part's reading, a stand-in and not the kind (part 8a: BC-9, the contest as an obligation; BC-11, the payer's own obligation), tested in the cases marked part: \"obligation part\" and wherever asked.",
+ "questions": "counts: does the contest count as an act of the agreement (BC-2, BC-8; 5.13.1, 5.11.5), in its signer's name or in the name of the agreement its `for` names? matter: what the kind's own check answers (BC-1, BC-3 to BC-5), with the payer where asked. reaches: whom it reaches (BC-6). readers: which cMIPs may read it (BC-10). decides: what it never does (BC-7). decision: does a decision under a power of the Terms count against the dissolution (5.5.3)? obligation and paid: the body part's reading, a stand-in and not the kind (part 8a: BC-9, the contest as an obligation; BC-11, the payer's own obligation), tested in the cases marked part: \"obligation part\" and wherever asked.",
  "draft_4": "Draft 3's 45 cases of the kind and the 13 of its obligation part (Dubsar d621458) carried, re-expressed in the rewrite's field names (bake, anchoring, previous as a list, a socket kind), Tom's assent A0 added wherever he is a known party so that the Terms are complete by 5.3.1's default, and every expectation renumbered (report.md names each). Those on standing redone on 5.13.1; the payer read from `to`; the window measured on the record; the new cases named in report.md.",
+ "answers_pass": "30 December 2026: DubLaw's answers to the stranger's read placed (answers-to-the-read.md; report.md, \"The answers pass\"). Two cases added: b-decided-power-unchecked, b-decided-power-not-valid. A question added to b-known-party-after-dissolution (obligation) and to b-not-anchored (matter); the judge's power's answer given in b-decided and b-decided-against; expectations changed in b-purpose-not-shown (counts), b-asks-above and b-receipt-not-held (matter: the rule only), b-own-not-met and b-before-paying (paid: the qualifier only).",
  "env_defaults": {
   "kinds_held": [
    "kind:test-buyers-contest",
@@ -2986,7 +2987,7 @@
      "question": "matter",
      "act": "C1",
      "answer": "unchecked",
-     "rule": "BC-4",
+     "rule": "BC-3",
      "qualifiers": []
     }
    ],
@@ -4666,7 +4667,7 @@
      "question": "matter",
      "act": "C1",
      "answer": "valid",
-     "rule": "BC-7",
+     "rule": "BC-5",
      "qualifiers": [
       "as shown"
      ],
@@ -7894,7 +7895,7 @@
   },
   {
    "id": "b-purpose-not-shown",
-   "says": "The invoice names no `to`, the rail's proof binds no purpose, and only the buyer's receipt is held, which is nobody's payer's receipt: Money answers the payment's purpose not shown (rule 11). The receipt is not shown to be the payment for this assent (BC-4), and the body answers met from no such receipt (task 18; BC-11).",
+   "says": "The invoice names no `to`, the rail's proof binds no purpose, and only the buyer's receipt is held, which is nobody's payer's receipt: Money answers the payment's purpose not shown (rule 11). The receipt is not shown to be the payment for this assent (BC-4), and the body answers met from no such receipt (task 18; BC-11). Her standing is not barred by it: 5.13.1 bars a filling's holder only by an obligation of her own answered not met, and this one is answered not shown (BC-11), which stands beside it: shown, as anchored.",
    "acts": [
     {
      "id": "W1",
@@ -8041,11 +8042,17 @@
     {
      "question": "counts",
      "act": "C1",
-     "answer": "not shown",
+     "answer": "shown",
      "rule": "BC-2",
      "qualifiers": [
-      "as shown"
-     ]
+      "as anchored"
+     ],
+     "filling": {
+      "proof": [
+       "A1"
+      ],
+      "terms": "T1"
+     }
     }
    ],
    "env": {
@@ -8561,7 +8568,7 @@
   },
   {
    "id": "b-before-paying",
-   "says": "A buyer who assented and has not paid signs a contest: with a price, there is no filling before the payment (the buyer spot, wave four, E), so the spot's cMIP names no filling of hers: the contest is shown, and not shown as an act of the agreement (5.13.1). Its form also fails BC-3: it names no receipt. Her own obligation: not met, as shown, no receipt held (BC-11).",
+   "says": "A buyer who assented and has not paid signs a contest: with a price, there is no filling before the payment (the buyer spot, wave four, E), so the spot's cMIP names no filling of hers: the contest is shown, and not shown as an act of the agreement (5.13.1). Its form also fails BC-3: it names no receipt. Her own obligation: not met, as anchored, no receipt held (BC-11).",
    "acts": [
     {
      "id": "W1",
@@ -8684,7 +8691,7 @@
      "answer": "not met",
      "rule": "BC-11",
      "qualifiers": [
-      "as shown"
+      "as anchored"
      ]
     }
    ],
@@ -8828,7 +8835,7 @@
      "answer": "not met",
      "rule": "BC-11",
      "qualifiers": [
-      "as shown"
+      "as anchored"
      ]
     },
     {
@@ -9374,7 +9381,7 @@
   },
   {
    "id": "b-known-party-after-dissolution",
-   "says": "T1 is dissolved (T2's closing pointer, Tom's assent A9 at 45, the act at which the dissolution stands). Tom, a known party, signs a buyer's contest of his own assent's invoice and receipt at 60, after it: a contest is made \"within any agreement, whether the agreement is dissolved or not\" and the dissolution excepts it (5.4.4): still shown, counting by standing (BC-8), as anchored.",
+   "says": "T1 is dissolved (T2's closing pointer, Tom's assent A9 at 45, the act at which the dissolution stands). Tom, a known party, signs a buyer's contest of his own assent's invoice and receipt at 60, after it: a contest is made \"within any agreement, whether the agreement is dissolved or not\" and the dissolution excepts it (5.4.4): still shown, counting by standing (BC-8), as anchored. It opens no obligation: a contest shown after the act at which the dissolution stands opens none (BC-9; 5.4.3, 5.4.4, 5.8.1).",
    "acts": [
     {
      "id": "W1",
@@ -9581,6 +9588,16 @@
       "as shown"
      ],
      "payer": "tom.test"
+    },
+    {
+     "question": "obligation",
+     "act": "C2",
+     "answer": "not shown",
+     "rule": "BC-9",
+     "qualifiers": [
+      "as anchored"
+     ],
+     "note": "after the dissolution: no obligation opens"
     }
    ],
    "env": {
@@ -10396,7 +10413,7 @@
   },
   {
    "id": "b-decided-against",
-   "says": "The judge's decision favours party 1, Lena: decided against the contest: met, as anchored, ground the decision (spec C3, item 24).",
+   "says": "The judge's decision favours party 1, Lena: decided against the contest: met, as anchored, ground the decision (spec C3, item 24). The power's cMIP answers valid on D1 (by hand, task 20): only so is its `favours` read.",
    "acts": [
     {
      "id": "W1",
@@ -10553,6 +10570,356 @@
     }
    ],
    "env": {
+    "power": {
+     "fp:judge-draft-1": {
+      "D1": "valid"
+     }
+    },
+    "anchor": {
+     "T1": 10,
+     "A0": 15,
+     "A1": 20,
+     "C1": 60,
+     "D1": 65
+    }
+   }
+  },
+  {
+   "id": "b-decided-power-unchecked",
+   "says": "As b-decided-against, but the power's cMIP answers unchecked on D1 (by hand, task 20): whether the decision counts under its power is unchecked, its `favours` is not read, and the obligation is unchecked: \"An answer that depends on an unchecked answer is unchecked\" (the frame, §5).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": [],
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "anchoring": "record:test-chain"
+    },
+    {
+     "id": "A0",
+     "type": "Statement",
+     "signer": "tom.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": "assent",
+     "role": 2,
+     "previous": []
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-buyers-contest",
+      "params": null
+     },
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     },
+     "previous": [
+      "A1"
+     ],
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1"
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-decision",
+      "params": null
+     },
+     "for": "T1",
+     "previous": [],
+     "relies_on": [
+      "C1"
+     ],
+     "content": {
+      "outcome": "dismissed",
+      "favours": 0,
+      "grounds": "words"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "question": "obligation",
+     "act": "C1",
+     "answer": "unchecked",
+     "rule": "BC-9",
+     "qualifiers": []
+    }
+   ],
+   "env": {
+    "power": {
+     "fp:judge-draft-1": {
+      "D1": "unchecked"
+     }
+    },
+    "anchor": {
+     "T1": 10,
+     "A0": 15,
+     "A1": 20,
+     "C1": 60,
+     "D1": 65
+    }
+   }
+  },
+  {
+   "id": "b-decided-power-not-valid",
+   "says": "As b-decided-against, but the power's cMIP answers not valid on D1 (by hand, task 20): the decision does not count under its power (5.12.2, 5.5.1(b)) and decides nothing, whomever it favours; the obligation stays as before it: undecided, inside the window, not met, as anchored.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": [],
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "anchoring": "record:test-chain"
+    },
+    {
+     "id": "A0",
+     "type": "Statement",
+     "signer": "tom.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": "assent",
+     "role": 2,
+     "previous": []
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-buyers-contest",
+      "params": null
+     },
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     },
+     "previous": [
+      "A1"
+     ],
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1"
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-decision",
+      "params": null
+     },
+     "for": "T1",
+     "previous": [],
+     "relies_on": [
+      "C1"
+     ],
+     "content": {
+      "outcome": "dismissed",
+      "favours": 0,
+      "grounds": "words"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "question": "obligation",
+     "act": "C1",
+     "answer": "not met",
+     "rule": "BC-9",
+     "qualifiers": [
+      "as anchored"
+     ],
+     "note": "a decision D1 is held and decides nothing: its counting under its power is not valid"
+    }
+   ],
+   "env": {
+    "power": {
+     "fp:judge-draft-1": {
+      "D1": "not valid"
+     }
+    },
     "anchor": {
      "T1": 10,
      "A0": 15,
@@ -12448,7 +12815,7 @@
   },
   {
    "id": "b-not-anchored",
-   "says": "Undecided; the contest is not anchored to the record the Terms name: not shown, as anchored, \"not yet anchored\" (5.9.5), for its counting and for the obligation alike.",
+   "says": "Undecided; the contest is not anchored to the record the Terms name: not shown, as anchored, \"not yet anchored\" (5.9.5), for its counting and for the obligation alike. The kind's own reading of it is not stopped: its matter is answered of the act as shown (the text, part 7, Beneath).",
    "part": "obligation part",
    "env": {
     "anchor": {
@@ -12599,12 +12966,21 @@
      "qualifiers": [
       "as anchored"
      ]
+    },
+    {
+     "question": "matter",
+     "act": "C1",
+     "answer": "valid",
+     "rule": "BC-5",
+     "qualifiers": [
+      "as shown"
+     ]
     }
    ]
   },
   {
    "id": "b-decided",
-   "says": "The judge's decision D1 names the contest and favours party 3, the buyer's role: \"for the contest\" is read from `favours` (spec C3, item 24): not met, as anchored, until a receipt the refund's cMIP reads shows the amount paid, or the release of the one owed; ground the decision.",
+   "says": "The judge's decision D1 names the contest and favours party 3, the buyer's role: \"for the contest\" is read from `favours` (spec C3, item 24): not met, as anchored, until a receipt the refund's cMIP reads shows the amount paid, or the release of the one owed; ground the decision. The power's cMIP answers valid on D1 (by hand, task 20): only so is its `favours` read.",
    "part": "obligation part",
    "acts": [
     {
@@ -12762,6 +13138,11 @@
     }
    ],
    "env": {
+    "power": {
+     "fp:judge-draft-1": {
+      "D1": "valid"
+     }
+    },
     "anchor": {
      "T1": 10,
      "A0": 15,

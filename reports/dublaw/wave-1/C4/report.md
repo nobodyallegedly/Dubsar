@@ -190,3 +190,103 @@ Rerun the checker; open every file; read the diff and the two texts against the 
 - **For the MOR lead**: nothing new; the two observations of §9 go to the lead as observations.
 - **Not final.** No stranger's read yet; the lead reads first.
 
+---
+
+## The answers pass, 30 December 2026
+
+*One session of DubLaw's, on this branch from `248d7bb`. It places the answers that `answers-to-the-read.md` marks "Fixed by the pass" and adds no rule of its own; where an answer left a choice, the choice is named below. The parts above are records and are not edited. Marks as above.*
+
+**In plain words.** The stranger's read listed seventeen places to mend: a text, its vectors and the checker not saying the same thing, a sentence missing, a citation or a count off. DubLaw had mended one (D2) and answered the rest; this pass wrote those sixteen answers in, and three sentences more. Three cases are new, two old cases are asked one question more, and five expected answers changed: one in its word, two in the rule they name, two in their qualifier. Nine things came up that the answers did not foresee; they stand below as questions, and nothing was changed for them. The first matters most: in the vectors the judge and the band's manager sign for agreements they are no party of, and the rewrite says that such an act is not valid.
+
+### The ground, and the counts (COUNTED)
+
+The core: MOR main `f9875d9f`, `docs/mir/next/MIR.md`, sha256 `b863dcd44e0caad240139f3459d5739c9e9fd5dcc69c0e406f1e174a38371a82`, computed by this session and equal to the brief's. Nothing in MOR's repository was changed.
+
+| `check.mjs`, from the repository root | Cases | Questions | Match | Exit |
+|---|---|---|---|---|
+| before any change (`248d7bb`) | 111 (82 and 29) | 165 (126 and 39) | all | 0 |
+| after the pass | 114 (84 and 30) | 170 (130 and 40) | all | 0 |
+
+- The four probes match and the two built-in plants are caught, before and after.
+- **Two more wrong expectations, planted in a copy:** `b-decided-power-not-valid`, its obligation `met` for `not met`; `k-claimant-filling-after-dissolution`, its rule `KC-2` for `KC-8`. Both print DIFFER: 112 of 114, exit 1.
+- **Nothing else moved:** the edited checker on the vectors as they stood at `248d7bb` matches 104 of 111, and the seven that differ are the seven the answers reach (`b-purpose-not-shown`; `b-decided`, `b-decided-against`; `b-asks-above`; `b-receipt-not-held`; `b-own-not-met`, `b-before-paying`).
+- **Each fix undone alone, in a copy** (D12 and D13, which the checker already read so, by making it read the other way): the case or cases placed for it differ and no other does, save that D13's also moves `k-claimant-filling`, the same reading before the dissolution.
+
+A count says the text and its vectors agree, nothing more.
+
+### Each item, with the files and lines
+
+Lines are those of the files in this pass's commit; a case is given by its first line. *Buyer's* and *baker's* are the two texts; *vectors B* and *vectors K* their files; *checker* is `tools/dublaw/wave-1/contests/check.mjs`.
+
+| Item | What was placed | Where |
+|---|---|---|
+| D1 | An own obligation answered not shown no longer bars standing. `b-purpose-not-shown`, `counts`: shown, BC-2, as anchored, the filling named, the obligation's own answer (not shown, BC-11) beside it | checker: the line after 223 gone (it was 221); vectors B 7897 |
+| D2 | Done by DubLaw before this pass; not touched | |
+| D3 | The checker reads the power's answer on a decision from `env.power`, and `favours` only where that counting is valid; unchecked gives unchecked; otherwise the decision decides nothing and the note names it. Valid: `b-decided` (not met) and `b-decided-against` (met), words unchanged. Unchecked: `b-decided-power-unchecked`, new. Not valid: `b-decided-power-not-valid`, new, not met as before the decision | checker 335 to 357 (`decision()`), 411 to 431 (`obligation()`); vectors B 12982, 10415, 10588, 10759 |
+| D4 | BC-9's sentence on a contest after the dissolution; `b-known-party-after-dissolution` gains `obligation`: not shown, BC-9, as anchored, "after the dissolution: no obligation opens" | buyer's 97; checker 410; vectors B 9383 |
+| D5 | `b-asks-above`, `matter`: BC-5, its note kept; the checker's literal gone | checker 283, 299; vectors B 4534, and 47 (the `questions` legend) |
+| D6 | "as shown, or as anchored where the Terms name a record", on Terms not complete | buyer's 54; baker's 54 |
+| D7 | `b-receipt-not-held`: BC-3; BC-4 keeps only the invoice | buyer's 69; checker 268; vectors B 2872 |
+| D8 | BC-11's not met: as anchored where the Terms name a record, as shown where they name none | buyer's 100; checker 168 to 187 (six answers); vectors B 8705 (`b-own-not-met`), 8570 (`b-before-paying`) |
+| D9 | "the signer's assent is the Terms act itself; a co-author's is its own Statement" | buyer's 68 (BC-3), 136 (F8) |
+| D10 | KC-1 cites the ledger's entry by heading and date | baker's 58 |
+| D11 | Agreements, §6, quoted as it reads | `stand-ins.md` 13 |
+| D12 | Which questions the anchoring stops and which it does not, INFERRED; `b-not-anchored` gains `matter`: valid, BC-5, as shown | buyer's 54; baker's 54; vectors B 12817 |
+| D13 | KC-8's sentence on a filling which never had an obligation; `k-claimant-filling-after-dissolution`, new: shown, KC-8 | baker's 65; vectors K 3376; `stand-ins.md` 58, 98 (the case named where cases are listed) |
+| D14 | BC-2: "with no contest of the holder's that the body part reads as an obligation (BC-9)" | buyer's 63 |
+| D15 | The copy of BC-9 and BC-11 goes; the section keeps what waits and points to part 8a, which says it governs | `stand-ins.md` 3, 40 to 44; buyer's 95; checker 382 (a comment) |
+| D16 | Part 11's counts, the added cases named: the buyer's 58 carried, 24 added by draft 4, 2 by this pass, 84; the baker's 26, 3, 1, 30. Checked by code against draft 3's files | buyer's 117; baker's 97; vectors B 49 and K 49 (`answers_pass`) |
+| D17 | The header's citations of `docs/lead/` at `fa932fe7` gone; the payer cited to Money §2 and rule 12 | buyer's 7 |
+| The read's 3.9 | The vectors' `filling` is the spot's answer echoed; "holds from the baker" is no answer to the claim; valid is never a verdict | buyer's 117, 19; baker's 97, 115 (KF9), 19 |
+
+Under each title, line 3: "Answers to the stranger's read placed, 30 December 2026 (answers-to-the-read.md)". The checker's header says the same at 17 and 18. No quotation of the core in the two texts and `stand-ins.md` was altered; two were added (5.11.5 in KC-8; §6 in the anchoring's label), both found word for word at `f9875d9f`.
+
+### Where an answer left a choice, and which was taken
+
+1. **D3, where the power's answer is read:** in `decision()` itself, so that the question `decision` and the obligation read one answer. The rule named stays 5.5.3, as it was. Both new cases stand on `b-decided-against`, whose `favours` would give met if it were read.
+2. **D3, "where not valid":** a decision whose counting is *not shown* (not anchored, or no order shown against the dissolution) decides nothing either. Before this pass such a decision was read as deciding, save one not anchored under a dissolved agreement. BC-9's words did not need changing: they already say "a decision counting under the Terms' power".
+3. **D3 and D4, the reason:** held in the case's `note`, which the checker compares, as it already did for a release that counts for nothing.
+4. **D4, the qualifier:** as anchored where the Terms name a record, as shown where they name none, as the tie's end has it. "After" is read by the same test as BC-8.
+5. **D5:** the note "shown as asked (BC-7)" stays, since BC-7 is the rule that says so; `decides` still names BC-7.
+6. **D6 and D12 are in both texts:** each has a "Beneath" paragraph, and the checker answers both kinds alike.
+7. **D8 reaches `b-before-paying`,** which the answers do not name: the same rule under the same record. BC-11's *not shown* stays as shown, as its words say.
+8. **D10's date:** the answers say the entry of 2 December; the ledger has the words under "The header's lines, one by one", 29 November (`docs/decisions.md` at `f9875d9f`, lines 656 and 667). Cited as the ledger has it.
+9. **D11:** quoted, rather than the marks dropped.
+10. **D13's case names no record,** as `k-claimant-filling` names none, so its answer carries no qualifier. The dissolving Terms have the copier alone as party: the only known party of T1 (5.4.2(e)), a filling's holder having no say (5.11.4).
+11. **D15:** one thing only the copy said is kept in the section, as how the vectors hold a decision: `favours` is a position among the Terms' `parties`, counted from 0.
+12. **D17:** the header's four ledger entries are cited at `f9875d9f`, where each stands under the same heading and date.
+
+### Questions for DubLaw: found in the pass, nothing changed for them
+
+1. **Who may sign for an agreement (5.5.1(b)).**
+   - *The rewrite* (line 1451, the same at `1fd7fd55` and `f9875d9f`): an act carrying `for` counts "where that agreement's Terms carry the signer's own assent, counted in the signer's name as a known party of them (rule 5.3.2)", and "Where the signer is no known party of the agreement, the act is not valid." Its table of answers says it again (line 1582).
+   - *The vectors:* `judge1.test` signs `D1` for `T1` and `g.test` signs for `P1`; each is named only in a power's parameters, never among the parties.
+   - *What it reaches* (COUNTED): 19 of the 114 cases hold such an act, 9 the judge's and 10 the manager's. With the condition put in a copy of the checker, 10 cases differ, 8 of them in the answer's word: `b-decided-against` is not met, for met; `b-for-agreement-power` and `k-for-agreement-power` are not valid, for shown. So the *valid* that D3 gives by hand is the power's answer alone; the checker's comment says that the rest is not modelled.
+   - *What has been said of it:* neither the stranger's read, the answers nor DubLaw's read of 29 December names the condition. DubLaw's judge, draft 2 (`claude/dublaw-w5-j2-judge`), says the contrary on the older companion's words: "The judge need not be a party." MOR's two comparisons differ: the first says the condition is dropped, "so a delegate need not be a party" (`docs/mir/next/compare-agreements.md`, line 32), the second shows it there (`compare-agreements-2.md`, line 30).
+   - *Lean:* ask the MOR lead, through the Dubsar Suite lead, whether the condition is meant. If it is, the judge and the manager become known parties of the test Terms, each with an assent, and the judge's text follows; the cost is that a known party has a say in the default ending (5.4.2(e)) and standing to contest (5.13.1).
+2. **A contest outside the window, decided.** BC-9 says a contest anchored outside `contest_window` is not shown as an obligation. The checker reads a decision, and a release, before the window: with a decision for it, such a contest answers *not met* (COUNTED in a scratch case, the same before this pass). No case walks it. *Lean:* the window first, and a case.
+3. **`b-own-not-met`, `counts`:** not shown, *as shown*, now rests on a not met given *as anchored*. By the frame's §5 the standing's qualifier would follow. *Lean:* yes, in BC-2 and the checker alike.
+4. **BC-8 and F18 against D13.** BC-8 says of contesting after the dissolution "A filling's holder cannot", and F18 that "only a known party contests after the ending"; a filling which never had an obligation can. BC-2 says that this kind meets such a filling "only where the Terms carry no price". *Lean:* a clause in each, pointing to KC-8.
+5. **The buyer's plain words** keep "with no contest of hers held before", the looseness D14 mended in BC-2. *Lean:* the same mend, in plain words.
+6. **The buyer's part 12** cites `removed-from-the-core.md` twice (lines 124 and 125); its folder and commit stood only in the header line D17 removed. *Lean:* name them there, or cite the ledger.
+7. **The pin named in the vectors and the checker** (`built_on`; the checker's line 10) is `1fd7fd55` alone, while cases rest on 5.13.1, 5.11.5 and 5.9.5 as they read at `f9875d9f`. *Lean:* name both, as the texts do.
+8. **Words left from before 29 December,** on which no answer rests: `b-own-not-met`'s `says` ("not answered met") and the checker's ground at line 223 ("does not answer the holder's own obligations met") speak as the old 5.13.1 did; `b-disputed-pointer-other-ground`'s `says` calls her standing "F1's stand-in", which is struck. *Lean:* mend at the next touch.
+9. **A release, in part 8a,** counts "only where the Terms' power says so before anyone signs"; the copy D15 removed was closer, "the Terms' power of the release's sort answers valid", which is what the checker and `b-released-with-power` hold. *Lean:* take those words into part 8a.
+
+### Commands and output
+
+```
+$ sha256sum <MOR>/docs/mir/next/MIR.md      (MOR at f9875d9f)
+b863dcd44e0caad240139f3459d5739c9e9fd5dcc69c0e406f1e174a38371a82
+$ node tools/dublaw/wave-1/contests/check.mjs | tail -3      (at 248d7bb, before any change)
+buyers-contest-draft-4.md: 82 cases, 82 match (126 questions, 126 match); ...
+bakers-contest-draft-4.md: 29 cases, 29 match (39 questions, 39 match); ...
+ALL: 111 cases, 111 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+$ node tools/dublaw/wave-1/contests/check.mjs | tail -3; echo $?      (after the pass)
+buyers-contest-draft-4.md: 84 cases, 84 match (130 questions, 130 match); ...
+bakers-contest-draft-4.md: 30 cases, 30 match (40 questions, 40 match); ...
+ALL: 114 cases, 114 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+0
+```
+
+The vectors were edited by a scratch script and written back in the form they were stored in, so that the diff shows only the cases above; neither the script nor the planted copies are committed.

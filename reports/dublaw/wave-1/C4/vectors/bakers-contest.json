@@ -46,6 +46,7 @@
  "checker": "tools/dublaw/wave-1/contests/check.mjs, run from the repository root: it checks that this text and these vectors agree; it is no verifier of the core (docs/dubs/common.md: a count is not a check).",
  "questions": "counts: does the contest count as an act of the agreement (KC-2, KC-5, KC-8; 5.13.1)? matter: what the kind answers about what it states (KC-1, KC-3, KC-4). reaches: whom it reaches (KC-6). readers: which cMIPs may read it (KC-9). decides: what it never does (KC-7). obligation: that it opens none (KC-9).",
  "draft_4": "Draft 3's 26 cases (Dubsar d621458) carried, re-expressed in the rewrite's field names (bake and bake_at for envelope and envelope_at; previous as a list; a socket kind), expectations renumbered (report.md), the readers without a release kind (spec C3, item 23), a claimant's standing (once labelled Q1; settled on his word of 29 December); new: a known party after the dissolution with a record, the Terms not complete, one signing with differing bytes.",
+ "answers_pass": "30 December 2026: DubLaw's answers to the stranger's read placed (answers-to-the-read.md; report.md, \"The answers pass\"). One case added: k-claimant-filling-after-dissolution. No other expectation changed.",
  "env_defaults": {
   "kinds_held": [
    "kind:test-bakers-contest",
@@ -3370,6 +3371,185 @@
      "K1": 60
     }
    }
+  },
+  {
+   "id": "k-claimant-filling-after-dissolution",
+   "says": "As k-claimant-filling, and the copier's Terms T1 are then dissolved by T2's closing pointer, signed by the copier, their only known party (the default ending; a filling's holder has no say in it, 5.11.4). The baker signs a contest of the core's own kind (X1) naming T2, then his baker's contest (K1) after it in his line: K1 is shown after the act that dissolved T1. His filling never had an obligation, to it or from it, so its tie is not at an end (5.11.5: \"once there has been at least one obligation to or from a filling\"): he keeps his standing after the dissolution, as a known party does (KC-8).",
+   "env": {
+    "spot": {
+     "stand-in:claimant-spot": {
+      "baker.test": {
+       "answer": "valid",
+       "proof": [
+        "A1"
+       ],
+       "terms": "T1"
+      }
+     }
+    },
+    "body": {
+     "fp:k1-words-test": {
+      "baker.test": {
+       "own": "none",
+       "to_holder": "none"
+      }
+     }
+    },
+    "dissolved": {
+     "by": [
+      "T2"
+     ],
+     "at": "T2"
+    }
+   },
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "B1",
+     "type": "Envelopes",
+     "signer": "baker.test",
+     "what": "bake"
+    },
+    {
+     "id": "B2",
+     "type": "Envelopes",
+     "signer": "copier.test",
+     "what": "bake"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": [],
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "role": {
+        "cmip": "stand-in:claimant-spot",
+        "params": {}
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "bake": "B2",
+     "bake_at": "B2"
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": [],
+     "role": 1
+    },
+    {
+     "id": "W2",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "copier.test",
+     "previous": [],
+     "parties": [
+      {
+       "signer": "copier.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W2",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "T1"
+     ]
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": [
+      "A1"
+     ],
+     "relies_on": [
+      "T2"
+     ]
+    },
+    {
+     "id": "K1",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-bakers-contest",
+      "params": null
+     },
+     "content": {
+      "work": "B2",
+      "asks": "stop"
+     },
+     "previous": [
+      "X1"
+     ],
+     "relies_on": [
+      "B1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "counts",
+     "act": "K1",
+     "answer": "shown",
+     "rule": "KC-8",
+     "qualifiers": [],
+     "filling": {
+      "proof": [
+       "A1"
+      ],
+      "terms": "T1"
+     }
+    }
+   ]
   },
   {
    "id": "k-terms-not-complete",
