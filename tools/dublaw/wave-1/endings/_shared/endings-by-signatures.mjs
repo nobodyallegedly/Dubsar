@@ -22,10 +22,11 @@
 // THE KEEPERS are a gate only under Terms that name keepers and no record (5.9.2, 5.9.3). Where Terms name a record, the
 // anchoring alone says what counts (5.9.5): the path then holds 5.9.2, and the answer says that the keepers condition
 // nothing, in place of how many it rests on.
-// THE GUARD ON `role` (an assent that fills a spot is no signature on a pointer, 5.4.4) has three cases: KN-34, EK-33
-// and MJ-31. It fires in each, and in none does it alone decide: the filling's holder is no signer the new Terms name
-// either. KN-44 is not one of them: its act is made for an agreement, and the comparison of the payloads at field 12
-// (5.12.2) decides it.
+// THE GUARD ON `role` (an assent that fills a spot is no signature on a pointer, 5.4.4) has four cases: KN-34, EK-33,
+// MJ-31 and KN-56. It fires in each. In KN-56 it alone decides: the new Terms name the filling's holder as a signer too,
+// and the path holds 5.11.3 and 5.3.2 beside 5.4.4. In the other three the holder is no signer the new Terms name.
+// KN-44 is not one of them: its act is made for an agreement, and the comparison of the payloads at field 12 (5.12.2)
+// decides it.
 //
 // THE PATH (`trace`): the rules in the order they fired, each once. A rule fires where its own condition holds and
 // something of the answer comes from it: a word, a ground, a qualifier, a name credited or refused, an act left out or
@@ -307,9 +308,6 @@ export function evaluate(c, textName) {
     t('5.5.1'); t('5.12.2'); // an act made for an agreement is read under 5.12.2, held or not
     const xT = acts.get(x);
     if (!xT || xT.act !== 'Terms') { return { credits: [{ name: x, unsure: true }], notes: [`${x}'s Terms are not held: whether ${s.id} counts in its name is unchecked (5.12.2)`] }; }
-    // 5.5.1(b) said this in a sentence of its own until 30 December; it is out of the core, who may act under a power being
-    // the power's cMIP's answer (task 20). No case reaches the line: left as the answers pass had it, a question in the report.
-    if (!known(xT.parties).some((y) => y.name === s.signer)) { return { credits: [], notes: [`${s.signer} is no known party of ${x}: ${s.id} is not valid in its name (5.5.1(b))`] }; }
     const dis = g.dissolved?.[x];
     if (dis) {
       t('5.5.3');
@@ -377,9 +375,14 @@ export function evaluate(c, textName) {
       if (line) line.rules.forEach(t);
       if (isOpen(line, s.id)) { unsure = true; out.unsureWhy.push(`${s.id}: ${line.why}`); }
       else if (line) out.notes.push(line.why);
-      // The guard on `role` (KN-34, EK-33, MJ-31): an act that counts in its signer's own name. One made for an agreement goes
-      // on: whether its signers' acts are one signing is asked first, `role` compared (KN-44).
-      if (!s.for && hasRole(s)) { t('5.4.4'); out.notes.push(`${s.id} fills a spot: a filling is no signer of the pointer (5.4.4)`); continue; }
+      // The guard on `role` (KN-34, EK-33, MJ-31, KN-56): an act that counts in its signer's own name. One made for an agreement
+      // goes on: whether its signers' acts are one signing is asked first, `role` compared (KN-44). Where the new Terms also name
+      // the filling's signer as a signer (KN-56), what keeps the filling from being that party's own signature is 5.11.3, "filling
+      // it counts in no other party's name", with 5.3.2, "counted once as such": both are recorded.
+      if (!s.for && hasRole(s)) {
+        t('5.4.4'); if (pointerNames?.has(s.signer)) { t('5.11.3'); t('5.3.2'); }
+        out.notes.push(`${s.id} fills a spot: a filling is no signer of the pointer (5.4.4)`); continue;
+      }
       if (fillingsOfT.includes(s.signer) && !pointerNames.has(s.signer)) { t('5.4.4'); out.notes.push(`${s.signer} holds a filling of ${att.id}: never a signer of the pointer (5.4.4)`); continue; }
       kept.push({ s, unsure });
     }

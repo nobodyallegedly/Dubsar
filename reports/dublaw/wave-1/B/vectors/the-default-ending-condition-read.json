@@ -201,7 +201,11 @@
      "previous": [],
      "closing_pointer": [
       "R"
-     ]
+     ],
+     "completion": {
+      "cmip": "test-completion",
+      "params": null
+     }
     },
     {
      "id": "a-ben-T2",
@@ -2296,6 +2300,7 @@
    "suite_step": "v38 1.7",
    "rules": [
     "5.4.4",
+    "5.3.1",
     "5.4.2(a)",
     "5.4.2(e)",
     "5.4.5"
@@ -2346,11 +2351,6 @@
      ]
     }
    ],
-   "given": {
-    "completion": {
-     "T2": "not shown"
-    }
-   },
    "ask": {
     "of": "R"
    },
@@ -3913,6 +3913,104 @@
      "T2": {
       "rule": "5.4.4, 5.12.1",
       "why": "its Terms carry `for` and their completion socket is empty: the default does not reach them (5.3.1, 5.12.1)"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-40",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.9.2",
+    "5.4.5"
+   ],
+   "about": "The agreement's Terms name a record and no keeper; the new Terms name a keeper and no record. T2, the Terms act that carries the pointer, is anchored to the agreement's record and is at none of the keepers its own Terms name; Ben's assent to it is anchored and at the keeper. Each agreement reads its own sockets, one level (5.12.1): what counts toward the old agreement's ending is read under its record (5.9.5, 5.4.4), the pointer's completion under the new Terms, at the keepers they name (5.9.2). T2 is left out, and nothing of the attempt is put (5.4.2(a)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 3,
+     "a-ben-T2": 4
+    },
+    "at_keepers": {
+     "T2": "not shown",
+     "a-ben-T2": "at every keeper"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "T2",
+      "why": "not shown at the keepers",
+      "rule": "5.9.2"
+     }
+    ],
+    "not_put": {
+     "T2": {
+      "rule": "5.4.2(a), 5.9.2",
+      "why": "the Terms act that carries the pointer is left out, not shown at the keepers: nothing of the attempt is put"
      }
     },
     "attempts": {},

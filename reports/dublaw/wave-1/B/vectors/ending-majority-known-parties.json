@@ -200,7 +200,11 @@
      "previous": [],
      "closing_pointer": [
       "R"
-     ]
+     ],
+     "completion": {
+      "cmip": "test-completion",
+      "params": null
+     }
     },
     {
      "id": "a-ben-T2",

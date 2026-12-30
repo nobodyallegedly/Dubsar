@@ -556,3 +556,97 @@ Nothing below is changed.
 No bytes, and no vectors with bytes. Nothing sent to the MOR lead. MOR's repository was read and not written; `docs/`, `PINS.md`, `answers-to-the-read.md`, `reports/dublaw/stand-ins.md`, `reports/dublaw/wave-1/C4/` and `reports/dublaw/wave-1/B/stranger/` are untouched. Nothing merged; draft 2 stays draft 2, and whether the texts are final is the lead's to say. Before the push the whole diff was read for private keys, signing words, addresses, ports and personal names: none appears. To rerun, from the repository root: `node tools/dublaw/wave-1/endings/<text>/check.mjs`, for the three texts.
 
 *Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*
+
+## The last touch, 30 December 2026
+
+*A session's, for DubLaw: DubLaw's answers to the scoping pass's nine questions (`answers-to-the-read.md`, "The scoping pass's questions, answered"), placed in the three texts, their vectors, `stand-ins.md` and the checker. The sections above are the record and are not edited. Marks: TRACED, COUNTED, INFERRED, as the texts use them. Author: Nobody, allegedly.*
+
+**In plain words.** DubLaw answered the last pass's nine questions; each answer is now in its place. The checker no longer asks that whoever acts for an agreement be a party of it: the core dropped that on 30 December and leaves it to the power the agreement gives. Three cases are new. One is that delegate, whose act counts. One is a signer whose only act on the new Terms fills a spot in them: that is not the signer's own signature. One is new Terms whose pointer reached the old agreement's record and none of the keepers the new Terms name: it is left out. The two test names that had no section in `stand-ins.md` have one each. All 125 cases pass, no older case changes its answer, and no rule is added. Three things want DubLaw's eye before the lead reads the texts as final. Two are places where the checker answers wrongly on acts that no case holds, the texts being right: this pass's own change opens one (question 1), the other is older (question 2). The third is a condition of the core that neither the texts nor the vectors state (question 3).
+
+### The ground
+
+- The core: `docs/mir/next/MIR.md` at MOR main `dcde58a7`, SHA-256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, computed by the session and equal to the task's. A draft, not a frozen core.
+- MOR's main has moved since (`51cb6b5` when looked at). COUNTED by diff, two lines of the MIR differ: one in Money, on a vault's entries, and task 18's row. The endings cite neither, and what is quoted from `dcde58a7` stands there in the same words. No text was moved to it.
+- The branch at `c2caf8d`; nothing was pushed to it since.
+
+### The counts, before and after (COUNTED)
+
+| Text | Before (`c2caf8d`) | After | Words before | Words after |
+|---|---|---|---|---|
+| the default | 37 of 37, exit 0 | 38 of 38, exit 0 | not shown 13, unchecked 2, valid 21 | the same: EK-40 is not put |
+| k of n | 51 of 51, exit 0 | 53 of 53, exit 0 | invalid 2, not shown 1, not valid 13, unchecked 5, valid 30 | invalid 2, not shown 1, not valid 14, unchecked 5, valid 31 |
+| the majority | 34 of 34, exit 0 | 34 of 34, exit 0 | invalid 1, not valid 13, unchecked 3, valid 19 | the same |
+
+The rules applied, by number of cases. Before: the lines printed under "after" in the pass above, run again at `c2caf8d` and equal. After:
+
+```
+the default   5.11.4 1, 5.12.1 1, 5.12.2 8, 5.3.1 15, 5.3.2 1, 5.4.2(a) 36, 5.4.2(e) 36, 5.4.2(g) 1, 5.4.4 17, 5.4.5 36, 5.5.1 31, 5.5.3 1, 5.6.2 2, 5.7.2 1, 5.7.3 1, 5.7.4 1, 5.8.3 4, 5.9.2 7, 5.9.3 4, 5.9.5 7, KN-R2 1, KN-R7 1, the frame, §5 2
+k of n        5.11.3 1, 5.11.4 2, 5.12.2 9, 5.3.1 24, 5.3.2 1, 5.4.2(a) 49, 5.4.2(e) 1, 5.4.2(g) 1, 5.4.4 26, 5.4.5 49, 5.5.1 44, 5.6.2 4, 5.7.2 4, 5.7.3 1, 5.7.4 1, 5.8.3 5, 5.9.2 8, 5.9.3 7, 5.9.4 3, 5.9.5 7, KN-R1 2, KN-R10 3, KN-R11 4, KN-R2 43, KN-R3 3, KN-R7 26, KN-R9 13, the frame, §6 2
+the majority  5.11.4 2, 5.12.2 5, 5.3.1 11, 5.3.2 2, 5.4.2(a) 32, 5.4.2(g) 1, 5.4.4 13, 5.4.5 32, 5.5.1 30, 5.6.2 2, 5.7.2 1, 5.7.3 1, 5.7.4 1, 5.8.3 3, 5.9.2 4, 5.9.3 2, 5.9.4 1, 5.9.5 5, MJ-R1 3, MJ-R10 3, MJ-R11 2, MJ-R2 30, MJ-R3 1, MJ-R7 16, MJ-R9 12, the frame, §5 1, the frame, §6 1
+```
+
+No older case changes its answer's word. Three gain 5.3.1 in their path: its default now answers what was given by hand (EK-24, KN-03, KN-26). Under the checker as it stood at `c2caf8d`, the new vectors pass in all but two: KN-55, not valid there (item 1), and KN-56, whose word is right and whose path lacks 5.11.3 and 5.3.2 (item 3). The tags go from 750 to 775, the new ones written by hand before the checker first ran on them. A count says applied, never works.
+
+### Each item, and where
+
+Lines are the files' own after this pass. "Checker" is `tools/dublaw/wave-1/endings/_shared/endings-by-signatures.mjs`; "vectors" is the text's file under `vectors/`.
+
+| Item | What was done | Where |
+|---|---|---|
+| 1, the known-party line | Out, with its comment. KN-55 is KN-27 with one thing changed: the delegate is no party of agr-x. Valid, in agr-x's name | checker, above l.311; k of n's vectors l.5747-5872, row l.193 |
+| 2, Identity's two lines | Nothing to change: the built-on line keeps them | l.13 of each text |
+| 3, the guard on `role` | KN-56: not valid, one signature of two, TRACED to 5.11.3 and 5.3.2. The two rules stand beside the guard in R5 of both cMIPs, the same words, and in the default read, with field 12 named (5.12.2) | k of n's vectors l.5873-5992, row l.194; k of n l.73, majority l.66, default l.57; checker l.25-29, 378-385; `ending-k-of-n-named/check.mjs` l.11-13 |
+| 4, the new Terms' keepers, the old one's record | EK-40: T2 left out (5.9.2), not put. The sentence, INFERRED, in §3 and in R6 | default's vectors l.3925-4022, row l.118; default l.57, k of n l.74, majority l.67 |
+| 5, the default read's "unchecked" | The completion of a pointer's Terms is out of it | default l.71 |
+| 6, the chain of rules | Beside the two readings, which stay INFERRED | default l.56, k of n l.74, majority l.67 |
+| 7, `stand-ins.md` | Two sections, "The completion" and "The keepers", in the file's three parts. The head names `dcde58a7` and the SHA-256; the two older commits are in a line of history | l.3, 5, 61-73, 75-81; its lists of test names and of cases, l.17, 49, 57 |
+| 8, the five completions | Dropped where the given was the default's own answer: EK-24, KN-03, KN-26. The socket written where the two differ, Cy's assent being lacking: EK-02, MJ-02. No answer's word moves | default's vectors l.205-208, 2297-2371; k of n's l.252-332, 2495-2609; majority's l.204-207 |
+| 9, 5.4.5's sentence | Word for word | default l.59 |
+| The heads | "Last touch, 30 December 2026 …" | l.5 of each text |
+| What follows from these | How many cases there are and which are new, the rules counted, the rule cells of EK-24, KN-03 and KN-26, each text's list of stand-ins | default l.102, 120, 135, 141; k of n l.130-131, 138, 144, 164, 196, 198; majority l.123, 169 |
+
+Checked by script, what it could not place being read by eye: all 125 table rows agree with the checker's output; every quotation of the core of eight characters or more, in the three texts and in `stand-ins.md`, stands word for word at `dcde58a7`, first letters and code marks apart; the blocks "Beneath" and R11 are the same words in both cMIPs, prefix and name apart. The vectors are written back as they are stored, and their diff holds no other line.
+
+### Choices, where an answer left one
+
+1. **"Where complete"** (item 6) stands nowhere in the core. The texts quote what 5.4.4 says: the pointer "counts once the new Terms are complete".
+2. **KN-56 names a completion's cMIP**, `test-completion`, read as asking Ana's assent alone, its valid given by hand. With the socket empty, 5.3.1's default asks Ben's own assent, the one the case says is lacking: the pointer would not be put, and the guard never asked.
+3. **The path of KN-56.** The checker records 5.11.3 and 5.3.2 only where the new Terms name the filling's signer as a signer too, so that the case can be traced to them. No older path moves.
+4. **R5's and R6's new words are in both cMIPs**, because the block is the same in both. The cases are in one file each, as the task says, and the other texts name them.
+5. **`given` goes whole** where the completion was all it held. What the five cases say they are about stays as it was.
+6. **`stand-ins.md` l.9 keeps `1fd7fd55`**: it is the record of a struck stand-in, not the head.
+
+### The plants
+
+In copies outside the repository; nothing of them is in it.
+
+| Two wrong expectations, planted in the vectors | What the checker said |
+|---|---|
+| KN-56 with Ben's filling counted: two names, none short | exit 1, 52 of 53: `attempt T2.names: got ["test-ana"], expected ["test-ana","test-ben"]`; `attempt T2.short: got 1, expected 0` |
+| EK-40 left out by the record in place of the keepers | exit 1, 37 of 38: `not_put T2.rule: got "5.4.2(a), 5.9.2", expected "5.4.2(a), 5.9.5"` |
+
+| Changed in a copy of the checker | The cases that move |
+|---|---|
+| **The known-party line restored** | KN-55, to not valid, and no other |
+| **The guard on `role` removed** | KN-56, to valid, and no other |
+| Its second half removed too, for an act made for an agreement | KN-56, and no other |
+| That second half alone removed | none (question 6) |
+| 5.11.3 and 5.3.2 not recorded | KN-56, in its path |
+| A pointer's acts not asked at their own Terms' keepers where the old agreement names a record | EK-40 |
+
+### Found, not foreseen by the answers: questions for DubLaw
+
+Nothing below is changed. Questions 1 and 2 are the checker's, not the texts'; each was drawn by hand and run in the three readings, with one result.
+
+1. **The line taken out also stopped someone who has no power at all.** Where an agreement's Terms give no power of the act's sort, it signs by every one of its signers: "one act by each party x's Terms name as a signer" (5.12.2). The checker does not ask whether an act made for agr-x is one of those; the old line happened to. By hand: Ana, and agr-x by both its signers, sign two rival pointers, T2 and T3, neither shown after the other. That is a fork, and the agreement is not dissolved (5.4.5, 5.7.2). Eve, no party of agr-x and with no power, then makes an act for agr-x on T2 that relies on T3's acts. The checker takes Eve's act for agr-x's signature on T2, and answers that T3 came first and dissolves. With the old line in place it still says a fork. *Lean*: draw this case, and in that branch count only the acts of those x's Terms name as signers, 5.12.2's own words. It is not the dropped condition: KN-55's delegate, who has a power, stays valid. Tried in a copy: all 125 cases pass, and this one answers a fork.
+2. **An agreement's signature is read as sure when one of the acts that make it is unchecked.** agr-x signs by two signers. One act is at the keepers; the other would be fetched from a keeper out of reach. "Until every one is held, x is not shown as having signed" (5.12.2), so whether agr-x signed is unchecked, and so is an answer that rests on it (R11; 5.9.2; the frame, §5). The checker answers valid. It did so before this pass. *Lean*: draw this case, and read the signature as no surer than the least sure of its acts. Tried in a copy: all 125 cases pass, and this one answers unchecked.
+3. **Nothing says that the agreement asked about is complete.** "Until Terms are complete, a verifier MUST answer not shown, with the same reason, for every question under them but the completion itself" (5.3.1), and an act made for an agreement counts in its name only "where that agreement's Terms are complete and not dissolved" (5.5.1(b)). R5 states the second half of that condition and not the first. The vectors' model speaks of the completion of "the Terms carrying a pointer" alone, and the checker asks no other. COUNTED by script: in 113 of the 125 cases an assent that 5.3.1's default asks to the Terms asked about is not written, and in all 22 that hold a party agreement's Terms, one to those. A stranger who builds from the core and the vectors would answer not shown there. *Lean*: one sentence in each vectors file's model, that the Terms asked about and a party agreement's are taken as complete; and the first half of the condition in R5.
+4. **The chain of item 6 leaves out one road, by item 4's own reading.** It says that Terms whose own act is left out cannot be complete. That is so where their own keepers leave it out (KN-54, EK-40). Where the old agreement's record leaves it out and the new Terms name no record, those Terms can be complete under themselves. What keeps the attempt out there is that an act that would dissolve the agreement "counts only once anchored to it" (5.4.5, 5.9.5). By hand, the checker answers so: T2 not anchored, Ben's assent to it anchored, not put (5.4.2(a), 5.9.5). No case holds that road: EK-28, KN-40 and MJ-25 leave out the assent too. *Lean*: name 5.4.5 in the chain, beside 5.3.1.
+5. **"Whatever the new Terms name for themselves"** (default §10, F5, l.168; k of n §11, F9, l.224) is wider than item 4's sentence: a record they name changes nothing there, keepers they name do. *Lean*: "whatever record the new Terms name for themselves".
+6. **Small, seen and left.** Item 4's sentence cites 5.12.1 for "one level", as the answer does. 5.12.1 says it of an act made for an agreement; 5.9.2's last sentence says it of a pointer's Terms, "read by rule 5.4.4, at their own keepers". Should that be cited beside it? And the guard's second half, a filling made for an agreement under a power, is reached by no case; by hand it answers not valid. Should it be drawn?
+
+### Not done
+
+No bytes, and no vectors with bytes. Nothing sent to the MOR lead. MOR's repository was read and not written; `docs/`, `PINS.md`, `answers-to-the-read.md`, `reports/dublaw/stand-ins.md`, `reports/dublaw/wave-1/C4/` and `reports/dublaw/wave-1/B/stranger/` are untouched. Nothing merged; draft 2 stays draft 2, and whether the texts are final is the lead's to say. Before the push the whole diff was read for private keys, signing words, addresses, ports and personal names: none appears. To rerun, from the repository root: `node tools/dublaw/wave-1/endings/<text>/check.mjs`, for the three texts.
+
+*Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*

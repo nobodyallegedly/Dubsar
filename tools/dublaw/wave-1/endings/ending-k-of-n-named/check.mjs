@@ -8,8 +8,9 @@
 // how many short, the grounds, every `why`, the fields at which acts differ, the fillings not reached.
 // Not compared: a key the expectation leaves out, the prose, `given.gone`, the keepers' answer for the agreement's own
 // Terms. The list whole, and what the path is, at the head of ../_shared/endings-by-signatures.mjs.
-// The guard on `role` (an assent that fills a spot is no signature on a pointer, 5.4.4) has KN-34 as its case here; KN-44
-// is not one: its road is the comparison of the payloads at field 12 (5.12.2).
+// The guard on `role` (an assent that fills a spot is no signature on a pointer, 5.4.4) has KN-34 and KN-56 as its cases
+// here; in KN-56 it alone decides (5.11.3, 5.3.2). KN-44 is not one: its road is the comparison of the payloads at field
+// 12 (5.12.2).
 // Built on the MIR's rewrite (MOR main dcde58a7, docs/mir/next/MIR.md,
 // sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d), a draft, not a frozen core.
 // Run from the repository root: node tools/dublaw/wave-1/endings/ending-k-of-n-named/check.mjs [vectors.json]

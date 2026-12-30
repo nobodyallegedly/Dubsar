@@ -254,6 +254,7 @@
    "from_draft_1": "KN-03",
    "rules": [
     "5.4.4",
+    "5.3.1",
     "5.4.2(a)",
     "5.4.5"
    ],
@@ -311,11 +312,6 @@
      ]
     }
    ],
-   "given": {
-    "completion": {
-     "T3": "not shown"
-    }
-   },
    "ask": {
     "of": "R"
    },
@@ -2504,6 +2500,7 @@
     "5.12.2",
     "5.4.2(a)",
     "5.4.4",
+    "5.3.1",
     "5.5.1",
     "KN-R2",
     "5.4.5"
@@ -2587,11 +2584,6 @@
      "for": "agr-x"
     }
    ],
-   "given": {
-    "completion": {
-     "T2": "valid"
-    }
-   },
    "ask": {
     "of": "R"
    },
@@ -5746,6 +5738,252 @@
      }
     },
     "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "KN-55",
+   "rules": [
+    "KN-R7",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "KN-R2",
+    "5.4.5"
+   ],
+   "about": "As KN-27, but the assent for agr-x is Eve's, and Eve is no party of agr-x. agr-x's Terms give a power of sort assent, and its cMIP answers valid for Eve's act, \"who may act under a power being that power's cMIP's answer (task 20)\" (5.5.1(b), as it reads since 30 December). The act counts in agr-x's name, and agr-x has signed (5.12.2).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-eve-T2",
+     "act": "Statement",
+     "signer": "test-eve",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "power": {
+     "a-eve-T2": "valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-k-of-n-named",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "KN-R7",
+      "names": [
+       "agr-x",
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "KN-56",
+   "rules": [
+    "KN-R9",
+    "5.11.3",
+    "5.3.2",
+    "5.4.4",
+    "5.4.2(a)",
+    "5.5.1",
+    "KN-R2",
+    "5.4.5"
+   ],
+   "about": "Ana's new Terms carry the pointer and name Ana and Ben as signers, with a spot beside them. Ben's one act on T2 is an assent that fills the spot: it carries `role`, field 12. The completion of T2 answers valid (a completion cMIP asking Ana alone), so the pointer is put (5.4.4). \"Each signer or agreement that fills a spot is a party in it from then on, the unknown party, and filling it counts in no other party's name\" (5.11.3), and \"is counted once as such where it also fills a spot\" (5.3.2) counts Ben once among the known parties and does not make a filling's assent Ben's own signature: the two assents differ at field 12 (5.12.2). Ana alone has signed. Not valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "completion": {
+      "cmip": "test-completion",
+      "params": null
+     }
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "role": 2
+    }
+   ],
+   "given": {
+    "completion": {
+     "T2": "valid"
+    },
+    "fillings": [
+     {
+      "holder": "test-ben",
+      "terms": "T2",
+      "role": 2
+     }
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-k-of-n-named",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "KN-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
     "beneath": {
      "order": "none met",
      "rule": "5.4.5"
