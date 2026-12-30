@@ -2,10 +2,10 @@
  "text": "ending-majority-known-parties",
  "title": "Ending by a majority of the known parties, draft 2: vectors",
  "built_on": "The MIR's rewrite (MOR 1fd7fd55, docs/mir/next/MIR.md, sha256 1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd), a draft, not a frozen core. Not pinned. \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" \"If agreements it’s always a cMIP\"",
- "no_bytes": "No bytes. Acts are written as maps in the rewrite's field names, each name standing for the field number the model lists (Agreements, §3); only the fields the text's rules, or the grammar beneath them, read are written (`body`, `completion`, `authors` beyond the first and the rest are left out or fixed). A party is written {signer}, {role: socket} or {agreement}, for the forms [0, hash], [1, map] and [2, root] of §3. A cMIP is named by a working name, not by its fingerprint (stand-ins.md, \"The spec hash\"). No case depends on an encoding.",
+ "no_bytes": "No bytes. Acts are written as maps in the rewrite's field names, each name standing for the field number the model lists (Agreements, §3); only the fields the text's rules, or the grammar beneath them, read are written (`body`, `authors` beyond the first and the rest are left out or fixed; a `completion` not written is an empty socket). A party is written {signer}, {role: socket} or {agreement}, for the forms [0, hash], [1, map] and [2, root] of §3. A cMIP is named by a working name, not by its fingerprint (stand-ins.md, \"The spec hash\"). No case depends on an encoding.",
  "identities": "Every identity is a made-up test name (test-ana, test-ben ...), standing for an identity hash (stand-ins.md, \"The test identities\"); agreement roots and act ids are labels (R, T2, agr-x ...); records are labels (rec-1); keepers are labels (test-keeper-1). No real identity, key, relay or server.",
  "licence": "CC BY 4.0 (LICENSE-DOCS), as every document of this repository. Author: Nobody, allegedly.",
- "struck": "MJ-17 of draft 1 (a counter signature unordered against the completion): the counter signature left the core (his word of 28 December; rule 5.3.2). MJ-18 and MJ-19 are re-expressed as a mandate, since `for` names an agreement and never a signer. MJ-15 now expects the Terms invalid (5.9.4). The competition cases (MJ-10, MJ-11) expect this cMIP's answer for each attempt alone, the verifier's ordering beneath (5.4.5).",
+ "struck": "MJ-17 of draft 1 (a counter signature unordered against the completion): the counter signature left the core (his word of 28 December; rule 5.3.2). MJ-18 and MJ-19 are re-expressed as a mandate, since `for` names an agreement and never a signer. MJ-15 now expects the Terms invalid (the frame, §6; INFERRED). The competition cases (MJ-10, MJ-11) expect this cMIP's answer for each attempt alone, the verifier's ordering beneath (5.4.5).",
  "model": {
   "fields": {
    "Terms": {
@@ -40,10 +40,11 @@
     "for": 11
    }
   },
-  "acts": "Terms: id, signer, parties, authors (positions from 0, as the bytes count them; displayed from 1, the frame, Appendix B), previous ([] on Terms), and where present closing_pointer, condition (a socket {cmip, params}; absent: the socket is empty), keeper, anchoring (the record, by a label), powers ([{sort, cmip}]: sort assent, or a kind's cMIP; sort 1 is not written, and never reused), relies_on. Statement: id, signer, terms, kind (assent | resolve | {cmip, params}: a socket, task 23; kind 1 is not written, and never reused), previous ([] for the signer's first act within the agreement), and where present for (the root of the agreement the act is made for: never a signer, the frame §4), relies_on, content, role, resolves, continues. `under` has left the core and is not written.",
-  "given": "Other sockets' answers, taken as inputs and never computed: completion[Terms id] = task 19's answer for the Terms carrying a pointer (absent: valid); kind[cMIP] = task 23's answer for a Statement kind, 'would dissolve' or 'would not dissolve' (absent: the kind's cMIP is not held, so unchecked); power[act id] = task 20's answer for an act made for an agreement under a power of its sort, 'valid', 'not valid' or 'ended' (absent: unchecked); at_keepers[act id] = the keepers' answer for an act under Terms that name keepers: 'at every keeper' (absent), 'not shown' (at none, 5.9.3), 'not valid' (at some but not enough, 5.9.3) or 'unchecked' (a keeper could not be reached, 5.9.2); keepers_unreachable = the keepers the verifier could not reach; anchored[act id] = task 11's answer where the Terms name a record: the point of the record, a number, 'not anchored' or 'unchecked' (absent: not anchored); dissolved[root] = that a party agreement is dissolved (5.4), with the acts made for it shown before and after its dissolution (5.5.3); fillings = task 22's answer, the fillings that count; cmip_held = false where the verifier does not implement the condition's cMIP (5.4.2(g)); declaration_held = false where it does not hold the cMIP's declaration (5.9.4); gone = parties gone for good (a fact outside the acts, which no verifier sees: it changes no answer and is written so that the stated cost of 5.4.2 can be read).",
+  "acts": "Terms: id, signer, parties, authors (positions from 0, as the bytes count them; displayed from 1, the frame, Appendix B), previous ([] on Terms), and where present closing_pointer, completion and condition (each a socket {cmip, params}; absent: the socket is empty), keeper, anchoring (the record, by a label), powers ([{sort, cmip}]: sort assent, or a kind's cMIP; sort 1 is not written, and never reused), relies_on. Statement: id, signer, terms, kind (assent | resolve | {cmip, params}: a socket, task 23; kind 1 is not written, and never reused), previous ([] for the signer's first act within the agreement), and where present for (the root of the agreement the act is made for: never a signer, the frame §4), relies_on, content, role, resolves, continues. `under` has left the core and is not written.",
+  "given": "Other sockets' answers, taken as inputs and never computed, but for one default of the core's: completion[Terms id] = task 19's answer for the Terms carrying a pointer (absent: where their completion socket is empty, the default of 5.3.1, read from the assents held; where it names a cMIP, unchecked, and the pointer is not put, 5.4.4); kind[cMIP] = task 23's answer for a Statement kind, 'would dissolve' or 'would not dissolve' (absent: the kind's cMIP is not held, so unchecked); power[act id] = task 20's answer for an act made for an agreement under a power of its sort, 'valid', 'not valid' or 'ended' (absent: unchecked); at_keepers[act id] = the keepers' answer for an act under Terms that name keepers: 'at every keeper' (absent), 'not shown' (at none, 5.9.3), 'not valid' (at some but not enough, 5.9.3) or 'unchecked' (a keeper could not be reached, 5.9.2); keepers_unreachable = the keepers the verifier could not reach; anchored[act id] = task 11's answer where the Terms name a record: the point of the record, a number, 'not anchored' or 'unchecked' (absent: not anchored); dissolved[root] = that a party agreement is dissolved (5.4), with the acts made for it shown before and after its dissolution (5.5.3); fillings = task 22's answer, the fillings that count; cmip_held = false where the verifier does not implement the condition's cMIP (5.4.2(g)); declaration_held = false where it does not hold the cMIP's declaration (the frame, §5); gone = parties gone for good (a fact outside the acts, which no verifier sees: it changes no answer and is written so that the stated cost of 5.4.2 can be read).",
   "ask": "{of: root}: Do these acts meet the ending condition of the agreement whose root this is (task 21)? The verifier assembles the attempts of 5.4.2(a), says what it left out and why, puts each attempt to the condition alone, and orders the attempts that meet it by 5.4.5. Whether the agreement is dissolved is 5.4.3's and is not asked: the condition met is not yet dissolved.",
-  "expect": "checked_under (this cMIP, by its working name, or the default where the socket is empty); left_out: what the verifier left out under 5.4.2(a), each with its reason and rule; not_put: a pointer not put to the condition, with the rule (5.4.4); attempts: for each attempt, by the id of the Terms carrying the pointer or 'statements' for the Statements read together, the answer in the frame's words, its qualifier (null, as shown or as anchored), the rule it names, the names whose signatures were counted, and where the answer is an absence what is lacking (the default: the parties lacking; a cMIP: how many short, and rule_ground where the pointer's own Terms rule it out); beneath: the verifier's ordering of the attempts (5.4.5), the grammar's and never the condition's; terms: where the Terms are invalid under 5.9.4; rests_on_keepers: how many keepers the answers under Terms that name keepers rest on, and which (5.9.3); fillings_not_reached: the fillings no answer reaches (5.11.4)."
+  "expect": "checked_under (this cMIP, by its working name, or the default where the socket is empty); left_out: what the verifier left out under 5.4.2(a), each with its reason and rule; not_put: an attempt not put to the condition, with the rule and, where given, why: a pointer whose Terms are not shown complete (5.4.4), or whose own Terms act is left out (5.4.2(a), with 5.9.2 or 5.9.5); attempts: for each attempt, by the id of the Terms carrying the pointer or 'statements' for the Statements read together, the answer in the frame's words, its qualifier (null, as shown or as anchored), the rule it names, the names whose signatures were counted, and where the answer is an absence what is lacking (the default: the parties lacking; a cMIP: how many short, and rule_ground where the pointer's own Terms rule it out); beneath: the verifier's ordering of the attempts (5.4.5), the grammar's and never the condition's; terms: where the Terms are invalid under the frame's §6 (INFERRED); rests_on_keepers: how many keepers the answers under Terms that name keepers rest on, and which (5.9.3); fillings_not_reached: the fillings no answer reaches (5.11.4).",
+  "rules": "Beside each expectation, `rules`: every rule that fires on the path to these answers, no more and no fewer; the checker compares them both ways (a rule tagged and not applied, a rule applied and not tagged)."
  },
  "cases": [
   {
@@ -51,7 +52,12 @@
    "from_draft_1": "MJ-01",
    "rules": [
     "MJ-R2",
-    "MJ-R7"
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
    ],
    "about": "Three known parties; a majority is two. Ana and Ben sign the new Terms.",
    "acts": [
@@ -137,9 +143,13 @@
    "from_draft_1": "MJ-02",
    "rules": [
     "MJ-R2",
-    "MJ-R9"
+    "MJ-R9",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.5.1",
+    "5.4.5"
    ],
-   "about": "Four known parties; two is a half, a tie, no majority: three are needed. Ana and Ben sign; the new Terms name Cy too, who may still assent. Not valid, naming this cMIP: these acts do not meet it; the deal is not dissolved, as shown.",
+   "about": "Four known parties; two is a half, a tie, no majority: three are needed. Ana and Ben sign (the completion of T2 answers valid: a completion cMIP asking two); the new Terms name Cy too, who may still assent. Not valid, naming this cMIP: these acts do not meet it; the deal is not dissolved, as shown.",
    "acts": [
     {
      "id": "R",
@@ -200,6 +210,11 @@
      "previous": []
     }
    ],
+   "given": {
+    "completion": {
+     "T2": "valid"
+    }
+   },
    "ask": {
     "of": "R"
    },
@@ -228,7 +243,13 @@
    "id": "MJ-03",
    "from_draft_1": "MJ-03",
    "rules": [
-    "MJ-R7"
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Four known parties; Ana, Ben and Cy sign: three of four.",
    "acts": [
@@ -329,7 +350,13 @@
    "from_draft_1": "MJ-04",
    "rules": [
     "MJ-R9",
-    "MJ-R10"
+    "MJ-R10",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Four known parties; the new Terms name Ana and Ben alone: they can never gather three. Not valid, with the ground that no later assent to these Terms can meet it (MJ-R10).",
    "acts": [
@@ -419,7 +446,11 @@
    "from_draft_1": "MJ-05",
    "rules": [
     "MJ-R7",
-    "5.11.4"
+    "5.11.4",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "An offer: one known party, the seller Ana, and a spot Dana fills. A majority of one is one. Ana meets it by a Statement of a kind that would dissolve; the answer reaches nothing of Dana's filling (5.11.4).",
    "acts": [
@@ -501,7 +532,11 @@
    "id": "MJ-06",
    "from_draft_1": "MJ-06",
    "rules": [
-    "MJ-R9"
+    "MJ-R9",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Two known parties; a majority of two is two. Ana alone signs an ending Statement: not valid.",
    "acts": [
@@ -571,7 +606,12 @@
    "from_draft_1": "MJ-07",
    "rules": [
     "MJ-R9",
-    "5.11.4"
+    "5.11.4",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Three known parties and a spot Dana fills: n stays three; Ana and Dana sign ending Statements; Dana, a filling's holder, is never counted (5.4.4, 5.11.4).",
    "acts": [
@@ -670,7 +710,13 @@
    "id": "MJ-08",
    "from_draft_1": "MJ-08",
    "rules": [
-    "MJ-R7"
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.3.2",
+    "MJ-R1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Ben, a known party, also fills the deal's spot: he stays a known party, counted once (5.3.2). Ana and Ben sign: two of three.",
    "acts": [
@@ -768,7 +814,13 @@
    "from_draft_1": "MJ-09",
    "report_line": 13,
    "rules": [
-    "MJ-R7"
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "The band and the venue, three parties (the venue, its manager Ben, the band agr-x); the band is dissolved and signs no more; the venue and Ben are two of three. The cost the default states (EK-08), avoided.",
    "acts": [
@@ -877,7 +929,13 @@
    "rules": [
     "MJ-R7",
     "5.4.5",
-    "5.7.2"
+    "5.7.2",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.8.3"
    ],
    "about": "Two pointers by two majorities sharing Ben, T2 (Ana, Ben) and T3 (Cy, Ben), neither naming the other: each alone is valid; a fork of the dissolution (5.7.2), the verifier's, never this cMIP's.",
    "acts": [
@@ -1003,7 +1061,13 @@
    "from_draft_1": "MJ-11",
    "rules": [
     "MJ-R7",
-    "5.4.5"
+    "5.4.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.8.3"
    ],
    "about": "The same two pointers, T3's acts relying on T2's: each alone is valid; beneath, T2 dissolves and T3 counts for nothing (5.4.5).",
    "acts": [
@@ -1136,7 +1200,11 @@
    "from_draft_1": "MJ-12",
    "rules": [
     "MJ-R9",
-    "5.6.2"
+    "5.6.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Ben's line in the agreement forks (two acts carrying []), one his ending Statement; the fork is not resolved: left out by the verifier (5.6.2). Not valid.",
    "acts": [
@@ -1238,7 +1306,12 @@
    "from_draft_1": "MJ-13",
    "rules": [
     "MJ-R9",
-    "5.9.2"
+    "5.9.2",
+    "5.4.2(a)",
+    "5.9.3",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Cy's ending Statement is at none of the keepers the agreement names: left out (5.9.2). The answer rests on one keeper, and names it (5.9.3).",
    "acts": [
@@ -1339,7 +1412,11 @@
    "id": "MJ-14",
    "from_draft_1": "MJ-14",
    "rules": [
-    "MJ-R11"
+    "MJ-R11",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Ana and Cy sign Statements of a kind whose cMIP the verifier does not hold: unchecked (task 23).",
    "acts": [
@@ -1412,9 +1489,10 @@
    "id": "MJ-15",
    "from_draft_1": "MJ-15",
    "rules": [
-    "MJ-R3"
+    "MJ-R3",
+    "the frame, §6"
    ],
-   "about": "Parameters out of form: this cMIP takes none, and the socket holds a k. The Terms do not supply what the cMIP needs, no parameters: invalid, naming the need and this cMIP (5.9.4; INFERRED, the session's reading). Changed from draft 1 (not valid for every ending).",
+   "about": "Parameters out of form: this cMIP takes none, and the socket holds a k. A socket names its cMIP \"with the parameters that cMIP takes\" (the frame, §6), and this one does not: the Terms are invalid, naming what is asked, no parameters, and this cMIP (INFERRED, DubLaw's reading; not 5.9.4, which speaks of a need the Terms do not supply). Changed from draft 1 (not valid for every ending).",
    "acts": [
     {
      "id": "R",
@@ -1478,7 +1556,7 @@
     "checked_under": "ending-majority-known-parties",
     "terms": {
      "answer": "invalid",
-     "rule": "5.9.4"
+     "rule": "the frame, §6"
     },
     "left_out": [],
     "attempts": {}
@@ -1566,7 +1644,13 @@
    "from_draft_1": "MJ-18 (re-expressed: the agent is a mandate, an agreement as a party)",
    "rules": [
     "MJ-R7",
-    "5.12.2"
+    "5.12.2",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Eve assents to the new Terms for the mandate agr-p (Ben and Eve), the deal's party, under a power of sort assent whose cMIP answers valid: it counts in agr-p's name (5.12.2). `for` names an agreement, never a signer.",
    "acts": [
@@ -1685,7 +1769,11 @@
    "from_draft_1": "MJ-19 (re-expressed: a mandate)",
    "rules": [
     "MJ-R11",
-    "5.12.2"
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Eve signs an ending Statement for agr-p; the power's cMIP gives no answer the verifier holds: unchecked.",
    "acts": [
@@ -1791,7 +1879,13 @@
    "id": "MJ-20",
    "from_draft_1": "MJ-20",
    "rules": [
-    "MJ-R9"
+    "MJ-R9",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.3.2",
+    "MJ-R1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "One who is no party signs an ending Statement beside Ana: no known party, counted for nothing (5.3.2). Not valid.",
    "acts": [
@@ -1875,7 +1969,13 @@
    "from_draft_1": "MJ-21",
    "rules": [
     "MJ-R7",
-    "5.7.3"
+    "5.7.3",
+    "5.4.2(a)",
+    "5.6.2",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5",
+    "5.8.3"
    ],
    "about": "Ben forks his line after the ending (his second act relies on both ending Statements): the fork does not reach back (5.7.3).",
    "acts": [
@@ -1976,7 +2076,11 @@
    "from_draft_1": "MJ-22",
    "rules": [
     "MJ-R7",
-    "5.12.2"
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Two known parties, Ana and the agreement agr-x: both needed; agr-x signs its ending Statement by both its signers, one signing (5.12.2).",
    "acts": [
@@ -2086,7 +2190,11 @@
   {
    "id": "MJ-23",
    "rules": [
-    "MJ-R7"
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "THE COST AVOIDED: Cy is gone for good (a fact no verifier sees); a majority of three is two, and Ana and Ben meet it. Under the default the deal could never be dissolved (EK-25).",
    "acts": [
@@ -2172,7 +2280,11 @@
   {
    "id": "MJ-24",
    "rules": [
-    "MJ-R9"
+    "MJ-R9",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "WHAT IT CANNOT AVOID: Ben and Cy are both gone for good; fewer than a majority remain, and n is read from the bytes and never shrinks. Ana alone can never meet two of three: not valid for every attempt, for good.",
    "acts": [
@@ -2248,10 +2360,15 @@
    "id": "MJ-25",
    "rules": [
     "MJ-R7",
-    "MJ-R9",
-    "5.9.5"
+    "5.9.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
-   "about": "The deal names a record; T2 and the assent to it are anchored, T3's acts are not: left out, as unanchored (5.9.5). T2 is valid, as anchored; T3, with nothing left to count, not valid.",
+   "about": "The deal names a record; T2 and the assent to it are anchored, T3's acts are not: left out, as unanchored (5.9.5), the Terms act that carries the pointer among them, so nothing of T3 is put (5.4.2(a); MJ-R6). T2 alone is put, and is valid, as anchored.",
    "acts": [
     {
      "id": "R",
@@ -2359,6 +2476,12 @@
       "rule": "5.9.5"
      }
     ],
+    "not_put": {
+     "T3": {
+      "rule": "5.4.2(a), 5.9.5",
+      "why": "the Terms act that carries the pointer is left out, not anchored to the record the Terms name: nothing of the attempt is put"
+     }
+    },
     "attempts": {
      "T2": {
       "answer": "valid",
@@ -2368,13 +2491,6 @@
        "test-ana",
        "test-ben"
       ]
-     },
-     "T3": {
-      "answer": "not valid",
-      "qualifier": null,
-      "rule": "MJ-R9",
-      "names": [],
-      "short": 2
      }
     },
     "beneath": {
@@ -2388,7 +2504,13 @@
    "id": "MJ-26",
    "rules": [
     "MJ-R7",
-    "5.4.5"
+    "5.4.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.9.5",
+    "5.5.1",
+    "MJ-R2"
    ],
    "about": "The deal names a record; two pointers both anchored and both met: the record orders them, the one anchored first dissolves (5.4.5). Each alone is valid, as anchored.",
    "acts": [
@@ -2523,7 +2645,12 @@
    "id": "MJ-27",
    "rules": [
     "MJ-R9",
-    "5.9.2"
+    "5.9.2",
+    "5.4.2(a)",
+    "5.9.3",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Two keepers, the keepers' socket empty: every keeper named (5.9.3). Cy's ending Statement is at one of the two: not valid at the keepers, left out (5.9.2). The answer rests on two keepers, and names them.",
    "acts": [
@@ -2626,7 +2753,11 @@
    "id": "MJ-28",
    "rules": [
     "MJ-R9",
-    "5.12.2"
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "agr-x's two signers each make an ending Statement for it, but not one signing: Xb's carries a content Xa's lacks (field 3). agr-x is not shown to have signed (5.12.2). Not valid.",
    "acts": [
@@ -2737,7 +2868,11 @@
    "id": "MJ-29",
    "rules": [
     "MJ-R7",
-    "5.12.2"
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "agr-x signs its ending Statement through a power of the kind's sort, Xa alone, the power's cMIP answering valid (5.12.2).",
    "acts": [
@@ -2845,7 +2980,11 @@
    "id": "MJ-30",
    "rules": [
     "MJ-R7",
-    "5.7.4"
+    "5.7.4",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Ben's line forks and Ben resolves it by a resolve of his line naming both tips and continuing his ending Statement (5.7.4): the continued act counts.",
    "acts": [
@@ -2955,7 +3094,12 @@
    "rules": [
     "MJ-R9",
     "MJ-R10",
-    "5.4.4"
+    "5.4.4",
+    "5.4.2(a)",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
    ],
    "about": "Ana's new Terms carry the pointer and a spot; Cy, a known party of the deal, fills that spot by her assent. A filling is no signer of the pointer (5.4.4): the Terms name Ana alone among the known parties, fewer than a majority of three. Not valid, with the ground that no later assent to them can meet it (MJ-R10).",
    "acts": [
@@ -3038,6 +3182,122 @@
       "rule": "MJ-R9",
       "names": [
        "test-ana"
+      ],
+      "short": 1,
+      "rule_ground": "MJ-R10"
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-32",
+   "rules": [
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.9.5",
+    "5.5.1",
+    "MJ-R2",
+    "MJ-R9",
+    "MJ-R10",
+    "5.4.5"
+   ],
+   "about": "The deal names a record; a majority of three is two. Ana signs new Terms naming her alone, Ben signs others naming him alone, both pointing to the deal, all anchored. A majority is met only by adding the two, and signatures on two attempts never add up: each closing pointer is \"one attempt, read alone\" (5.4.2(a); MJ-R4). Each is not valid, as anchored, naming this cMIP, one short, with the ground that no later assent to its Terms can meet it (MJ-R10). The deal is not dissolved, as anchored.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     },
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 3,
+     "T3": 4
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not valid",
+      "qualifier": "as anchored",
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1,
+      "rule_ground": "MJ-R10"
+     },
+     "T3": {
+      "answer": "not valid",
+      "qualifier": "as anchored",
+      "rule": "MJ-R9",
+      "names": [
+       "test-ben"
       ],
       "short": 1,
       "rule_ground": "MJ-R10"

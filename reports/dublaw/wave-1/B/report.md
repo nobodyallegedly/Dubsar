@@ -329,3 +329,110 @@ It changed nothing in MOR's repository; it did not touch `reports/dublaw/wave-4/
 - **For the MOR lead, through the Dubsar Suite lead** (§9): F9 and F10 go as readings to confirm, not as findings: 5.4.5's "anchored to it" is the old Terms' record, and 5.4.4's "wherever the new Terms are kept" is said of keepers only, so the letter gives the asymmetry the session read; F12 (5.4.2(c)'s "as shown" with no "as anchored") goes as a one-word wording note; F13 (5.3.2, a signer-party who also fills a spot) as a wording note; F14 is not a finding. The suite note on 3.9am (§9 of the default read) goes to the MOR lead for the suite's rewrite.
 - **Not final.** No stranger's read yet; the lead reads first.
 
+---
+
+## The answers pass, 30 December 2026
+
+*A session's, for DubLaw: its answers to the stranger's read (`answers-to-the-read.md`) placed in the three texts, their vectors and their checkers. The session's report and DubLaw's check above are the record and are not edited. Marks: TRACED, COUNTED, INFERRED, as the texts use them. Author: Nobody, allegedly.*
+
+**In plain words.** The fourteen items the answers give to this pass are placed, with the two sentences a signer could misread. The three checkers pass, 108 cases of 108. No rule is added: MJ-R3 has a new ground, and R4, R6 and R9 of both cMIPs each gain the sentence or clause the answers ask for. In three cases a second pointer that never reached the record is now "not put"; before, it was given an answer. The checker no longer assumes that new Terms are complete, and a case now fails if the checker applied a rule its tags do not name. One thing found on the way needs DubLaw's eye first (question 1, below): the checker counts forks that the core says are none.
+
+### The ground
+
+- The core: `docs/mir/next/MIR.md` at MOR main `f9875d9f`, SHA-256 `b863dcd44e0caad240139f3459d5739c9e9fd5dcc69c0e406f1e174a38371a82`, computed by the session and equal to the one the texts name. A draft, not pinned.
+- The branch at `fa425a1`. The read (`claude/dublaw-w1-b-read`, `ec57505`) read whole, then the answers.
+
+### The counts, before and after (COUNTED)
+
+| Text | Before (`fa425a1`) | After | Words before | Words after |
+|---|---|---|---|---|
+| the default | 32 of 32, exit 0 | 33 of 33, exit 0 | not shown 12, unchecked 2, valid 20 | not shown 13, unchecked 2, valid 20 |
+| k of n | 43 of 43, exit 0 | 44 of 44, exit 0 | invalid 2, not shown 1, not valid 12, unchecked 4, valid 26 | invalid 2, not shown 1, not valid 13, unchecked 4, valid 26 |
+| the majority | 30 of 30, exit 0 | 31 of 31, exit 0 | invalid 1, not valid 12, unchecked 2, valid 18 | invalid 1, not valid 13, unchecked 2, valid 18 |
+
+In each file the same two steps move the words: one attempt goes from answered to not put, and the new case adds two.
+
+The rules applied, by number of cases. Before, only what the old checker recorded; after, the whole path:
+
+```
+before
+the default   5.11.4 1, 5.12.2 8, 5.4.2(a) 30, 5.4.2(e) 29, 5.4.2(g) 1, 5.4.4 2, 5.4.5 6, 5.5.1 29, 5.5.3 1, 5.6.2 2, 5.7.2 1, 5.7.3 1, 5.7.4 1, 5.8.3 1, 5.9.2 2, 5.9.5 2, KN-R2 1, KN-R7 1, the frame, §5 2
+k of n        5.11.4 2, 5.12.2 8, 5.4.2(a) 39, 5.4.2(e) 1, 5.4.2(g) 1, 5.4.4 3, 5.4.5 8, 5.5.1 36, 5.6.2 2, 5.7.2 2, 5.7.3 1, 5.7.4 1, 5.8.3 1, 5.9.2 2, 5.9.5 1, KN-R1 1, KN-R10 2, KN-R11 3, KN-R2 38, KN-R3 3, KN-R7 21, KN-R9 12
+the majority  5.11.4 2, 5.12.2 5, 5.4.2(a) 28, 5.4.2(g) 1, 5.4.4 1, 5.4.5 5, 5.5.1 28, 5.6.2 2, 5.7.2 1, 5.7.3 1, 5.7.4 1, 5.9.2 2, 5.9.5 1, MJ-R10 2, MJ-R11 2, MJ-R2 28, MJ-R3 1, MJ-R7 15, MJ-R9 12
+after
+the default   5.11.4 1, 5.12.2 8, 5.3.1 13, 5.3.2 1, 5.4.2(a) 31, 5.4.2(e) 31, 5.4.2(g) 1, 5.4.4 15, 5.4.5 31, 5.5.1 30, 5.5.3 1, 5.6.2 2, 5.7.2 1, 5.7.3 1, 5.7.4 1, 5.8.3 4, 5.9.2 3, 5.9.3 3, 5.9.5 4, KN-R2 1, KN-R7 1, the frame, §5 2
+k of n        5.11.4 2, 5.12.2 8, 5.3.1 21, 5.4.2(a) 40, 5.4.2(e) 1, 5.4.2(g) 1, 5.4.4 23, 5.4.5 40, 5.5.1 37, 5.6.2 2, 5.7.2 2, 5.7.3 1, 5.7.4 1, 5.8.3 5, 5.9.2 3, 5.9.3 5, 5.9.4 3, 5.9.5 3, KN-R1 2, KN-R10 3, KN-R11 3, KN-R2 36, KN-R3 3, KN-R7 21, KN-R9 12
+the majority  5.11.4 2, 5.12.2 5, 5.3.1 11, 5.3.2 2, 5.4.2(a) 29, 5.4.2(g) 1, 5.4.4 12, 5.4.5 29, 5.5.1 29, 5.6.2 2, 5.7.2 1, 5.7.3 1, 5.7.4 1, 5.8.3 3, 5.9.2 2, 5.9.3 2, 5.9.5 3, MJ-R1 3, MJ-R10 3, MJ-R11 2, MJ-R2 29, MJ-R3 1, MJ-R7 15, MJ-R9 12, the frame, §6 1
+```
+
+The tags in the vectors go from 191 to 665. Under the new checker the vectors as they stood at `fa425a1` pass in 3 cases of 105: every one of the other 102 has a rule applied that no tag named. A count says applied, never works.
+
+### Each item, and where
+
+Lines are the files' own after this pass. "Checker" is `tools/dublaw/wave-1/endings/_shared/endings-by-signatures.mjs`; "vectors" is the text's file under `vectors/`.
+
+| Item | What was done | Where |
+|---|---|---|
+| 1 | MJ-02 is given the completion `{T2: "valid"}`, with EK-02's note. Where a case gives none, the checker applies 5.3.1's default from the assents held and its path says 5.3.1; where the socket names a cMIP, it answers unchecked and does not put the attempt. One sentence in each text | majority's vectors l.152, 213-214; `model.given`, l.44 of each file; checker l.25-30, 218-244, 376-384; default l.130; k of n l.131; majority l.124 |
+| 2 | T3 of EK-28, KN-40 and MJ-25 is "not put (5.4.2(a), 5.9.5)", with its why. The checker treats "not anchored" as it treats "not at the keepers". One sentence in R6 of each cMIP, word for word the same, and one in the default read's §3 | default's vectors l.2789; k of n's l.3958, 4073; majority's l.2371, 2479; `model.expect`, l.46 of each; checker l.156-170, 369-375, 387-392; default l.52, 102; k of n l.70, 171; majority l.63, 151 |
+| 3 | Not valid carries "as anchored" where the Terms name a record, nothing where they do not. In F11 the misquotation of the form is struck and the frame's §5 quoted | checker l.414; k of n l.80, 210; majority l.73 |
+| 4 | MJ-R3 rests on the frame's §6, INFERRED; the question for the MOR lead is noted in §11, F3. KN-R3 keeps 5.9.4 | majority l.30, 51, 71, 79, 142, 162, 174; its vectors l.8, 44, 46, 1495, 1557-1561; checker l.51-54, 61, 63 |
+| 6 | The quotation that was not the rewrite's is gone; the frame's §6 is quoted | k of n l.52; majority l.45; `stand-ins.md` l.42 |
+| 8 | His three lines of 29 December cited to Dubsar's `docs/decisions.md`, by the entry's heading | default l.19; k of n l.17; majority l.17 |
+| 9 | Sixteen ledger line numbers replaced by the entry's heading and date: five in each text, one more in the majority's F1 | default l.7, 19; k of n l.7, 17; majority l.7, 17, 172 |
+| 10 | The suite's commit stands four times in the three texts, each `c894ab4c`, as `PINS.md` l.31 has it. No mismatch; `c894ac4c` in none | default l.136; k of n l.26, 186; majority l.166 |
+| 11 | The box first, the built-on line under it | l.3-11 of each text |
+| 12 | KN-04 named as friction, with DubLaw's lean, INFERRED. Nothing sent | k of n l.192; its vectors l.350 |
+| 13 | EK-35, KN-47, MJ-32: one signature on each of two pointers, met only by adding them. R4 cites 5.4.2(a)'s "one attempt, read alone" | default's vectors l.3417-3525; k of n's l.4815-4937; majority's l.3196-3311; default l.51, 109, 111; k of n l.68, 178, 182; majority l.61, 158, 162 |
+| 14 | KN-44's note without the drafting residue | k of n's vectors l.4456 |
+| 15 | The checker records the path and compares it with the tags both ways; `why`, `lacking` and `left_out` compared where given; the first lines of each checker say what is and is not compared; the sentence on the checker in each text | checker l.5-23, 104-106, 475-501, 503-531; l.2-9 of each `check.mjs`; `rules` of every case, and `model.rules`, l.47 of each vectors file; default l.73, 77-109, 132; k of n l.131, 135-178, 180; majority l.124, 128-158, 160 |
+| 16 | Unchecked is the verifier's in all three, naming the default or the cMIP | default l.63, 67, 69, 92, 105; k of n l.86; majority l.79; checker l.403 |
+| 3.12 | "take more than half"; "a person is never shown the bytes' positions" | majority l.109; k of n l.37 |
+
+The blocks "Beneath" of the two cMIPs, and their R11, are still word for word the same, prefix apart (§4.4's commands, rerun). Each table row's answer, order and rules were compared by script with the checker's output: 108 of 108 agree.
+
+### Choices, where an answer left one
+
+1. **The head's order.** The line "Answers … placed" stands directly under the title, as the task says; then the box; then the built-on line.
+2. **Item 1's sentence in the default read** is in its §8: its vectors section is §8, not §9.
+3. **A completion given as "unchecked"** is treated as item 1 treats one whose cMIP gives no answer: not put, the question unchecked.
+4. **"None of whose acts remain"** (item 2) is applied to the Statements too: if every one is left out, the attempt is not put.
+5. **The three new cases name a record.** With T3 of KN-40 and MJ-25 no longer put, no other case would hold item 3's "as anchored" on not valid. KN-47 and MJ-32 do.
+6. **R9 of both cMIPs** gains the clause on the qualifier that R7 already had, so that item 3 stands in the rule and not in F11 alone.
+7. **The majority where the declaration is not held** is unchecked on the frame's §5, since item 4 keeps 5.9.4 for k of n.
+8. **What "fired" means** (item 15). A rule is recorded where its own condition holds and something of the answer comes from it; a check that passes and changes nothing is not. The checker's first lines say so. The tags were written by hand on that criterion before the new checker first ran, and all matched. One session wrote both: that shows they agree, not that the criterion is right.
+9. **Unchecked under the default** reads "unchecked, by default" in the table and in the checker's output (EK-18, EK-31).
+10. **The two COUNTED lines** (k of n l.180, majority l.160) are rewritten from the run. Before, k of n's claimed 5.5.3 and the majority's MJ-R1, which no case of theirs had applied by the count. MJ-R1 now is, in three; 5.5.3 is applied in EK-08 only, and both texts say so.
+
+### The plants
+
+In copies outside the repository; nothing of them is in it.
+
+| Planted in the vectors | What the checker said |
+|---|---|
+| KN-02's T3 "valid"; KN-22's order "by knots" | exit 1, 42 of 44: `attempt T3.answer: got "not valid", expected "valid"`; `beneath.order: got "fork", expected "by knots"` |
+| EK-35's `lacking` test-ana; EK-28's `why` "not at the keepers" | exit 1, 31 of 33: `attempt T2.lacking: got ["test-ben"], expected ["test-ana"]`; `left_out T3.why: got "not anchored to the record the Terms name", expected "not at the keepers"` |
+| MJ-32's qualifier none; MJ-15's rule 5.9.4 | exit 1, 29 of 31: `attempt T3.qualifier: got "as anchored", expected null`; `terms.rule: got "the frame, §6", expected "5.9.4"` |
+| MJ-06, the right word with a wrong rule | exit 1, 30 of 31: `attempt statements.rule: got "MJ-R9", expected "MJ-R10"` |
+| **KN-06, the tag 5.3.1 taken away** | exit 1, 43 of 44: `rules applied but not tagged: 5.3.1` |
+| EK-04, a tag 5.7.4 added | exit 1, 32 of 33: `rules tagged but not applied: 5.7.4` |
+
+The other way round, an old or wrong line put into a copy of the checker, and the cases that notice: a completion not given taken as valid, 45; a pointer's Terms act asked at its keepers only, EK-28, KN-40 and MJ-25; not valid with no qualifier, KN-47 and MJ-32; the majority on 5.9.4, MJ-15; signatures added across attempts, 12, the three new cases among them; no fork ever left out, 6; the guard on a filling's `role` removed, **none** (question 4).
+
+### Found, not foreseen by the answers: questions for DubLaw
+
+Nothing below is changed.
+
+1. **The checker counts forks the core does not.** 5.6.2: "An act not at the keepers makes no fork (rule 5.9.2), and an unreachable keeper leaves the question unchecked"; 5.7.2: "an act not anchored where the Terms name a record is no tip, and two anchored acts are no fork (rule 5.9.5)". The checker reads a fork over every act it holds of the agreement (l.191-210), wherever those acts stand; so it did at `fa425a1`. Four variants of KN-17, run by hand: the rival act at no keeper; not anchored; both acts anchored; and its keeper out of reach. In all four the checker leaves out Ben's Statement and answers not valid. By the words above, it counts in the first three (valid) and the fourth is unchecked. No case holds any of the four, so no count above moves, and R6 (b) of the two cMIPs does not say it either. The new default of 5.3.1 reads forks the same way. Are the exceptions to go into the checker and R6, with a case each?
+2. **The agreement's own Terms, beyond KN-04.** EK-31 and KN-16 put a keeper out of reach and mark the Statements unchecked, but not the agreement's own Terms. The checker never reads where those stand, and its first lines now say so. If the letter of 5.9.2 holds against DubLaw's lean, every answer under Terms whose keeper is out of reach is unchecked, whatever its own acts show, and KN-04 is one of them. Should the finding for the MOR lead say so?
+3. **R11 against items 1 and 4.** MJ-R11 still cites 5.9.4 for a declaration not held, where MJ-R3 now cites the frame's §5; and both R11 list "the completion of a pointer's Terms" among what a count needs, though such a pointer is no longer put to the count. R11 is the same words in both cMIPs, so it is left. Should it be reworded in both?
+4. **KN-44 reaches its word by another road than its note.** Xb's act fills a spot, so 5.4.4 sets it aside before any payload is compared; agr-x is then short of one signer's act (5.12.2). The comparison of payloads its note describes is held by EK-26 and MJ-28. For the same reason no case notices if the guard on `role` goes: KN-44 then gets to the same word by its payloads, and in KN-34, EK-33 and MJ-31 the guard on the spot's holder gives the same answer. Should KN-44 be redrawn?
+5. **Four routes no case holds**, each run by hand and answered as the answers ask: new Terms whose completion socket names a cMIP that gives no answer; a pointer's Terms act not at its keepers; every Statement left out; new Terms that carry `for` (5.12.1). Should they be cases?
+6. **The record's heading.** The answers' item 8 names an entry "Dubsar has centre stage". Those words are in the title of the commit that placed his line of 17:25 (`d9212e9`); the record itself has the heading "29 December 2026, 17:18: the rewrite is the text to read", and the texts cite that.
+7. **Small, seen and left.** In k of n's §10 the row of KN-02 (l.191) has three cells for four columns. The built-on line names four rules the edits touch, the answers' item 7 three. `stand-ins.md` l.42 had the words without quotation marks, so there were none to take away.
+
+### Not done
+
+No bytes and no vectors with bytes. Nothing sent to the MOR lead: item 12's finding, item 4's question and the two wording notes are DubLaw's to send. MOR's repository, `docs/`, `answers-to-the-read.md`, `reports/dublaw/wave-1/C4/` and `reports/dublaw/wave-1/B/stranger/` untouched. Nothing merged; draft 2 stays draft 2. Before the push the whole diff was read for private keys, signing words, addresses, ports and personal names: none appears. To rerun, from the repository root: `node tools/dublaw/wave-1/endings/<text>/check.mjs`, for the three texts.
+
+*Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*
