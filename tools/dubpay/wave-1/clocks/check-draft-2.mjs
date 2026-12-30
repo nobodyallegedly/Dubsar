@@ -10,7 +10,7 @@
 // would find in the bytes), a header chain is a list of test names the case hands, and a server's identity chain
 // is a list of the keys it bound. The two Modules serve task 11 (Anchoring, Agreements') through the cMIP, and
 // their proofs ride in the carrier the cMIP defines under task 23 (Kind). Built on the anchoring cMIP's draft 1
-// (claude/dubpay-w1-a-anchoring-cmip, ecedcf2), on the MIR's rewrite at MOR main 53c5ada3 (c8d255fd…): a draft
+// (claude/dubpay-w1-a-anchoring-cmip, ecedcf2), on the MIR's rewrite at MOR main dcde58a7 (f2360d96…): a draft
 // on a draft, not a frozen core. Plain Node 18 or later, no dependency. DubPay wave 1 C, 30 December 2026, from
 // check-draft-1.mjs (wave 1 B): its rules and mutants kept, the cases and readings of the answers of 30 December added.
 //
