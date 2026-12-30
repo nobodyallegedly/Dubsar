@@ -2,7 +2,7 @@
 
 *DubPay, wave 1 C, 30 December 2026. Built on the anchoring cMIP, draft 1 (claude/dubpay-w1-a-anchoring-cmip, ecedcf2), on the MIR's rewrite at MOR main `53c5ada31fed2136d60da058581f39497fc06b76`, `docs/mir/next/MIR.md`, sha256 `c8d255fd9848782c765c13bb2a15450d3828250774c212117e927869637d4fc2`: a draft on a draft, not a frozen core. Licence: CC BY 4.0 (`LICENSE-DOCS`); the checker MIT or Apache 2.0. Marks: TRACED (to a rule or a line), COUNTED (by a script that can be rerun), INFERRED (this session's). Nothing here is decided. For Nobody, allegedly, through DubPay's reread and the Dubsar Suite lead's.*
 
-**In plain words.** The two clock texts now carry the answers of 30 December. No rule is new, and no expected answer of the old vectors changed. Three things need a reader's eye, and each has a lean in §7: the core's text has been pinned at a later commit than the one these drafts name; the stamp act, now an act type of the clock's own, has its format only by pointing at an older draft; and one comparison in draft 3 had the core backwards, which this pass corrected.
+**In plain words.** The two clock texts now carry the answers of 30 December. No rule is new, and no expected answer of the old vectors changed. Two things need a reader's eye, each with a lean in §7: the stamp act, now an act type of the clock's own, has its format only by pointing at an older draft; and one comparison in draft 3 had the core backwards, which this pass corrected. The core's text has since been pinned at a later commit. Nothing the two texts cite changed there, and DubPay moves their ground line at its reread.
 
 ## 1. What was placed, answer by answer
 
@@ -25,7 +25,7 @@ In both texts the title line, the warning and the ground moved, part 15 opens wi
 
 **Where this session had to choose:**
 
-- **The ground.** The prompt fixes `53c5ada3`, "not pinned". Dubsar's `PINS.md` has since named `dcde58a7` (sha256 `f2360d96…`), pinned by the MOR lead at 12:42, and asks every Dub's text to name it. The prompt was followed. COUNTED: every rule of the rewrite that these files cite reads the same at both commits, and every passage the two texts quote is found at both.
+- **The ground.** The prompt fixes `53c5ada3`, "not pinned", and it was followed. Dubsar's `PINS.md` has since named `dcde58a7` (sha256 `f2360d96…`), pinned by the MOR lead at 12:42, and DubPay's note of the day moves these texts' ground line there at its reread (`reports/dubpay/money-pin-read-2026-12-30.md`, on main). COUNTED: every rule of the rewrite that the two texts, the stand-ins and the vectors cite reads the same at both commits, and every passage the two texts quote is found at both. One correction to that note's count: four lines of Agreements moved, not three, and none names a type number. They are the clauses of MOR's pull request 835, in rules 5.3.2, 5.4.2 and 5.9.4 and the table's row for invalid Terms. The two texts cite none of them.
 - **Rule T10's comparison with Identity.** Draft 3 called "every bound key counts" parallel to Identity's own default for acts, "which a rotation keeps unless it leaves them out". TRACED: Identity says the reverse. An act under a replaced key stays valid only where the rotation keeps it, and a sequence the rotation names no kept tip for is left out whole (Identity, rules 16 and 18). The MIR wins, so the line now says the Module is looser than Identity. The rule is untouched. S-B2 leaned on the same misreading and is kept as written, being fallen.
 - **Rule T10 under K4** (INFERRED). Where the server's chain no longer counts the chain act that bound a key, a stamp under that key is not entered, and 5.9.5 says what follows. This is rule T6 and 5.9.5 read together, and T28 is its case.
 - **Part 16, item 5 of the Bitcoin clock stays**, though the lead answered it: the lean left DubLaw to say whether its deadlines want the reach less the depth. DubLaw's read of 30 December supports the reach and does not say.
@@ -38,7 +38,7 @@ COUNTED, from a fresh copy:
 - `node tools/dubpay/wave-1/clocks/check-draft-2.mjs`: **56 cases, 56 match**; **70 mutants over 24 rules**; no reading left untold, no flipped expectation missed, exit 0. The first checker still prints its own 50 and 63.
 - **Kept and added.** All 50 case ids are kept and no expected answer changed; B14 and T14 only lose their INFERRED mark (answer 3). Added: B28, T24 to T28. T13, T06 and B08 already held the plain form of three of the cases asked for, so the new ones go further: the old key stamping at a time after the new key was in use (T24); a server that never rotated and ended (T25); a second act whose block is gone, with 5.9.5's sentence named as the verifier's next step (B28). T26 is the stamp act as a publication, and T27 the same act refused as a proof.
 - **From outside the checker.** Each of its 42 distinct mutants was forced on as the running rule, and each of the 56 expected answers was spoiled in turn: the checker failed every time.
-- **Citations.** `check-citations.mjs`, with the MIR at 53c5ada3 and draft 1, over the two texts, the stand-ins, the vectors and this report: **83 distinct citations, 83 found**. That script knows the Modules by the old drafts' file names and was not this session's to change, so it was given copies of the new texts under those names; run on the real names it misses the 24 B and T rules and nothing else. One citation its patterns do not catch, Development's rule 18 (part 14), was read by hand.
+- **Citations.** `check-citations.mjs`, with the MIR at 53c5ada3 and draft 1, over the two texts, the stand-ins, the vectors and this report: **87 distinct citations, 87 found**. That script knows the Modules by the old drafts' file names and was not this session's to change, so it was given copies of the new texts under those names; run on the real names it misses the 24 B and T rules and nothing else. One citation its patterns do not catch, Development's rule 18 (part 14), was read by hand.
 - **Quotations.** Every passage the two texts, S-B1 and S-B3 quote from the MIR, draft 1, the brief or MOR's record is found there word for word.
 
 A count says that the texts and the vectors agree, nothing more.
@@ -67,6 +67,7 @@ New:
 
 9. **Rules 17 and 21, an act anchored and then not.** A Module's not entered is read as "not yet anchored", which an act once anchored is not. Lean: the same answer, with draft 2 saying that it covers an act no longer anchored and that what rested on it is read again (5.9.5).
 10. **The keepers' lines** (already on the list): rule 5's last sentences, part 13's item 4, and rule 17's "a copy held from elsewhere than the keepers" fall (5.9.2; DubLaw's read, §3). Nothing in the Modules rests on them. COUNTED: the 45 passages of the rewrite that draft 1 quotes are unchanged at 53c5ada3 and at `dcde58a7`.
+11. **Parameters a Module does not take.** A record can carry parameters outside its Module's form, a network the Bitcoin clock does not number, and neither draft 1 (rules 11 and 18) nor the two Modules say what is then answered. The pinned text makes Terms invalid for parameters their cMIP does not take (5.9.4), but task 11's socket names a record and not a cMIP. Lean: not entered, as for a proof not in its form, and rule 11 to say so.
 
 ## 5. Findings for the MOR lead
 
@@ -84,12 +85,11 @@ One slip that needs no choice: rule T5's label joins two clauses of the brief as
 
 ## 7. Questions for the Dubsar Suite lead
 
-None was expected; three came up, the leans INFERRED.
+None was expected; two came up, the leans INFERRED.
 
-1. **Which ground should the texts name?** Lean: `dcde58a7`, moved at DubPay's reread. Nothing cited has changed, so only the ground lines move.
-2. **Where is the stamp act's format written?** Rule T3 gives it "in draft 2's form". A format is defined in the specification's own words (Development, rule 5), and an act is read by its own specification's format (Development, rule 2). Draft 2's form also holds only a time and act ids. It carries no signature and cannot hold a stamp over no act, so it does not give a reader the stamps the reach needs (rule T7), which was the reason given for keeping it (question 8). Lean: write the format in rule T3 at the next draft, each entry with its stamp's signature, and null allowed.
-3. **Does answer 6 stand, now that the comparison with Identity is corrected?** Lean: yes. K1 leaves it to the Module, and the reason given with the question stands: with the current key alone, the server's key-keeping becomes every agreement's risk.
+1. **Where is the stamp act's format written?** Rule T3 gives it "in draft 2's form". A format is defined in the specification's own words (Development, rule 5), and an act is read by its own specification's format (Development, rule 2). Draft 2's form also holds only a time and act ids. It carries no signature and cannot hold a stamp over no act, so it does not give a reader the stamps the reach needs (rule T7), which was the reason given for keeping it (question 8). Lean: write the format in rule T3 at the next draft, each entry with its stamp's signature, and null allowed.
+2. **Does answer 6 stand, now that the comparison with Identity is corrected?** Lean: yes. K1 leaves it to the Module, and the reason given with the question stands: with the current key alone, the server's key-keeping becomes every agreement's risk.
 
 ## 8. What remains for the texts' final
 
-The cMIP's draft 2, and both texts reread on it (S-B1 with it); the ground at the pin (question 1); the stamp act's format (question 2); DubLaw's word on the reach; the Opus read. After them the specification acts, the cMIP's first (S-B3). What the code half must build is wave 1 B's §7 as it stands, less the second check it kept for S-B2; its §8, for DubWeb, is unchanged.
+The cMIP's draft 2, and both texts reread on it (S-B1 with it); the ground line at the pin, at DubPay's reread; the stamp act's format (question 1); DubLaw's word on the reach; the Opus read. After them the specification acts, the cMIP's first (S-B3). What the code half must build is wave 1 B's §7 as it stands, less the second check it kept for S-B2; its §8, for DubWeb, is unchanged.
