@@ -8,7 +8,7 @@
 | C3 → C4 | the baker's and the buyer's contests on the rewrite, draft 4 | **given, 29 December, 17:55**, side by side with B (the lead's word of 17:48); **in**: Dubsar PR 97 (`claude/dublaw-w1-c4-contests`), 111 cases, checked by DubLaw at 19:20, F1 and Q1 struck |
 | B-read, C4-read | the stranger's reads of B and C4, one each | **given, 29 December, 19:40** (the lead's word of 19:01), Fable 5.1, the stranger told nothing of the sessions' reasoning, reading against the vectors and the rewrite at `f9875d9f` |
 | B-answers, C4-answers | the answers to the two reads placed in the texts, one session each | **given, 30 December, 07:40**, Opus 5.5 (a pass placing answers already given); the reads are in (PRs 101, 102), DubLaw's answers beside each text (`answers-to-the-read.md`); **in**: B at `beb7bde` (108 cases, 33/44/31, exit 0), C4 at `e41b4b0` (114 of 114, exit 0), rerun by DubLaw at 11:20; the passes' questions (seven and nine) answered by DubLaw at `23e5cf1` and `06057ca`, the next pass on each text to place them, at MOR main `0c80fb9c`, with his word of 30 December on keepers and records |
-| B-next, C4-next | the passes' answers and his word of 30 December placed, one session each | **held**: written when the lead's read of B and C4 is in; one pass per text per day, so not before 31 December |
+| B-next, C4-next | the scoping pass: the passes' answers and his word of 30 December placed, one session each; the last pass before each text is final (`docs/dubs/common.md`, Final: the stranger's read done, every disagreement answered, no second read by the lead's word of 11:24) | **held, written 30 December, 12:30**, below; given on 31 December at the earliest (one pass per text per day); the lead's read of B and C4 is in (11:24: checkers rerun, answers complete, diffs clean; "Final after the scoping pass each"; they merge under the rule for a final text, his word on drafts not needed). The MOR commit named in each is re-checked at giving: if the Agreements part has moved, DubLaw names the new commit and sha before the session runs |
 | the anchoring cMIP, DubLaw's reading | reading against DubLaw's deadlines | **done, 30 December, 12:05**: draft 1 is in (DubPay, Dubsar PR 103); DubLaw's reading note, `reports/dublaw/wave-1/anchoring-draft-1-read-2026-12-30.md` (PR 105): one thing to widen (rule 15's base of a span), two lines moved by his word of the morning, W1 repointed |
 
 The lead's condition of 17:48 on both sessions: each keeps its own stand-ins in one file under its own folder (`reports/dublaw/wave-1/B/stand-ins.md`, `reports/dublaw/wave-1/C4/stand-ins.md`) and writes nothing in the other's; DubLaw folds both into `reports/dublaw/stand-ins.md` when they are in, with the three shared stand-ins (F1, F2, the anchoring) named once. The anchoring stand-in says in one line what the brief will replace it with: a record named in Terms' `anchoring`, the proof a Statement of a kind the anchoring cMIP defines, answers as anchored. This file stays on its branch as a working file and merges with B's and C4's results.
@@ -389,6 +389,132 @@ WHAT TO WRITE
 - The two texts, with "Answers to the stranger's read placed, 30 December 2026 (answers-to-the-read.md)" under each title; draft 4 stays draft 4.
 - The vectors and the checker as above. Rerun: every case passes, exit 0; the four probes and the two built-in plants still caught; plant two more wrong expectations in a copy and show they are caught.
 - Appended to report.md, a section "The answers pass, 30 December 2026": the count before and after; each item with the files and lines touched; any place an answer left you a choice and which you took; anything you found that the answers did not foresee, as a question for DubLaw, not a change.
+
+WHERE, AND HOW
+
+Work on the branch claude/dublaw-w1-c4-contests itself; commit as the author "Nobody, allegedly" <nobody@invalid>; push to it (draft pull request 97 follows); never merge, never touch another branch, never write under reports/dublaw/wave-1/B/ or reports/dublaw/wave-1/C4/stranger/. Marks as the texts use them: TRACED, COUNTED, INFERRED. Before pushing, read the whole diff: no key, signing words, address, port or personal name; the author is "Nobody, allegedly". A count says applied, never works. End your reply with the commit and the pull request link; do not paste the texts. Not pushed is not delivered.
+
+WHAT NEVER HAPPENS
+
+No private key, signing words or key file; test identities only; no real money; no onion address, server address or port; nothing from the hosts' folders or the round's research copy; nothing changed in MOR's repository; no answer in words the frame does not list; nothing rested on the counter signature, a clock, `under`, a report block, a keeper's order or a witness act.
+```
+
+---
+
+## Prompt B-next: the scoping pass on the three endings (held; written 30 December 2026, 12:30; to be given on 31 December at the earliest)
+
+Environment: a cloud Code session on `nobodyallegedly/Dubsar`, a fresh clone of `main` with the branch `claude/dublaw-w1-b-endings` fetched and checked out (it continues that branch and draft pull request 96); `nobodyallegedly/MOR` cloned beside it, read only, at the commit named. Nothing on his Mac.
+Model: Opus 5.5 (a pass that places answers already given and his word already entered, by his guide of 2 December).
+
+```
+You are a session of DubLaw, the Dubsar Suite's window for Agreements, in the Dubsar repository. One task: the scoping pass on the three endings of wave 1, session B, on their own branch: place his word of 30 December on keepers and records, place DubLaw's answers to the last pass's seven questions, and rerun the checkers. You add no rule of your own; where an answer leaves you a choice, you take the one it leans to and say so in the report. This is the last pass before the lead reads the texts as final (docs/dubs/common.md, "Final": the stranger's read is done, every disagreement answered in writing, no second read); the texts keep their names, and whether they are final is the lead's to say.
+
+THE WISH, AND HIS WARNING
+
+The stint's wish, his words (Nobody, allegedly, 10 December 2026, MOR's ledger): "We’re working towards a final draft."
+
+His warning on Agreements, which every text keeps in its box: "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP"
+
+Of this round (29 December 2026, 17:28, Dubsar's docs/decisions.md): "Last round of building was instrumental in finding gaps and issues in the core. This will be more of that, all while getting ready for release."
+
+His words of 30 December, on which the first part of this pass rests (MOR's docs/mir/next/decided-edits.md, the two entries of 30 December): "Let’s take the order that makes most sense whatever that is"; "So what does the dead keeper stop?"; "Ok, change makes sense. Let’s see how it trickles down"; "Keeper as a shelf serves little purpose, no?"; "There is no obligation of a keeper, it is something that can be used. So the first makes more sense. / I a, just questioning the role of the keeper this morning".
+
+THE GROUND
+
+- The core text: MOR main 0c80fb9c, docs/mir/next/MIR.md, sha256 d41547fa5d12b9c2bd8da177eb36fb7fd10e9dd63cfccb10a30cb67cfe8859c2; compute, check, stop if it differs. Its Agreements part differs from f9875d9f, which the texts cite today, in nine lines and no other: §2's definition of "at the keepers"; 5.4.3; 5.4.4; the stated cost under 5.9.1; 5.9.2; 5.9.3 and its stated cost; 5.9.5; task 24's row. Read those nine at both commits before you touch a text (the two entries of decided-edits.md list the words). Not pinned; the texts say "built on a draft". You never edit MOR's repository.
+- The branch: claude/dublaw-w1-b-endings at 23e5cf1 (or later, if DubLaw has pushed since: take its head), under reports/dublaw/wave-1/B/: the three texts, stand-ins.md, vectors/ (33, 44, 31 cases), report.md (the session's record, DubLaw's check, "The answers pass, 30 December 2026"), answers-to-the-read.md (DubLaw's answers; its last section, "The answers pass's questions, answered", is your list of changes for the second part), and the checkers under tools/dublaw/wave-1/endings/.
+- Dubsar main: docs/dubs/common.md, docs/dubs/cmip-form.md (do not edit), PINS.md, docs/decisions.md.
+
+Run the three checkers once as they are, before you change anything: node tools/dublaw/wave-1/endings/<text>/check.mjs from the repository root; record the counts.
+
+PART ONE: HIS WORD OF 30 DECEMBER, PLACED
+
+1. The keeper is a gate only under Terms that name keepers and no record. In all three texts, every sentence that reads "at the keepers", "not shown at the keepers", "not valid at the keepers", "an act not at the keepers" or "naming how many keepers it rests on, and which" gains the scope "where the Terms name keepers and no record", in the words of 0c80fb9c; where the Terms name a record, an act counts once anchored to it, from any copy whose act id the record commits to, and the keepers condition nothing (5.9.5, 5.9.2). Every quotation of the nine lines above is re-quoted word for word from 0c80fb9c: the two stated costs, §2's definition, 5.9.2, 5.9.3, 5.9.5, task 24's row, 5.4.3's "where the Terms name keepers and no record, how many and which".
+2. The closing pointer against a dead keeper (5.4.4 at 0c80fb9c): the named agreement's Terms are read from any copy whose act id is the root the pointer names, the bytes being the proof, and its other acts as rules 5.9.2 and 5.9.5 say. KN-04 is no longer friction: its expectation becomes the text's (the pointer, complete, is put to the named agreement's condition; the keepers the named Terms name are not asked for the new Terms; a keeper that no longer relays does not stop it); the k-of-n text's §10 entry and the case's note say it is settled, TRACED to 5.4.4 and to the ledger's entry ("DubLaw's answers to the strangers' reads: the closing pointer against a dead keeper", 30 December). The same for any sentence of the default read or the majority text that still reads 5.4.4's old words.
+3. The checker, tools/dublaw/wave-1/endings/_shared/endings-by-signatures.mjs: the keeper test runs only where the Terms name keepers and no record; where the Terms name a record, counting is by the anchoring alone, and the trace says that the keepers condition nothing. The answers' "naming how many keepers" is printed only in the first case.
+4. Two cases in each of the three files: (a) Terms naming keepers and a record, an act of the attempt anchored and at none of the keepers: it counts, the attempt is read as the record shows it, as anchored; (b) the same Terms, an act at the keepers and not anchored: not put (5.9.5). The expectations carry the rule and the qualifier as the texts now say.
+5. The built-on line under the warning box, in all three texts: "Checked by DubLaw on <the date you run> against the rewrite at MOR main 0c80fb9c (sha256 d41547fa5d12b9c2bd8da177eb36fb7fd10e9dd63cfccb10a30cb67cfe8859c2)", naming the nine lines above as the ones that moved since f9875d9f; the vectors' built_on and each checker's header name 0c80fb9c and the sha; f9875d9f stays in the texts only in the history line that says what was checked when.
+
+PART TWO: THE SEVEN ANSWERS, in the numbering of "The answers pass's questions, answered" (answers-to-the-read.md)
+
+1. The forks the core does not count. In the checker's fork reading and in R6(b) of both cMIPs (and the default read's §3, where it lists what is left out): an act not at the keepers makes no fork, and an unreachable keeper leaves the question unchecked (5.6.2); an act not anchored where the Terms name a record is no tip, and two anchored acts are no fork, the record ordering them (5.7.2). Four cases, in the k-of-n file: the rival act at no keeper under Terms that name keepers and no record (no fork; the act counts); the rival not anchored under Terms that name a record (no fork; the act counts); both anchored (no fork; the record orders); the keeper out of reach (unchecked, naming it).
+2. Overtaken by his word: done in part one.
+3. R11 in both cMIPs cites the frame's §5 where R3 does, and drops "the completion of a pointer's Terms" from what a count needs, a pointer whose Terms are not complete being not put. The same words in both.
+4. KN-44 redrawn: Xb a signer named in agr-x's parties, not a filling; the payloads' comparison at field 12 is the road; the guard on `role` keeps KN-34, EK-33 and MJ-31 as its cases, named so in the checker's first lines.
+5. Four cases, each in the file where the route is nearest: a completion socket naming a cMIP that gives no answer (unchecked, not put); a pointer's Terms act not at its keepers under Terms that name keepers and no record (not put); every Statement left out (not put); new Terms that carry `for` (5.12.1).
+6. The record's entry is cited as the ledger heads it: "29 December 2026, 17:18: the rewrite is the text to read".
+7. The KN-02 row gets its fourth cell; the built-on line names four rules touched on 29 December (5.4.2(e); 5.9.5's added sentence; 5.11.5; 5.13.1) and the nine lines of 30 December.
+
+Nothing else changes: not a rule, not a word of the core beyond the re-quotations above, not the stand-ins' content beyond W1's pointer (reports/dublaw/wave-1/B/stand-ins.md, the anchoring section: the anchoring cMIP's draft 1 is in, Dubsar PR 103; the vectors' plain numbers are a whole-number Module's points, no margin, its rule 14; say so in the vectors' first lines).
+
+WHAT TO WRITE
+
+- The three texts, with "Scoping pass, <the date you run>: his word of 30 December and the answers pass's questions placed (answers-to-the-read.md)" under each title, below the earlier line; draft 2 stays draft 2.
+- The vectors in the form they are stored in (indent 1), the diff showing the cases above and no re-serialization noise; the checkers as above. Rerun: every case passes, exit 0; plant two wrong expectations in a copy and show they are caught; show, in a copy, that the keeper test applied under Terms that name a record would move the new cases (a), and that undoing part two's item 1 moves its four cases and no other.
+- Appended to report.md, a section "The scoping pass, <the date you run>": the counts before and after; each item with the files and lines touched; where an answer or his word left you a choice, which you took; anything you found that the answers did not foresee, as a question for DubLaw, not a change.
+
+WHERE, AND HOW
+
+Work on the branch claude/dublaw-w1-b-endings itself; commit as the author "Nobody, allegedly" <nobody@invalid>; push to it (draft pull request 96 follows); never merge, never touch another branch, never write under reports/dublaw/wave-1/C4/ or reports/dublaw/wave-1/B/stranger/. Marks as the texts use them: TRACED, COUNTED, INFERRED. Before pushing, read the whole diff: no key, signing words, address, port or personal name; the author is "Nobody, allegedly". A count says applied, never works. End your reply with the commit and the pull request link; do not paste the texts. Not pushed is not delivered.
+
+WHAT NEVER HAPPENS
+
+No private key, signing words or key file; test identities only; no real money; no onion address, server address or port; nothing from the hosts' folders or the round's research copy; nothing changed in MOR's repository; no answer in words the frame does not list; nothing rested on the counter signature, a clock, `under`, a report block, a keeper's order or a witness act.
+```
+
+---
+
+## Prompt C4-next: the scoping pass on the two contests (held; written 30 December 2026, 12:30; to be given on 31 December at the earliest)
+
+Environment: a cloud Code session on `nobodyallegedly/Dubsar`, a fresh clone of `main` with the branch `claude/dublaw-w1-c4-contests` fetched and checked out (it continues that branch and draft pull request 97); `nobodyallegedly/MOR` cloned beside it, read only, at the commit named. Nothing on his Mac.
+Model: Opus 5.5 (a pass that places answers already given and his word already entered, by his guide of 2 December).
+
+```
+You are a session of DubLaw, the Dubsar Suite's window for Agreements, in the Dubsar repository. One task: the scoping pass on the two contests of wave 1, session C4, on their own branch: place his word of 30 December on keepers and records, place DubLaw's answers to the last pass's questions 2 to 9, leave question 1 standing as a stand-in, and rerun the checker. You add no rule of your own; where an answer leaves you a choice, you take the one it leans to and say so in the report. This is the last pass before the lead reads the texts as final (docs/dubs/common.md, "Final": the stranger's read is done, every disagreement answered in writing, no second read); the texts keep their names, and whether they are final is the lead's to say.
+
+THE WISH, AND HIS WARNING
+
+The stint's wish, his words (Nobody, allegedly, 10 December 2026, MOR's ledger): "We’re working towards a final draft."
+
+His warning on Agreements, which every text keeps in its box: "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP"
+
+Of this round (29 December 2026, 17:28, Dubsar's docs/decisions.md): "Last round of building was instrumental in finding gaps and issues in the core. This will be more of that, all while getting ready for release."
+
+His words of 30 December, on which the first part of this pass rests (MOR's docs/mir/next/decided-edits.md, the two entries of 30 December): "Keeper as a shelf serves little purpose, no?"; "There is no obligation of a keeper, it is something that can be used. So the first makes more sense. / I a, just questioning the role of the keeper this morning"; and on the closing pointer, "Ok, change makes sense. Let’s see how it trickles down".
+
+THE GROUND
+
+- The core text: MOR main 0c80fb9c, docs/mir/next/MIR.md, sha256 d41547fa5d12b9c2bd8da177eb36fb7fd10e9dd63cfccb10a30cb67cfe8859c2; compute, check, stop if it differs. Its Agreements part differs from f9875d9f, which the texts cite today, in nine lines and no other: §2's definition of "at the keepers"; 5.4.3; 5.4.4; the stated cost under 5.9.1; 5.9.2; 5.9.3 and its stated cost; 5.9.5; task 24's row. Read those nine at both commits before you touch a text. Not pinned; the texts say "built on a draft". You never edit MOR's repository.
+- The branch: claude/dublaw-w1-c4-contests at 06057ca (or later, if DubLaw has pushed since: take its head), under reports/dublaw/wave-1/C4/: buyers-contest-draft-4.md, bakers-contest-draft-4.md, stand-ins.md (W9 is its last section), vectors/ (84 and 30 cases), report.md (the session's record, DubLaw's check, "The answers pass, 30 December 2026"), answers-to-the-read.md (DubLaw's answers; its last section, "The answers pass's questions, answered", is your list of changes for the second part), and the checker tools/dublaw/wave-1/contests/check.mjs.
+- Dubsar main: docs/dubs/common.md, docs/dubs/cmip-form.md (do not edit), PINS.md, docs/decisions.md.
+
+Run the checker once as it is, before you change anything: node tools/dublaw/wave-1/contests/check.mjs from the repository root; record the counts.
+
+PART ONE: HIS WORD OF 30 DECEMBER, PLACED
+
+1. In both texts, the sentence "The stated where, the anchoring" (the buyer's line 91 and the baker's equivalent) and every other sentence that reads "at the keepers" or quotes 5.9.2, 5.9.3 or their stated costs: a contest counts for the agreement at the keepers where the Terms name keepers and no record (5.9.2), and where they name a record, once anchored to it, from any copy whose act id the record commits to, the keepers conditioning nothing (5.9.5); every quotation of the nine lines above re-quoted word for word from 0c80fb9c. Where a text says a verifier names "how many keepers and which", the scope "where the Terms name keepers and no record" is added.
+2. One case in the buyer's file: Terms naming keepers and a record, a contest anchored and at none of the keepers: it counts as the record shows it, as anchored. The vectors' `env` gains, for that case only, a field saying the contest is at no keeper; the checker reads it only to say in its trace that it conditions nothing under Terms that name a record (the checker reads no keeper today: 0 occurrences, COUNTED; keep it so beyond that line).
+3. The built-on line under the warning box, in both texts: "Checked by DubLaw on <the date you run> against the rewrite at MOR main 0c80fb9c (sha256 d41547fa5d12b9c2bd8da177eb36fb7fd10e9dd63cfccb10a30cb67cfe8859c2)", naming the nine lines that moved since f9875d9f; the vectors' built_on and the checker's line 10 name 0c80fb9c and the sha, one commit everywhere (the answers' item 7); f9875d9f stays only in the history line.
+
+PART TWO: THE ANSWERS, in the numbering of "The answers pass's questions, answered" (answers-to-the-read.md)
+
+1. Not placed. W9 stands until his word: the judge's and the manager's `for` stay as they are; the checker keeps reading the power's answer alone, with a comment at that line naming W9; each text's friction part gains one line naming W9 as waiting (the finding is sent; you do not send it again).
+2. The window first: a contest anchored outside `contest_window` is no obligation (BC-9), and a decision on it decides nothing; order the checker so; one case in the buyer's file: decided for the contestant, outside the window: not shown, BC-9, the decision named beside the answer as deciding nothing.
+3. The standing's qualifier follows the not met it rests on (the frame, §5): b-own-not-met's `counts` as anchored; BC-2 says it; the checker does it.
+4. The KC-8 exception: in BC-8 ("a filling's holder cannot, save the holder of a filling which never had an obligation (KC-8: its tie has not ended, 5.11.5)"), in F18, and in BC-2's "only where the Terms carry no price" (a filling under Terms with a price that was never invoiced never had an obligation either).
+5. The buyer's plain words: D14's mend ("with no contest of the holder's that the body part reads as an obligation (BC-9)").
+6. Part 12: cite the ledger by heading and date where it has the words; where only docs/lead/removed-from-the-core.md has them, name its path and commit in part 12 itself.
+7. Done in part one, item 3.
+8. The three old wordings: b-own-not-met's `says` ("not answered met"), the checker's ground at its line 223 ("does not answer the holder's own obligations met"), b-disputed-pointer-other-ground's `says` ("F1's stand-in"): each says what the texts say now (5.13.1 at 0c80fb9c; F1 struck).
+9. Part 8a's release: "the Terms' power of the release's sort answers valid", the words the checker and b-released-with-power hold.
+
+Also: part 11's counts (D16) updated for the cases added, checked by code against the files at 06057ca; stand-ins.md's anchoring section points to the anchoring cMIP's draft 1 (Dubsar PR 103), the vectors' plain numbers being a whole-number Module's points, no margin, its rule 14, said in the vectors' first lines. Nothing else changes: not a rule, not a word of the core beyond the re-quotations above, not W9.
+
+WHAT TO WRITE
+
+- The two texts, with "Scoping pass, <the date you run>: his word of 30 December and the answers pass's questions placed (answers-to-the-read.md)" under each title, below the earlier line; draft 4 stays draft 4.
+- The vectors in the form they are stored in, the diff showing the cases above and no re-serialization noise; the checker as above. Rerun: every case passes, exit 0; the four probes match; plant two wrong expectations in a copy and show they are caught; show, in a copy, that reading the decision before the window (the old order) moves the new case of item 2 and no other.
+- Appended to report.md, a section "The scoping pass, <the date you run>": the counts before and after; each item with the files and lines touched; where an answer or his word left you a choice, which you took; anything you found that the answers did not foresee, as a question for DubLaw, not a change.
 
 WHERE, AND HOW
 
