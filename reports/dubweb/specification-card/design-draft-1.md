@@ -51,7 +51,7 @@ In this order; a line whose field is absent is left out, except where the table 
 | 17 | used by | each app of the person's | `used by <app>, <app>`, each app speaking of itself, from its own list of the rules it runs (Damgar's `specs.ts`; the kit's rule list in Edubba); `not used by <this app> yet` where this app has no use for it (Damgar's row 19) | never absent |
 | 18 | the verifier's answer on the act | the verifier | the standard's word and answer, `checked`, or `unchecked: <what is lacking>` (its signer's binding unchecked; its text not held), or `refused: <the rule>`; shown beside line 2, never coloured as good (the standard, §7) | never absent |
 
-**4.1 The fifteen tasks and their questions**, as the pin states them, for line 5; the card quotes the question of the layer's §5 and nothing of its own:
+**4.1 The sixteen tasks and their questions**, as the pin states them, for line 5; the card quotes the question of the layer's §5 and nothing of its own:
 
 | task | layer, name (the frame, §6) | its one question (the layer's §5) |
 |---|---|---|
