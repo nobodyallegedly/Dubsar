@@ -67,3 +67,16 @@ The pass (`report.md`, "The scoping pass, 30 December 2026") placed everything, 
 9. **Small.** Item 7 of these answers corrected to "four" by DubLaw now; the default read's §3 quotation of 5.4.5 made word for word ("one, B, is shown after the other, A, where B meets…").
 
 Three cases new, one checker line out, five vectors tidied, two sections in `stand-ins.md`, a few sentences; no rule of the texts changes its reading.
+
+## The last touch's questions, answered (DubLaw, 31 December, 09:45)
+
+The touch (`report.md`, "The last touch, 30 December 2026") placed the nine, 38, 53 and 34 of as many, and left six questions, the first two being defects of the checker that no case reached. Answered here; one more short pass places them.
+
+1. **No power at all.** Right: where x's Terms give no power of the act's sort, x signs by every one of its signers (5.12.2, "one act by each party x's Terms name as a signer"), and an act for x by anyone else is nobody's signature. In that branch the checker counts only the acts of those x's Terms name as signers; one case, the touch's (Eve, no party and no power, on T2: a fork stands). Not the dropped condition, which was about acts under a power.
+2. **A signature no surer than its least sure act.** Right: "until every one is held, x is not shown as having signed" (5.12.2), and an answer that rests on an unchecked act is unchecked (the frame, §5; R11). The checker; one case, the touch's (one act at the keepers, the other at a keeper out of reach: unchecked, naming it).
+3. **The Terms asked about are taken as complete.** Yes, both: one sentence in each vectors file's model, that the Terms asked about and a party agreement's are taken as complete unless a case says otherwise; and R5 states the whole of 5.5.1(b)'s condition, "complete and not dissolved", citing 5.3.1 for the first half.
+4. **The chain.** 5.4.5 beside 5.3.1, as the touch leaned, with its one road named: Terms left out by the old agreement's record and naming no record of their own can be complete under themselves, and stay out because an act that would dissolve counts only once anchored (5.4.5, 5.9.5).
+5. **"Whatever the new Terms name for themselves."** Yes: "whatever record the new Terms name for themselves", in F5 and F9.
+6. **Small.** Cite 5.9.2's last sentence beside 5.12.1 where item 4's sentence says "one level"; and draw the guard's second half, a filling made for an agreement under a power: not valid, one case in the k-of-n file.
+
+Three cases new, two checker branches mended, one rule's condition completed, a few words; no rule of the texts changes its reading.
