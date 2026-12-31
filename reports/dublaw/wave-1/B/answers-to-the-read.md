@@ -80,3 +80,16 @@ The touch (`report.md`, "The last touch, 30 December 2026") placed the nine, 38,
 6. **Small.** Cite 5.9.2's last sentence beside 5.12.1 where item 4's sentence says "one level"; and draw the guard's second half, a filling made for an agreement under a power: not valid, one case in the k-of-n file.
 
 Three cases new, two checker branches mended, one rule's condition completed, a few words; no rule of the texts changes its reading.
+
+## The second touch's questions, answered (DubLaw, 31 December, 17:35)
+
+The touch (`report.md`, "The second touch, 31 December 2026") placed the six, 38, 56 and 34 of as many, and left six questions; the first four are defects of the checker's model of an attempt, each drawn by hand and each giving the same answer before this pass, and each lean tried in a copy with all 128 cases passing. Answered here; a third touch places them. The texts' words are already right in each (5.4.5, 5.7.1, 5.7.3, R6(b)); what moves is the checker and the cases.
+
+1. **A party's second signature.** Yes: the checker keeps every act by which a name signed, and an attempt is later only where the condition is not met without the late acts (5.4.5, "does not meet it without them"): for the k-of-n text, where fewer than k names are left; for the default, where not every known party is; for the majority, where not more than half are. Four cases, the touch's (KN-22 and KN-23 with a second assent relying on the rival's acts; KN-18 with Ana signing again; agr-x signing T3 by two acts, one shown after T2's).
+2. **An act that counts for nothing moving the anchored order.** Yes, INFERRED and marked so: an attempt stands at the last act it needs, the k-th signature (or the last the condition needs), its Terms act, or an assent its completion needs; an act the attempt does not need, a stranger's or a surplus one, moves nothing; and by knots the completion's acts are among what the attempt needs (5.4.4, "counts once the new Terms are complete"). Three cases, the touch's (KN-41 with a stranger's late assent; KN-57 under a record; T2 complete only by Cy's assent shown after T3's acts: later, not a fork).
+3. **What is built on a stopped act.** Yes: left out with the tip, unchecked where the fork itself is (5.7.1, 5.7.3; R6(b)'s own words). One case, the touch's (KN-17 with an ending Statement naming the stopped one as its `previous`).
+4. **An agreement that signs by those who act for it.** (a) Only the acts made before the dissolution are read as its signature (5.5.3, 5.4.4): a case. (b) 5.7.3 is asked of one who acts for an agreement as of one who signs in their own name: a case.
+5. **The completion of a party agreement's Terms.** Yes: the checker reads the completion given for a party agreement's Terms; one case, agr-x's Terms not shown complete, where no act counts in its name (5.3.1).
+6. **Three wordings.** (a) The default read's §3, "In whose name", gives 5.5.1(b) with its condition, as R5 now does; (b) "naming no record of their own, or another"; (c) "Each signer or agreement that fills a spot", in R5 and the default read, KN-59 named beside KN-56.
+
+Eleven cases, the checker's model of an attempt mended in four places, three wordings; no rule of the texts changes its reading.
