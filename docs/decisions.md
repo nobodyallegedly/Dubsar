@@ -397,3 +397,9 @@ His words to the Dubs, relayed by each Dub in its report to the lead; the lead d
 - To DubPay (as DubPay relayed it, 17:45): "We have holiday budget (double tokens until the 4th) no need to wait tomorrow". DubPay read it as lifting the one-pass-a-day wait and not the lead's order of the texts; the lead kept the order (the payment cMIP's draft 2 waits for the morning's four, the anchoring cMIP's draft 2 for its nine).
 
 - *Arrived at (to check):* the rule of one pass per text per day is set aside for 30 December by his word, under the doubled tokens (his 17:03); the order of the texts and the rule that nothing merges before the lead's read stand.
+
+## 31 December 2026: his word to DubWeb, as DubWeb relayed it
+
+To DubWeb (31 December, as DubWeb relayed it at 17:27): "You can work on what does not need results from elsewhere". DubWeb read it as leave to write, in its window, the standard's draft 7 with its data file, the specification card's count and the runner cMIP's draft 7, all on the pinned text; Build 3, a session, stays on the lead's word, and the lead holds it with the code half (his words of 29 December, 17:27: "Once it lands. I will update you").
+
+- *Arrived at (to check):* DubWeb's window work that rests on the pin alone goes on without waiting; sessions and anything that needs another window's text wait as the plan has them.
