@@ -607,3 +607,105 @@ ALL: 125 cases, 124 match; ...
 ```
 
 The two texts and the checker were edited by scratch scripts, each replacement made only where its old words stood exactly once; the vectors as objects, written back in the form they are stored in. Neither the scripts nor the copies are committed.
+
+## The third touch, 31 December 2026
+
+*One session of DubLaw's, on this branch from `37668db`. It places DubLaw's answers to the second touch's four questions (`answers-to-the-read.md`, "The second touch's questions, answered"). It adds no rule of its own; where an answer left a choice, the one taken is named below. The parts above are records and are not edited. Marks as above.*
+
+**In plain words.** Four things. First, the buyer's text now says two things the checker did already. Whether the buyer has paid what she owes is "not shown" until her assent is anchored in the record the agreement names; and an agreement that states no price gives her no price to owe. Second, a sentence is taken back. It said that a judge would look at a payment made against an invalid invoice. A judge's decision does nothing there, because a contest that names such a payment is not valid. The text now says what does follow: while nobody can show whether she paid what she owed, nobody can show whether the agreement may end. Third, a sentence that spoke of one kind of invalid invoice now speaks of both. Fourth, where two payments, two releases or two decisions are held, the checker read only the first it came to, and could miss the one that counts. It now takes any that counts, in whatever order they come. Three new cases hold it to that. There are 128 cases, each answered as expected, and no answer the vectors already held has changed. Seven things came up beside the four. They are questions below, and nothing was changed for them.
+
+### The ground, and the counts (COUNTED)
+
+The core: MOR main `dcde58a7`, `docs/mir/next/MIR.md`, sha256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, 1,946 lines, computed by this session and equal to the brief's. Task 18's row was read at `21b5e29a`; it is the only line that differs between the two. Nothing in MOR's repository was changed.
+
+| `check.mjs`, from the repository root | Cases | Questions | Match | Exit |
+|---|---|---|---|---|
+| before any change (`37668db`) | 125 (95 and 30) | 189 (149 and 40) | all | 0 |
+| after the touch | 128 (98 and 30) | 192 (152 and 40) | all | 0 |
+
+- The four probes match and the two built-in plants are caught, before and after.
+- **Nothing else moved:** for each of the 189 questions asked before, the checker prints the same line, its ground and its note included.
+- **Two wrong expectations, planted in a copy:** `b-two-receipts`'s `paid`, *not shown* for *met*; `b-two-decisions-against`'s `obligation`, *not met* for *met*. Both print DIFFER: 126 of 128, exit 1.
+- **The first act found, in a copy:** a checker that reads only the first receipt, release or decision it finds moves the three new cases and no other: 125 of 128, exit 1. Read so for one kind of act alone, it moves that kind's case alone: 127 of 128, for each of the three. The checker at `37668db`, run on these vectors, differs on the same three and no other.
+- **The other order answers the same, in each of the three.** With the two acts exchanged in the file, with the file reversed, and in 100 shuffles of all its acts, the checker prints the same line. With the roles exchanged, the first act counting and the second not, the answer, its rule and its qualifier are the same.
+- **Every pair, beyond the three** (scratch cases). Two receipts, each in one of 13 states, the contest naming either, with a record and with none: 676 cases. None, one or two decisions (6 states) beside none, one or two releases (5 states), with a record and with none: 2,666 cases. The file's order changes no printed line, and exchanging the two acts changes no answer, rule or qualifier. Wherever a receipt that counts is among the two, *met*: 170 of 170.
+- **One act of each kind reads as before:** with one receipt, or with at most one decision and one release, the checker prints the line `37668db`'s prints: 136 of 136 scratch cases.
+- **The vectors' form:** with the additions taken out again, the file equals `37668db`'s byte for byte. The diff is 566 lines added and none changed. The baker's vectors are untouched.
+- **The quotations:** none added and none changed, in the two texts and in `stand-ins.md`.
+- **MOR's main has moved on,** to `c26ecce8`. Six lines of `MIR.md` differ there from `dcde58a7`: 199, 312, 1053, 1593 (task 18's row, as the texts cite it), 1837 and 1942. As this session reads them, none changes a rule these texts rest on. Every passage the texts quote from the core still stands there word for word.
+
+A count says applied, never works.
+
+### Each item, with the files and lines
+
+Lines are those of the files in this touch's commit; a case is given by its first line. *Buyer's* and *baker's* are the two texts; *vectors B* is `vectors/buyers-contest.json`; *checker* is `tools/dublaw/wave-1/contests/check.mjs`.
+
+| Item | What was placed | Where |
+|---|---|---|
+| 1, BC-11 | Two clauses, each naming the cases that hold it. Under Terms that name a record, the payer's obligation is not shown, as anchored, naming 5.9.5, while the assent it rests on is not anchored. Where the Terms carry no price, none is read from the price, only what the words give. With their marks | buyer's 104 |
+| 1, part 7 | The assent's anchoring, added to what `paid` waits for | buyer's 58 |
+| 1, the stand-in | The price, named among what her own obligation is computed from | `stand-ins.md` 46 |
+| 2 | "and the judge reads the receipt" struck from the cost in BC-11. In its place: while her own obligation is not shown, every answer that rests on it is not shown, the dissolution among them (5.4.3; the frame, §5) | buyer's 104 |
+| 3 | "by rule 4 or by rule 7" in BC-4, naming `b-invoice-rule-7` beside `b-invoice-rule-4` | buyer's 73 |
+| 4, the checker | Any receipt, release or decision that counts, not the first found | checker 43 to 45; receipts 184 to 220; releases 401 to 416; decisions, and the two together, 447 to 475 |
+| 4, two receipts | `b-two-receipts`, from `b-invoice-rule-7`: R1 answers an invoice invalid by rule 7, R2 a good one, both for one assent: `paid` met, BC-11, as anchored | vectors B 13909 |
+| 4, two releases | `b-two-releases`, from `b-released-not-anchored`: L1 not anchored, L2 anchored and valid under its power: `obligation` met, BC-9, as anchored | vectors B 14080 |
+| 4, two decisions | `b-two-decisions-against`, from `b-decided-against`: D1 not anchored, D2 anchored and valid under its power: `obligation` met, BC-9, as anchored | vectors B 14279 |
+| D16 | Part 11's counts: the buyer's 98, being 58, 24, 2, 3, 5, 3 and 3; the baker's 30, unchanged. By code, against draft 3's files and each pass's commit, draft 4's renames counted as carried: the names added are those three, none is gone, none stands twice | buyer's 121; baker's 101; vectors B 54 |
+| Line 5 | "Third touch, 31 December 2026: the second touch's questions placed (answers-to-the-read.md)" | buyer's 5; baker's 5; checker 22 to 24 |
+
+Item 1's two clauses have no new case: the checker answered so already, in the cases they name. `answers-to-the-read.md` and the baker's vectors are untouched.
+
+### Where an answer left a choice, and which was taken
+
+1. **Several receipts, and none of them meets her obligation.** A checker that no longer takes the first must still give one answer, and the texts do not say which. It gives the first of these that any receipt gives: unchecked, disputed, not shown (as anchored before as shown), not met. INFERRED: what depends on an unchecked answer is unchecked (the frame, §5); an obligation whose payment landed on a disowned pointer is disputed (5.7.7); and BC-11's "never not met". No vector asks it (question 6).
+2. **Two decisions that count and disagree.** The one for the contest is read, so the obligation stays open. INFERRED; no vector asks it (question 6).
+3. **The Statement that places a receipt** (5.10.1) is the contest where the contest names that receipt, and otherwise any anchored Statement that names it, where it was the first found. A receipt counts only once it is placed, so this had to follow.
+4. **Acts of one kind are read in the order of their act ids,** so that the ground printed does not turn on the file's order either. The note beside the answer names every release or decision that counts for nothing, where it named one.
+5. **`b-two-decisions-against` gives no power's answer on D1,** the unanchored one. DubLaw's judge draft (J2, held) answers a decision that is not anchored not valid, and allows one valid decision per matter (J-3, J-7), so "valid" by hand would go against it. In `b-two-releases` the power answers valid on both, as `b-released-not-anchored` has it on L1.
+6. **`b-two-receipts` holds two payments, with two proofs:** one payment counts once (Money, rule 11). Its contest names R2, since a contest that names R1 is not valid (BC-4).
+7. **Where the two clauses stand in BC-11, and their marks.** They come after the ground and before the receipt's proof, as the checker reads them. The frame's §5, 5.4.3, 5.9.5 and 5.10.2 join what is TRACED; the readings are INFERRED, DubLaw's, and marked so.
+8. **Three places the brief does not name, each as the touch before did it:** the baker's 101 says that the third touch adds no case there; the vectors' header has a line for the touch (54); so has the checker's (22 to 24).
+9. **The three new cases stand together,** after the second touch's, with one question each. Their names are this session's.
+
+### Questions for DubLaw: found in the touch, nothing changed for them
+
+Every answer given in 1 to 5 was run (COUNTED), and the checker at `37668db` gives the same: none of these began with this touch's reading of the acts. The first two weigh most. 1 is about words placed today; in 2, the checker's answer would let an agreement end over a contest nobody decided.
+
+1. **"Every answer that rests on it is not shown", and her standing** (buyer's 104). BC-2 says of her standing, too, that it rests on that obligation ("the not met it rests on", 67). But `counts` stays *shown* while `paid` is *not shown*: `b-invoice-rule-7` and the two cases of item 1's first clause expect both. The words just before it do say "does not bar her", so a careful reader is not misled; a literal one would answer `counts` not shown. *Lean:* "every answer that needs it met is not shown".
+2. **A judge who declines** (buyer's 101; checker 461 to 465). The judge draft lets a judge decline: valid under the power, "deciding nothing", with no `favours` (J2, draft 2, J-5 and J-9; held, and written on Agreements draft 26). The checker takes a decision that counts and does not favour the contest as one against it. So on a decline alone it answers `obligation` *met*. BC-9 says nothing of a decline. *Lean:* a decision that favours no one leaves the contest undecided, *not met*: a clause in BC-9, the checker, and a case.
+3. **Two assents of one buyer** (checker 173, 194). Her price is read from the first of her assents the checker finds, not from the one her contest names. Take two assents, the first unpaid, the second paid and named by the contest: `paid` *not met*, `counts` *not shown*. Exchange the two in the file: *met* and *shown*. The answer turns on the file's order, which the frame's §5 does not allow. The buyer spot of wave four has "A second proof of the same signer is one filling" (BS-7), and the texts do not say from which of two assents her price is owed. *Lean:* from the one the contest names in `relies_on` (BC-3), said in BC-11, with a case.
+4. **Two powers of one sort** (checker 373, 409). For a decision or a release the checker asks only the first power of its sort. The core: "Of two or more powers of one sort, an act counts where the cMIP of any one of them answers valid" (Agreements, §3, `powers`; 5.12.2). With the first power answering not valid on D1 and the second valid, it answers `obligation` *not met*, where the core's words give *met*. For an agreement's own signature it asks every one already (142 to 153). *Lean:* every one here too, with a case.
+5. **A release that counts, beside a decision not yet checked** (checker 469 to 472). The checker answers *unchecked*. But by BC-9 the release gives *met* whichever way the decision falls, and the judge draft says the same: "nothing is owed where the one owed released it" (J-13). *Lean:* *met*, ground the release, with a case.
+6. **Where none of several settles it.** The texts do not say which answer stands where several receipts are held and none meets her obligation, or where two decisions count and disagree. The checker now has an order for each (choices 1 and 2). *Lean:* those orders, in a clause each in BC-11 and BC-9; or left to the checker's comments, since no case asks.
+7. **Part 7 and `obligation`** (buyer's 58; low). `obligation` waits for the assent's anchoring as well (BC-9, 101; `b-decided-assent-not-anchored`), and part 7 now says it of `paid` alone, which is what the answer named. *Lean:* "`paid` and `obligation`".
+
+### Commands and output
+
+```
+$ git show dcde58a7:docs/mir/next/MIR.md | sha256sum      (in MOR's repository, read only)
+f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d  -
+$ node tools/dublaw/wave-1/contests/check.mjs > run.txt; echo $?; tail -3 run.txt      (at 37668db, before any change)
+0
+buyers-contest-draft-4.md: 95 cases, 95 match (149 questions, 149 match); ...
+bakers-contest-draft-4.md: 30 cases, 30 match (40 questions, 40 match); ...
+ALL: 125 cases, 125 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+$ node tools/dublaw/wave-1/contests/check.mjs > run.txt; echo $?; tail -3 run.txt      (after the touch)
+0
+buyers-contest-draft-4.md: 98 cases, 98 match (152 questions, 152 match); ...
+bakers-contest-draft-4.md: 30 cases, 30 match (40 questions, 40 match); ...
+ALL: 128 cases, 128 match; answer words given: disputed, fork, invalid, met, not an Agreements act, not met, not shown, not valid, shown, unchecked, valid; probes: 4, match: 4; planted wrong expectations: 2, caught: 2
+$ node tools/dublaw/wave-1/contests/check.mjs planted.json <the baker's vectors> > run.txt; echo $?; grep -E '^(DIFFER|ALL)' run.txt      (a copy of the buyer's vectors, two wrong expectations planted)
+1
+DIFFER  b-two-receipts [paid C1]: met (as anchored), BC-11: a valid receipt R2, answering I2 which serves A1, meets the invoice's amount; ...
+DIFFER  b-two-decisions-against [obligation C1]: met (as anchored), BC-9: decided against the contest by D2 (favours party 1, not party 3): met, ground the decision
+ALL: 128 cases, 126 match; ...
+$ node check-first-found.mjs <the two vector files> > run.txt; echo $?; grep -E '^(DIFFER|ALL)' run.txt      (a copy, only the first receipt, release or decision read)
+1
+DIFFER  b-two-receipts [paid C1]: not shown (as shown), BC-11: the invoice I1 is invalid by Money's rule 7 ...
+DIFFER  b-two-releases [obligation C1]: not met (as anchored), BC-9: ... / a release L1 is held and counts for nothing: it is not yet anchored to the record the Terms name
+DIFFER  b-two-decisions-against [obligation C1]: not met (as anchored), BC-9: ... / a decision D1 is held and decides nothing: its counting under its power is not shown
+ALL: 128 cases, 125 match; ...
+```
+
+The texts and the checker were edited by scratch scripts, each replacement made only where its old words stood exactly once; the vectors as objects, written back in the form they are stored in. Neither the scripts nor the copies are committed.

@@ -19,7 +19,9 @@
 // pass's questions placed (answers-to-the-read.md, "The answers pass's questions, answered"; report.md, "The scoping pass").
 // Then the last touch, the same day: the scoping pass's questions placed (answers-to-the-read.md, "The scoping pass's
 // questions, answered"; report.md, "The last touch"). Then the second touch, 31 December 2026: the last touch's questions
-// placed (answers-to-the-read.md, "The last touch's questions, answered"; report.md, "The second touch").
+// placed (answers-to-the-read.md, "The last touch's questions, answered"; report.md, "The second touch"). Then the third touch,
+// the same day: the second touch's questions placed (answers-to-the-read.md, "The second touch's questions, answered";
+// report.md, "The third touch").
 // Usage, from the repository root: node tools/dublaw/wave-1/contests/check.mjs [vector files...]; exit 0 only where all pass.
 // No dependency. Author: Nobody, allegedly. This script: MIT or Apache 2.0, at your choice (README.md, tools); the texts: CC BY 4.0.
 import { readFileSync } from 'node:fs';
@@ -38,6 +40,9 @@ const held = (ctx, cmip) => (ctx.env.cmips_held || []).includes(cmip);
 const recordOf = (T) => (T && isId(T.anchoring) ? T.anchoring : null);
 const point = (ctx, id) => (ctx.env.anchor && ctx.env.anchor[id] != null ? ctx.env.anchor[id] : null);
 const qualOf = (T) => (recordOf(T) ? ['as anchored'] : ['as shown']); // for an answer of absence or one resting on the record
+// the receipts, releases or decisions held, by act id: any that counts is taken, not the first found, so what is answered of them
+// never turns on the file's order (the frame, §5: "A verifier MUST answer alike for the same acts held, whoever runs it")
+const heldActs = (ctx, test) => Object.values(ctx.acts).filter(test).sort((a, b) => (a.id < b.id ? -1 : 1));
 
 // ---- knots (5.8.1, 5.8.3): B is shown after A where fields of held acts lead from B back to A ----
 const KNOT_FIELDS = ['terms', 'previous', 'relies_on', 'settlement', 'resolves', 'continues', 'for', 'closing_pointer', 'bake', 'bake_at', 'answers', 'serves', 'closes', 'disowns'];
@@ -176,7 +181,12 @@ const disownedBy = (R, I, ctx) => Object.values(ctx.acts).find((a) => a.type ===
 // ---- BC-11, the body part: the payer's own obligation, from a valid receipt that meets the amount, no invoice end; not met,
 // like met, is as anchored where the Terms name a record (task 18's row), as shown where they name none. What she owes is the
 // price the Terms state in `amount` (5.10.2): where they carry none, none is read, save what the words give, by hand. "none" is
-// an answer of task 18's part and no word of the frame's list: paid(), below, never gives it ----
+// an answer of task 18's part and no word of the frame's list: paid(), below, never gives it. Any receipt that counts, not the
+// first found: each is read alone, by oneReceipt(), and met from one is met. Where none of several meets, the texts do not say
+// which answer stands, and no case asks; INFERRED: unchecked, as what depends on an unchecked answer is (the frame, §5), then
+// disputed (5.7.7), then not shown (BC-11: "never not met"), as anchored before as shown (the frame, §5), then not met ----
+const WEIGHT = ['met', 'unchecked', 'disputed', 'not shown', 'not met'];
+const weigh = (x) => 2 * WEIGHT.indexOf(x.answer) - (x.qualifiers.includes('as anchored') ? 1 : 0);
 function ownObligation(holder, T, ctx, C) {
   const b = bodyEntry(T, holder, ctx);
   if (b.own) return ans(b.own, 'BC-11', [], `the holder's own obligation, given by hand: ${b.own}`);
@@ -185,9 +195,12 @@ function ownObligation(holder, T, ctx, C) {
   if (!A) return ans('not met', 'BC-11', qualOf(T), 'no assent of the holder within these Terms is held');
   if (recordOf(T) && point(ctx, A.id) == null) return ans('not shown', '5.9.5', ['as anchored'], `the assent ${A.id}, on which the payer's obligation rests, is not yet anchored to the record the Terms name: nothing counts under them before it is`);
   const invoices = Object.values(ctx.acts).filter((a) => a.type === 'Invoice' && a.serves === A.id);
-  const receipts = Object.values(ctx.acts).filter((a) => a.type === 'Receipt' && invoices.some((i) => i.id === a.answers));
+  const receipts = heldActs(ctx, (a) => a.type === 'Receipt' && invoices.some((i) => i.id === a.answers));
   if (!receipts.length) return ans('not met', 'BC-11', qualOf(T), `no receipt answering an invoice that serves the assent ${A.id} is held`);
-  const R = receipts[0]; const I = invoices.find((i) => i.id === R.answers); const m = money(ctx, R.id);
+  return receipts.map((R) => oneReceipt(R, invoices.find((i) => i.id === R.answers), A, holder, T, ctx, C)).sort((x, y) => weigh(x) - weigh(y))[0];
+}
+function oneReceipt(R, I, A, holder, T, ctx, C) {
+  const m = money(ctx, R.id);
   if (m.proof === 'pending' || m.proof === 'unknown') return ans('unchecked', 'BC-11', [], `the rail Module answers ${m.proof} on ${R.id}'s proof (Money, rule 9): unchecked`);
   if (m.proof === 'invalid') return ans('not met', 'BC-11', qualOf(T), `the rail Module answers invalid on ${R.id}'s proof: the receipt counts for nothing (Money, rule 9)`);
   if (m.rule5 === 'not shown') return ans('not shown', 'BC-11', ['as shown'], `whether ${R.id} counts under Money's rule 5 is not shown (the order against a later pointer)`);
@@ -199,7 +212,8 @@ function ownObligation(holder, T, ctx, C) {
   if (rot) return ans('disputed', '5.7.7', [], `the payment landed on a pointer its payee disowned: disowned by ${I.payee}, with rotation ${rot.id}; relied on by ${holder}, with ${R.id}${C ? ' and ' + C.id : ''}; neither met nor not met, and neither at fault`);
   if (!R.amount || !I.amount || R.amount.unit !== I.amount.unit || R.amount.value < I.amount.value) return ans('not met', 'BC-11', qualOf(T), `${R.id} does not meet the invoice's amount in its unit (Money, rule 15: an amount in one unit meets no amount in another)`);
   if (recordOf(T)) {
-    const S = (C && C.settlement === R.id) ? C : Object.values(ctx.acts).find((a) => a.type === 'Statement' && a.settlement === R.id);
+    const naming = heldActs(ctx, (a) => a.type === 'Statement' && a.settlement === R.id); // any that is anchored places it
+    const S = (C && C.settlement === R.id) ? C : naming.find((a) => point(ctx, a.id) != null) || naming[0];
     if (!S || point(ctx, S.id) == null) return ans('not shown', '5.9.5', ['as anchored'], `the Statement that names ${R.id} in settlement${S ? ', ' + S.id + ',' : ''} is not yet anchored: a payment takes its place through that Statement (5.10.1)`);
   }
   return ans('met', 'BC-11', recordOf(T) ? ['as anchored'] : [], `a valid receipt ${R.id}, answering ${I.id} which serves ${A.id}, meets the invoice's amount; met with no invoice end (task 18), the payer ${I.payer ? I.payer : 'none in MOR (Money, rule 12)'}`);
@@ -385,11 +399,12 @@ function positionOf(C, T, ctx) {
   return T.parties.findIndex((p) => p.role && ctx.env.spot && ctx.env.spot[p.role.cmip] && ctx.env.spot[p.role.cmip][who] && ctx.env.spot[p.role.cmip][who].answer === 'valid');
 }
 // a release by the one owed (spec C3, item 24): counts only under a power of its sort, only on a contest with standing, and,
-// where the Terms name a record, only once anchored to it, as a decision does (5.9.5; BC-9)
-function release(C, T, ctx, standAns) {
+// where the Terms name a record, only once anchored to it, as a decision does (5.9.5; BC-9); each one held is read alone
+function releases(C, T, ctx, standAns) {
   const who = C.for || C.signer;
-  const L = Object.values(ctx.acts).find((a) => a.type === 'Statement' && kindCmip(a.kind) === 'kind:test-release' && (a.for ? a.for === who : a.signer === who) && (a.relies_on || []).includes(C.id));
-  if (!L) return null;
+  return heldActs(ctx, (a) => a.type === 'Statement' && kindCmip(a.kind) === 'kind:test-release' && (a.for ? a.for === who : a.signer === who) && (a.relies_on || []).includes(C.id)).map((L) => oneRelease(L, T, ctx, standAns));
+}
+function oneRelease(L, T, ctx, standAns) {
   if (standAns.answer !== 'shown') return { L, word: 'shown', why: 'the contest has no standing' };
   const power = (T.powers || []).find((e) => e.sort === 'kind:test-release');
   if (!power) return { L, word: 'shown', why: 'the Terms give no power of its sort' };
@@ -429,33 +444,35 @@ function obligation(C, T, ctx, KIND, matterAns, standAns) {
     if (b.to_holder === 'met' && b.met_by && orderAgainst(C, b.met_by, T, ctx) === 'after') return ans('not shown', '5.11.5', qualOf(T), `after the point at which the last obligation to and from the holder was answered met (${b.met_by}): the tie is at an end, and the part reads no obligation from a contest made after it`);
   }
   if (afterEnding(C, T, ctx)) return ans('not shown', 'BC-9', qualOf(T), 'shown after the act at which the dissolution stands (5.4.3): the contest is shown, and the part reads no obligation from it (5.4.4, 5.8.1)', { note: 'after the dissolution: no obligation opens' });
-  const D = Object.values(acts).find((X) => X.type === 'Statement' && kindCmip(X.kind) === 'kind:test-decision' && (X.relies_on || []).includes(C.id));
+  const Ds = heldActs(ctx, (X) => X.type === 'Statement' && kindCmip(X.kind) === 'kind:test-decision' && (X.relies_on || []).includes(C.id));
   // nothing counts under Terms that name a record before it is anchored, a decision or a release included (5.9.5), a window set or
   // none; then the window first: a contest anchored outside it is no obligation, and a decision on it decides nothing
   const assent = C.relies_on[0]; const a0 = point(ctx, assent); const a1 = point(ctx, C.id);
   if (recordOf(T) && (a0 == null || a1 == null)) return ans('not shown', '5.9.5', ['as anchored'], `the contest or the assent it names is not yet anchored to the record: nothing counts under Terms that name a record before it is anchored, a decision or a release included${win != null ? '; its place in the window is not shown' : ''}`);
   if (win != null) {
-    if (a1 < a0 || a1 > a0 + win) return ans('not shown', 'BC-9', ['as anchored'], `anchored outside contest_window of the assent's anchoring (${assent}, ${a0} to ${a0 + win}, both included): no obligation is read from it`, D ? { note: `a decision ${D.id} is held and decides nothing: the contest is anchored outside contest_window and is no obligation` } : {});
+    if (a1 < a0 || a1 > a0 + win) return ans('not shown', 'BC-9', ['as anchored'], `anchored outside contest_window of the assent's anchoring (${assent}, ${a0} to ${a0 + win}, both included): no obligation is read from it`, Ds.length ? { note: Ds.map((D) => `a decision ${D.id} is held and decides nothing: the contest is anchored outside contest_window and is no obligation`).join('; ') } : {});
   }
-  // decided? `favours` is read only where the decision counts under its power
-  const rel = release(C, T, ctx, standAns);
+  // decided? `favours` is read only where a decision counts under its power. Any decision and any release that counts is taken, not
+  // the first found; those that count for nothing are named beside the answer where none does
+  const rels = releases(C, T, ctx, standAns); const rel = rels.find((r) => r.word === 'valid');
+  const decs = Ds.map((D) => ({ D, dec: decision(D, ctx) })); const counting = decs.filter((x) => x.dec.answer === 'valid').map((x) => x.D);
   const q = qualOf(T);
   const notes = [];
-  if (D) {
-    const dec = decision(D, ctx);
-    if (dec.answer === 'unchecked') return ans('unchecked', 'BC-9', [], `a decision ${D.id} is held, and whether it counts under its power is unchecked (${dec.ground}): an answer that depends on an unchecked answer is unchecked (the frame, §5)`);
-    if (dec.answer !== 'valid') notes.push(`a decision ${D.id} is held and decides nothing: its counting under its power is ${dec.answer}`);
-    else {
-      const pos = positionOf(C, T, ctx);
-      const forContest = D.content && D.content.favours === pos;
-      if (!forContest) return ans('met', 'BC-9', q, `decided against the contest by ${D.id} (favours party ${(D.content && D.content.favours) + 1}, not party ${pos + 1}): met, ground the decision`);
-      if (rel && rel.word === 'valid') return ans('met', 'BC-9', q, `decided for the contest by ${D.id}, then released by the one owed (${rel.L.id}) under the Terms' power: met, ground the release`);
-      return ans('not met', 'BC-9', q, `decided for the contest by ${D.id} (favours party ${pos + 1}): not met until a receipt the refund's cMIP reads shows the amount paid, or the release of the one owed; ground the decision`);
-    }
+  if (counting.length) {
+    const pos = positionOf(C, T, ctx);
+    // where two count and disagree, the one for the contest is read and it stays open (INFERRED; no case holds two that count)
+    const won = counting.find((D) => D.content && D.content.favours === pos);
+    if (!won) { const D = counting[0]; return ans('met', 'BC-9', q, `decided against the contest by ${D.id} (favours party ${(D.content && D.content.favours) + 1}, not party ${pos + 1}): met, ground the decision`); }
+    if (rel) return ans('met', 'BC-9', q, `decided for the contest by ${won.id}, then released by the one owed (${rel.L.id}) under the Terms' power: met, ground the release`);
+    return ans('not met', 'BC-9', q, `decided for the contest by ${won.id} (favours party ${pos + 1}): not met until a receipt the refund's cMIP reads shows the amount paid, or the release of the one owed; ground the decision`);
   }
-  if (rel && rel.word === 'valid') return ans('met', 'BC-9', q, `released by the one owed (${rel.L.id}) under the Terms' power (${rel.why}): met, ground the release`);
-  if (rel && rel.word === 'unchecked') return ans('unchecked', 'BC-9', [], `a release ${rel.L.id} is held and ${rel.why}`);
-  if (rel) notes.push(`a release ${rel.L.id} is held and counts for nothing: ${rel.why}`);
+  const unread = decs.find((x) => x.dec.answer === 'unchecked');
+  if (unread) return ans('unchecked', 'BC-9', [], `a decision ${unread.D.id} is held, and whether it counts under its power is unchecked (${unread.dec.ground}): an answer that depends on an unchecked answer is unchecked (the frame, §5)`);
+  for (const { D, dec } of decs) notes.push(`a decision ${D.id} is held and decides nothing: its counting under its power is ${dec.answer}`);
+  if (rel) return ans('met', 'BC-9', q, `released by the one owed (${rel.L.id}) under the Terms' power (${rel.why}): met, ground the release`);
+  const open = rels.find((r) => r.word === 'unchecked');
+  if (open) return ans('unchecked', 'BC-9', [], `a release ${open.L.id} is held and ${open.why}`);
+  for (const r of rels) notes.push(`a release ${r.L.id} is held and counts for nothing: ${r.why}`);
   const heldNote = notes.length ? { note: notes.join('; ') } : {};
   if (!recordOf(T)) return ans('not met', 'BC-9', ['as shown'], 'no record and no window: an open obligation not met until a decision or the release of the one owed; the agreement is not dissolved (5.4.3)', heldNote);
   if (win == null) return ans('not met', 'BC-9', q, 'no window set: undecided, an open obligation not met; the agreement is not dissolved (5.4.3)', heldNote);
