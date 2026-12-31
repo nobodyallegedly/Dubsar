@@ -527,6 +527,21 @@ WHAT TO PLACE, each with its label:
    rail that binds no purpose stands alone for the money and for the
    purpose only where the proof binds it or the invoice names a payer
    (TRACED to Money, rule 11); rule 4(j) as routing found it.
+8c. Custody's draft 3 (pull request 125, merged 455406e), its five
+   findings for this draft (report-draft-3.md, §5), the first shared
+   with routing's and conversion's: (1) rule 4(j), one more item of
+   the Module's answer, "the payment's place on the rail's record, in
+   the Module's own form, or none", the height on the chain followed
+   and the network for the on-chain Module, none for Lightning, read
+   by no rule of this cMIP; (2) the network as part of that item,
+   never a second field; (3) where a verifier reads whether a rail's
+   proof binds the purpose (field 13 of the Module, or the answer
+   carries the word); (4) a line that, where the proof binds the
+   purpose, the commitment binds the receipt's paid as well as the
+   invoice, for task 17's sake; (5) a line in rule 12 that a receipt
+   of a payment is a knot for its order wherever a rotation's kept
+   ancestry holds it, and that two receipts of one payment do not
+   order each other.
 8a. S-P3 widened to every DubPay specification's act id (the lead,
    31 December, 09:26, to H's question 2), its file rewritten so.
 8b. Rule 15 quotes Money's rule 16 short of its second half: add
@@ -546,4 +561,4 @@ D's, with the branch and title "DubPay, wave 1 F: the payment cMIP,
 draft 2".
 ```
 
-*After F (the lead, 18:13): one pass on the two rail Modules, Opus 5.5, placing what F changes in rule 4 and the lead's answer 7 to E's questions ("the cost stays in the plain words, not only in part 16": the payee-alone proof into each Module's "In plain words"); then the stranger's read of the set, the cMIP's draft 2 with the two Modules, one read, Fable 5.1, when the set is final.*
+*After F (the lead, 18:13): one pass on the two rail Modules, Opus 5.5, placing what F changes in rule 4, the lead's answer 7 to E's questions, G's two for the rails (O1's credit to the units Module; O7's 64-byte transaction said in the clock), G's answer 1 for the Bitcoin clock (the client hands a regtest chain's starting height, one clause in B5, at the clocks' pass) and custody's two (the on-chain answer carries the payment's point; the Lightning answer says none) ("the cost stays in the plain words, not only in part 16": the payee-alone proof into each Module's "In plain words"); then the stranger's read of the set, the cMIP's draft 2 with the two Modules, one read, Fable 5.1, when the set is final.*
