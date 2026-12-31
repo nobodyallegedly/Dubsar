@@ -11,6 +11,7 @@
 | C4-touch | the scoping pass's four questions placed in the two contests, one short session | **given, 30 December, 20:20**, below: C4's scoping pass is in (e912787, 117 of 117, exit 0, checked by DubLaw); its four questions answered at 604d18f, the BC-2 clause of the last answers' item 4 withdrawn by DubLaw as wrong (the price is the Terms' statement, 5.10.2; BC-11 stands) |
 | B-touch | the scoping pass's nine questions placed in the three endings, one short session | **given, 30 December, 20:50**, below: B's scoping pass is in (521b2ed, 122 of 122 in three checkers, exit 0, checked by DubLaw); its nine questions answered at c2caf8d (the checker's known-party line out, C8; Ben's case; the two-Terms case; tidying) |
 | C4-touch-2, B-touch-2 | the last touches' six questions each placed, one short session each | **given, 31 December, 09:55**, below: both touches are in and checked (C4 at 8f48251, 122 of 122; B at e9dbf34, 38, 53, 34; exit 0; diffs clean); their questions answered at ae1d770 and 7b8eaa4 (checker defects no case reached: an act for an agreement by one with no power taken as its signature; a signature read as sure with an act unchecked; rule 7's receipt read not met where rule 4's is not shown; a release's anchoring unread; the price unread) |
+| C4-touch-3, B-touch-3 | the second touches' questions placed (C4: two clauses, a withdrawal, a wording, the checker taking any act that counts; B: the checker's model of an attempt in four places, eleven cases, three wordings) | **given, 31 December, 17:45**, below: both second touches in and checked (C4 c923a09, 125 of 125; B 505bdaa, 38, 56, 34; exit 0; diffs clean); questions answered at 37668db and 9f554b3; the lead's word of 09:22, a checker that answers beyond its text is not final |
 | the collective's shapes (plan 13a, step 1) | a reading in DubLaw's window, no session: his four parts in the rewrite's sockets, three shapes, the cMIPs that exist or are to write | **done, 30 December, 19:10**: `reports/dublaw/collective/shapes-2026-12-30.md`, PR 111, merged (main `b217776`). The lead's answers to its §6 (17:19): 1, panel one shows the root and the words' title and says a collective has no name of Identity's; 2, a limit parameter per sort in the holders' power cMIP's cut; 3, the fourth shape (members who vote) is read when the three are built; 4, the window states a power's end. The five to write, in the lead's order: the holders' power cMIP, DubLaw's, its brief the lead's after the scoping passes; the composing body (D3/W6); the membership spot; the two kinds and the completion for Terms made for an agreement with them |
 | B-next, C4-next | the scoping pass: the passes' answers and his word of 30 December placed, one session each; the last pass before each text is final (`docs/dubs/common.md`, Final: the stranger's read done, every disagreement answered, no second read by the lead's word of 11:24) | **given, 30 December, 19:40**, on his word of 17:27 ("We can bypass the rule today, we have budget"), the day's rule set aside for today by him; written 12:30, below; the lead's read of B and C4 is in (11:24: checkers rerun, answers complete, diffs clean; "Final after the scoping pass each"; they merge under the rule for a final text, his word on drafts not needed). W9 struck in C4-next on his word of 11:45 (the lead, 11:49); both name MOR main `dcde58a7` (PR 836, the MOR lead's pin of the text, `f2360d96…`, 1,946 lines: C1, the keepers' scope, C8, the five clauses B1, B2, C2, C4, C5, K2 to K4 and Money's encoding), the lead's word of 12:44; re-checked at giving all the same. The two low questions and the two wording notes come after Money's items (the MOR lead, via the lead, 11:49) |
 | the anchoring cMIP, DubLaw's reading | reading against DubLaw's deadlines | **done, 30 December, 12:05**: draft 1 is in (DubPay, Dubsar PR 103); DubLaw's reading note, `reports/dublaw/wave-1/anchoring-draft-1-read-2026-12-30.md` (PR 105): one thing to widen (rule 15's base of a span), two lines moved by his word of the morning, W1 repointed |
@@ -698,6 +699,94 @@ WHAT TO WRITE
 
 - The three texts, the vectors and the checker as above. Rerun: every case passes, exit 0 (38, 55, 34 expected, or as the cases fall); plant two wrong expectations in a copy and show they are caught; show, in copies, that the no-power branch as it was moves the case of item 1 and no other, and that the signature read as sure moves the case of item 2 and no other.
 - Appended to report.md, a section "The second touch, 31 December 2026": the counts before and after; each item with files and lines; any choice you took; anything found, as a question for DubLaw, not a change.
+
+WHERE, AND HOW
+
+Work on the branch claude/dublaw-w1-b-endings itself; commit as the author "Nobody, allegedly" <nobody@invalid>; push to it (draft pull request 96 follows); never merge, never touch another branch, never write under reports/dublaw/wave-1/C4/ or reports/dublaw/wave-1/B/stranger/. Marks as the texts use them: TRACED, COUNTED, INFERRED. Before pushing, read the whole diff: no key, signing words, address, port or personal name; the author is "Nobody, allegedly". A count says applied, never works. End your reply with the commit and the pull request link; do not paste the texts. Not pushed is not delivered.
+
+WHAT NEVER HAPPENS
+
+No private key, signing words or key file; test identities only; no real money; no onion address, server address or port; nothing from the hosts' folders or the round's research copy; nothing changed in MOR's repository; no answer in words the frame does not list; nothing rested on the counter signature, a clock, `under`, a report block, a keeper's order or a witness act.
+```
+
+---
+
+## Prompt C4-touch-3: the third touch on the two contests (written and given 31 December 2026, 17:45)
+
+Environment: a cloud Code session on `nobodyallegedly/Dubsar`, a fresh clone of `main` with the branch `claude/dublaw-w1-c4-contests` fetched and checked out (it continues that branch and draft pull request 97); `nobodyallegedly/MOR` cloned beside it, read only, at the pin. Nothing on his Mac.
+Model: Opus 5.5 (a pass that places answers already given).
+
+```
+You are a session of DubLaw, the Dubsar Suite's window for Agreements, in the Dubsar repository. One task: place DubLaw's answers to the second touch's questions in the two contests of wave 1, session C4, on their own branch, and rerun the checker. You add no rule of your own; the texts' words are right where they stand, and what moves is two clauses, one withdrawal, one wording and the checker's reading of several acts. This is the last pass before the lead reads the texts as final; the texts keep their names.
+
+The stint's wish, his words (Nobody, allegedly, 10 December 2026, MOR's ledger): "We’re working towards a final draft." His warning, kept in every text's box: "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP"
+
+THE GROUND
+
+- The core text: MOR main dcde58a7, docs/mir/next/MIR.md, sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d; compute, check, stop if it differs; task 18's row at 21b5e29a, as the texts cite it. You never edit MOR's repository.
+- The branch: claude/dublaw-w1-c4-contests at 37668db (or later: take its head), reports/dublaw/wave-1/C4/: the two texts, stand-ins.md, vectors/ (95 and 30 cases), report.md (its last section, "The second touch, 31 December 2026", holds the questions under "Questions for DubLaw: found in the touch"), answers-to-the-read.md (its last section, "The second touch's questions, answered", is your list of changes), and the checker tools/dublaw/wave-1/contests/check.mjs.
+
+Run the checker once as it is before you change anything; record the counts (125 of 125 expected, exit 0).
+
+THE ANSWERS, in the numbering of "The second touch's questions, answered"
+
+1. Two clauses in BC-11: under Terms that name a record, the payer's obligation is not shown, 5.9.5, while the assent it rests on is not anchored; where the Terms carry no price, the part reads no obligation of the payer's from the price, only what the words give. Part 7 adds the assent's anchoring to what `paid` waits for. stand-ins.md, line 46, names the price among what her own obligation is computed from. No case: the checker already answers so (b-decided-assent-not-anchored, b-decided-assent-not-anchored-no-window, b-no-price).
+2. In BC-11, strike "the judge reads the receipt" from item 1's cost; in its place: while her own obligation is not shown, every answer that rests on it is not shown, the dissolution among them (5.4.3; the frame, §5).
+3. BC-4: "by rule 4 or by rule 7", naming b-invoice-rule-7 beside b-invoice-rule-4.
+4. The checker takes any receipt, release or decision that counts, not the first it finds. Three cases in the buyer's file: two receipts for one assent, the first answering an invoice invalid by rule 7 and the second a good one (`paid` met); two releases, the first unanchored and the second anchored and valid under its power (`obligation` met); two decisions against her, the same (`obligation` met). In each, the other order answers the same.
+
+Also: part 11's counts (D16) updated by code for the three cases; the vectors written back in the form they are stored in, no re-serialization noise; under each title, line 5 gains "Third touch, 31 December 2026: the second touch's questions placed (answers-to-the-read.md)". Nothing else changes.
+
+WHAT TO WRITE
+
+- The two texts, stand-ins.md, the vectors and the checker as above. Rerun: every case passes, exit 0 (128 expected); the four probes match; plant two wrong expectations in a copy and show they are caught; show, in a copy, that the checker reading the first act it finds moves the three new cases and no other.
+- Appended to report.md, a section "The third touch, 31 December 2026": the counts before and after; each item with files and lines; any choice you took; anything found, as a question for DubLaw, not a change.
+
+WHERE, AND HOW
+
+Work on the branch claude/dublaw-w1-c4-contests itself; commit as the author "Nobody, allegedly" <nobody@invalid>; push to it (draft pull request 97 follows); never merge, never touch another branch, never write under reports/dublaw/wave-1/B/ or reports/dublaw/wave-1/C4/stranger/. Marks as the texts use them: TRACED, COUNTED, INFERRED. Before pushing, read the whole diff: no key, signing words, address, port or personal name; the author is "Nobody, allegedly". A count says applied, never works. End your reply with the commit and the pull request link; do not paste the texts. Not pushed is not delivered.
+
+WHAT NEVER HAPPENS
+
+No private key, signing words or key file; test identities only; no real money; no onion address, server address or port; nothing from the hosts' folders or the round's research copy; nothing changed in MOR's repository; no answer in words the frame does not list; nothing rested on the counter signature, a clock, `under`, a report block, a keeper's order or a witness act.
+```
+
+---
+
+## Prompt B-touch-3: the third touch on the three endings (written and given 31 December 2026, 17:45)
+
+Environment: a cloud Code session on `nobodyallegedly/Dubsar`, a fresh clone of `main` with the branch `claude/dublaw-w1-b-endings` fetched and checked out (it continues that branch and draft pull request 96); `nobodyallegedly/MOR` cloned beside it, read only, at the pin. Nothing on his Mac.
+Model: Opus 5.5 (a pass that places answers already given, each tried in a copy by the pass before).
+
+```
+You are a session of DubLaw, the Dubsar Suite's window for Agreements, in the Dubsar repository. One task: place DubLaw's answers to the second touch's questions in the three endings of wave 1, session B, on their own branch, and rerun the checkers. You add no rule of your own; the texts' words are right where they stand, and what moves is the checker's model of an attempt, the cases that walk it, and three wordings. This is the last pass before the lead reads the texts as final; the texts keep their names.
+
+The stint's wish, his words (Nobody, allegedly, 10 December 2026, MOR's ledger): "We’re working towards a final draft." His warning, kept in every text's box: "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP"
+
+THE GROUND
+
+- The core text: MOR main dcde58a7, docs/mir/next/MIR.md, sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d; compute, check, stop if it differs. You never edit MOR's repository.
+- The branch: claude/dublaw-w1-b-endings at 9f554b3 (or later: take its head), reports/dublaw/wave-1/B/: the three texts, stand-ins.md, vectors/ (38, 56, 34 cases), report.md (its last section, "The second touch, 31 December 2026", holds the questions under "Found, not foreseen by the answers"), answers-to-the-read.md (its last section, "The second touch's questions, answered", is your list of changes), and the checkers under tools/dublaw/wave-1/endings/.
+
+Run the checkers once as they are before you change anything; record the counts (38, 56, 34 expected, exit 0).
+
+THE ANSWERS, in the numbering of "The second touch's questions, answered"
+
+Each lean below was tried by the second touch in a copy of the checker, all cases passing; you place it in the checker itself, with the cases, and show the same.
+
+1. A party's second signature. The checker keeps every act by which a name signed, and an attempt is later only where the condition is not met without the late acts (5.4.5, "does not meet it without them"): for the k-of-n text, where fewer than k names are left; for the default, where not every known party is; for the majority, where not more than half are. Four cases, in the k-of-n file unless the touch drew one elsewhere: KN-22 with Ben assenting to T2 again relying on T3's acts (a fork stands); KN-23 with Ana assenting to T2 again relying on T3's acts (T2 first stands); KN-18 with Ana signing the ending once more (the ending stands); agr-x signing T3 by two acts, one shown after T2's (the answer does not turn on which the file writes last).
+2. The anchored order of an attempt, INFERRED and marked so in R6 of both cMIPs and the default read's §3: an attempt stands at the last act it needs, the k-th signature (or the last the condition needs), its Terms act, or an assent its completion needs; an act the attempt does not need, a stranger's or a surplus one, moves nothing; by knots the completion's acts are among what the attempt needs (5.4.4, "counts once the new Terms are complete"). Three cases: KN-41 with a stranger's assent to T2 anchored at 9 (T2 at 4 dissolves); KN-57 under a record (the fork stands); T2 naming Ana, Ben and Cy, complete only by Cy's assent shown after T3's acts (T3 first, not a fork).
+3. What is built on a stopped act is left out with the tip, unchecked where the fork itself is (5.7.1, 5.7.3; R6(b)'s words). One case: KN-17 with Ben's second ending Statement naming the stopped one as its `previous` (not valid, the fork named).
+4. An agreement that signs by those who act for it: (a) only the acts made before the dissolution are read as its signature (5.5.3, 5.4.4): one case, agr-x dissolved after Xa's act and before Xb's (not every act held, not valid); (b) 5.7.3 is asked of one who acts for an agreement as of one who signs in their own name: one case, KN-18 with agr-x in Ben's place, Xb's line forking after the ending (not valid, does not reach back).
+5. The checker reads the completion given for a party agreement's Terms; one case, agr-x's Terms not shown complete: no act counts in its name (5.3.1).
+6. (a) The default read's §3, "In whose name", gives 5.5.1(b) with its condition ("complete and not dissolved"), as R5 does. (b) The chain's road: "naming no record of their own, or another". (c) R5 and the default read: "Each signer or agreement that fills a spot", KN-59 named beside KN-56.
+
+Also: the vectors written back in the form they are stored in (indent 1), no re-serialization noise; the texts' tables of cases gain the rows for the new cases; under each title, line 5 gains "Third touch, 31 December 2026: the second touch's questions placed (answers-to-the-read.md)". Nothing else changes.
+
+WHAT TO WRITE
+
+- The three texts, the vectors and the checker as above. Rerun: every case passes, exit 0 (the counts as the cases fall; 139 in all expected); plant two wrong expectations in a copy and show they are caught; show, in copies, that each of items 1 to 4 undone alone moves its own cases and no other.
+- Appended to report.md, a section "The third touch, 31 December 2026": the counts before and after; each item with files and lines; any choice you took; anything found, as a question for DubLaw, not a change.
 
 WHERE, AND HOW
 
