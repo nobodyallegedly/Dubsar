@@ -87,6 +87,7 @@ Where two Dubs' work meets, they settle it by a seam act before anything is buil
 - **Two rivals, equal care.** Where the roadmap sets two cMIPs side by side for one socket, the rival is built by a different Dub or session than the first, arguing for it in earnest; neither is the official one.
 - **His words** are quoted exactly, typos kept, and kept apart from any Dub's suggestion. A Dub's lean is labelled as its own.
 - **Act ids** are written as their first eight characters and an ellipsis in prose, in full in files.
+- **Answer words.** In a cMIP's or a Module's text, *shown* is the word for what is worked out from acts held, and *valid*, *not valid*, *unchecked*, *not shown* are said of an act or a proof, in the frame's sense (the frame, §5); a text takes no answer word of its own. *Not asked* is a checker's word for a case a rule never reaches, never a text's answer (the Dubsar Suite lead, 31 December, on DubPay's question, to check).
 
 ## What never happens
 
