@@ -22,9 +22,10 @@
 // THE KEEPERS are a gate only under Terms that name keepers and no record (5.9.2, 5.9.3). Where Terms name a record, the
 // anchoring alone says what counts (5.9.5): the path then holds 5.9.2, and the answer says that the keepers condition
 // nothing, in place of how many it rests on.
-// THE GUARD ON `role` (an assent that fills a spot is no signature on a pointer, 5.4.4) has four cases: KN-34, EK-33,
-// MJ-31 and KN-56. It fires in each. In KN-56 it alone decides: the new Terms name the filling's holder as a signer too,
-// and the path holds 5.11.3 and 5.3.2 beside 5.4.4. In the other three the holder is no signer the new Terms name.
+// THE GUARD ON `role` (an assent that fills a spot is no signature on a pointer, 5.4.4) has five cases: KN-34, EK-33,
+// MJ-31, KN-56 and KN-59. It fires in each. In KN-56 and KN-59 it alone decides: the new Terms name the filling's holder
+// as a party too, a signer in KN-56, where the path holds 5.11.3 and 5.3.2 beside 5.4.4, and in KN-59 an agreement acted
+// for under a power, where it holds 5.11.3. In the other three the holder is no signer the new Terms name.
 // KN-44 is not one of them: its act is made for an agreement, and the comparison of the payloads at field 12 (5.12.2)
 // decides it.
 //
@@ -300,7 +301,8 @@ export function evaluate(c, textName) {
   };
 
   // In whose name a signature act counts (5.5.1, 5.12.2, 5.5.3), as the grammar reads it.
-  // Returns [{ name, unsure, note }] for the names credited by this act, or notes alone.
+  // Returns [{ name, unsure, note }] for the names credited by this act, or notes alone. `group` holds the acts of the
+  // attempt that are not left out, each with whether it is itself unchecked: { s, unsure }.
   const creditsOf = (s, sort, onPointer, group) => {
     const notes = [];
     if (!s.for) { t('5.5.1'); return { credits: [{ name: s.signer, unsure: false }], notes }; }
@@ -321,12 +323,20 @@ export function evaluate(c, textName) {
       if (p === 'not valid' || p === 'ended') return { credits: [], notes: [`${s.id} is made for ${x} and its power answers ${p}: it counts in no name (5.5.1(b)${p === 'ended' ? ', 5.5.3' : ''})`] };
       return { credits: [{ name: x, unsure: true }], notes: [`the power's cMIP for ${s.id} gives no answer the verifier holds: unchecked (5.12.2)`] };
     }
-    // No power of that sort: x signs by every one of its signers, one signing (5.12.2).
+    // No power of that sort: x signs by every one of its signers, one signing, "one act by each party x's Terms name as a
+    // signer" (5.12.2). An act made for x by anyone else is nobody's signature here, and is not read among them (KN-57).
     const signers = known(xT.parties).filter((y) => !y.isAgreement).map((y) => y.name);
-    const same = group.filter((o) => o.for === x && !differAt(o, s).length);
-    const whole = signers.every((sg) => same.some((o) => o.signer === sg));
-    if (whole) return { credits: [{ name: x, unsure: false }], notes: [`${x} signs by every one of its signers, one signing (5.12.2)`] };
-    const fields = [...new Set(group.filter((o) => o.for === x).flatMap((o) => differAt(o, s)))].sort((a, b) => a - b);
+    if (!signers.includes(s.signer)) return { credits: [], notes: [`${s.id} is made for ${x} by ${s.signer}, no signer its Terms name, and they give no power of sort ${sort}: nobody's signature (5.12.2)`] };
+    const theirs = group.filter((o) => o.s.for === x && signers.includes(o.s.signer));
+    const same = theirs.filter((o) => !differAt(o.s, s).length);
+    if (signers.every((sg) => same.some((o) => o.s.signer === sg))) {
+      // x's signature is no surer than the least sure of the acts that make it, one by each signer: "Until every one is held,
+      // x is not shown as having signed" (5.12.2; the frame, §5). Where a signer's act is unchecked, so is the signature (KN-58).
+      const open = same.filter((o) => !same.some((p) => p.s.signer === o.s.signer && !p.unsure)).map((o) => o.s.id);
+      if (open.length) return { credits: [{ name: x, unsure: true }], notes: [`whether ${x} has signed is unchecked: it signs by every one of its signers, and ${open.join(', ')} ${open.length === 1 ? 'is' : 'are'} unchecked (5.12.2)`] };
+      return { credits: [{ name: x, unsure: false }], notes: [`${x} signs by every one of its signers, one signing (5.12.2)`] };
+    }
+    const fields = [...new Set(theirs.flatMap((o) => differAt(o.s, s)))].sort((a, b) => a - b);
     return { credits: [], differ: fields.length ? { [x]: fields } : {}, notes: [fields.length
       ? `${x}'s signers' acts are not one signing: their payloads differ at field ${fields.join(', ')}, which 5.12.2 names, so ${x} is not shown to have signed`
       : `${x} is not shown to have signed: not every one of its signers made the act (5.12.2)`] };
@@ -386,15 +396,20 @@ export function evaluate(c, textName) {
       if (fillingsOfT.includes(s.signer) && !pointerNames.has(s.signer)) { t('5.4.4'); out.notes.push(`${s.signer} holds a filling of ${att.id}: never a signer of the pointer (5.4.4)`); continue; }
       kept.push({ s, unsure });
     }
-    const group = kept.map((e) => e.s);
     for (const { s, unsure } of kept) {
       const sort = att.type === 'pointer' ? 'assent' : s.kind.cmip;
-      const { credits, notes, differ } = creditsOf(s, sort, att.type === 'pointer', group);
+      const { credits, notes, differ } = creditsOf(s, sort, att.type === 'pointer', kept);
       out.notes.push(...notes);
       Object.assign(out.differ, differ);
       for (const cr of credits) {
         const name = cr.name;
-        if (s.for && hasRole(s)) { t('5.4.4'); out.notes.push(`${s.id} fills a spot in ${name}'s name: a filling is no signer of the pointer (5.4.4)`); continue; }
+        // The guard's second half (KN-59): a filling made for an agreement, under a power. Where the new Terms also name that
+        // agreement as a party, what keeps the filling from being its signature is 5.11.3, "Each signer or agreement that fills
+        // a spot"; 5.3.2's "counted once as such" is said of an identity, and is not recorded.
+        if (s.for && hasRole(s)) {
+          t('5.4.4'); if (pointerNames?.has(name)) t('5.11.3');
+          out.notes.push(`${s.id} fills a spot in ${name}'s name: a filling is no signer of the pointer (5.4.4)`); continue;
+        }
         if (pointerNames && !pointerNames.has(name)) { t('5.4.4'); out.notes.push(`${name} is no party the pointer's Terms name: no signature on the pointer (5.4.4)`); continue; }
         // A signature in any other name is not counted (R1); a known party who also fills a spot is counted once, as known.
         if (!namedNames.has(name)) {
@@ -473,7 +488,7 @@ export function evaluate(c, textName) {
     } else if (cnt.definite.size + cnt.maybe.size >= k) {
       a.answer = 'unchecked'; a.rule = unchecked();
       if (mode.isDefault) a.answer_label = 'unchecked, by default'; // the verifier's, naming the default (the frame, §5)
-      a.why = cnt.unsureWhy.concat(cnt.notes.filter((n) => /unchecked/.test(n))).join('; ');
+      a.why = [...new Set(cnt.unsureWhy.concat(cnt.notes.filter((n) => /unchecked/.test(n))))].join('; ');
       a.unsure_names = unsureNames;
       evaluated.push({ att, state: 'unchecked', cnt });
     } else {

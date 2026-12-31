@@ -650,3 +650,91 @@ Nothing below is changed. Questions 1 and 2 are the checker's, not the texts'; e
 No bytes, and no vectors with bytes. Nothing sent to the MOR lead. MOR's repository was read and not written; `docs/`, `PINS.md`, `answers-to-the-read.md`, `reports/dublaw/stand-ins.md`, `reports/dublaw/wave-1/C4/` and `reports/dublaw/wave-1/B/stranger/` are untouched. Nothing merged; draft 2 stays draft 2, and whether the texts are final is the lead's to say. Before the push the whole diff was read for private keys, signing words, addresses, ports and personal names: none appears. To rerun, from the repository root: `node tools/dublaw/wave-1/endings/<text>/check.mjs`, for the three texts.
 
 *Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*
+
+## The second touch, 31 December 2026
+
+*A session's, for DubLaw: DubLaw's answers to the last touch's six questions (`answers-to-the-read.md`, "The last touch's questions, answered"), placed in the three texts, their vectors, `stand-ins.md` and the checker. The sections above are the record and are not edited. Marks: TRACED, COUNTED, INFERRED, as the texts use them. Author: Nobody, allegedly.*
+
+**In plain words.** DubLaw's six answers are now in their places. Two of them mend the checker. An act made for an agreement by someone who has no say in it is now nobody's signature. And an agreement that signs through two people is not taken to have signed while one of the two signatures cannot be checked. Three cases are new: one for each mend, and one for an agreement whose only act on the new Terms fills a spot in them, which is no signature. All 128 cases pass, no older case changes its answer, and no rule is added. Looking around the two mends, this pass found other places where the checker answers wrongly, on acts that no case holds. It is the checker that is wrong there and not the texts, and it was so before this pass. The first three matter most: a second signature by the same party, a stranger's signature, or a signature built on one that was stopped can each change the answer. They are questions below, each with a lean, most of the leans tried in a copy; nothing is changed for them.
+
+### The ground
+
+- The core: `docs/mir/next/MIR.md` at MOR main `dcde58a7`, SHA-256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, computed by the session and equal to the task's. A draft, not a frozen core.
+- MOR's main stands at `51cb6b5`, as the last touch found it: the two lines of the MIR that differ are the two it named. No text was moved to it.
+- The branch at `7b8eaa4`; nothing was pushed to it since.
+
+### The counts, before and after (COUNTED)
+
+| Text | Before (`7b8eaa4`) | After | Words before | Words after |
+|---|---|---|---|---|
+| the default | 38 of 38, exit 0 | 38 of 38, exit 0 | not shown 13, unchecked 2, valid 21 | the same |
+| k of n | 53 of 53, exit 0 | 56 of 56, exit 0 | invalid 2, not shown 1, not valid 14, unchecked 5, valid 31 | invalid 2, not shown 1, not valid 15, unchecked 6, valid 33 |
+| the majority | 34 of 34, exit 0 | 34 of 34, exit 0 | invalid 1, not valid 13, unchecked 3, valid 19 | the same |
+
+The rules applied, by number of cases. Before: the lines printed under "After" in the section above, run again at `7b8eaa4` and equal. After: the same for the default and the majority; for k of n:
+
+```
+k of n        5.11.3 2, 5.11.4 2, 5.12.2 12, 5.3.1 26, 5.3.2 1, 5.4.2(a) 52, 5.4.2(e) 1, 5.4.2(g) 1, 5.4.4 28, 5.4.5 52, 5.5.1 47, 5.6.2 4, 5.7.2 5, 5.7.3 1, 5.7.4 1, 5.8.3 6, 5.9.2 9, 5.9.3 8, 5.9.4 3, 5.9.5 7, KN-R1 2, KN-R10 3, KN-R11 5, KN-R2 46, KN-R3 3, KN-R7 27, KN-R9 14, the frame, §6 2
+```
+
+For each of the 125 older cases the checker prints the same line before and after: word, rule, order and path. Under the checker as it stood at `7b8eaa4`, the new vectors pass in all but three: KN-57, where T3 came first; KN-58, valid there; and KN-59, whose word was right and whose path lacked 5.11.3. The tags go from 775 to 802, the new ones written by hand before the mended checker first ran on them. A count says applied, never works.
+
+### Each item, and where
+
+Lines are the files' own after this pass. "Checker" is `tools/dublaw/wave-1/endings/_shared/endings-by-signatures.mjs`; "vectors" is the text's file under `vectors/`.
+
+| Item | What was done | Where |
+|---|---|---|
+| 1, no power at all | Where an agreement's Terms give no power of the act's sort, only the acts of those its Terms name as signers are read; one made for it by anyone else is nobody's signature (5.12.2). KN-57: T2 and T3 valid, a fork, the deal not dissolved (5.4.5, 5.7.2) | checker l.326-331, 339; k of n's vectors l.5993-6182, row l.195 |
+| 2, no surer than its least sure act | An agreement's signature is unchecked where one of the acts that make it is (5.12.2; the frame, §5; R11). KN-58: unchecked, naming the keeper out of reach | checker l.304-305, 332-338, 399-401, 491; k of n's vectors l.6183-6329, row l.196; `stand-ins.md` l.79, 81 |
+| 3, taken as complete | The sentence, at the end of `model.given`. R5 of both cMIPs has the whole condition, "complete and not dissolved", with 5.3.1 for the first half, the same words in both | l.45 of each vectors file; k of n l.73, majority l.66 |
+| 4, the chain | 5.4.5 and 5.9.5 beside 5.3.1, with the road; INFERRED still, as the two readings are | default l.56, k of n l.74, majority l.67 |
+| 5, F5 and F9 | "whatever record the new Terms name for themselves" | default l.168, k of n l.227 |
+| 6, "one level", and the guard's second half | 5.9.2's last sentence quoted beside 5.12.1. KN-59: not valid, one signature of two, TRACED to 5.11.3, which the path now records | default l.57, k of n l.74, majority l.67; checker l.25-28, 406-412; `ending-k-of-n-named/check.mjs` l.11-13; k of n's vectors l.6330-6469, row l.197 |
+| The heads | "Second touch, 31 December 2026 …" | l.5 of each text |
+| What follows from these | How many cases there are and which are new; where `test-keepers` is used | k of n l.131, 138, 201, and its vectors' `model.given` |
+
+Checked by script, outside the repository: the answer, the order and the rules of all 128 table rows are, word for word, what the checker and the tags give; every new quotation of the core stands word for word at `dcde58a7`; the blocks "Beneath" and R11 are the same words in both cMIPs, prefix and name apart. The vectors are written back as they are stored, and their diff holds no other line. Each case's acts were also written in 200 other orders: no answer moves, where at `7b8eaa4` KN-57's did.
+
+### Choices, where an answer left one
+
+1. **All three cases are in the k-of-n file**, so it holds 56 and not the 55 the task foresaw. KN-57 is KN-25 twice, KN-58 needs KN-53's keepers, KN-59 was asked for there. Run by hand under the default and the majority (Ben, who signs nothing there, taken out of the deal), each gives the same, the default saying not shown where a cMIP says not valid.
+2. **KN-58 asks one keeper of two.** Where every keeper is asked, the default, one out of reach leaves every act unchecked, Ana's among them, and the answer would not turn on the agreement's signature. So `test-keepers` serves in a second case, and `stand-ins.md` says so: the one file touched beyond the texts, the vectors, the checker and this report.
+3. **"The least sure of its acts" is read over one act by each signer**, 5.12.2's own words. Where a signer has made two in one signing, one held and one unchecked, the held one serves. No case reaches this.
+4. **KN-59's path records 5.11.3 and not 5.3.2**, whose "counted once as such" is said of an identity. As for KN-56, it is recorded only where the new Terms name the filling's holder as a party too.
+5. **Small, in the checker.** The fields at which acts differ are read among the agreement's signers' acts alone; no case reaches this. A `why` is said once, not once for each act of the agreement. KN-58's `why` is the checker's own sentence, written in once that was settled; the rest of its expectation was written before.
+6. **The chain says "save that"**, and not that there is one road: there is more than one (question 6).
+
+### The plants
+
+In copies outside the repository; nothing of them is in it.
+
+| Two wrong expectations, planted in the vectors | What the checker said |
+|---|---|
+| KN-57 with Eve's act counted: T3 first, T2 set aside | exit 1, 55 of 56: `beneath.order: got "fork", expected "by knots"`, and its rule, what dissolves and what is set aside |
+| KN-59 with the filling counted as agr-x's signature | exit 1, 55 of 56: `attempt T2.answer: got "not valid", expected "valid"`, and its rule and names |
+
+| Changed in a copy of the checker | The cases that move |
+|---|---|
+| **The no-power branch as it was** (item 1) | KN-57, to T3 first, and no other |
+| **The signature read as sure** (item 2) | KN-58, to valid, and no other |
+| **The guard's second half removed** (item 6) | KN-59, to valid, and no other |
+| 5.11.3 not recorded in it | KN-59, in its path, and no other |
+| The guard's first half removed | KN-56, to valid, and no other |
+
+### Found, not foreseen by the answers: questions for DubLaw
+
+Nothing below is changed. Questions 1 to 5 are the checker's and the vectors'; only question 6 touches a text's words. Each case was drawn by hand, and each gives the same answer at `7b8eaa4`: none is this pass's doing. "Tried in a copy" means that all 128 cases pass there, path included, and that the cases named answer as the core's words do, as the session reads them; the leans of 2 and of 4 (b) were tried on top of 1's, and then all of them together.
+
+1. **A party's second signature can change which ending came first.** The checker keeps one act for each name, the last the file writes, and asks of that one alone whether it is shown after the rival's acts. A later attempt is one that meets the condition only with signatures shown after the first's acts, "and does not meet it without them" (5.4.5). By hand: KN-22 is a fork; Ben, who signed both pointers, assents to T2 again, relying on T3's acts, and the checker answers that T3 came first and dissolves. In KN-23 T2 came first; Ana assents to T2 again, relying on T3's acts, and the checker answers T3. It is the same with 5.7.3: KN-18's ending stands until Ana signs it once more. And where agr-x signs T3 by two acts, one of them shown after T2's, the answer turns on which of the two the file writes last. *Lean*: keep every act, or set of acts, by which a name signed, and call an attempt later only where fewer than k names are left without the late ones. Tried in a copy.
+2. **Under a record, an act that counts for nothing moves the order.** This is the last touch's first question again, where the old agreement names a record; item 1's mend does not reach it. The checker places an attempt at the last anchored point of any act on it. By hand: KN-41, T2 anchored at 3 and 4, T3 at 5 and 6; a stranger's assent to T2, anchored at 9, and the checker answers that T3 dissolves. Eve's act in KN-57 does the same once the deal names a record. T2 was met at 4, and "the one anchored first dissolves" (5.4.5). *Lean*, INFERRED, since the core says it of an act and not of an attempt of several: an attempt stands at the last act it needs, which is the k-th signature, its Terms act, or an assent its completion needs. Tried in a copy. By knots the checker does not look at the completion either: T2 naming Ana, Ben and Cy, complete only by Cy's assent, and that one shown after T3's acts, is answered as a fork. A pointer "counts once the new Terms are complete" (5.4.4), so should T3 come first there? *Lean*: yes. Not tried.
+3. **What is built on a stopped act is counted.** Where two acts are a fork, "a verifier MUST answer fork, naming the tips, for each of them and for every act that rests on either" (5.7.1), and shows "both tips of a fork, and what is built on each, as the fork's" (5.7.3). The checker stops the tips of a signer's forked line and nothing built on them. By hand: in KN-17 Ben's fork, not resolved, stops his ending Statement; Ben makes another that names the stopped one as its `previous`, and the checker answers valid. So it does where the two tips are notes and the ending Statement follows one of them. R6(b) has it right: "an act of a forked line whose fork is not resolved". *Lean*: leave out what is built on a tip as well, unchecked where the fork itself is. Tried in a copy.
+4. **Two gaps for an agreement that signs by those who act for it.** (a) agr-x is dissolved after Xa's act for it and before Xb's. Xb's is not valid (5.5.3; 5.4.4), so not every act is held; the checker still reads it as one of the two, and answers valid. (b) KN-18 with agr-x in Ben's place: Xb's line forks after the ending, and that "does not reach back" (5.7.3). The checker asks this only of one who signs in their own name, and answers not valid; the same where Xa acts under a power. *Lean*: in (a), read the acts made before the dissolution and no others; in (b), ask 5.7.3 of one who acts for an agreement too. Tried in a copy.
+5. **"Unless a case says otherwise": none does, and the checker would not read it.** It reads a completion given for the Terms that carry a pointer, and for no others: with agr-x's Terms given as not shown complete, KN-25 is still answered valid. So the first half of the condition R5 now states is applied by no case. *Lean*: one case, agr-x's Terms not shown complete, where "no act counts in the agreement's name" (5.3.1), and the checker reading it. Not tried.
+6. **Three wordings in the texts, seen and left.** (a) The default read's §3, "In whose name" (l.58), gives 5.5.1(b) without its condition, as R5 did; the task names R5 alone. *Lean*: the same words there. (b) The road of item 4 is wider than the answer's words: new Terms that name another record, and are anchored to that one, can be complete under themselves too, and stay out for the same reason. The vectors give one point for each act and no record beside it, so no case can draw this. *Lean*: "naming no record of their own, or another". (c) R5's sentence on a filling, and the default read's (l.57), say that it "is no signature of its signer's"; KN-59's is made for an agreement. 5.11.3 says both, "Each signer or agreement that fills a spot". *Lean*: say both, and name KN-59 beside KN-56.
+
+### Not done
+
+No bytes, and no vectors with bytes. Nothing sent to the MOR lead. MOR's repository was read and not written; `docs/`, `PINS.md`, `answers-to-the-read.md`, `reports/dublaw/stand-ins.md`, `reports/dublaw/wave-1/C4/` and `reports/dublaw/wave-1/B/stranger/` are untouched. Nothing merged; draft 2 stays draft 2, and whether the texts are final is the lead's to say. Before the push the whole diff was read for private keys, signing words, addresses, ports and personal names: none appears. To rerun, from the repository root: `node tools/dublaw/wave-1/endings/<text>/check.mjs`, for the three texts.
+
+*Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*
