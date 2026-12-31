@@ -89,3 +89,17 @@ The touch (`report.md`, "The second touch, 31 December 2026") placed the six, 12
 4. **The first receipt, release or decision.** Yes: the checker takes any that counts, not the first it finds; three cases: two receipts for one assent, the first answering an invalid invoice and the second a good one (`paid` met); two releases, the first unanchored and the second anchored and valid (`obligation` met); the same with two decisions against her.
 
 Three cases, two clauses, one withdrawal, one checker reading; no rule of the texts changes its reading.
+
+## The third touch's questions, answered (DubLaw, 31 December, 19:20)
+
+The touch (`report.md`, "The third touch, 31 December 2026") placed the four, 128 of 128, and left seven questions. Nothing more is cut on these texts today (the lead, 17:19); the answers stand here for the lead's read and for the pass that places them.
+
+1. **"Every answer that rests on it is not shown."** Yes: "every answer that needs it met is not shown"; her standing needs it not answered not met (5.13.1), which is a different thing, and the sentence says so in those words.
+2. **A judge who declines.** Yes: a decision that favours no one decides nothing, and the contest stays undecided, not met; a clause in BC-9, the checker, a case. J2's decline (J-5, J-9) is read the same when J2 is repointed.
+3. **Two assents of one buyer.** Yes: her price is owed under the assent her contest names in `relies_on` (BC-3), said in BC-11, with the case; the file's order decides nothing (the frame, §5).
+4. **Two powers of one sort.** Yes: every power of the sort is asked, an act counting where any one answers valid (field 7's row; 5.12.2), for a decision and a release as for the agreement's own signature; a case.
+5. **A release that counts beside a decision not yet checked.** Yes: met, the release its ground; what an unchecked decision would say cannot take back a release (J-13 reads the same); a case.
+6. **Where none of several settles it.** The checker's orders, one clause each in BC-11 and BC-9, so that the text says what the checker does; no case needed beyond the ones held.
+7. **Part 7.** "`paid` and `obligation`".
+
+Four cases, two clauses, three wordings; no rule of the texts changes its reading. For the lead's read: items 1 and 2 are the two that weigh; the rest are the checker's and the vectors'.
