@@ -2,7 +2,7 @@
 
 *Answers to the stranger's read placed, 30 December 2026 (answers-to-the-read.md).*
 
-*Scoping pass, 30 December 2026: his word of 30 December and the answers pass's questions placed (answers-to-the-read.md). Last touch, 30 December 2026: the scoping pass's questions placed (answers-to-the-read.md).*
+*Scoping pass, 30 December 2026: his word of 30 December and the answers pass's questions placed (answers-to-the-read.md). Last touch, 30 December 2026: the scoping pass's questions placed (answers-to-the-read.md). Second touch, 31 December 2026: the last touch's questions placed (answers-to-the-read.md).*
 
 *Part 1, the title; part 2, the warning, below; parts 3 to 13 as `docs/dubs/cmip-form.md` numbers them, and part 8a, after part 8, for what this kind asks of the body's cMIP.*
 
@@ -98,7 +98,7 @@ All in `stand-ins.md`, one labelled section each: **A spot for claimants** (task
 
 ## 11. Vectors
 
-`vectors/bakers-contest.json`: 30 cases (COUNTED), being draft 3's 26 carried, re-expressed in the rewrite's field names (`bake`, `bake_at`; `anchoring` for a record; Terms and Statement keys in the file's legend), 3 added by draft 4 (`k-known-party-after-dissolution-record`, `k-terms-not-complete`, `k-one-signing-content-differs`) and 1 added by the answers pass of 30 December (`k-claimant-filling-after-dissolution`); the scoping pass and the last touch of the same day add none. A `for` naming an identity (`k-for-signer-identifier`: not valid) and a claimant with no obligation (`k-claimant-filling`, once labelled Q1) are among the carried. **The `filling` an expectation carries**, its proof and the Terms that proof names, is the spot's own answer, given by hand in `env.spot` and echoed: the checker verifies nothing of it. Run from the repository root: `node tools/dublaw/wave-1/contests/check.mjs`. Every rule KC-1 to KC-9 is named by at least one case. The count is in `report.md`, COUNTED; it says the text and its vectors agree, nothing more; it is no check of the core. No bytes; test names only.
+`vectors/bakers-contest.json`: 30 cases (COUNTED), being draft 3's 26 carried, re-expressed in the rewrite's field names (`bake`, `bake_at`; `anchoring` for a record; Terms and Statement keys in the file's legend), 3 added by draft 4 (`k-known-party-after-dissolution-record`, `k-terms-not-complete`, `k-one-signing-content-differs`) and 1 added by the answers pass of 30 December (`k-claimant-filling-after-dissolution`); the scoping pass and the last touch of the same day add none, nor does the second touch of 31 December. A `for` naming an identity (`k-for-signer-identifier`: not valid) and a claimant with no obligation (`k-claimant-filling`, once labelled Q1) are among the carried. **The `filling` an expectation carries**, its proof and the Terms that proof names, is the spot's own answer, given by hand in `env.spot` and echoed: the checker verifies nothing of it. Run from the repository root: `node tools/dublaw/wave-1/contests/check.mjs`. Every rule KC-1 to KC-9 is named by at least one case. The count is in `report.md`, COUNTED; it says the text and its vectors agree, nothing more; it is no check of the core. No bytes; test names only.
 
 ## 12. Suite steps
 
