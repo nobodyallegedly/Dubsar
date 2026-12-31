@@ -65,3 +65,16 @@ The pass (`report.md`, "The scoping pass, 30 December 2026") placed everything, 
 4. **What else the window's order reaches.** (a) and (b) stand as the pass read them, a case each; (c) reads not shown, 5.9.5, as (b) does: nothing counts under Terms that name a record before it is anchored, a decision included; a case.
 
 Five cases in all, one clause struck, one rule cited, two sentences; no rule of the texts changes its reading. The checker's order (the window first) stands.
+
+## The last touch's questions, answered (DubLaw, 31 December, 09:40)
+
+The touch (`report.md`, "The last touch, 30 December 2026") placed the four, 122 of 122, and left six questions, the first three being places where the checker answers what the texts do not say. Answered here; one more short pass places them. Item 6 is done by DubLaw now (`stand-ins.md`, line 36: "rules 4 and 7").
+
+1. **An invoice invalid by rule 7, her own obligation.** Not shown for both rules, said in BC-11 with its cost: a receipt that answers an invalid invoice (Money, rules 4 and 7) shows no purpose, so met is not shown from it (task 18's row) and the payer's obligation is not shown, never not met; a verifier that cannot show she paid does not bar her (5.13.1 bars on not met alone), and the judge reads the receipt. One case, `b-invoice-rule-7`, asked `paid` and `counts`.
+2. **A release not yet anchored.** Read as the decision is: under Terms that name a record nothing counts before it is anchored, a release included; the obligation stays not met until the release is anchored. BC-9's sentence gains the two words ("a decision or a release included"); the checker; one case from `b-released-with-power` with the release unanchored.
+3. **Terms with no price.** The checker reads the Terms' `amount`: where the Terms carry none, BC-11 reads no obligation of the payer's from the price, and only what the words give by hand; where they carry one, as now. One case: Terms with no price, the filling named by hand, no obligation given: `counts` shown, BC-2. BC-2's words stand.
+4. **What rests on her assent's anchoring.** `paid` not shown, 5.9.5, until the assent is anchored under Terms that name a record; `counts` left to the spot's cMIP, as the touch leaned: in (b) and (c) `paid` becomes not shown, as anchored, and `counts` stays as the spot's answer gives it.
+5. **A record, no window, everything anchored, undecided.** One case: not met, as anchored, BC-9.
+6. Done: `stand-ins.md`, line 36.
+
+Four cases new, two expectations changed in (b) and (c) (`paid`, by item 4), two words in BC-9, one clause in BC-11, the price read by the checker; no rule of the texts changes its reading.
