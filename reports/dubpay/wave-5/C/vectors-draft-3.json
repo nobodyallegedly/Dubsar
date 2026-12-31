@@ -1,0 +1,7641 @@
+{
+ "about": [
+  "Vectors for \"Custody by the rail's order, draft 3\" (reports/dubpay/wave-5/C/custody-draft-3.md). DubPay, wave 1 J, 31 December 2026. Licence: CC BY 4.0 (LICENSE-DOCS).",
+  "Built on the MIR's rewrite as pinned at MOR main dcde58a7 (docs/mir/next/MIR.md, sha256 f2360d96…), and the payment cMIP's draft 1 (main dafd075): a draft on a draft, not a frozen core. In the words of Nobody, allegedly: \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\"",
+  "Acts are written in the rewrite's field names with the encoding's numbers beside them, in the shape of routing's and conversion's draft 3 vectors: \"numbers\" below gives the types, the declarations' kinds, the cases of paid and the tasks, \"field_names\" the fields. A Money act carries \"signer\", \"binding\" (the chain act that bound its signing key, the outside's field 1) and \"prev\" (the inside's field 2), and \"refs\" where it names one; its payload fields are by number. A vault entry is [unit, module, source]; a custody declaration's value is [cmip, params] with no map around it, and a declaration is [spec, kind, value] as Identity writes it; an amount is [unit, value]; paid is [1, chain act, position in the vault], [0, pointer act, position in rails] or [2, receipt refunded], positions from 0.",
+  "Identity acts are written in the rotation's and genesis's pinned fields: a genesis's field 4 and a rotation's field 8 hold the declarations; a rotation's field 0 is the chain act before it, field 1 its position, field 4 its kept tips, each [act, position, summary], field 5 the acts disowned. \"counts\" is given by hand for each chain act, Identity's rules 9, 10 and 30 (home receipts are not written here): true, \"unchecked\" for a rotation waiting on its receipts, \"fork\" for two at one position neither of which counts. A genesis's act id is its identity.",
+  "Every hash is a test name: identities (id-…), chain acts (chain-…), acts (rcp-…, inv-…, inv-end-…, ptr-…), units (unit-…, stand-in S-P2), Modules (mod-…, stand-in S-P3) and cMIPs (cmip-…); so are texts (text-…), sources and addresses (src-…, addr-…), proofs (proof-…), payments on a rail (pay-…) and running summaries (sum-…). None is bytes; no address of any node, service or wallet, test or not, is written. Networks are regtest (3) and signet (2) by number; every amount is a test amount in a test unit; no real money.",
+  "\"module_answers\" stands in for the rail Module's rule on each proof, in the payment cMIP's shape (its rule 4(j)): the word, the amount, the entry, which payment on the rail it is, the trusted party; beside it, by hand, \"rail_point\", the place the proof gives the payment on the rail's own record, {network, height} for the on-chain rail Module's block and null for the Lightning rail Module, which the payment cMIP's draft 1 does not hand (stand-in S-U1). \"routing_by_hand\" gives routing's answer for Money's rule 5(c) where a case turns on it, naming routing's draft 3 rule (stand-in S-C8). An act not listed is not held; each act's signature and sequence place are taken as good.",
+  "The question is task 17's: which receipt counts after a change of the chain key, for a vault (Money, §5), asked of one receipt; or, for C9, what a client displays. \"expected\" gives the frame's word for the receipt (\"answer\"), whether this cMIP answered (\"cmip\": answered, not asked, not held), the chain as it stood for the payment as this cMIP read it (\"order\": kept, before, after, none; \"order_by\": the rule that placed it), the rule that decided (\"by\"), the qualifier where there is one, the acts named with the answer (\"names\") and the reason in words. \"rule\" is the rule of this cMIP the case is for, \"also\" others it touches, \"core\" the core's lines it rests on. \"since_draft_2\" says whether the case is kept, new, or fallen; a fallen case keeps its id and the line that fell it, and is not run."
+ ],
+ "ground": {
+  "mor_commit": "dcde58a7",
+  "mir_sha256": "f2360d96…",
+  "payment_cmip": "reports/dubpay/wave-1/payment/payment-cmip-draft-1.md (main dafd075)",
+  "cmip_text": "reports/dubpay/wave-5/C/custody-draft-3.md"
+ },
+ "cmip": "cmip-custody-draft-3",
+ "numbers": {
+  "Money types": {
+   "Payee pointer": 0,
+   "Receipt": 2,
+   "Invoice": 6,
+   "Invoice end": 7
+  },
+  "Money declarations, by kind": {
+   "vault": 0,
+   "routing declaration": 2,
+   "custody declaration": 3
+  },
+  "Cases of paid": {
+   "a payee pointer act and the position of the rail in its rails": 0,
+   "a genesis or rotation and the position of the entry in its vault": 1,
+   "the receipt refunded": 2
+  },
+  "Identity types used here": {
+   "Genesis": 0,
+   "Rotation": 1
+  },
+  "Tasks used here": {
+   "Payment": 6,
+   "Routing": 16,
+   "Custody": 17
+  },
+  "Networks (the rail Modules' numbering)": {
+   "signet": 2,
+   "regtest": 3
+  }
+ },
+ "field_names": {
+  "Payee pointer (type 0)": {
+   "0": "payee",
+   "1": "version",
+   "2": "previous",
+   "3": "rails",
+   "4": "text"
+  },
+  "Receipt (type 2)": {
+   "0": "rail module",
+   "1": "proof",
+   "4": "amount",
+   "10": "paid",
+   "11": "answers",
+   "12": "text",
+   "13": "refund route"
+  },
+  "Invoice (type 6)": {
+   "0": "payee",
+   "1": "amount",
+   "2": "payer",
+   "3": "serves",
+   "4": "text"
+  },
+  "Invoice end (type 7)": {
+   "0": "closes",
+   "1": "settled by"
+  }
+ },
+ "identity_field_names": {
+  "Genesis (type 0)": {
+   "4": "declarations"
+  },
+  "Rotation (type 1)": {
+   "0": "prev",
+   "1": "position",
+   "4": "kept",
+   "5": "disowned",
+   "8": "declarations"
+  }
+ },
+ "question_forms": [
+  "receipt: which receipt counts after a change of the chain key, for a vault (Money, task 17)",
+  "client: what the owner's, the payer's or the payee's client displays (C9)"
+ ],
+ "units": {
+  "unit-sat-regtest": {
+   "about": "the satoshi of regtest, a test unit worth nothing (modules/units-bitcoin-draft-1.md; stand-in S-P2)",
+   "network": 3
+  },
+  "unit-sat-signet": {
+   "about": "the satoshi of signet, a test unit worth nothing",
+   "network": 2
+  }
+ },
+ "identities": {
+  "id-ann": "the payee, whose chain holds the vault and the custody declaration",
+  "id-ben": "a payer",
+  "id-cal": "another payer, whose payments to the new entry are the rail's witness",
+  "id-dee": "a third identity"
+ },
+ "modules": {
+  "mod-onchain-rail-draft-4": {
+   "about": "the on-chain rail Module, draft 4 (modules/module-onchain-rail-draft-4.md), on regtest (network 3): a request rail binding payee and purpose; its proof carries the block, so a payment has a place on the chain followed",
+   "spec_held": true,
+   "kind_number": 1,
+   "fields": {
+    "5": "cmip-payment-draft-1",
+    "11": 0,
+    "13": [
+     0,
+     1
+    ]
+   },
+   "record": "the regtest chain followed, by height"
+  },
+  "mod-onchain-rail-draft-4-signet": {
+   "about": "the same Module read on signet (network 2), for one case; one Module, two networks, two records",
+   "spec_held": true,
+   "kind_number": 1,
+   "fields": {
+    "5": "cmip-payment-draft-1",
+    "11": 0,
+    "13": [
+     0,
+     1
+    ]
+   },
+   "record": "the signet chain followed, by height"
+  },
+  "mod-lightning-rail-draft-4": {
+   "about": "the Lightning rail Module, draft 4 (modules/module-lightning-rail-draft-4.md), on regtest (network 3): a request rail binding payee and purpose; its proof carries no place on any record",
+   "spec_held": true,
+   "kind_number": 1,
+   "fields": {
+    "5": "cmip-payment-draft-1",
+    "11": 0,
+    "13": [
+     0,
+     1
+    ]
+   },
+   "record": null
+  },
+  "mod-push-rail-test": {
+   "about": "a made-up push rail Module whose proof binds the payee only, for one case (K72); it keeps no record",
+   "spec_held": true,
+   "kind_number": 1,
+   "fields": {
+    "5": "cmip-payment-draft-1",
+    "11": 1,
+    "13": [
+     0
+    ]
+   },
+   "record": null
+  }
+ },
+ "cmips": {
+  "cmip-custody-draft-3": {
+   "held": true,
+   "tasks": [
+    17
+   ]
+  },
+  "cmip-custody-other-held": {
+   "held": true,
+   "tasks": [
+    17
+   ]
+  },
+  "cmip-custody-not-held": {
+   "held": false
+  },
+  "cmip-routing-by-unit-limits-draft-3": {
+   "held": true,
+   "tasks": [
+    16
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "K01",
+   "since_draft_2": "fallen",
+   "title": "A payment to an older pointer of an unbroken chain, answering no invoice, stood",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts"
+  },
+  {
+   "id": "K02",
+   "rule": "C6",
+   "also": [
+    "C3",
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5",
+    "Money, rule 13",
+    "the frame, §3",
+    "Identity, rule 7"
+   ],
+   "since_draft_2": "kept: the clockless rule, now a path of knots by the invoice's binding and the receipt's answers, since Money's invoice holds no pointer",
+   "about": "Ben pays Ann's old on-chain vault entry against an invoice Ann signed with the new key, after the rotation that replaced the entry. The proof binds the purpose, so the payment committed to that invoice: it is after the change by knots, whatever the rail says (here the payment was even mined before the first payment to the new entry).",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "inv-K02",
+     "layer": "Money",
+     "type": "Invoice",
+     "type_number": 6,
+     "signer": "id-ann",
+     "binding": "chain-ann-rotation-1",
+     "prev": [],
+     "fields": {
+      "0": "id-ann",
+      "1": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "2": "id-ben",
+      "4": "text-inv-K02"
+     }
+    },
+    {
+     "id": "rcp-ben-K02",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K02",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "11": "inv-K02"
+     }
+    },
+    {
+     "id": "rcp-cal-K02",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K02",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K02"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K02": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K02",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K02": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K02",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K02",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "answered",
+    "order": "after",
+    "order_by": "C6",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "inv-K02"
+    ],
+    "reason": "the invoice answered is bound to the rotation; the payment committed to it (Money, rule 5(b), the change named); knots are read before the rail"
+   }
+  },
+  {
+   "id": "K03",
+   "since_draft_2": "fallen",
+   "title": "The walk passes only through the payee's own acts",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts"
+  },
+  {
+   "id": "K04",
+   "rule": "C6",
+   "also": [
+    "C3"
+   ],
+   "core": [
+    "Identity, rule 17",
+    "Money, rule 13"
+   ],
+   "since_draft_2": "kept: the question survives; \"voided\" and \"acknowledged\" are gone, Identity's rule 17 answers for the invoice",
+   "about": "A thief with Ann's old signing key signed an invoice before the rotation; the rotation left it out. The invoice is not valid (Identity, rule 17) and is bound to the genesis, so it places the payment after nothing but itself. Nothing else orders Ben's payment to the old entry: not shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "inv-K04",
+     "layer": "Money",
+     "type": "Invoice",
+     "type_number": 6,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [],
+     "fields": {
+      "0": "id-ann",
+      "1": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "2": "id-ben",
+      "4": "text-inv-K04"
+     }
+    },
+    {
+     "id": "rcp-ben-K04",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K04",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "11": "inv-K04"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K04": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K04",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K04",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not shown",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C3(c)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "the order of the payment against chain-ann-rotation-1 is not shown; the rail's proof is what would show it: no receipt to the replacing entry is held"
+   }
+  },
+  {
+   "id": "K05",
+   "since_draft_2": "fallen",
+   "title": "A payment to the last pointer before a fork stood, and the fork is shown",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts"
+  },
+  {
+   "id": "K06",
+   "since_draft_2": "fallen",
+   "title": "A payment to a side of a fork no rotation has decided stood",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts"
+  },
+  {
+   "id": "K07",
+   "since_draft_2": "fallen",
+   "title": "A rotation that keeps one side decides the fork",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts"
+  },
+  {
+   "id": "K08",
+   "since_draft_2": "fallen",
+   "title": "No clock declared: a payment to the stolen key's pointer stood",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts; the clock declaration and its parameters are gone: this cMIP takes none (part 4)"
+  },
+  {
+   "id": "K09",
+   "since_draft_2": "fallen",
+   "title": "A clock declared, the lock change not anchored: the payment stood",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K10",
+   "since_draft_2": "fallen",
+   "title": "The earliest of the payer's anchors counts",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K11",
+   "since_draft_2": "fallen",
+   "title": "An anchor at the lock change's point counts",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K12",
+   "since_draft_2": "fallen",
+   "title": "Anchored after the point, no receipt of the payee's: the payment did not stand",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K13",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "the frame, §3",
+    "Identity, rule 16",
+    "Money, rule 11"
+   ],
+   "since_draft_2": "kept: a kept receipt of the payee's was draft 2's C7; it is now a path of knots through the rotation's kept tip",
+   "about": "Ann's own receipt of Ben's payment is the tip the rotation kept: the rotation names it, so it came after the payment. Ben's receipt of the same payment counts (the payment cMIP, rule 12: one payment).",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [
+       [
+        "rcp-ann-K13",
+        1,
+        "sum-rcp-ann-K13"
+       ]
+      ],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ann-K13",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ann-K13",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ann-K13"
+     }
+    },
+    {
+     "id": "rcp-ben-K13",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K13",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K13"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ann-K13": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K13",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-ben-K13": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K13",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K13",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "before",
+    "order_by": "C3(a)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-ann-K13"
+    ],
+    "reason": "chain-ann-rotation-1 is shown after rcp-ann-K13 through its kept tip; one payment, so Ben's receipt is before the change too"
+   }
+  },
+  {
+   "id": "K14",
+   "rule": "C3",
+   "also": [
+    "C5"
+   ],
+   "core": [
+    "Identity, rule 17",
+    "the frame, §3"
+   ],
+   "since_draft_2": "kept: \"voided\" is now left out (Identity, rule 17); the acknowledgement that kept it visible is gone",
+   "about": "Ann signed a receipt of Ben's payment with the old key and the rotation left it out: no path leads from the rotation to it, and it is not valid. It orders nothing; Ben's receipt is not shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [
+       [
+        "inv-end-other-K14",
+        1,
+        "sum-inv-end-other-K14"
+       ]
+      ],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "inv-end-other-K14",
+     "layer": "Money",
+     "type": "Invoice end",
+     "type_number": 7,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [],
+     "fields": {
+      "0": "inv-unrelated-K14"
+     }
+    },
+    {
+     "id": "rcp-ann-K14",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ann-K14",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ann-K14"
+     }
+    },
+    {
+     "id": "rcp-ben-K14",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K14",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K14"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ann-K14": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K14",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-ben-K14": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K14",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K14",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not shown",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C3(c)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "rcp-ann-K14 lies outside the kept ancestry (not valid, Identity, rule 17) and no path joins the rotation to a receipt of the payment"
+   }
+  },
+  {
+   "id": "K15",
+   "since_draft_2": "fallen",
+   "title": "Lock change anchored on the backup only",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K16",
+   "since_draft_2": "fallen",
+   "title": "An anchor on a clock the payee never named is no anchor",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K17",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5",
+    "Money, rule 9"
+   ],
+   "since_draft_2": "kept: draft 2 read the block as the payment's anchor on a clock; the block is now the rail's own record, compared with the first payment to the new entry",
+   "about": "Ben's payment to the old on-chain entry was mined at height 130; the first payment anyone made to the new entry was mined at height 140. Before the change as the rail shows it: counts, as shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K17",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K17",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K17"
+     }
+    },
+    {
+     "id": "rcp-cal-K17",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K17",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K17"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K17": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K17",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K17": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K17",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K17",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "before",
+    "order_by": "C3(b)",
+    "by": "C4",
+    "qualifier": "as shown",
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-cal-K17"
+    ],
+    "reason": "height 130 is not above the witness's 140 on the regtest chain followed; a receipt not held could carry an earlier witness"
+   }
+  },
+  {
+   "id": "K18",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5",
+    "Money, rule 9"
+   ],
+   "since_draft_2": "kept, re-based on the rail's witness",
+   "about": "Ben's payment to the old entry was mined at height 150, after the first payment to the new entry at 140: the change existed by block 140, so the payment is after it. Not valid under Money's rule 5(b), the rotation named.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K18",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K18",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K18"
+     }
+    },
+    {
+     "id": "rcp-cal-K18",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K18",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K18"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K18": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K18",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 150
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K18": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K18",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K18",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "answered",
+    "order": "after",
+    "order_by": "C3(b)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-cal-K18"
+    ],
+    "reason": "height 150 is above the witness's 140 on the one chain followed"
+   }
+  },
+  {
+   "id": "K19",
+   "rule": "C1",
+   "also": [],
+   "core": [
+    "Money, rule 9"
+   ],
+   "since_draft_2": "kept: \"cannot tell yet\" is Money's unchecked on a pending proof, before this cMIP is asked",
+   "about": "The proof of Ben's payment carries no block yet: the Module answers pending, Money's rule 9 reads it as unchecked, and this cMIP is not asked.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K19",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K19",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K19"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K19": {
+     "word": "pending",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": null,
+     "trusted_party": "none, own node",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K19",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C1",
+    "qualifier": null,
+    "names": [],
+    "reason": "Money, rule 9: the Module's word is pending"
+   }
+  },
+  {
+   "id": "K20",
+   "rule": "C1",
+   "also": [],
+   "core": [
+    "Money, rule 9"
+   ],
+   "since_draft_2": "kept: anchors are gone; an invalid proof is not valid under Money's rule 9 before this cMIP is asked",
+   "about": "The proof does not hold: the Module answers invalid, the receipt is not valid (Money, rule 9), and nothing is asked of this cMIP.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K20",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K20",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K20"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K20": {
+     "word": "invalid",
+     "amount": null,
+     "entry": null,
+     "payment": null,
+     "trusted_party": "none, own node",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K20",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C1",
+    "qualifier": null,
+    "names": [],
+    "reason": "Money, rule 9: the Module's word is invalid"
+   }
+  },
+  {
+   "id": "K21",
+   "rule": "C2",
+   "also": [
+    "C3",
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5",
+    "Identity, rule 14"
+   ],
+   "since_draft_2": "kept: \"the first anchored decides\" is now \"the first counting rotation under which the entry no longer counts\"",
+   "about": "Two rotations each replaced the vault. The first took Ben's entry away and is the change; the second changes nothing for his receipt. The rail's witness is a payment to the first rotation's entry at 140; Ben's payment at 150 is after.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-2",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 2,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-rotation-1",
+      "1": 2,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-c"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K21",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K21",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K21"
+     }
+    },
+    {
+     "id": "rcp-cal-K21",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K21",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K21"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K21": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K21",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 150
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K21": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K21",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K21",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "answered",
+    "order": "after",
+    "order_by": "C3(b)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-cal-K21"
+    ],
+    "reason": "chain-ann-rotation-1 is the change; chain-ann-rotation-2 is read for nothing here"
+   }
+  },
+  {
+   "id": "K22",
+   "since_draft_2": "fallen",
+   "title": "A rotation replacing the routing declaration is a lock change",
+   "fallen_by": "a rotation that changed the routing declaration is routing's (routing's draft 3, R11; S-R4), not task 17's"
+  },
+  {
+   "id": "K23",
+   "since_draft_2": "fallen",
+   "title": "Anchors are compared on the clock the chain named before the lock change",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K24",
+   "since_draft_2": "fallen",
+   "title": "The verifier lacks the clock's answer to the lock change's anchor",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K25",
+   "since_draft_2": "fallen",
+   "title": "The verifier lacks the clock's answer to the payer's anchor",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K26",
+   "rule": "C7",
+   "also": [],
+   "core": [
+    "Money, rule 16"
+   ],
+   "since_draft_2": "kept: the question survives; the payer's chain is no longer read, Money's rule 16 meets (a) and (b) by the route",
+   "about": "Ann refunds Ben to the route Ben's receipt named; the refund receipt's paid names Ben's receipt (case 2). Money reads it by rule 16; no vault and no chain is read, and this cMIP is not asked.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K26",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K26",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K26",
+      "13": [
+       "mod-onchain-rail-draft-4",
+       "addr-ben-refund"
+      ]
+     }
+    },
+    {
+     "id": "rcp-ann-K26-refund",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ann",
+     "binding": "chain-ann-rotation-1",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ann-K26-refund",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       2,
+       "rcp-ben-K26"
+      ],
+      "12": "text-rcp-ann-K26-refund"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K26": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K26",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-ann-K26-refund": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "addr-ben-refund",
+     "payment": "pay-K26-refund",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 160
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ann-K26-refund",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not asked",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C7",
+    "qualifier": null,
+    "names": [
+     "rcp-ben-K26"
+    ],
+    "reason": "Money, rule 16: conditions (a) and (b) are met by the route"
+   }
+  },
+  {
+   "id": "K27",
+   "rule": "C1",
+   "also": [],
+   "core": [
+    "Money, rule 4",
+    "Money, rule 5",
+    "Agreements, §5.12"
+   ],
+   "since_draft_2": "kept: an agreement has no vault and no rotation; its pointer is Money's",
+   "about": "Ben pays the pointer made for an agreement (paid case 0). Task 17 asks of a vault, and an agreement has none: not asked; Money's rules 4 and 5 answer for the receipt.",
+   "acts": [
+    {
+     "id": "ptr-agr-K27",
+     "layer": "Money",
+     "type": "Payee pointer",
+     "type_number": 0,
+     "signer": "id-dee",
+     "binding": "chain-dee-genesis",
+     "prev": [],
+     "fields": {
+      "0": "id-dee",
+      "1": 1,
+      "3": [
+       [
+        "mod-onchain-rail-draft-4",
+        "addr-agr-K27"
+       ]
+      ],
+      "4": "text-ptr-agr-K27"
+     }
+    },
+    {
+     "id": "rcp-ben-K27",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K27",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       0,
+       "ptr-agr-K27",
+       0
+      ],
+      "12": "text-rcp-ben-K27"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K27": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "addr-agr-K27",
+     "payment": "pay-K27",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K27",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not asked",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C1",
+    "qualifier": null,
+    "names": [],
+    "reason": "paid is of case 0, a payee pointer; the receipt is Money's rule 5's and, for the agreement, Agreements'"
+   }
+  },
+  {
+   "id": "K28",
+   "rule": "C8",
+   "also": [
+    "C1"
+   ],
+   "core": [
+    "Money, rule 5",
+    "Money, §6"
+   ],
+   "since_draft_2": "kept, with the pin's word: shown, two facts",
+   "about": "Ann's chain holds no custody declaration. Her rotation replaced the vault; Ben's receipt to the old entry is shown, with two facts, the payment and the entry's standing, and decides nothing.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K28",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K28",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K28"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K28": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K28",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K28",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "shown",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C8",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "Money, rule 5: two facts, the payment the Module proves and the entry replaced by chain-ann-rotation-1; the socket asks nothing"
+   }
+  },
+  {
+   "id": "K29",
+   "rule": "C8",
+   "also": [
+    "C1"
+   ],
+   "core": [
+    "Money, §5"
+   ],
+   "since_draft_2": "kept",
+   "about": "Ann's chain names another custody cMIP, which the verifier holds. That cMIP answers; this one is not asked.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-other-held",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K29",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K29",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K29"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K29": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K29",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K29",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not asked",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C8",
+    "qualifier": null,
+    "names": [
+     "cmip-custody-other-held"
+    ],
+    "reason": "the declaration names cmip-custody-other-held"
+   }
+  },
+  {
+   "id": "K30",
+   "rule": "C1",
+   "also": [
+    "C3",
+    "C4"
+   ],
+   "core": [
+    "Money, §3"
+   ],
+   "since_draft_2": "kept: draft 2 answered \"shown, no answer from it\"; this cMIP reads no parameter, so the value is not read and the answer is given (part 4)",
+   "about": "The custody declaration names this cMIP with params that are not null. The declaration is in its form; this cMIP reads nothing there and answers as with null: Ben's payment at 130 is before the witness at 140.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         {
+          "0": "grace-6"
+         }
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K30",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K30",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K30"
+     }
+    },
+    {
+     "id": "rcp-cal-K30",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K30",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K30"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K30": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K30",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K30": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K30",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K30",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "before",
+    "order_by": "C3(b)",
+    "by": "C4",
+    "qualifier": "as shown",
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-cal-K30"
+    ],
+    "reason": "the params are not read; the client displays them (C9)"
+   }
+  },
+  {
+   "id": "K31",
+   "since_draft_2": "fallen",
+   "title": "The owner signs a genesis naming this cMIP with no clock: told before signing",
+   "fallen_by": "the clock declaration and its parameters are gone: this cMIP takes none (part 4)"
+  },
+  {
+   "id": "K32",
+   "since_draft_2": "fallen",
+   "title": "The owner signs a rotation naming a clock: nothing to tell",
+   "fallen_by": "the clock declaration and its parameters are gone: this cMIP takes none (part 4)"
+  },
+  {
+   "id": "K33",
+   "since_draft_2": "fallen",
+   "title": "After a lock change, with a clock: the owner's client anchors the quorum",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K34",
+   "rule": "C9",
+   "also": [],
+   "core": [
+    "Money, rule 2"
+   ],
+   "since_draft_2": "kept: the clock's lines are gone; what the owner is told is what this cMIP will answer",
+   "about": "Ann is about to sign a rotation that replaces her on-chain vault entry while her chain names this cMIP. Before she signs, her client tells her what this cMIP will then answer of payments to the old entry.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "question": {
+    "ask": "client",
+    "client": "owner",
+    "about_to_sign": {
+     "type": "Rotation",
+     "replaces": [
+      [
+       "unit-sat-regtest",
+       "mod-onchain-rail-draft-4",
+       "src-ann-onchain-a"
+      ]
+     ],
+     "declares": [
+      [
+       "unit-sat-regtest",
+       "mod-onchain-rail-draft-4",
+       "src-ann-onchain-b"
+      ],
+      [
+       "unit-sat-regtest",
+       "mod-lightning-rail-draft-4",
+       "src-ann-ln-a"
+      ]
+     ]
+    }
+   },
+   "expected": {
+    "display": [
+     "payments to the old entry the acts or the rail place before this rotation count",
+     "payments placed after it do not count",
+     "the rest are not shown: a dispute for people",
+     "this rotation's own words place nothing",
+     "on a rail that keeps a record, the window closes at the first payment to the new entry"
+    ],
+    "by": "C9"
+   }
+  },
+  {
+   "id": "K35",
+   "since_draft_2": "fallen",
+   "title": "A payer's wallet that sees a fork tells the owner, and pays the entry Money's rule 3 gives",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts; the payer's client at a fork of the pointer line is Money's rule 1 and routing's"
+  },
+  {
+   "id": "K36",
+   "since_draft_2": "fallen",
+   "title": "A payer's client that cannot anchor on the payee's clock says so before paying",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K37",
+   "since_draft_2": "fallen",
+   "title": "A payee's client signing an invoice cites the latest of its pointers",
+   "fallen_by": "Money's invoice holds no pointer; the invoice places a payment by its binding and the receipt's answers (C6)"
+  },
+  {
+   "id": "K38",
+   "since_draft_2": "fallen",
+   "title": "With the main clock unusable, the owner's client anchors the quorum on the backup",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone"
+  },
+  {
+   "id": "K39",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "the frame, §3",
+    "Identity, rule 16",
+    "Money, rule 11"
+   ],
+   "since_draft_2": "kept: the clock's answer is gone; the owner's receipt on a kept line places the payment by knots",
+   "about": "Nothing on the rail orders Ben's Lightning payment, but Ann's own receipt of it stands in the ancestry the rotation kept, two acts below the kept tip: the rotation is shown after the payment through the kept tip and the prev links.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [
+       [
+        "inv-end-K39",
+        3,
+        "sum-inv-end-K39"
+       ]
+      ],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ann-K39",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ann-K39",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "12": "text-rcp-ann-K39"
+     }
+    },
+    {
+     "id": "inv-K39-later",
+     "layer": "Money",
+     "type": "Invoice",
+     "type_number": 6,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [
+      "rcp-ann-K39"
+     ],
+     "fields": {
+      "0": "id-ann",
+      "1": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "2": "id-ben",
+      "4": "text-inv-K39-later"
+     }
+    },
+    {
+     "id": "inv-end-K39",
+     "layer": "Money",
+     "type": "Invoice end",
+     "type_number": 7,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [
+      "inv-K39-later"
+     ],
+     "fields": {
+      "0": "inv-K39-later"
+     }
+    },
+    {
+     "id": "rcp-ben-K39",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ben-K39",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "12": "text-rcp-ben-K39"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ann-K39": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K39",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-ben-K39": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K39",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K39",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "before",
+    "order_by": "C3(a)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-ann-K39"
+    ],
+    "reason": "a path from chain-ann-rotation-1 through inv-end-K39 and inv-K39-later to rcp-ann-K39"
+   }
+  },
+  {
+   "id": "K40",
+   "since_draft_2": "fallen",
+   "title": "Several lock changes, each read on the clock the chain named just before it",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone; a rotation that changed the routing declaration is routing's (routing's draft 3, R11; S-R4), not task 17's"
+  },
+  {
+   "id": "K41",
+   "since_draft_2": "fallen",
+   "title": "A fork after p2: a payment to p1 stood, with no fork word",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts"
+  },
+  {
+   "id": "K42",
+   "since_draft_2": "fallen",
+   "title": "\"Earlier\" is an ancestor through previous: an invoice holding one side of a fork",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts"
+  },
+  {
+   "id": "K43",
+   "since_draft_2": "fallen",
+   "title": "The walk counts only up to the fork",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts"
+  },
+  {
+   "id": "K44",
+   "since_draft_2": "fallen",
+   "title": "A rotation replacing the routing declaration with one that gives the same entry is no lock change",
+   "fallen_by": "a rotation that changed the routing declaration is routing's (routing's draft 3, R11; S-R4), not task 17's"
+  },
+  {
+   "id": "K45",
+   "since_draft_2": "fallen",
+   "title": "The new routing declaration cannot be run on the bytes the payer saw",
+   "fallen_by": "a rotation that changed the routing declaration is routing's (routing's draft 3, R11; S-R4), not task 17's"
+  },
+  {
+   "id": "K46",
+   "since_draft_2": "fallen",
+   "title": "The thief's pointer, acknowledged by another identity, still holds no pointer",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts; acknowledgements that kept a voided act visible as disputed are not in the pin; Identity's rule 17 answers for the act, and Agreements' 5.7.7 for a dispute"
+  },
+  {
+   "id": "K47",
+   "since_draft_2": "fallen",
+   "title": "A receipt in the owner's name that the rotation voided, acknowledged by a third party, saves nothing",
+   "fallen_by": "acknowledgements that kept a voided act visible as disputed are not in the pin; Identity's rule 17 answers for the act, and Agreements' 5.7.7 for a dispute"
+  },
+  {
+   "id": "K48",
+   "since_draft_2": "fallen",
+   "title": "An invoice the stolen key signed and the thief's pointer it cites, both voided, then acknowledged",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts; acknowledgements that kept a voided act visible as disputed are not in the pin; Identity's rule 17 answers for the act, and Agreements' 5.7.7 for a dispute"
+  },
+  {
+   "id": "K49",
+   "rule": "C9",
+   "also": [
+    "C8"
+   ],
+   "core": [
+    "Money, rule 5"
+   ],
+   "since_draft_2": "kept",
+   "about": "Ann signs a rotation replacing a vault entry, and her chain names no custody cMIP. This cMIP lays no duty on her client; Money's two facts stand for receipts to the old entry.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "question": {
+    "ask": "client",
+    "client": "owner",
+    "about_to_sign": {
+     "type": "Rotation",
+     "replaces": [
+      [
+       "unit-sat-regtest",
+       "mod-onchain-rail-draft-4",
+       "src-ann-onchain-a"
+      ]
+     ],
+     "declares": [
+      [
+       "unit-sat-regtest",
+       "mod-onchain-rail-draft-4",
+       "src-ann-onchain-b"
+      ],
+      [
+       "unit-sat-regtest",
+       "mod-lightning-rail-draft-4",
+       "src-ann-ln-a"
+      ]
+     ]
+    }
+   },
+   "expected": {
+    "display": [],
+    "by": "C9"
+   }
+  },
+  {
+   "id": "K50",
+   "since_draft_2": "fallen",
+   "title": "A payer's wallet that sees a fork, where the routing declaration gives a vault entry",
+   "fallen_by": "task 17 asks of a vault; a payee pointer's line is Money's rule 1, and a receipt to a pointer left out or disowned is Money's rule 5, two facts; the payer's client at a fork of the pointer line is Money's rule 1 and routing's"
+  },
+  {
+   "id": "K51",
+   "since_draft_2": "fallen",
+   "title": "A receipt of the payment that a third party brought in, anchored",
+   "fallen_by": "Money reads no anchoring (Money, rule 5; the frame, §3, Order), and draft 2's clock, anchors and points are gone; a receipt signed by neither side is the MOR lead's list, item B6"
+  },
+  {
+   "id": "K52",
+   "since_draft_2": "fallen",
+   "title": "A payee's client signing an invoice cites the latest of its pointers not voided",
+   "fallen_by": "Money's invoice holds no pointer (C6)"
+  },
+  {
+   "id": "K53",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "Ben's payment to the old entry and the first payment to the new entry are in the same block, height 140. At the witness: before the change as the rail shows it, as shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K53",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K53",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K53"
+     }
+    },
+    {
+     "id": "rcp-cal-K53",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K53",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K53"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K53": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K53",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K53": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K53",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K53",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "before",
+    "order_by": "C3(b)",
+    "by": "C4",
+    "qualifier": "as shown",
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-cal-K53"
+    ],
+    "reason": "height 140 is not above the witness's 140"
+   }
+  },
+  {
+   "id": "K54",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "the frame, §3",
+    "Money, type 7"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann closed Ben's invoice with an invoice end naming Ben's receipt in settled by, with the old key, and the rotation kept that invoice end as its tip: the rotation is shown after Ben's receipt.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [
+       [
+        "inv-end-K54",
+        2,
+        "sum-inv-end-K54"
+       ]
+      ],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "inv-K54",
+     "layer": "Money",
+     "type": "Invoice",
+     "type_number": 6,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [],
+     "fields": {
+      "0": "id-ann",
+      "1": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "2": "id-ben",
+      "4": "text-inv-K54"
+     }
+    },
+    {
+     "id": "rcp-ben-K54",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ben-K54",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "11": "inv-K54"
+     }
+    },
+    {
+     "id": "inv-end-K54",
+     "layer": "Money",
+     "type": "Invoice end",
+     "type_number": 7,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [
+      "inv-K54"
+     ],
+     "fields": {
+      "0": "inv-K54",
+      "1": "rcp-ben-K54"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K54": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K54",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K54",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "before",
+    "order_by": "C3(a)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-ben-K54"
+    ],
+    "reason": "chain-ann-rotation-1 names inv-end-K54 as a kept tip, which names rcp-ben-K54 in settled by"
+   }
+  },
+  {
+   "id": "K55",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "the frame, §3"
+   ],
+   "since_draft_2": "new",
+   "about": "Ben signed his receipt after seeing the rotation and named it in refs. That places the receipt after the change, not the payment: a receipt may be signed long after paying. Nothing else orders it: not shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K55",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "refs": [
+      [
+       "chain-ann-rotation-1",
+       "id-ann"
+      ]
+     ],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ben-K55",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "12": "text-rcp-ben-K55"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K55": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K55",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K55",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not shown",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C3(c)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "the receipt's own place after the change shows the payment after nothing; a Lightning proof carries no place on a record"
+   }
+  },
+  {
+   "id": "K56",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5",
+    "Money, rule 2"
+   ],
+   "since_draft_2": "new",
+   "about": "Ben paid Ann's old Lightning vault entry; the rotation keeps nothing that names his receipt, his receipt answers no invoice, and the rail's proof carries no place on any record. Not shown, with what is lacking named; a dispute for people.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K56",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ben-K56",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "12": "text-rcp-ben-K56"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K56": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K56",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K56",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not shown",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C3(c)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "the order of the payment against chain-ann-rotation-1; the rail's proof is what would show it, and this rail's shows no order"
+   }
+  },
+  {
+   "id": "K57",
+   "rule": "C5",
+   "also": [
+    "C3"
+   ],
+   "core": [
+    "Money, rule 11",
+    "the frame, §6"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann herself, with the new key, signs a receipt of a payment to the entry she replaced. It counts for her against herself: she states she was paid. Nobody else is bound by it.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ann-K57",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ann",
+     "binding": "chain-ann-rotation-1",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ann-K57",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "12": "text-rcp-ann-K57"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ann-K57": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K57",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ann-K57",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "after",
+    "order_by": "C3(a)",
+    "by": "C5",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-ann-K57"
+    ],
+    "reason": "the payee's own receipt, bound to the rotation, counts against the payee"
+   }
+  },
+  {
+   "id": "K58",
+   "rule": "C8",
+   "also": [
+    "C1"
+   ],
+   "core": [
+    "Money, §5",
+    "Money, §7"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann's chain names a custody cMIP the verifier does not hold: unchecked for the receipt.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-not-held",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K58",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K58",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K58"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K58": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K58",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K58",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "cmip": "not held",
+    "order": "none",
+    "order_by": "none",
+    "by": "C8",
+    "qualifier": null,
+    "names": [
+     "cmip-custody-not-held"
+    ],
+    "reason": "Money, §5: a verifier that does not hold the cMIP named answers unchecked for the receipt"
+   }
+  },
+  {
+   "id": "K59",
+   "rule": "C8",
+   "also": [
+    "C1"
+   ],
+   "core": [
+    "Money, §3",
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "The genesis declared this cMIP; the rotation carries a custody declaration of three items, outside its form, read as none from that chain act on. The chain then holds no custody declaration: Money's two facts.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null,
+         "extra"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K59",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K59",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K59"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K59": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K59",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K59",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "shown",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C8",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "the latest custody declaration is outside its form and read as none (Money, §3); two facts"
+   }
+  },
+  {
+   "id": "K60",
+   "rule": "C1",
+   "also": [],
+   "core": [
+    "Money, §3",
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new (MOR main's wording of the rail line, after the pin)",
+   "about": "Ann's genesis vault lists one entry twice: outside the vault's form, read as none from that chain act on, by main's wording. Ben's receipt names that chain act and position 0: \"a chain act that carries no vault declaration\", not valid (Money, rule 5). This cMIP is not asked.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K60",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K60",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K60"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K60": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K60",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K60",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C1",
+    "qualifier": null,
+    "names": [
+     "chain-ann-genesis"
+    ],
+    "reason": "Money, rule 5: paid names a chain act that carries no vault declaration (its value is read as none, Money, §3)"
+   }
+  },
+  {
+   "id": "K61",
+   "rule": "C1",
+   "also": [],
+   "core": [
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "Ben's receipt states signet satoshis to a regtest entry: the unit is not the entry's (Money, rule 5(a)); not valid before anything is asked of this cMIP.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K61",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K61",
+      "4": [
+       "unit-sat-signet",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K61"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K61": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-signet",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K61",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K61",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C1",
+    "qualifier": null,
+    "names": [],
+    "reason": "Money, rule 5(a): the receipt's unit is not the vault entry's"
+   }
+  },
+  {
+   "id": "K62",
+   "rule": "C1",
+   "also": [
+    "C8"
+   ],
+   "core": [
+    "Money, rule 5",
+    "Identity, rule 17"
+   ],
+   "since_draft_2": "new",
+   "about": "A thief's pointer, left out by Ann's rotation, was paid. Money's rule 5 states two facts and no more; task 17 asks of a vault, and this cMIP is not asked.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ptr-ann-thief-K62",
+     "layer": "Money",
+     "type": "Payee pointer",
+     "type_number": 0,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [],
+     "fields": {
+      "0": "id-ann",
+      "1": 1,
+      "3": [
+       [
+        "mod-onchain-rail-draft-4",
+        "addr-thief-K62"
+       ]
+      ],
+      "4": "text-ptr-ann-thief-K62"
+     }
+    },
+    {
+     "id": "rcp-ben-K62",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K62",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       0,
+       "ptr-ann-thief-K62",
+       0
+      ],
+      "12": "text-rcp-ben-K62"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K62": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "addr-thief-K62",
+     "payment": "pay-K62",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K62",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "money_by_hand": "shown: two facts (Money, rule 5), the payment the Module proves and the pointer ptr-ann-thief-K62 left out by chain-ann-rotation-1 (Identity, rule 17); this checker reads no pointer",
+   "expected": {
+    "answer": "not asked",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C1",
+    "qualifier": null,
+    "names": [],
+    "reason": "paid is of case 0, a payee pointer: Money's two facts, and not this task's"
+   }
+  },
+  {
+   "id": "K63",
+   "rule": "C2",
+   "also": [
+    "C3",
+    "C4"
+   ],
+   "core": [
+    "Identity, rule 14",
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "The first rotation names no declaration and leaves the vault as it was; the second replaces it. The second is the change. The witness is a payment to the second rotation's entry at 140; Ben's payment at 150 is after it.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": []
+     }
+    },
+    {
+     "id": "chain-ann-rotation-2",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 2,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-rotation-1",
+      "1": 2,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K63",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K63",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K63"
+     }
+    },
+    {
+     "id": "rcp-cal-K63",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K63",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-2",
+       0
+      ],
+      "12": "text-rcp-cal-K63"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K63": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K63",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 150
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K63": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-K63-new",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K63",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "answered",
+    "order": "after",
+    "order_by": "C3(b)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-2",
+     "rcp-cal-K63"
+    ],
+    "reason": "chain-ann-rotation-2 is the change; chain-ann-rotation-1 left the declarations as they were (Identity, rule 14)"
+   }
+  },
+  {
+   "id": "K64",
+   "rule": "C1",
+   "also": [],
+   "core": [
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "Ben's receipt names a chain act the verifier does not hold: unchecked (Money, rule 5), and this cMIP is not asked.",
+   "acts": [
+    {
+     "id": "rcp-ben-K64",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K64",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-unheld",
+       0
+      ],
+      "12": "text-rcp-ben-K64"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K64": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K64",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K64",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C1",
+    "qualifier": null,
+    "names": [
+     "chain-ann-unheld"
+    ],
+    "reason": "Money, rule 5: where paid names an act the verifier does not hold, the receipt is unchecked"
+   }
+  },
+  {
+   "id": "K65",
+   "rule": "C2",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Identity, rule 14",
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann's rotation replaced the Lightning entry and kept the on-chain entry's bytes. For Ben's on-chain payment there is no change: kept, as shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K65",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K65",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K65"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K65": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K65",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K65",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "kept",
+    "order_by": "C2",
+    "by": "C4",
+    "qualifier": "as shown",
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "no counting rotation after the chain act paid names took the entry away"
+   }
+  },
+  {
+   "id": "K66",
+   "rule": "C2",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Money, §3",
+    "Identity, rule 14"
+   ],
+   "since_draft_2": "new",
+   "about": "The new vault lists the same on-chain entry at position 1 and a new Lightning entry at 0. The entry is the same bytes, whatever its position: kept.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K66",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K66",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K66"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K66": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K66",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K66",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "kept",
+    "order_by": "C2",
+    "by": "C4",
+    "qualifier": "as shown",
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "an entry is the same entry where its three items are the same bytes"
+   }
+  },
+  {
+   "id": "K67",
+   "rule": "C2",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Identity, rule 30",
+    "the frame, §5"
+   ],
+   "since_draft_2": "new",
+   "about": "Two rotations at position 1, neither of which yet counts under the home rule: fork. The genesis stays the tip; the entry stands as shown, the fork named.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": "fork",
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1x",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": "fork",
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-x"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K67",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K67",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K67"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K67": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K67",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K67",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "kept",
+    "order_by": "C2",
+    "by": "C4",
+    "qualifier": "as shown",
+    "names": [
+     "chain-ann-genesis",
+     "chain-ann-rotation-1",
+     "chain-ann-rotation-1x"
+    ],
+    "reason": "fork at position 1 (Identity, rule 30): the chain act before them stays the tip; the fork is named beside the answer"
+   }
+  },
+  {
+   "id": "K68",
+   "rule": "C2",
+   "also": [
+    "C1"
+   ],
+   "core": [
+    "Identity, rule 9"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann's rotation waits on its home receipts: it does not yet count, and it would replace the entry. The answer is unchecked, naming the rotation and the receipts lacking.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": "unchecked",
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K68",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K68",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K68"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K68": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K68",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K68",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C2",
+    "by": "C2",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "Identity, rule 9: the rotation, and every act bound to its new signing key, is unchecked, naming the receipts lacking"
+   }
+  },
+  {
+   "id": "K69",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "The new vault's on-chain entry is on signet; the only payment to it is on signet's chain at height 100. Ben's regtest payment at 130 is on another record: two networks are two records, nothing orders across them. Not shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-signet",
+          "mod-onchain-rail-draft-4-signet",
+          "src-ann-onchain-s"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K69",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K69",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K69"
+     }
+    },
+    {
+     "id": "rcp-cal-K69",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4-signet",
+      "1": "proof-rcp-cal-K69",
+      "4": [
+       "unit-sat-signet",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K69"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K69": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K69",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K69": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-signet",
+      5000
+     ],
+     "entry": "src-ann-onchain-s",
+     "payment": "pay-rcp-cal-K69",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 2,
+      "height": 100
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K69",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not shown",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C3(c)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "no receipt to a replacing entry of the same unit on the same rail Module; the signet payment is on another record"
+   }
+  },
+  {
+   "id": "K70",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Money, rule 9"
+   ],
+   "since_draft_2": "new",
+   "about": "The one payment to the new entry is still pending (its proof carries a block with too few headers): a pending proof places nothing (Money, rule 9). Ben's payment at 130 is then ordered by nothing: not shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K70",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K70",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K70"
+     }
+    },
+    {
+     "id": "rcp-cal-K70",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K70",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K70"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K70": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K70",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K70": {
+     "word": "pending",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K70",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 120
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K70",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not shown",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C3(c)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "the only receipt to the replacing entry is pending; a valid one is what would show it"
+   }
+  },
+  {
+   "id": "K71",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "Two payments to the new entry, at 120 and 160. The earliest is the witness. Ben's payment at 130 is after the change as the rail shows it.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K71",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K71",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K71"
+     }
+    },
+    {
+     "id": "rcp-cal-K71-a",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K71-a",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K71-a"
+     }
+    },
+    {
+     "id": "rcp-dee-K71-b",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-dee",
+     "binding": "chain-dee-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-dee-K71-b",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-dee-K71-b"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K71": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K71",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K71-a": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K71-a",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 120
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-dee-K71-b": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-dee-K71-b",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 160
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K71",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "answered",
+    "order": "after",
+    "order_by": "C3(b)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-cal-K71-a"
+    ],
+    "reason": "the earliest payment to the replacing entry is at 120; 130 is above it"
+   }
+  },
+  {
+   "id": "K72",
+   "rule": "C6",
+   "also": [
+    "C3",
+    "C4"
+   ],
+   "core": [
+    "Money, §2",
+    "Development, field 13"
+   ],
+   "since_draft_2": "new",
+   "about": "A test push-rail Module whose field 13 lacks the purpose: Ben's receipt answers an invoice bound to the rotation, but the payment committed to nothing, so the invoice places the receipt and not the payment. The rail keeps no record: not shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-push-rail-test",
+          "src-ann-push-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-push-rail-test",
+          "src-ann-push-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "inv-K72",
+     "layer": "Money",
+     "type": "Invoice",
+     "type_number": 6,
+     "signer": "id-ann",
+     "binding": "chain-ann-rotation-1",
+     "prev": [],
+     "fields": {
+      "0": "id-ann",
+      "1": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "2": "id-ben",
+      "4": "text-inv-K72"
+     }
+    },
+    {
+     "id": "rcp-ben-K72",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-push-rail-test",
+      "1": "proof-rcp-ben-K72",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "11": "inv-K72"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K72": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-push-a",
+     "payment": "pay-K72",
+     "trusted_party": "none, own node",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K72",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not shown",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C3(c)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "the proof does not bind the purpose; the invoice's place is not the payment's"
+   }
+  },
+  {
+   "id": "K73",
+   "rule": "C9",
+   "also": [
+    "C2"
+   ],
+   "core": [
+    "Money, rule 3",
+    "Identity, rule 9"
+   ],
+   "since_draft_2": "new",
+   "about": "Ben is about to pay Ann's on-chain vault entry; her chain holds a rotation that does not yet count and would replace it. His client says so before paying.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": "unchecked",
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "question": {
+    "ask": "client",
+    "client": "payer",
+    "about_to_pay": [
+     1,
+     "chain-ann-genesis",
+     0
+    ]
+   },
+   "expected": {
+    "display": [
+     "the entry may be replaced by a rotation the homes have not yet receipted: chain-ann-rotation-1"
+    ],
+    "by": "C9"
+   }
+  },
+  {
+   "id": "K74",
+   "rule": "C9",
+   "also": [
+    "C5"
+   ],
+   "core": [
+    "Money, rule 11"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann is about to sign a receipt to the entry her rotation replaced. Her client says it will count against her (C5).",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "question": {
+    "ask": "client",
+    "client": "payee",
+    "about_to_sign": {
+     "type": "Receipt",
+     "paid": [
+      1,
+      "chain-ann-genesis",
+      0
+     ]
+    }
+   },
+   "expected": {
+    "display": [
+     "this receipt is to an entry your rotation chain-ann-rotation-1 replaced: it will count against you"
+    ],
+    "by": "C9"
+   }
+  },
+  {
+   "id": "K75",
+   "rule": "C3",
+   "also": [
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "The new vault keeps only the Lightning entry; the on-chain entry is removed with nothing in its place on that rail. A payment to the new Lightning entry places nothing on the chain. Not shown.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K75",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K75",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K75"
+     }
+    },
+    {
+     "id": "rcp-cal-K75",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-cal-K75",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K75"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K75": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K75",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K75": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-b",
+     "payment": "pay-K75-new",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K75",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not shown",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C3(c)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "no replacing entry of the same unit on the same rail Module; the Lightning payment carries no place on a record"
+   }
+  },
+  {
+   "id": "K76",
+   "rule": "C1",
+   "also": [],
+   "core": [
+    "Money, rule 5",
+    "Money, rule 3"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann's routing declaration sends a payment of this size to the Lightning entry; Ben paid the on-chain one. Money's rule 5(c) fails, by routing's answer given by hand (S-C8): not valid before this cMIP is asked.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ],
+       [
+        "MONEY",
+        2,
+        [
+         "cmip-routing-by-unit-limits-draft-3",
+         {
+          "0": [
+           [
+            "unit-sat-regtest",
+            1000
+           ]
+          ]
+         }
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K76",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K76",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K76"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K76": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K76",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "routing_by_hand": {
+    "rcp-ben-K76": {
+     "entry": [
+      1,
+      "chain-ann-genesis",
+      1
+     ],
+     "by": "routing's draft 3, R11",
+     "stand_in": "S-C8"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K76",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C1",
+    "qualifier": null,
+    "names": [],
+    "reason": "Money, rule 5(c): the entry is not the one rule 3 gives for that payment"
+   }
+  },
+  {
+   "id": "K77",
+   "rule": "C3",
+   "also": [
+    "C4",
+    "C5"
+   ],
+   "core": [
+    "Identity, rule 17",
+    "the frame, §3"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann's rotation disowns her own receipt of Ben's payment, which lies in the kept ancestry. The receipt is not valid (Identity, rule 17), but the rotation names it, so it came after it: Ben's receipt of the same payment is before the change and counts. Disowning is no word on time.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [
+       [
+        "rcp-ann-K77",
+        1,
+        "sum-rcp-ann-K77"
+       ]
+      ],
+      "5": [
+       "rcp-ann-K77"
+      ],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ann-K77",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ann-K77",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "12": "text-rcp-ann-K77"
+     }
+    },
+    {
+     "id": "rcp-ben-K77",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ben-K77",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "12": "text-rcp-ben-K77"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ann-K77": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K77",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-ben-K77": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K77",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K77",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "before",
+    "order_by": "C3(a)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-ann-K77"
+    ],
+    "reason": "chain-ann-rotation-1 names rcp-ann-K77 (kept tip and disowned): shown after it"
+   }
+  },
+  {
+   "id": "K78",
+   "rule": "C3",
+   "also": [
+    "C6",
+    "C4"
+   ],
+   "core": [
+    "the frame, §3",
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "Ben paid against an invoice Ann signed with the new key, and his payment was mined at 130, before anyone paid the new entry (140). The knots place the payment after the change; the rail's before is only \"before the rail's first witness\". Knots first: after.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "inv-K78",
+     "layer": "Money",
+     "type": "Invoice",
+     "type_number": 6,
+     "signer": "id-ann",
+     "binding": "chain-ann-rotation-1",
+     "prev": [],
+     "fields": {
+      "0": "id-ann",
+      "1": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "2": "id-ben",
+      "4": "text-inv-K78"
+     }
+    },
+    {
+     "id": "rcp-ben-K78",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K78",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "11": "inv-K78"
+     }
+    },
+    {
+     "id": "rcp-cal-K78",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K78",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K78"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K78": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K78",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K78": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K78",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K78",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "answered",
+    "order": "after",
+    "order_by": "C6",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "inv-K78"
+    ],
+    "reason": "knots are read before the rail; the invoice answered is bound to the rotation"
+   }
+  },
+  {
+   "id": "K79",
+   "rule": "C6",
+   "also": [
+    "C3"
+   ],
+   "core": [
+    "Money, rule 13"
+   ],
+   "since_draft_2": "new",
+   "about": "Ben's receipt answers an invoice the verifier does not hold. Whether that invoice places the payment after the change cannot be read: unchecked, the invoice named.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K79",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ben-K79",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "11": "inv-K79-unheld"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K79": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K79",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K79",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "cmip": "answered",
+    "order": "none",
+    "order_by": "C6",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "inv-K79-unheld"
+    ],
+    "reason": "Money, rule 13: a receipt whose invoice is not held is unchecked for everything that rests on the invoice"
+   }
+  },
+  {
+   "id": "K80",
+   "rule": "C1",
+   "also": [
+    "C2",
+    "C4"
+   ],
+   "core": [
+    "Money, rule 5"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann has never rotated. There is no change; the entry stands: kept, as shown, and this cMIP reads nothing more.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K80",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K80",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K80"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K80": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K80",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 130
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K80",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "valid",
+    "cmip": "answered",
+    "order": "kept",
+    "order_by": "C2",
+    "by": "C4",
+    "qualifier": "as shown",
+    "names": [
+     "chain-ann-genesis"
+    ],
+    "reason": "no rotation after chain-ann-genesis is held"
+   }
+  },
+  {
+   "id": "K81",
+   "rule": "C1",
+   "also": [
+    "C5"
+   ],
+   "core": [
+    "Identity, rule 17"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann's own receipt, signed with the old key and left out by her rotation, is asked about: it is not valid as Identity says, naming the rotation, before this cMIP is asked of it.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ann-K81",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ann",
+     "binding": "chain-ann-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-lightning-rail-draft-4",
+      "1": "proof-rcp-ann-K81",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       1
+      ],
+      "12": "text-rcp-ann-K81"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ann-K81": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-ln-a",
+     "payment": "pay-K81",
+     "trusted_party": "none",
+     "rail_point": null,
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ann-K81",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "not asked",
+    "order": "none",
+    "order_by": "none",
+    "by": "C1",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1"
+    ],
+    "reason": "Identity, rule 17: an act outside the rotation's kept ancestry is left out, naming the rotation"
+   }
+  },
+  {
+   "id": "K82",
+   "rule": "C1",
+   "also": [
+    "C3",
+    "C4"
+   ],
+   "core": [
+    "Identity, rule 14"
+   ],
+   "since_draft_2": "new",
+   "about": "Ann's genesis named no custody cMIP; the rotation that replaced the vault also declared this cMIP. The latest value in the counting chain stands (Identity, rule 14), so this cMIP is asked of a receipt to the genesis's entry.",
+   "acts": [
+    {
+     "id": "chain-ann-genesis",
+     "layer": "Identity",
+     "type": "Genesis",
+     "type_number": 0,
+     "identity": "id-ann",
+     "position": 0,
+     "counts": true,
+     "fields": {
+      "4": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-a"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-a"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chain-ann-rotation-1",
+     "layer": "Identity",
+     "type": "Rotation",
+     "type_number": 1,
+     "identity": "id-ann",
+     "position": 1,
+     "counts": true,
+     "fields": {
+      "0": "chain-ann-genesis",
+      "1": 1,
+      "4": [],
+      "8": [
+       [
+        "MONEY",
+        0,
+        [
+         [
+          "unit-sat-regtest",
+          "mod-onchain-rail-draft-4",
+          "src-ann-onchain-b"
+         ],
+         [
+          "unit-sat-regtest",
+          "mod-lightning-rail-draft-4",
+          "src-ann-ln-b"
+         ]
+        ]
+       ],
+       [
+        "MONEY",
+        3,
+        [
+         "cmip-custody-draft-3",
+         null
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "rcp-ben-K82",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-ben",
+     "binding": "chain-ben-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-ben-K82",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-genesis",
+       0
+      ],
+      "12": "text-rcp-ben-K82"
+     }
+    },
+    {
+     "id": "rcp-cal-K82",
+     "layer": "Money",
+     "type": "Receipt",
+     "type_number": 2,
+     "signer": "id-cal",
+     "binding": "chain-cal-genesis",
+     "prev": [],
+     "fields": {
+      "0": "mod-onchain-rail-draft-4",
+      "1": "proof-rcp-cal-K82",
+      "4": [
+       "unit-sat-regtest",
+       5000
+      ],
+      "10": [
+       1,
+       "chain-ann-rotation-1",
+       0
+      ],
+      "12": "text-rcp-cal-K82"
+     }
+    }
+   ],
+   "module_answers": {
+    "proof-rcp-ben-K82": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-a",
+     "payment": "pay-K82",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 150
+     },
+     "rail_point_by": "S-U1"
+    },
+    "proof-rcp-cal-K82": {
+     "word": "valid",
+     "amount": [
+      "unit-sat-regtest",
+      5000
+     ],
+     "entry": "src-ann-onchain-b",
+     "payment": "pay-rcp-cal-K82",
+     "trusted_party": "none, own node",
+     "rail_point": {
+      "network": 3,
+      "height": 140
+     },
+     "rail_point_by": "S-U1"
+    }
+   },
+   "question": {
+    "ask": "receipt",
+    "receipt": "rcp-ben-K82",
+    "question": "which receipt counts after a change of the chain key, for the vault? (Money, task 17)"
+   },
+   "expected": {
+    "answer": "not valid",
+    "cmip": "answered",
+    "order": "after",
+    "order_by": "C3(b)",
+    "by": "C4",
+    "qualifier": null,
+    "names": [
+     "chain-ann-rotation-1",
+     "rcp-cal-K82"
+    ],
+    "reason": "the custody declaration is read from the latest counting chain act, not from the act paid names"
+   }
+  }
+ ]
+}
