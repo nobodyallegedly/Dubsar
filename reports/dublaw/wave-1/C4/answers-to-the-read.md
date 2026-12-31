@@ -78,3 +78,14 @@ The touch (`report.md`, "The last touch, 30 December 2026") placed the four, 122
 6. Done: `stand-ins.md`, line 36.
 
 Four cases new, two expectations changed in (b) and (c) (`paid`, by item 4), two words in BC-9, one clause in BC-11, the price read by the checker; no rule of the texts changes its reading.
+
+## The second touch's questions, answered (DubLaw, 31 December, 17:30)
+
+The touch (`report.md`, "The second touch, 31 December 2026") placed the six, 125 of 125, and left four questions, the first being a place where the checker answers what the texts do not say. Answered here; a third touch places them.
+
+1. **BC-11's silences.** Yes to both clauses in BC-11: under Terms that name a record, the payer's obligation is not shown, 5.9.5, while the assent it rests on is not anchored; and where the Terms carry no price, the part reads no obligation of the payer's from the price, only what the words give. Part 7 adds the assent's anchoring to what `paid` waits for; `stand-ins.md`, line 46, names the price among what her own obligation is computed from.
+2. **"The judge reads the receipt."** Withdrawn, as the touch read it: a contest naming such a receipt is not valid (BC-4), so BC-9 reads no obligation from it and a decision does nothing there. In its place: while her own obligation is not shown, every answer that rests on it is not shown, the dissolution among them (5.4.3; the frame, §5).
+3. **BC-4.** "By rule 4 or by rule 7", naming `b-invoice-rule-7`.
+4. **The first receipt, release or decision.** Yes: the checker takes any that counts, not the first it finds; three cases: two receipts for one assent, the first answering an invalid invoice and the second a good one (`paid` met); two releases, the first unanchored and the second anchored and valid (`obligation` met); the same with two decisions against her.
+
+Three cases, two clauses, one withdrawal, one checker reading; no rule of the texts changes its reading.
