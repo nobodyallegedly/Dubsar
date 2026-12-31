@@ -310,9 +310,16 @@ const unkilled = [];
 for (const m of Object.keys(MUTANTS)) { if (run(m).every((r) => r.ok)) unkilled.push(m); }
 const rulesWithMutants = new Set(Object.keys(MUTANTS).map(ruleOf));
 const uncovered = RULES.filter((r) => !covered.get(r) || !rulesWithMutants.has(r));
+// Each case: at least one mutant of the rule it names (or of a rule in `also`) changes its own answer; otherwise the
+// case is not told by that rule, and either its label or the rule's mutants are wrong (added at DubPay's reread, 31 Dec).
+const moved = new Map(live.map((c) => [c.id, new Set()]));
+for (const m of Object.keys(MUTANTS)) { for (const r of run(m)) if (!r.ok) moved.get(r.c.id).add(ruleOf(m)); }
+const untold = live.filter((c) => ![c.rule, ...(c.also ?? [])].some((r) => moved.get(c.id).has(r)));
 console.log(`${results.length} cases, ${results.length - failed} match`);
 console.log(`${Object.keys(MUTANTS).length} mutants over ${rulesWithMutants.size} rules`);
+console.log(`${live.length - untold.length} of ${live.length} cases moved by a mutant of the rule they name`);
+if (untold.length) console.log(`cases no mutant of their named rule moves: ${untold.map((c) => `${c.id} (${c.rule})`).join(', ')}`);
 console.log(`${fallen.length} cases of draft 2 fallen, listed with the line that fell them and not run; rules and the cases for each: ${RULES.map((r) => `${r} ${covered.get(r)}`).join(', ')}`);
 if (unkilled.length) console.log(`mutants that change no answer: ${unkilled.join(', ')}`);
 if (uncovered.length) console.log(`rules without a case or without a mutant: ${uncovered.join(', ')}`);
-process.exit(failed || unkilled.length || uncovered.length ? 1 : 0);
+process.exit(failed || unkilled.length || uncovered.length ? 1 : 0); // the per-case count above is reported, not enforced: see report-draft-3.md, DubPay's reread note
