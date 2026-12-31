@@ -1,0 +1,2173 @@
+{
+ "about": "The data file of §2.6, §3.2 and §8.13 (item 30) of reports/dubweb/standard/layers-and-items.md, draft 7, at the pin: every act type and every field of the MIR as pinned (PINS.md: MOR main dcde58a7, docs/mir/next/MIR.md, sha256 f2360d96…, 1,946 lines). lights: a layer; 'own' (nothing more: the act's own layer); 'none' (an identifier or a value, naming no act); 'unfixed' (the named act's own layer where the app holds it, nothing where it does not); a list with | where a compound value's parts light differently, told apart as 'part' says. form: the human form of Appendix A the row is written in. An act with a field this file does not list stops the build's tests. Author: Nobody, allegedly. Built on a pinned draft, not a frozen core.",
+ "pin": {
+  "commit": "dcde58a7",
+  "sha256_prefix": "f2360d96",
+  "path": "docs/mir/next/MIR.md",
+  "lines": 1946
+ },
+ "places": [
+  {
+   "n": 0,
+   "layer": "Identity",
+   "initial": "I"
+  },
+  {
+   "n": 1,
+   "layer": "Text",
+   "initial": "T"
+  },
+  {
+   "n": 2,
+   "layer": "Envelopes",
+   "initial": "E"
+  },
+  {
+   "n": 3,
+   "layer": "Money",
+   "initial": "M"
+  },
+  {
+   "n": 4,
+   "layer": "Agreements",
+   "initial": "A"
+  },
+  {
+   "n": 5,
+   "layer": "Development",
+   "initial": "D"
+  }
+ ],
+ "ownLayer": [
+  {
+   "spec": "IDENTITY",
+   "layer": "Identity",
+   "words": "an act whose spec is Identity's chapter: its own layer is Identity, whatever its type"
+  },
+  {
+   "spec": "TEXT",
+   "layer": "Text",
+   "words": "an act whose spec is Text's chapter"
+  },
+  {
+   "spec": "ENVELOPES",
+   "layer": "Envelopes",
+   "words": "an act whose spec is Envelopes' chapter, the encryption key (type 4) included: at the pin it is Envelopes' own act, a public act in the signer's sequence, with no header lines (Envelopes, type 4)"
+  },
+  {
+   "spec": "MONEY",
+   "layer": "Money",
+   "words": "an act whose spec is Money's chapter"
+  },
+  {
+   "spec": "AGREEMENTS",
+   "layer": "Agreements",
+   "words": "an act whose spec is Agreements' chapter"
+  },
+  {
+   "spec": "DEVELOPMENT",
+   "layer": "Development",
+   "words": "an act whose spec is Development's chapter: the specification act, type 0; at the pin a specification is no longer a bake with a media module (draft 4's row falls)"
+  },
+  {
+   "spec": "a cMIP's or a Module's act id",
+   "layer": null,
+   "words": "an act whose spec names an act type a cMIP or a Module defines (Development, rule 16) has no own layer among the six: it lights Development by the spec row, and whatever its other fields light"
+  }
+ ],
+ "types": [
+  {
+   "layer": "Identity",
+   "type": 0,
+   "name": "Genesis",
+   "kindLine": "Identity, Genesis",
+   "line": "the identity chain (its root); signed by the signing key it declares",
+   "public": null,
+   "headerLines": "none: no line for an act or a field of Identity (the frame, Appendix B, No line)"
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "name": "Rotation",
+   "kindLine": "Identity, Rotation",
+   "line": "the identity chain; signed by the chain key the chain act before it committed",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 2,
+   "name": "Home receipt",
+   "kindLine": "Identity, Home receipt",
+   "line": "the operator's own sequence; signed by the operator's signing key",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 3,
+   "name": "Routes",
+   "kindLine": "Identity, Routes",
+   "line": "the signer's sequence; a numbered line by version and previous",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 4,
+   "name": "Name",
+   "kindLine": "Identity, Name",
+   "line": "the signer's sequence",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 5,
+   "name": "Name withdrawal",
+   "kindLine": "Identity, Name withdrawal",
+   "line": "the signer's sequence; names the name act in objects",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 6,
+   "name": "Link claim",
+   "kindLine": "Identity, Link claim",
+   "line": "the signer's sequence",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 7,
+   "name": "Link confirmation",
+   "kindLine": "Identity, Link confirmation",
+   "line": "the signer's sequence; names the claim in objects",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 8,
+   "name": "Link termination",
+   "kindLine": "Identity, Link termination",
+   "line": "the signer's sequence; names the claim in objects",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 9,
+   "name": "Log summary",
+   "kindLine": "Identity, Log summary",
+   "line": "the operator's own sequence; a line by prev (field 2)",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 10,
+   "name": "Cosignature",
+   "kindLine": "Identity, Cosignature",
+   "line": "the auditor's sequence; names the log summary in objects",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 12,
+   "name": "Objection",
+   "kindLine": "Identity, Objection",
+   "line": "the operator's sequence; names [identity, homeless rotation] in objects",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 13,
+   "name": "Absence statement",
+   "kindLine": "Identity, Absence statement",
+   "line": "the auditor's sequence; names [identity, homeless rotation] in objects",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Identity",
+   "type": 14,
+   "name": "Escape endorsement",
+   "kindLine": "Identity, Escape endorsement",
+   "line": "the owner's sequence; names [identity, homeless rotation] in objects",
+   "public": null,
+   "headerLines": "none"
+  },
+  {
+   "layer": "Text",
+   "type": 0,
+   "name": "Text act",
+   "kindLine": "Text, Text act",
+   "line": "the signer's sequence; no objects (Text, §3)",
+   "public": null,
+   "headerLines": "the common lines only; a text that is the human form of other acts carries their blocks (Text, §8)"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 0,
+   "name": "Bake",
+   "kindLine": "Envelopes, Bake",
+   "line": "the signer's sequence",
+   "public": "public",
+   "headerLines": "V1 media, V2 work, V3 size once unlocked, V4 locked or public"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 1,
+   "name": "Key delivery",
+   "kindLine": "Envelopes, Key delivery",
+   "line": "the signer's sequence; its signer is anyone holding the key it delivers (rule 6)",
+   "public": null,
+   "headerLines": "V5 opens"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 4,
+   "name": "Encryption key",
+   "kindLine": "Envelopes, Encryption key",
+   "line": "the signer's sequence; a numbered line by version and previous",
+   "public": "public",
+   "headerLines": "none (Envelopes, type 4)"
+  },
+  {
+   "layer": "Money",
+   "type": 0,
+   "name": "Payee pointer",
+   "kindLine": "Money, Payee pointer",
+   "line": "the signer's sequence; a numbered line by version and previous",
+   "public": "public",
+   "headerLines": "M1 receiver"
+  },
+  {
+   "layer": "Money",
+   "type": 2,
+   "name": "Receipt",
+   "kindLine": "Money, Receipt",
+   "line": "the signer's sequence",
+   "public": "private by default",
+   "headerLines": "M1 receiver (paid), M2 refund route, M4 amount (displayed, not compared); chain line: answers"
+  },
+  {
+   "layer": "Money",
+   "type": 6,
+   "name": "Invoice",
+   "kindLine": "Money, Invoice",
+   "line": "the signer's sequence",
+   "public": "private by default",
+   "headerLines": "M1 receiver, M3 your signature (displayed only), M4 amount; chain line: serves"
+  },
+  {
+   "layer": "Money",
+   "type": 7,
+   "name": "Invoice end",
+   "kindLine": "Money, Invoice end",
+   "line": "the signer's sequence",
+   "public": "private by default",
+   "headerLines": "chain line: closes, settled by"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "name": "Terms",
+   "kindLine": "Agreements, Terms",
+   "line": "the signer's sequence; the root of the agreement it begins; previous is []",
+   "public": null,
+   "headerLines": "A1 parties, A3 ending, A4 anchoring, A7 keepers always; A5 bake, A6 amount wherever present; chain line: relies_on, closing_pointer, bake_at"
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "name": "Statement",
+   "kindLine": "Agreements, Statement, assent | contest | resolve | <the kind's cMIP's mspec and the kind's name>",
+   "line": "the signer's sequence; previous within the agreement",
+   "public": null,
+   "headerLines": "A8 role wherever present; A2 for as the common line; chain line: terms, relies_on, settlement, resolves, continues",
+   "note": "the kind in the format's own word; for a socket, the mspec of the kind's cMIP and the kind's name, or type and its number where the cMIP gives no name (Agreements, §8)"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "name": "Specification act",
+   "kindLine": "Development, Specification, cMIP | Module | unit | signature scheme | relay program | client",
+   "line": "the signer's sequence",
+   "public": null,
+   "headerLines": "chain line: implements; D1, D3, D5 are written in the block of the act that names the cMIP, not on the specification's own",
+   "note": "the name of its kind as the table of kinds gives it (Development, §8)"
+  }
+ ],
+ "fields": [
+  {
+   "layer": "frame",
+   "type": "outside",
+   "field": 0,
+   "name": "signer",
+   "part": null,
+   "holds": "an identity",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": "every act but a genesis; an identifier; the signer never lights Identity, since every act has one"
+  },
+  {
+   "layer": "frame",
+   "type": "outside",
+   "field": 1,
+   "name": "binding",
+   "part": null,
+   "holds": "the chain act that bound the signing key",
+   "lights": "none",
+   "form": "mact",
+   "when": null,
+   "words": "as Identity says; the signer's own chain, on every everyday act: a dot always lit says nothing, so it lights nothing, as signer"
+  },
+  {
+   "layer": "frame",
+   "type": "outside",
+   "field": 2,
+   "name": "inside commitment",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "a tagged hash"
+  },
+  {
+   "layer": "frame",
+   "type": "outside",
+   "field": 3,
+   "name": "locked hash",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "SHA-256 of the locked bytes"
+  },
+  {
+   "layer": "frame",
+   "type": "outside",
+   "field": 4,
+   "name": "nonce",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "24 bytes"
+  },
+  {
+   "layer": "frame",
+   "type": "outside",
+   "field": 5,
+   "name": "content key",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "32 bytes; present, the act is public"
+  },
+  {
+   "layer": "frame",
+   "type": "outside",
+   "field": 6,
+   "name": "to",
+   "part": null,
+   "holds": "identities",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": "the recipients; identifiers"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 0,
+   "name": "spec",
+   "part": null,
+   "holds": "a specification",
+   "lights": "own",
+   "form": "mspec",
+   "when": null,
+   "words": "the act's own layer where it is a chapter's fingerprint (ownLayer); Development where it is a cMIP's or a Module's act id (rule 16)"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 1,
+   "name": "type",
+   "part": null,
+   "holds": "a value",
+   "lights": "own",
+   "form": null,
+   "when": null,
+   "words": "the type within the specification"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 2,
+   "name": "prev",
+   "part": null,
+   "holds": "the act before this one in the signer's sequence",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "nothing more: the act's own layer (the frame, §3, Sequences)"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 3,
+   "name": "objects",
+   "part": null,
+   "holds": "pairs [chain, predecessor], each an act",
+   "lights": "unfixed",
+   "form": "mact",
+   "when": null,
+   "words": "each entry: the chain's root and the predecessor; the named act's own layer where the app holds it; an Identity act naming a name act, a claim, a log summary or a homeless rotation here names an act of Identity, its own layer"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 4,
+   "name": "payload",
+   "part": null,
+   "holds": "the type's fields",
+   "lights": "by type",
+   "form": null,
+   "when": null,
+   "words": "below, per type"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 5,
+   "name": "position",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "the act's position in the sequence"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 6,
+   "name": "summary",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "the running summary"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 8,
+   "name": "refs",
+   "part": null,
+   "holds": "acts or web resources",
+   "lights": "unfixed",
+   "form": "mact",
+   "when": null,
+   "words": "a reference says look at this and no more; an entry naming an act lights that act's own layer where held; a web resource, nothing"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 9,
+   "name": "hint",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "a hint, never checked"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 10,
+   "name": "salt",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "16 bytes"
+  },
+  {
+   "layer": "frame",
+   "type": "inside",
+   "field": 11,
+   "name": "for",
+   "part": null,
+   "holds": "the root of an agreement",
+   "lights": "Agreements",
+   "form": "mact",
+   "when": null,
+   "words": "any act but an act of Identity may carry it; an act of Identity carrying it is not an Identity act"
+  },
+  {
+   "layer": "Identity",
+   "type": 0,
+   "field": 0,
+   "name": "signing key",
+   "part": null,
+   "holds": "a key",
+   "lights": "none",
+   "form": "mkey",
+   "when": null,
+   "words": "signing-key"
+  },
+  {
+   "layer": "Identity",
+   "type": 0,
+   "field": 1,
+   "name": "chain key",
+   "part": null,
+   "holds": "a commitment",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "chain-key-commit"
+  },
+  {
+   "layer": "Identity",
+   "type": 0,
+   "field": 2,
+   "name": "homes",
+   "part": null,
+   "holds": "operators and hints",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": "home = [operator or null, hint]; identifiers and hints"
+  },
+  {
+   "layer": "Identity",
+   "type": 0,
+   "field": 3,
+   "name": "home rule",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "home-rule"
+  },
+  {
+   "layer": "Identity",
+   "type": 0,
+   "field": 4,
+   "name": "declarations",
+   "part": "spec",
+   "holds": "specifications, kinds and values",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": "declaration = [spec, kind, value]; spec a specification's fingerprint: a cMIP's or a Module's act id lights Development; Money's chapter fingerprint lights Money (the declarations table below); the value as that table says"
+  },
+  {
+   "layer": "Identity",
+   "type": 0,
+   "field": 5,
+   "name": "audit",
+   "part": null,
+   "holds": "a threshold and auditors",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": "audit = [threshold, auditors]; identifiers"
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 0,
+   "name": "prev",
+   "part": null,
+   "holds": "the chain act before this one",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the identity chain"
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 1,
+   "name": "position",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 2,
+   "name": "signing key",
+   "part": null,
+   "holds": "a key",
+   "lights": "none",
+   "form": "mkey",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 3,
+   "name": "chain key",
+   "part": null,
+   "holds": "a commitment",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 4,
+   "name": "kept",
+   "part": "act",
+   "holds": "sequences' tips: kept-tip = [act, position, summary]",
+   "lights": "unfixed",
+   "form": "mact",
+   "when": null,
+   "words": "the act at the tip of each sequence kept: any layer's act; the named act's own layer where held"
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 5,
+   "name": "disowned",
+   "part": null,
+   "holds": "acts",
+   "lights": "unfixed",
+   "form": "mact",
+   "when": null,
+   "words": "the acts disowned, any layer's"
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 6,
+   "name": "homes",
+   "part": null,
+   "holds": "operators and hints",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 7,
+   "name": "home rule",
+   "part": null,
+   "holds": "a value or null",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 8,
+   "name": "declarations",
+   "part": "spec",
+   "holds": "as the genesis's field 4",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": "as the genesis's field 4"
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 10,
+   "name": "audit",
+   "part": null,
+   "holds": "a threshold and auditors, or null",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 11,
+   "name": "homeless",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "true"
+  },
+  {
+   "layer": "Identity",
+   "type": 1,
+   "field": 12,
+   "name": "closure",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "true"
+  },
+  {
+   "layer": "Identity",
+   "type": 2,
+   "field": 0,
+   "name": "identity",
+   "part": null,
+   "holds": "an identity",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 2,
+   "field": 1,
+   "name": "act",
+   "part": null,
+   "holds": "the chain act held",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "an act of Identity"
+  },
+  {
+   "layer": "Identity",
+   "type": 2,
+   "field": 2,
+   "name": "position",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 2,
+   "field": 3,
+   "name": "log position",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 3,
+   "field": 0,
+   "name": "version",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 3,
+   "field": 1,
+   "name": "previous",
+   "part": null,
+   "holds": "the routes act replaced",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the numbered line"
+  },
+  {
+   "layer": "Identity",
+   "type": 3,
+   "field": 2,
+   "name": "routes",
+   "part": "scope",
+   "holds": "routes: route = [scope, hints, ? kind]",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": "scope: a specification's fingerprint, or null; hints: nothing; kind: nothing"
+  },
+  {
+   "layer": "Identity",
+   "type": 4,
+   "field": 0,
+   "name": "name",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "the text claimed"
+  },
+  {
+   "layer": "Identity",
+   "type": 4,
+   "field": 1,
+   "name": "naming",
+   "part": null,
+   "holds": "the cMIP that answers task 2",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 6,
+   "field": 0,
+   "name": "other side",
+   "part": null,
+   "holds": "an account on a protocol",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "other-side = [protocol, identifier]; a mor identifier names an identity: an identifier, nothing"
+  },
+  {
+   "layer": "Identity",
+   "type": 6,
+   "field": 1,
+   "name": "proof",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "for task 3"
+  },
+  {
+   "layer": "Identity",
+   "type": 9,
+   "field": 0,
+   "name": "size",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 9,
+   "field": 1,
+   "name": "root",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "plain SHA-256, the one untagged hash"
+  },
+  {
+   "layer": "Identity",
+   "type": 9,
+   "field": 2,
+   "name": "prev",
+   "part": null,
+   "holds": "the log summary before this one",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 12,
+   "field": 0,
+   "name": "identity",
+   "part": null,
+   "holds": "an identity",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 13,
+   "field": 0,
+   "name": "operator",
+   "part": null,
+   "holds": "an identity",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 13,
+   "field": 1,
+   "name": "last summary",
+   "part": null,
+   "holds": "a log summary",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 14,
+   "field": 0,
+   "name": "abandoned",
+   "part": null,
+   "holds": "rotations at the same position",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Identity",
+   "type": 5,
+   "field": null,
+   "name": "(no payload field)",
+   "part": null,
+   "holds": "names its act in objects",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the name act, the claim or the log summary, in objects (the frame's field 3): an act of Identity"
+  },
+  {
+   "layer": "Identity",
+   "type": 7,
+   "field": null,
+   "name": "(no payload field)",
+   "part": null,
+   "holds": "names its act in objects",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the name act, the claim or the log summary, in objects (the frame's field 3): an act of Identity"
+  },
+  {
+   "layer": "Identity",
+   "type": 8,
+   "field": null,
+   "name": "(no payload field)",
+   "part": null,
+   "holds": "names its act in objects",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the name act, the claim or the log summary, in objects (the frame's field 3): an act of Identity"
+  },
+  {
+   "layer": "Identity",
+   "type": 10,
+   "field": null,
+   "name": "(no payload field)",
+   "part": null,
+   "holds": "names its act in objects",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the name act, the claim or the log summary, in objects (the frame's field 3): an act of Identity"
+  },
+  {
+   "layer": "Text",
+   "type": 0,
+   "field": 0,
+   "name": "text",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "the canonical text"
+  },
+  {
+   "layer": "Text",
+   "type": 0,
+   "field": 1,
+   "name": "format",
+   "part": null,
+   "holds": "the text format's cMIP (task 4)",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Envelopes",
+   "type": 0,
+   "field": 0,
+   "name": "media type",
+   "part": null,
+   "holds": "the media type's cMIP (task 5)",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": "V1"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 0,
+   "field": 1,
+   "name": "work",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": "mwork",
+   "when": null,
+   "words": "the work hash; V2"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 0,
+   "field": 2,
+   "name": "locked hash",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Envelopes",
+   "type": 0,
+   "field": 3,
+   "name": "size",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "V3"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 0,
+   "field": 4,
+   "name": "nonce",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Envelopes",
+   "type": 0,
+   "field": 5,
+   "name": "content key",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "present, the media is public; V4"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 0,
+   "field": 6,
+   "name": "where",
+   "part": null,
+   "holds": "hints",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Envelopes",
+   "type": 0,
+   "field": 9,
+   "name": "text",
+   "part": null,
+   "holds": "the bake's Text act",
+   "lights": "Text",
+   "form": "mact",
+   "when": null,
+   "words": "the frame, §4"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 1,
+   "field": 0,
+   "name": "act",
+   "part": null,
+   "holds": "the act whose content key this is, or the bake whose media's key",
+   "lights": "unfixed",
+   "form": "mact",
+   "when": null,
+   "words": "any layer's act; V5"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 1,
+   "field": 1,
+   "name": "key",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Envelopes",
+   "type": 1,
+   "field": 2,
+   "name": "media",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "true: field 0 names a bake"
+  },
+  {
+   "layer": "Envelopes",
+   "type": 4,
+   "field": 0,
+   "name": "version",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Envelopes",
+   "type": 4,
+   "field": 1,
+   "name": "previous",
+   "part": null,
+   "holds": "the encryption key act replaced",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Envelopes",
+   "type": 4,
+   "field": 2,
+   "name": "key",
+   "part": null,
+   "holds": "a key",
+   "lights": "none",
+   "form": "mkey",
+   "when": null,
+   "words": "enc-key"
+  },
+  {
+   "layer": "Money",
+   "type": 0,
+   "field": 0,
+   "name": "payee",
+   "part": null,
+   "holds": "an identity, or an agreement's root",
+   "lights": "none",
+   "form": "mid",
+   "when": "Agreements where for holds the same bytes, or where the app holds a Terms act of that id",
+   "words": "the signer; or, made for an agreement (rule 4), that agreement's root, and then Agreements where the same act carries for with the same bytes (M1)"
+  },
+  {
+   "layer": "Money",
+   "type": 0,
+   "field": 1,
+   "name": "version",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Money",
+   "type": 0,
+   "field": 2,
+   "name": "previous",
+   "part": null,
+   "holds": "the payee pointer replaced",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the numbered line"
+  },
+  {
+   "layer": "Money",
+   "type": 0,
+   "field": 3,
+   "name": "rails",
+   "part": "module",
+   "holds": "rail = [module, address]",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": "each rail Module by fingerprint; the address, nothing"
+  },
+  {
+   "layer": "Money",
+   "type": 0,
+   "field": 4,
+   "name": "text",
+   "part": null,
+   "holds": "the pointer's Text act",
+   "lights": "Text",
+   "form": "mact",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Money",
+   "type": 2,
+   "field": 0,
+   "name": "rail module",
+   "part": null,
+   "holds": "the rail Module that carried the payment",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Money",
+   "type": 2,
+   "field": 1,
+   "name": "proof",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "the rail's proof"
+  },
+  {
+   "layer": "Money",
+   "type": 2,
+   "field": 4,
+   "name": "amount",
+   "part": "unit",
+   "holds": "amount = [unit, value]",
+   "lights": "Development",
+   "form": "mact",
+   "when": null,
+   "words": "the unit is a specification act of kind 2, unit (Development, §3, Kinds): Development, by its act id; the value, nothing. At the pin a unit is no Text act: draft 4's Text row for units falls"
+  },
+  {
+   "layer": "Money",
+   "type": 2,
+   "field": 10,
+   "name": "paid",
+   "part": "case",
+   "holds": "paid: [0, pointer, rail] | [1, chain-act, entry] | [2, receipt]",
+   "lights": "Identity | own",
+   "form": "mact",
+   "when": null,
+   "words": "case 0 names a payee pointer, own; case 1 names a genesis or rotation carrying a vault: Identity, the one field of the pin that lights Identity; case 2 names the receipt refunded, own"
+  },
+  {
+   "layer": "Money",
+   "type": 2,
+   "field": 11,
+   "name": "answers",
+   "part": null,
+   "holds": "the invoice this payment answers",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the chain line"
+  },
+  {
+   "layer": "Money",
+   "type": 2,
+   "field": 12,
+   "name": "text",
+   "part": null,
+   "holds": "the receipt's Text act",
+   "lights": "Text",
+   "form": "mact",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Money",
+   "type": 2,
+   "field": 13,
+   "name": "refund route",
+   "part": "module",
+   "holds": "rail = [module, address]",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": "M2; the rail Module by fingerprint"
+  },
+  {
+   "layer": "Money",
+   "type": 6,
+   "field": 0,
+   "name": "payee",
+   "part": null,
+   "holds": "an identity, or an agreement's root",
+   "lights": "none",
+   "form": "mid",
+   "when": "Agreements where for holds the same bytes, or where the app holds a Terms act of that id",
+   "words": "as the payee pointer's field 0"
+  },
+  {
+   "layer": "Money",
+   "type": 6,
+   "field": 1,
+   "name": "amount",
+   "part": "unit",
+   "holds": "amount = [unit, value]",
+   "lights": "Development",
+   "form": "mact",
+   "when": null,
+   "words": "the unit, a specification act"
+  },
+  {
+   "layer": "Money",
+   "type": 6,
+   "field": 2,
+   "name": "payer",
+   "part": null,
+   "holds": "an identity, or an agreement's root",
+   "lights": "none",
+   "form": "mid",
+   "when": "Agreements where the app holds a Terms act of that id",
+   "words": "rule 4"
+  },
+  {
+   "layer": "Money",
+   "type": 6,
+   "field": 3,
+   "name": "serves",
+   "part": null,
+   "holds": "the act of Agreements that makes this invoice due",
+   "lights": "Agreements",
+   "form": "mact",
+   "when": null,
+   "words": "the chain line"
+  },
+  {
+   "layer": "Money",
+   "type": 6,
+   "field": 4,
+   "name": "text",
+   "part": null,
+   "holds": "the invoice's Text act",
+   "lights": "Text",
+   "form": "mact",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Money",
+   "type": 7,
+   "field": 0,
+   "name": "closes",
+   "part": null,
+   "holds": "the invoice it closes",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the chain line"
+  },
+  {
+   "layer": "Money",
+   "type": 7,
+   "field": 1,
+   "name": "settled by",
+   "part": null,
+   "holds": "the receipt that settled it",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the chain line"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 2,
+   "name": "parties",
+   "part": "by first item",
+   "holds": "party = [0, signer] | [1, role] | [2, root]",
+   "lights": "none | Development | Agreements",
+   "form": "mid | mspec | mact",
+   "when": null,
+   "words": "a signer: an identifier, nothing; a role: its spot socket's cMIP, Development (task 22); an agreement: its root, Agreements"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 3,
+   "name": "authors",
+   "part": null,
+   "holds": "positions in parties",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 4,
+   "name": "body",
+   "part": "words | socket",
+   "holds": "body = [words, socket]",
+   "lights": "Text | Development",
+   "form": "mact | mspec",
+   "when": null,
+   "words": "the words, a Text act: Text; the socket's cMIP (task 18): Development"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 5,
+   "name": "relies_on",
+   "part": null,
+   "holds": "fingerprints of acts and pieces relied on",
+   "lights": "unfixed",
+   "form": "mact | mspec",
+   "when": null,
+   "words": "each entry: the named act's own layer where held; a specification, Development; an entry that is no fingerprint is not read"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 6,
+   "name": "completion",
+   "part": null,
+   "holds": "socket (task 19)",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 7,
+   "name": "powers",
+   "part": "sort | rule",
+   "holds": "power = [sort, rule: socket]",
+   "lights": "none | Development | by the pair",
+   "form": "mspec",
+   "when": null,
+   "words": "the sort: a word (0, 2, 3), nothing; a kind's cMIP (a hash), Development; a pair [spec, type]: the layer whose chapter spec names (Money for MONEY, Text for TEXT, Envelopes for ENVELOPES, Identity for IDENTITY, Development for DEVELOPMENT), or Development where spec is a cMIP's or a Module's act id (rule 16); the rule's cMIP (task 20): Development"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 8,
+   "name": "keeper",
+   "part": null,
+   "holds": "identifiers of keepers",
+   "lights": "none",
+   "form": "mid",
+   "when": null,
+   "words": "a keeper's identifier is its operator's identity (Agreements, §3, An identifier)"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 9,
+   "name": "anchoring",
+   "part": null,
+   "holds": "the record's identifier",
+   "lights": "none",
+   "form": "mrec",
+   "when": null,
+   "words": "an identifier, 32 bytes, in A4's form; the Module it names is lit by the carrier's content, not by this field"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 11,
+   "name": "bake",
+   "part": null,
+   "holds": "the bake these Terms are for",
+   "lights": "Envelopes",
+   "form": "mact",
+   "when": null,
+   "words": "A5"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 12,
+   "name": "bake_at",
+   "part": null,
+   "holds": "the earlier Terms about that bake",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the chain line"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 13,
+   "name": "condition",
+   "part": null,
+   "holds": "socket (task 21)",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": "A3"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 19,
+   "name": "previous",
+   "part": null,
+   "holds": "[] on Terms",
+   "lights": "own",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 20,
+   "name": "keepers' socket",
+   "part": null,
+   "holds": "socket (task 24)",
+   "lights": "Development",
+   "form": "mspec",
+   "when": null,
+   "words": "A7"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 21,
+   "name": "closing_pointer",
+   "part": null,
+   "holds": "roots of earlier agreements",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the chain line"
+  },
+  {
+   "layer": "Agreements",
+   "type": 0,
+   "field": 22,
+   "name": "amount",
+   "part": "unit",
+   "holds": "amount = [unit, value]",
+   "lights": "Development",
+   "form": "mact",
+   "when": null,
+   "words": "the unit, a specification act; A6"
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "field": 1,
+   "name": "terms",
+   "part": null,
+   "holds": "the Terms act it is made within",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "the text line; the chain line"
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "field": 2,
+   "name": "kind",
+   "part": "socket",
+   "holds": "0 | 2 | 3 | [cmip, params]",
+   "lights": "none | Development",
+   "form": "mspec",
+   "when": null,
+   "words": "a word, nothing; a socket's cMIP (task 23), Development"
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "field": 3,
+   "name": "content",
+   "part": null,
+   "holds": "what is stated, by fingerprint or inline",
+   "lights": "unfixed | none",
+   "form": "mact | mspec",
+   "when": null,
+   "words": "a fingerprint: the named act's own layer where held; inline, nothing; a carrier's content (the anchoring cMIP, rule 3): the record's Module by act id, Development; the anchored act, unfixed; the point and the proof, nothing"
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "field": 6,
+   "name": "previous",
+   "part": null,
+   "holds": "the signer's previous act within this agreement, or []",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "field": 8,
+   "name": "relies_on",
+   "part": null,
+   "holds": "fingerprints",
+   "lights": "unfixed",
+   "form": "mact | mspec",
+   "when": null,
+   "words": "as Terms' field 5"
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "field": 9,
+   "name": "settlement",
+   "part": null,
+   "holds": "the receipt this act is tied to",
+   "lights": "Money",
+   "form": "mact",
+   "when": null,
+   "words": "the chain line"
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "field": 10,
+   "name": "resolves",
+   "part": null,
+   "holds": "the tips of the fork it resolves",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "only for kind 3; the chain line"
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "field": 11,
+   "name": "continues",
+   "part": null,
+   "holds": "the one entry of resolves that continues",
+   "lights": "own",
+   "form": "mact",
+   "when": null,
+   "words": "only for kind 3; the chain line. Still in the format at the pin: draft 5's note that the rewrite retires continues was wrong"
+  },
+  {
+   "layer": "Agreements",
+   "type": 1,
+   "field": 12,
+   "name": "role",
+   "part": null,
+   "holds": "a position in the Terms' parties",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "only for kind 0; A8"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 0,
+   "name": "kind",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "0 cMIP, 1 Module, 2 unit, 5 signature scheme, 9 relay program, 10 client; the kind line"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 2,
+   "name": "tasks",
+   "part": null,
+   "holds": "task numbers",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "D3 on the act that names the cMIP"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 3,
+   "name": "types",
+   "part": null,
+   "holds": "type-def = [type, name, payload-schema]",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "for discovery"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 4,
+   "name": "dependencies",
+   "part": null,
+   "holds": "specifications, by fingerprint",
+   "lights": "own",
+   "form": "mspec",
+   "when": null,
+   "words": "its creator's own claim (rule 15); a chapter's fingerprint lights that chapter's layer"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 5,
+   "name": "implements",
+   "part": null,
+   "holds": "the cMIP a Module implements, or this document or a chapter",
+   "lights": "own",
+   "form": "mspec",
+   "when": null,
+   "words": "the chain line, word implements; a chapter's fingerprint lights that chapter's layer"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 6,
+   "name": "rules",
+   "part": "machine",
+   "holds": "rule-ref = [bytes-hash, machine]",
+   "lights": "own",
+   "form": "mwork | mspec",
+   "when": null,
+   "words": "the bytes by work hash, nothing; the machine, a specification: Development"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 9,
+   "name": "text",
+   "part": null,
+   "holds": "the Text act that carries the specification's words",
+   "lights": "Text",
+   "form": "mact",
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 11,
+   "name": "rail kind",
+   "part": null,
+   "holds": "a value",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "0 request, 1 push"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 13,
+   "name": "binds",
+   "part": null,
+   "holds": "values",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "0 payee, 1 purpose, 2 previous hop"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 14,
+   "name": "needs",
+   "part": null,
+   "holds": "field numbers",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": ""
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 15,
+   "name": "declaration kinds",
+   "part": null,
+   "holds": "kind-def = [kind, name]",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "for discovery"
+  },
+  {
+   "layer": "Development",
+   "type": 0,
+   "field": 16,
+   "name": "layers",
+   "part": null,
+   "holds": "layer numbers",
+   "lights": "none",
+   "form": null,
+   "when": null,
+   "words": "for a client, the layers whose acts it implements; for a relay program, the layers whose rules it checks beyond an act's outside; the standard writes them as dots in text form, but they light nothing: they are a statement, not a naming"
+  }
+ ],
+ "declarations": [
+  {
+   "spec": "MONEY",
+   "kind": 0,
+   "name": "vault",
+   "value": "entries: vault-entry = [unit, module, source]",
+   "lights": {
+    "the declaration": "Money",
+    "unit": "Development (a unit is a specification act)",
+    "module": "Development (the rail Module)",
+    "source": "none"
+   },
+   "words": "carried by a genesis or a rotation under Money's fingerprint; made and changed by the chain key alone (Identity, rule 14); carries no for"
+  },
+  {
+   "spec": "MONEY",
+   "kind": 2,
+   "name": "routing declaration",
+   "value": "routing = [cmip, params]",
+   "lights": {
+    "the declaration": "Money",
+    "cmip": "Development (task 16)",
+    "params": "none"
+   },
+   "words": ""
+  },
+  {
+   "spec": "MONEY",
+   "kind": 3,
+   "name": "custody declaration",
+   "value": "custody = [cmip, params]",
+   "lights": {
+    "the declaration": "Money",
+    "cmip": "Development (task 17)",
+    "params": "none"
+   },
+   "words": ""
+  },
+  {
+   "spec": "a cMIP's or a Module's act id",
+   "kind": "as it defines (field 15)",
+   "name": "a declaration kind a specification defines",
+   "value": "as its words say",
+   "lights": {
+    "the declaration": "Development",
+    "value": "none"
+   },
+   "words": "Identity, rule 14; Development, field 15"
+  }
+ ],
+ "tasks": [
+  {
+   "task": 1,
+   "layer": "Identity",
+   "name": "Identity proofs and credentials",
+   "draft26": null
+  },
+  {
+   "task": 2,
+   "layer": "Identity",
+   "name": "Naming",
+   "draft26": null
+  },
+  {
+   "task": 3,
+   "layer": "Identity",
+   "name": "Outside link proofs",
+   "draft26": null
+  },
+  {
+   "task": 4,
+   "layer": "Text",
+   "name": "Text format",
+   "draft26": null
+  },
+  {
+   "task": 5,
+   "layer": "Envelopes",
+   "name": "Media interpretation",
+   "draft26": null
+  },
+  {
+   "task": 6,
+   "layer": "Money",
+   "name": "Payment",
+   "draft26": null
+  },
+  {
+   "task": 11,
+   "layer": "Agreements",
+   "name": "Anchoring",
+   "draft26": "K6 of draft 26 (DubWeb's reading; the standard never used it)"
+  },
+  {
+   "task": 16,
+   "layer": "Money",
+   "name": "Routing",
+   "draft26": null
+  },
+  {
+   "task": 17,
+   "layer": "Money",
+   "name": "Custody",
+   "draft26": null
+  },
+  {
+   "task": 18,
+   "layer": "Agreements",
+   "name": "Body",
+   "draft26": "K1"
+  },
+  {
+   "task": 19,
+   "layer": "Agreements",
+   "name": "Completion",
+   "draft26": "K2"
+  },
+  {
+   "task": 20,
+   "layer": "Agreements",
+   "name": "Power",
+   "draft26": "K3; the resolves power of 5.7 among its sorts"
+  },
+  {
+   "task": 21,
+   "layer": "Agreements",
+   "name": "Ending condition",
+   "draft26": "K4"
+  },
+  {
+   "task": 22,
+   "layer": "Agreements",
+   "name": "Spot",
+   "draft26": "K5"
+  },
+  {
+   "task": 23,
+   "layer": "Agreements",
+   "name": "Kind",
+   "draft26": "K7"
+  },
+  {
+   "task": 24,
+   "layer": "Agreements",
+   "name": "Keepers",
+   "draft26": "K9"
+  }
+ ],
+ "headerLines": {
+  "common": [
+   {
+    "line": "act",
+    "kind": "pointer",
+    "form": "mact",
+    "carried": "always; opens the act's block in a text, not compared"
+   },
+   {
+    "line": "signer",
+    "kind": "pointer",
+    "form": "mid",
+    "carried": "always; the outside's field 0"
+   },
+   {
+    "line": "kind",
+    "kind": "value",
+    "form": "the layer and the type in the core's names, with what the layer's part adds",
+    "carried": "always"
+   },
+   {
+    "line": "text",
+    "kind": "pointer",
+    "form": "the text's mact, then directly, by and the field, or through the acts on the route and , by the field; this text; act and a number; none",
+    "carried": "always"
+   },
+   {
+    "line": "chain",
+    "kind": "pointer",
+    "form": "each stand-on field: the field's name, a space, the mact; entries by ; ",
+    "carried": "wherever a stand-on field is present; never prev or refs"
+   },
+   {
+    "line": "for",
+    "kind": "pointer",
+    "form": "agreement and its root, mact (A2)",
+    "carried": "wherever for is present"
+   }
+  ],
+  "Identity": [],
+  "Text": [],
+  "Envelopes": [
+   {
+    "line": "V1",
+    "name": "media",
+    "form": "mspec"
+   },
+   {
+    "line": "V2",
+    "name": "work",
+    "form": "mwork"
+   },
+   {
+    "line": "V3",
+    "name": "size once unlocked",
+    "form": "a number of bytes"
+   },
+   {
+    "line": "V4",
+    "name": "locked or public",
+    "form": "locked | public"
+   },
+   {
+    "line": "V5",
+    "name": "opens",
+    "form": "the mact of the act named; where field 2 is present, the media of and the bake's mact"
+   }
+  ],
+  "Money": [
+   {
+    "line": "M1",
+    "name": "receiver",
+    "form": "mid, or agreement and its root; for paid, the payee of the payee pointer or vault named"
+   },
+   {
+    "line": "M2",
+    "name": "refund route",
+    "form": "exists, through and the rail Module's mspec"
+   },
+   {
+    "line": "M3",
+    "name": "your signature",
+    "form": "displayed to a reader only; never written in a text's header"
+   },
+   {
+    "line": "M4",
+    "name": "amount",
+    "form": "the value, a space, the unit's mact; on a receipt displayed, not compared"
+   }
+  ],
+  "Agreements": [
+   {
+    "line": "A1",
+    "name": "parties"
+   },
+   {
+    "line": "A2",
+    "name": "for"
+   },
+   {
+    "line": "A3",
+    "name": "ending"
+   },
+   {
+    "line": "A4",
+    "name": "anchoring",
+    "form": "mrec (the anchoring cMIP's label, INFERRED, draft 1); none"
+   },
+   {
+    "line": "A5",
+    "name": "bake"
+   },
+   {
+    "line": "A6",
+    "name": "amount"
+   },
+   {
+    "line": "A7",
+    "name": "keepers"
+   },
+   {
+    "line": "A8",
+    "name": "role"
+   }
+  ],
+  "Development": [
+   {
+    "line": "D1",
+    "name": "cmip",
+    "form": "mspec, then in and the field's name; in the block of the act that names it"
+   },
+   {
+    "line": "D3",
+    "name": "tasks",
+    "form": "each task by its layer's name and the task's name"
+   },
+   {
+    "line": "D5",
+    "name": "parameters",
+    "form": "as the cMIP's mspec reads them: and the cMIP's own translation, or no translation given"
+   }
+  ],
+  "standOnFields": {
+   "Money": [
+    "serves (invoice)",
+    "answers (receipt)",
+    "closes, settled by (invoice end)"
+   ],
+   "Agreements": [
+    "relies_on, closing_pointer, bake_at (Terms)",
+    "terms, relies_on, settlement, resolves, continues (Statement)"
+   ],
+   "Development": [
+    "implements"
+   ],
+   "Envelopes": [],
+   "Identity": [],
+   "Text": []
+  }
+ },
+ "kindLines": {
+  "Identity": "Identity, <type name>",
+  "Text": "Text, Text act",
+  "Envelopes": "Envelopes, Bake | Key delivery | Encryption key",
+  "Money": "Money, Payee pointer | Receipt | Invoice | Invoice end",
+  "Agreements": "Agreements, Terms; Agreements, Statement, <kind>",
+  "Development": "Development, Specification, <kind name>"
+ }
+}
