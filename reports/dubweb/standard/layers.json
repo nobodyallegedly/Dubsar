@@ -291,7 +291,7 @@
    "line": "the signer's sequence; previous within the agreement",
    "public": null,
    "headerLines": "A8 role wherever present; A2 for as the common line; chain line: terms, relies_on, settlement, resolves, continues",
-   "note": "the kind in the format's own word; for a socket, the mspec of the kind's cMIP and the kind's name, or type and its number where the cMIP gives no name (Agreements, §8)"
+   "note": "the kind in the format's own word; for a socket, the mspec of the kind's cMIP and the kind's name, or kind and its number where the cMIP gives no name (Agreements, §8)"
   },
   {
    "layer": "Development",
@@ -1891,6 +1891,17 @@
     "params": "none"
    },
    "words": ""
+  },
+  {
+   "spec": "IDENTITY",
+   "kind": 0,
+   "name": "the end",
+   "value": "true, or other-side",
+   "lights": {
+    "the declaration": "Identity (own: a rotation's field 8)",
+    "other-side": "none (an account on a protocol; a mor other-side names an identity, an identifier)"
+   },
+   "words": "the end of the identity is a declaration at a rotation's field 8, [IDENTITY, 0, true / other-side], IDENTITY being Identity's own fingerprint; true an end with no pointer, an other-side the transfer (Identity, type 1; rule 14, The end)"
   },
   {
    "spec": "a cMIP's or a Module's act id",
