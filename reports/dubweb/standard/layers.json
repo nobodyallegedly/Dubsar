@@ -287,25 +287,10 @@
    "layer": "Agreements",
    "type": 1,
    "name": "Statement",
-   "kindLine": "Agreements, Statement, <kind>",
+   "kindLine": "Agreements, Statement, assent | contest | resolve | <the kind's cMIP's mspec and the kind's name>",
    "line": "the signer's sequence; previous within the agreement",
    "public": null,
-   "headerLines": "A8 role wherever present; A2 for as the common line; chain line: terms, relies_on, settlement, resolves, continues"
-  },
-  {
-   "layer": "Development",
-   "type": 0,
-   "name": "Specification act",
-   "kindLine": "Development, Specification, <kind>",
-   "line": "the signer's sequence",
-   "public": null,
-   "headerLines": "chain line: implements; D1, D3, D5 are written in the block of the act that names the cMIP, not on the specification's own"
-  },
-  {
-   "layer": "Agreements",
-   "type": 1,
-   "name": "Statement",
-   "kindLine": "Agreements, Statement, assent | contest | resolve | <the kind's cMIP's mspec and the kind's name>",
+   "headerLines": "A8 role wherever present; A2 for as the common line; chain line: terms, relies_on, settlement, resolves, continues",
    "note": "the kind in the format's own word; for a socket, the mspec of the kind's cMIP and the kind's name, or type and its number where the cMIP gives no name (Agreements, §8)"
   },
   {
@@ -313,6 +298,9 @@
    "type": 0,
    "name": "Specification act",
    "kindLine": "Development, Specification, cMIP | Module | unit | signature scheme | relay program | client",
+   "line": "the signer's sequence",
+   "public": null,
+   "headerLines": "chain line: implements; D1, D3, D5 are written in the block of the act that names the cMIP, not on the specification's own",
    "note": "the name of its kind as the table of kinds gives it (Development, §8)"
   }
  ],
