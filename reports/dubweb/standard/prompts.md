@@ -137,3 +137,35 @@ Commit on the same branch (PR 65 follows it). Check the diff as CLAUDE.md says, 
 
 Last lines of your reply: the branch, the commit, how many tests pass, how many gaps remain, and one line for Nobody, allegedly, to pass on to DubWeb.
 ~~~
+
+## Session L1: `check_layers.py`, the data file read against the pin by code (31 December 2026)
+
+*Environment: the Dubsar repository, branch `claude/dubweb-layers-check`. Model: Opus 5.5. Written by DubWeb in its window on his word of 31 December ("You can work on what does not need results from elsewhere") and his note that Opus allowance remains; a working check, no stranger's read.*
+
+```
+His standing wish: "We’re working towards a final draft." Where this touches Agreements: "This version of agreements is not to be used bare. Big warning needs to be placed on it."
+
+You are a session of the Dubsar Suite, under DubWeb. In anything that enters the repository the author is "Nobody, allegedly", never another name. Never ask for or paste a private key, signing words or a key file; test identities only; no server address, onion address or port of a running service in any file; never commit `core/` or `spec/`; add files by path, never `git add -A`; work on the branch named below; open a draft pull request; never merge.
+
+Task. Write one script, `reports/dubweb/standard/check_layers.py` (Python 3, standard library only), that reads the MIR as pinned and checks `reports/dubweb/standard/layers.json` against it, field by field, and reports. It changes nothing in `layers.json`: it is a check, not a fix; what it finds goes in its output and in your report.
+
+The pinned text: MOR's `docs/mir/next/MIR.md` at commit dcde58a7 (sha256 of the file begins f2360d96; 1,946 lines). Fetch it into a temporary directory, never into the repository: `git init tmp && git -C tmp fetch --depth 1 https://github.com/nobodyallegedly/MOR.git dcde58a7 && git -C tmp show FETCH_HEAD:docs/mir/next/MIR.md > /tmp-of-your-own/MIR.md` (any temporary place outside the repository). The script takes the path to that file as its one argument, and prints the file's sha256 first; stop and say so if it does not begin with f2360d96.
+
+What the script parses from the text, by its own fixed markers (the text is Markdown):
+1. The parts and their line ranges: a line `# Identity`, `# Text`, `# Envelopes`, `# Money`, `# Agreements`, `# Development` opens each part; everything before `# Identity` is the frame.
+2. Every type heading `### Type <n>, <Name>` within a part: the pin's act types.
+3. For each type, its payload fields: in Identity, Text, Envelopes and Money, the rows `| <n> | <name> | <value> | <required> |` of the table under the heading (stop at the next heading of any level); in Agreements and Development, the CDDL lines `  <n> => ...` and `  ? <n> => ...` inside the fenced block under the heading, the comment after `;` giving the name's first word.
+4. The frame's outside and inside: the two tables under `### The shape of an act`, rows `| <n> | <name> | ...`.
+5. The frame's task table in `## 6. Sockets`: the rows whose first cell is a task number (1 to 6, 11, 16 to 24).
+
+What it compares with `layers.json` (read its `about` first; its arrays are `types`, `fields`, `tasks`, `headerLines`, `ownLayer`, `declarations`, `kindLines`):
+- types: every (layer, type number) of the pin's headings is in `types` with the same name, and every row of `types` is a heading of the pin; print both counts (the pin's should be 25).
+- fields: for every type, every payload field number of the pin has a row in `fields` with that layer, type and field number (a row whose `field` is null stands for a type with no payload field: list those types and check that the pin gives them none); every row of `fields` with a numeric `field` is a field of the pin; the frame's outside and inside rows (layer "frame", type "outside" / "inside") against the two tables; print the pin's field count and the file's (the file's should be 129 rows, of which some are parts of one field: count distinct (layer, type, field) too).
+- tasks: the pin's task numbers and names against `tasks` (16).
+- names: where a field's name in the file differs from the pin's name, list it (a difference of wording is not a fault; list it so DubWeb can read it).
+- Report every mismatch under a heading, with the pin's line number; a check that finds nothing says so in one line.
+
+Output: print the report, and write it to `reports/dubweb/standard/check-layers-output.md` with a first line naming the pin's commit and sha, the date, and the command run. Add a short docstring at the top of the script saying what it checks and what it does not (it does not read what a field lights: that is the spec's reading, not the text's). Run it twice; the two outputs must be identical.
+
+Report back, in your last message: the counts (types, fields, distinct fields, tasks) from the pin and from the file; every mismatch, verbatim from the output; and the commit hash of your branch. Commit with `-c user.name="Nobody, allegedly" -c user.email="nobody@users.noreply.github.com"`, message in plain words, then push and open a draft pull request against main with a two-sentence body. Do not edit `layers.json` or `layers-and-items.md`.
+```
