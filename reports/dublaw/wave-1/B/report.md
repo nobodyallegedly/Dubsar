@@ -738,3 +738,100 @@ Nothing below is changed. Questions 1 to 5 are the checker's and the vectors'; o
 No bytes, and no vectors with bytes. Nothing sent to the MOR lead. MOR's repository was read and not written; `docs/`, `PINS.md`, `answers-to-the-read.md`, `reports/dublaw/stand-ins.md`, `reports/dublaw/wave-1/C4/` and `reports/dublaw/wave-1/B/stranger/` are untouched. Nothing merged; draft 2 stays draft 2, and whether the texts are final is the lead's to say. Before the push the whole diff was read for private keys, signing words, addresses, ports and personal names: none appears. To rerun, from the repository root: `node tools/dublaw/wave-1/endings/<text>/check.mjs`, for the three texts.
 
 *Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*
+
+## The third touch, 31 December 2026
+
+*A session's, for DubLaw: DubLaw's answers to the second touch's six questions (`answers-to-the-read.md`, "The second touch's questions, answered"), placed in the three texts, the k-of-n vectors and the checker. The sections above are the record and are not edited. Marks: TRACED, COUNTED, INFERRED, as the texts use them. Author: Nobody, allegedly.*
+
+**In plain words.** DubLaw's six answers are now in their places. Most of them mend one thing: how the checker sees an ending. It used to remember one signature for each party, the last one written down. Now it keeps them all, with whatever else the ending needs to count. So a second signature by the same party, or a stranger's, no longer changes which of two endings came first. A signature built on one that was stopped is stopped with it. And an agreement that signs through its people is read by the same rules as a person who signs alone. Eleven cases are new. All 139 pass, no older case changes its answer, and no rule is added. In two of the eleven the expected answer is not the one in the task's brackets, because the core says otherwise: the first choice below says why. Looking around the mend, this pass found more places where the checker answers wrongly, on acts that no case holds; all of them are older than this pass. The first matters most: a party who signed the new agreement can later make the checker forget that the old one ended. They are questions below, each with a lean; nothing is changed for them.
+
+### The ground
+
+- The core: `docs/mir/next/MIR.md` at MOR main `dcde58a7`, SHA-256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, computed by the session and equal to the task's. A draft, not a frozen core.
+- MOR's main stands at `c26ecce8`, and six lines of the MIR differ there (l.199, 312, 1053, 1593, 1837 and 1942). The passages of 12 letters or more that the three texts and `stand-ins.md` quote word for word from the core, 155 of them, marks of type aside, all stand there too. No text was moved to it.
+- The branch at `9f554b3`; nothing was pushed to it since.
+
+### The counts, before and after (COUNTED)
+
+| Text | Before (`9f554b3`) | After | Words before | Words after |
+|---|---|---|---|---|
+| the default | 38 of 38, exit 0 | 38 of 38, exit 0 | not shown 13, unchecked 2, valid 21 | the same |
+| k of n | 56 of 56, exit 0 | 67 of 67, exit 0 | invalid 2, not shown 1, not valid 15, unchecked 6, valid 33 | invalid 2, not shown 1, not valid 18, unchecked 6, valid 47 |
+| the majority | 34 of 34, exit 0 | 34 of 34, exit 0 | invalid 1, not valid 13, unchecked 3, valid 19 | the same |
+
+The rules applied, by number of cases. Before: the lines this report already prints for the three texts, run again at `9f554b3` and equal. After: the same for the default and the majority; for k of n:
+
+```
+k of n        5.11.3 2, 5.11.4 2, 5.12.2 17, 5.3.1 34, 5.3.2 1, 5.4.2(a) 63, 5.4.2(e) 1, 5.4.2(g) 1, 5.4.4 36, 5.4.5 63, 5.5.1 58, 5.5.3 1, 5.6.2 7, 5.7.1 1, 5.7.2 6, 5.7.3 4, 5.7.4 1, 5.8.3 12, 5.9.2 9, 5.9.3 8, 5.9.4 3, 5.9.5 9, KN-R1 2, KN-R10 3, KN-R11 5, KN-R2 57, KN-R3 3, KN-R7 35, KN-R9 17, the frame, §6 2
+```
+
+For each of the 128 older cases the checker prints the same line before and after: word, rule, order and path. The checker as it stood at `9f554b3` fails all eleven new ones. It puts T3 first in KN-60, KN-61, KN-64 and KN-65, sees a fork in KN-63 and KN-66, answers not valid in KN-62 and KN-69, and valid in KN-67, KN-68 and KN-70. The tags go from 802 to 895; the new cases, with their expectations and tags, were written by hand before the mended checker first ran on them. A count says applied, never works.
+
+### Each item, and where
+
+Lines are the files' own after this pass. "Checker" is `tools/dublaw/wave-1/endings/_shared/endings-by-signatures.mjs`; "vectors" is `vectors/ending-k-of-n-named.json`.
+
+| Item | What was done | Where |
+|---|---|---|
+| 1, a party's second signature | Every act, or set of acts, by which a name signed is kept. An attempt is later only where, without the acts shown after the other's, fewer names are left than the condition asks (5.4.5): fewer than k for k of n, not every known party for the default, not more than half for the majority. KN-60: a fork. KN-61: T2 first. KN-62: the ending stands. KN-63: T2 first, whichever act is written last | checker l.32-38, 334-342, 376-381, 404-409, 457-508, 603-609; vectors l.6470-7081; k of n, rows l.198-201 |
+| 2, where an attempt stands | The sentence, INFERRED, in R6 of both cMIPs, the same words, and in the default read's §3. In the checker, an attempt stands at the first point of the record by which it has all it needs; by knots, what completes the new Terms is among what it needs. KN-64 and KN-65: T2 first. KN-66: T3 first | k of n l.74, majority l.67, default l.59; checker l.301-305, 312-331, 389-399, 537, 593-597; vectors l.7082-7594; rows l.202-204 |
+| 3, what is built on a stopped act | Left out with the tip, both tips named (5.7.1, 5.7.3); unchecked where the fork itself is. KN-67: not valid | checker l.273-299, 319-325, 425-445; vectors l.7595-7724; row l.205 |
+| 4, an agreement that signs by those who act for it | (a) Once it is dissolved, only the acts made before that are read as its signature (5.5.3, 5.4.4). KN-68: not valid. (b) 5.7.3 is asked of an act made for an agreement too. KN-69: valid | checker (a) l.367-373, 386, (b) l.431-437, 493-508; vectors l.7725-8006; rows l.206-207 |
+| 5, a party agreement's completion | The completion a case gives for it is read; where its Terms are not shown complete, "no act counts in the agreement's name" (5.3.1). KN-70: not valid | checker l.52-53, 347-353; vectors l.45, 8007-8134; row l.208 |
+| 6, three wordings | (a) 5.5.1(b) with its condition. (b) "or another". (c) The signer and the agreement both, KN-59 beside KN-56 | (a) default l.58; (b) default l.56, k of n l.74, majority l.67; (c) default l.57, k of n l.73, majority l.66 |
+| The heads | "Third touch, 31 December 2026 …" | l.5 of each text |
+| What follows from these | How many cases there are, which rules they apply, which are new | k of n l.138, 210, 212 |
+
+Checked by script, outside the repository: the answer, the order and the rules of all 139 table rows are, word for word, what the checker and the tags give; every new quotation of the core stands word for word at `dcde58a7`; the blocks "Beneath" and R11 are the same words in both cMIPs, prefix and name apart. The vectors are written back as they are stored, and their diff holds no other line. Each case's acts were also written in 200 other orders: no answer moves, where at `9f554b3` those of KN-60, KN-62 and KN-63 did. And because this mend touches how every attempt is read, the session wrote the same rules a second time, apart from the checker, and ran the two on 660,000 made-up cases: no answer differs, once a slip in the second writing was mended.
+
+### Choices, where an answer left one
+
+1. **Two cases follow the core, and not the task's brackets.** For KN-57 under a record the task writes "the fork stands". Under a record there is none: "the one anchored first dissolves, and the other, shown, counts for nothing; they are no fork" (5.4.5). KN-65 expects T2 first, which is what the question behind it asks. For KN-18 with agr-x in Ben's place the task writes "not valid, does not reach back". Where a fork does not reach back, "what those acts decided stands" (5.7.3), so KN-69 expects valid, as KN-18 does; not valid was the checker's wrong answer.
+2. **All eleven cases are in the k-of-n file**, each drawn from a case there. Run by hand under the majority as they are, and under the default with the deal drawn for two parties, each gives the same, the default saying not shown where a cMIP says not valid.
+3. **What an attempt needs is asked on both sides of the order by knots**: of the later one, as in KN-66, and of the first, whose own completion is among "A's acts" (5.4.5). No case turns on the second.
+4. **By knots, an act not held leaves the order unchecked only where the order turns on it.** Before, one such act did so even where the other signatures were enough without it. No case reaches the difference.
+5. **An act that 5.7.3 brings back is no surer than it was**, and the question is asked until it brings back no more. Before, an act of a kind whose cMIP is not held came back as a sure signature. No case reaches either.
+6. **Item 3 reaches past its case.** What is built on an act whose fork is unchecked is unchecked: KN-53 with a second ending Statement, by hand, where the checker said valid before. What is built on a tip that a resolve set aside goes out with it (5.7.4): KN-45, by hand. KN-67's path holds 5.7.1 and 5.7.3, since the answer names both; the rule by which the act is left out is 5.7.1.
+7. **KN-70 gives agr-x's completion by hand, though agr-x's socket is empty.** The vectors' model takes a party agreement's Terms as complete, so a case that means otherwise must say so. It is what the default of 5.3.1 answers too: Xb's assent to agr-x's Terms is not held. No test cMIP stands in.
+8. **"TRACED to 5.11.3, and for a signer to 5.3.2 too"**, in the sentence of 6 (c): KN-59's path holds the first alone (the second touch's fourth choice).
+
+### The plants
+
+In copies outside the repository; nothing of them is in it.
+
+| Two wrong expectations, planted in the vectors | What the checker said |
+|---|---|
+| KN-60 with T3 first and T2 set aside | exit 1, 66 of 67: `beneath.order: got "fork", expected "by knots"`, and its rule, what dissolves and what is set aside |
+| KN-67 with Ben's second ending Statement counted | exit 1, 66 of 67: `attempt statements.answer: got "not valid", expected "valid"`, and its rule and names, the act left out and the order |
+
+| Undone alone, in a copy of the checker | The cases that move |
+|---|---|
+| **Item 1**: one act kept for each name, the last written | KN-60 and KN-61, to T3 first; KN-62, to not valid; KN-63, to a fork; and no other |
+| **Item 2, by the record**: an attempt stands at the last point of any act on it | KN-64 and KN-65, to T3 first, and no other |
+| **Item 2, by knots**: the signatures alone asked | KN-66, to a fork, and no other |
+| **Item 3**: the tip alone left out | KN-67, to valid, and no other |
+| **Item 4 (a)**: the act made after the dissolution read with the rest | KN-68, to valid, and no other |
+| **Item 4 (b)**: 5.7.3 not asked of an act made for an agreement | KN-69, to not valid, and no other |
+| Item 5: the completion given for a party agreement not read | KN-70, to valid, and no other |
+
+Items 2 and 4, each undone whole, move the same three and the same two, and no other.
+
+### Found, not foreseen by the answers: questions for DubLaw
+
+Nothing below is changed. Each case was drawn by hand, and each gives the same answer at `9f554b3`: none is this pass's doing. "Tried in a copy" means that all 139 cases pass there, path included, and that the cases named answer as the core's words do, as the session reads them; those leans were tried one by one, and then all together. Questions 1 to 8 are the checker's and the vectors'; 3 may be the core's.
+
+1. **A party can undo the old agreement's end by a later fork of their own line in the new one.** The checker asks 5.7.3 of what meets the ending condition, and not of what completes the new Terms. By hand: Ana and Ben end the deal by T2 (KN-22 without T3). Ben then makes a note in T2 that names the same `previous` as Ben's assent and relies on both of T2's acts. The checker stops the assent, finds T2 not complete, and answers the deal not dissolved. But a fork made after the acts that meet the condition leaves standing "what those acts decided" (5.7.3), and "Neither a fork of a signer's own line nor a change of the signer's keys releases it from Terms that are complete" (5.6.2). *Lean*: ask 5.7.3 of the completion's assents too. Tried in a copy.
+2. **Two lines that both fork after the ending.** The checker asks 5.7.3 of one stopped act at a time, and each waits for the other. KN-18, with Ana's line forking after the ending as well: nothing is put, the deal not dissolved. The same where the lines of both of agr-x's signers fork in KN-69. *Lean*: ask it of them together, and drop those whose fork is not so shown after. Tried in a copy.
+3. **Another party's act that relies on a stopped one.** KN-17, where Ana and Cy both sign the ending, relying on Ben's stopped act: the checker counts both, and answers valid. 5.4.2(a) leaves out "an act of a forked line", and theirs are of none. But "a verifier MUST answer fork, naming the tips, for each of them and for every act that rests on either" (5.7.1), and an act rests on what it names in `relies_on` (5.7.6). Item 3's answer speaks of the line's own acts. It matters because each signer may well rely on the one before: read by 5.7.1, one party's unresolved fork also stops the signatures of the others who relied on it. *Lean*: 5.7.1's words, a MUST: left out until the fork is resolved, after which 5.7.6 says it stands. Not tried. If the two rules are at odds, it is a finding for the MOR lead.
+4. **Where something is unchecked, 5.7.3 and the order are answered as if nothing were.** (a) KN-18, the forking act relying on Ana's ending Statement and on an act not held, where Ben's was: whether the fork came after the ending cannot be told, and the checker answers not valid. R11 names this very thing, "an act on the way of an order, 5.8.3". (b) KN-41, with T3 at 2, Ben's first assent to it at a point the anchoring task gives no answer for, a second at 6, and T2 at 3 and 4: the checker puts T2 first, though T3 may have been met before it. The same by knots, where Ben's first assent would be fetched from a keeper out of reach. *Lean*: unchecked in each. Tried in a copy.
+5. **The resolve an attempt needs.** "Once a fork is resolved, the act `continues` names takes effect from the resolve on" (5.7.4). KN-22, with Ben's line in T2 forked and then resolved, the resolve relying on T3's acts: T2 counts only from the resolve, so T3 came first, and the checker answers a fork. *Lean*: a resolve is among the acts that the attempt it serves needs. Tried in a copy.
+6. **A resolve that fails is passed over.** Such a resolve "may itself be a tip", and "A third act after the shared act of a forked line is a tip of the same fork, not a resolve of it" (5.7.8). KN-17, with a resolve of Ben's that names one tip alone and an ending Statement built on it: the checker answers valid, where the fork stands. *Lean*: read it as a tip. Tried in a copy.
+7. **One who fills a spot and also acts for an agreement.** The guard on `role` drops every act on a pointer by one who holds a filling of its Terms and is no party they name, an act made for an agreement among them. KN-27, with Xa holding a filling of T2 in their own name: agr-x's signature is lost, and T2 is not valid. An act carrying `for` counts "in the agreement's name and never in its signer's own" (5.5.1). *Lean*: ask the guard only of acts in the signer's own name. Tried in a copy.
+8. **Three gaps about completions.** (a) KN-41, with T2 naming Dee too, whose assent is held and is not anchored to the deal's record. T2 needs it, and the record gives it no place; the checker lets it move nothing, and T2 stays first, at 4. *Lean*, INFERRED: T2 has no place there until that assent has one, and T3 is first. Tried in a copy. (b) The completion's cMIP also says "which assents it requires" (task 19), and a completion given by hand in the vectors does not, so the order cannot ask for them: KN-66, with T2's completion given as valid, is a fork again. *Lean*: a case that needs the list gives it. Not tried. (c) `model.given` takes the Terms asked about as complete "unless a case says otherwise"; for the deal's own none does, and the checker would not read it. *Lean*: one case, and the checker reading it. Tried in a copy.
+9. **Small, seen and left.** (a) `stand-ins.md`, which the task does not name, lists where hand-given answers are used. Its list for the anchoring (l.57) now lacks KN-64 and KN-65, and its list for `test-kind-note` (l.38) lacks KN-62, KN-67 and KN-69, as it already lacked KN-50 to KN-53. *Lean*: add them. (b) R6's heading does not name 5.7.1, by which KN-67's second act is left out. *Lean*: name it, in both cMIPs. (c) 5.7.3 is asked only where the count falls short. Where the condition is met without it, a party's act stopped by a later fork is still listed as left out, though the fork does not reach back; no word moves. *Lean*: ask it there too. Not tried.
+
+### Not done
+
+No bytes, and no vectors with bytes. Nothing sent to the MOR lead. MOR's repository was read and not written; `docs/`, `PINS.md`, `answers-to-the-read.md`, `stand-ins.md`, `reports/dublaw/stand-ins.md`, `reports/dublaw/wave-1/C4/` and `reports/dublaw/wave-1/B/stranger/` are untouched, and so are the default's and the majority's vectors. Nothing merged; draft 2 stays draft 2, and whether the texts are final is the lead's to say. Before the push the whole diff was read for private keys, signing words, addresses, ports and personal names: none appears. To rerun, from the repository root: `node tools/dublaw/wave-1/endings/<text>/check.mjs`, for the three texts.
+
+*Licence: CC BY 4.0 (`LICENSE-DOCS`). Author: Nobody, allegedly.*
