@@ -513,7 +513,23 @@ WHAT TO PLACE, each with its label:
    display shape gains "the proof shows: <what the Module's words
    name>", client conformance, for DubWeb's principle 10; (9) rule
    3's ground, as item 2 above.
-8. Rule 15 quotes Money's rule 16 short of its second half: add
+8. Routing's draft 3 (pull request 119, merged c810900), its five
+   findings for this draft (report-draft-3.md, §5), each with its
+   lean: the Module's answer has no place for the order of the
+   payment against a later pointer (rule 4(j)); rule 15's quote of
+   rule 16 short of its second half, and no word on a refund paid
+   into the payer's vault; whether the receipt refunded must itself
+   be valid; the units a Module carries closing where a payer can
+   pay; one citation. Conversion's draft 3 (pull request 120), its
+   three (report-draft-3.md, §6): a receipt signed by neither side
+   under an agreement is the body's cMIP's to count (rule 14, near
+   its end); rule 13's last sentence, a payee's receipt alone on a
+   rail that binds no purpose stands alone for the money and for the
+   purpose only where the proof binds it or the invoice names a payer
+   (TRACED to Money, rule 11); rule 4(j) as routing found it.
+8a. S-P3 widened to every DubPay specification's act id (the lead,
+   31 December, 09:26, to H's question 2), its file rewritten so.
+8b. Rule 15 quotes Money's rule 16 short of its second half: add
    "the routing answer of rule 3 not bounding it; whether anything
    bounds it is the payer's routing cMIP's (task 16)", and the line
    that this cMIP decides nothing of the bound: the payer's routing
