@@ -1,0 +1,3989 @@
+{
+  "title": "The settlement kind, draft 1: vectors",
+  "text": "settlement-kind-draft-1.md",
+  "kind": "kind:test-settlement",
+  "author": "Nobody, allegedly",
+  "licence": "CC BY 4.0",
+  "built_on": "The MIR, docs/mir/next/MIR.md in MOR's repository at main dcde58a7 (sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d), a draft, not a frozen core; task 18's row as at 21b5e29a.",
+  "warning": "This version of agreements is not to be used bare. Big warning needs to be placed on it. (Nobody, allegedly.) If agreements it’s always a cMIP. A Statement of this kind proves a tie and never a payment.",
+  "points": "env.anchor gives the anchoring task's answers by hand: a plain number per act id, the point of a Module whose points are whole numbers and that declares no margin (the anchoring cMIP's draft 1, rule 14); an act absent from it is not anchored; two numbers compare as numbers (stand-ins.md, \"The anchoring\").",
+  "fields": {
+    "Terms": {
+      "2": "parties",
+      "3": "authors",
+      "4": "body",
+      "5": "relies_on",
+      "6": "completion",
+      "7": "powers",
+      "8": "keeper",
+      "9": "anchoring",
+      "13": "condition",
+      "19": "previous",
+      "20": "the keepers' socket",
+      "21": "closing_pointer",
+      "22": "amount",
+      "inside 11": "for"
+    },
+    "Statement": {
+      "1": "terms",
+      "2": "kind",
+      "3": "content",
+      "6": "previous",
+      "8": "relies_on",
+      "9": "settlement",
+      "12": "role",
+      "inside 11": "for"
+    },
+    "Receipt": {
+      "0": "rail (rail module)",
+      "1": "proof",
+      "4": "amount",
+      "10": "paid",
+      "11": "answers"
+    },
+    "Invoice": {
+      "0": "payee",
+      "1": "amount",
+      "2": "payer",
+      "3": "serves",
+      "4": "text"
+    }
+  },
+  "identities": "Made-up test names ending .test; none is a real person or key. svc.test published the Terms (a conversion service); ana.test is the payer, a party; ben.test the onward payee, no party; mallory.test a stranger; lena.test and tom.test the signers of the party agreement P1; keeper1.test and keeper2.test two keepers, each the identity of its operator.",
+  "identifiers_note": "Every value in `identifiers` stands for an identity hash; a `for` naming one names an act that begins no agreement: not valid (the frame, §4), by the identifiers list and never by the form of the name.",
+  "env_note": "env gives by hand the answers of other sockets (stand-ins.md): kinds_held and cmips_held, which cMIPs the verifier implements; spec, field 2 of a held cMIP's specification act; power, task 20's answers by cMIP then act id; anchor, task 11's; keepers_holding, what the keepers hold, by act id (absent: every keeper named); dissolved, {by, at}, the ending condition's answer and the act at which the dissolution stands; money, the rail Module's word on a proof, by receipt id (absent: valid). No bytes anywhere: the encoding is not settled here.",
+  "stand_ins": "stand-ins.md: the kind's fingerprint; the spec hash; Money's answers on a receipt, by hand; the anchoring; the keepers; a power's answer; the dissolution; the test identities.",
+  "checker": "tools/dublaw/wave-1/settlement-kind/check.mjs, from the repository root; it checks that the text and these vectors agree, and is no verifier of the core.",
+  "questions": {
+    "ties": "the kind's own check of the Statement (SK-1 to SK-3), or the core's answer beneath it: valid, not valid, unchecked, not shown, invalid, fork, disputed, not an Agreements act",
+    "counts": "in whose name and where the Statement counts (SK-4, SK-5; the core's rules 5.5.1, 5.12.2, 5.4.4, 5.9.3, 5.9.5, named)",
+    "declares": "the kind's two declarations under task 23: would it dissolve the agreement (5.4.2(a)); is it a contest (5.13.1)",
+    "readers": "which cMIPs read a Statement of this kind (SK-7)"
+  },
+  "env_defaults": {
+    "kinds_held": [
+      "kind:test-settlement"
+    ],
+    "cmips_held": [
+      "fp:k1-words-test",
+      "fp:k3-test-power"
+    ],
+    "spec": {
+      "kind:test-settlement": {
+        "tasks": [
+          23
+        ]
+      },
+      "fp:k3-test-power": {
+        "tasks": [
+          20
+        ]
+      }
+    },
+    "power": {},
+    "anchor": {},
+    "keepers_holding": {},
+    "dissolved": null,
+    "money": {}
+  },
+  "identifiers": [
+    "svc.test",
+    "ana.test",
+    "ben.test",
+    "mallory.test",
+    "lena.test",
+    "tom.test",
+    "keeper1.test",
+    "keeper2.test"
+  ],
+  "cases": [
+    {
+      "id": "s-sound",
+      "says": "The service, whose only other act within the order is its Terms, names the onward receipt in a Statement of this kind: no content, one receipt, nothing more. Valid under the kind; counts in its own name; declares neither dissolution nor contest; read by the body.",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": []
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "5.5.1",
+          "qualifiers": []
+        },
+        {
+          "question": "declares",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "SK-6",
+          "qualifiers": [],
+          "declares": {
+            "dissolves": "no",
+            "contest": "no"
+          }
+        },
+        {
+          "question": "readers",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "SK-7",
+          "qualifiers": [],
+          "readers": [
+            "the body's cMIP (task 18), which reads the receipt through the Statement, by Money's answers (5.10.1; task 18's row)",
+            "a refund kind, a release kind, a decision kind or an ending condition, where its own text says so, each as a knot to the receipt and no more",
+            "never the anchoring task (task 11): the carrier of an anchoring is the anchoring cMIP's own kind (5.9.5; Agreements, §6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-content-present",
+      "says": "The same Statement carrying content, a note: the kind takes none, so it is not valid under the kind (the format admits the field; the word is the kind's, F4).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1",
+          "content": {
+            "note": "paid on, 2 January"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "not valid",
+          "rule": "SK-1",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-params-not-null",
+      "says": "The kind's socket carrying parameters where the kind takes none: not valid under the kind (part 4; F3).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": {
+              "x": 1
+            }
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "not valid",
+          "rule": "SK-1",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-settlement-absent",
+      "says": "No settlement field: the Statement ties nothing, and is not valid under the kind.",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "not valid",
+          "rule": "SK-2",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-settlement-two-hashes",
+      "says": "Two hashes in settlement, a field whose form is one hash: bytes outside the Statement's format, not an Agreements act, the core's word; the kind is never reached (F1).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": [
+            "R1",
+            "R2"
+          ]
+        },
+        {
+          "id": "R2",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-2",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "not an Agreements act",
+          "rule": "Agreements, §3",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-settlement-no-receipt",
+      "says": "settlement names a held act that is no receipt, a Text act: not valid, the core's rule 5.10.1, to which the kind adds nothing.",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "W1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "not valid",
+          "rule": "5.10.1",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-receipt-not-held",
+      "says": "settlement names an act the verifier does not hold: unchecked (5.10.1).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R9"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "unchecked",
+          "rule": "5.10.1",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-two-receipts-relies-on",
+      "says": "A second receipt named in relies_on: the signer's reliance, a knot the core reads and the kind reads for nothing; the tie is the one settlement makes (SK-2; F7).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1",
+          "relies_on": [
+            "R2"
+          ]
+        },
+        {
+          "id": "R2",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-2",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": [],
+          "note": "R2, named in relies_on, is svc.test's reliance (5.8.2) and no part of the tie: the tie is R1's alone (SK-2)"
+        }
+      ]
+    },
+    {
+      "id": "s-receipt-proof-invalid",
+      "says": "The rail Module answers invalid of the receipt's proof: the receipt counts for nothing under Money (rule 9); the tie is a tie all the same, valid under the kind, Money's word beside it (SK-3; F5).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": [],
+          "note": "Money's word on R1's proof, the rail Module's: invalid; the receipt counts for nothing under Money (rule 9); the tie stands as a knot, and what it meets is the body's, from Money's answers (SK-3)"
+        }
+      ],
+      "env": {
+        "money": {
+          "R1": {
+            "proof": "invalid"
+          }
+        }
+      }
+    },
+    {
+      "id": "s-terms-not-held",
+      "says": "The Terms the Statement names are not held: its route to a text runs through an act the verifier does not hold, unchecked (5.1.4).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "unchecked",
+          "rule": "5.1.4",
+          "qualifiers": []
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "unchecked",
+          "rule": "5.1.4",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-terms-no-terms-act",
+      "says": "terms names a held act that is no Terms act, a Text act: the Statement reaches no text and is not valid (5.1.4; the frame, §4).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "W1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "not valid",
+          "rule": "5.1.4",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-terms-not-complete",
+      "says": "The payer's assent is not held: the Terms are not complete, and every question under them is not shown with that reason (5.3.1).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "not shown",
+          "rule": "5.3.1",
+          "qualifiers": [
+            "as shown"
+          ]
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "not shown",
+          "rule": "5.3.1",
+          "qualifiers": [
+            "as shown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-stranger",
+      "says": "A stranger to the agreement ties the receipt: valid under the kind, which asks no standing; counts in the stranger's own name (5.5.1(a)); what the body reads of it is the body's (SK-5; part 8a; F9).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "mallory.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": [],
+          "note": "mallory.test is no known party of T1 (5.3.2): the kind asks no standing (SK-5)"
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "SK-5",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-by-payee",
+      "says": "The onward payee, who holds the best proof of the payment and is no party to the order, ties its own receipt: valid under the kind; counts in the payee's name (SK-5; DubPay's S-C9).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "ben.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": [],
+          "note": "ben.test is no known party of T1 (5.3.2): the kind asks no standing (SK-5)"
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "SK-5",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-for-power-valid",
+      "says": "A party agreement P1 (a club) ties the receipt through a delegate: the Statement carries for P1, and P1's power of the kind's sort answers valid: counts in P1's name, naming the power's cMIP (5.5.1(b)).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            },
+            {
+              "agreement": "P1"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "W3",
+          "type": "Text",
+          "signer": "lena.test"
+        },
+        {
+          "id": "P1",
+          "type": "Terms",
+          "signer": "lena.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "lena.test"
+            },
+            {
+              "signer": "tom.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W3",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "powers": [
+            {
+              "sort": "kind:test-settlement",
+              "cmip": "fp:k3-test-power"
+            }
+          ]
+        },
+        {
+          "id": "A2",
+          "type": "Statement",
+          "signer": "tom.test",
+          "terms": "P1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "lena.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [],
+          "settlement": "R1",
+          "for": "P1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": []
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "5.5.1",
+          "qualifiers": []
+        }
+      ],
+      "env": {
+        "power": {
+          "fp:k3-test-power": {
+            "S1": "valid"
+          }
+        }
+      }
+    },
+    {
+      "id": "s-for-power-not-valid",
+      "says": "The same, the power's cMIP answering not valid: not valid, with the reason (5.5.1(b), 5.12.2).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            },
+            {
+              "agreement": "P1"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "W3",
+          "type": "Text",
+          "signer": "lena.test"
+        },
+        {
+          "id": "P1",
+          "type": "Terms",
+          "signer": "lena.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "lena.test"
+            },
+            {
+              "signer": "tom.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W3",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "powers": [
+            {
+              "sort": "kind:test-settlement",
+              "cmip": "fp:k3-test-power"
+            }
+          ]
+        },
+        {
+          "id": "A2",
+          "type": "Statement",
+          "signer": "tom.test",
+          "terms": "P1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "lena.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [],
+          "settlement": "R1",
+          "for": "P1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "not valid",
+          "rule": "5.5.1",
+          "qualifiers": []
+        }
+      ],
+      "env": {
+        "power": {
+          "fp:k3-test-power": {
+            "S1": "not valid"
+          }
+        }
+      }
+    },
+    {
+      "id": "s-for-power-unchecked",
+      "says": "The same, the power's cMIP not implemented: unchecked, naming it (5.12.2).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            },
+            {
+              "agreement": "P1"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "W3",
+          "type": "Text",
+          "signer": "lena.test"
+        },
+        {
+          "id": "P1",
+          "type": "Terms",
+          "signer": "lena.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "lena.test"
+            },
+            {
+              "signer": "tom.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W3",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "powers": [
+            {
+              "sort": "kind:test-settlement",
+              "cmip": "fp:k3-test-power"
+            }
+          ]
+        },
+        {
+          "id": "A2",
+          "type": "Statement",
+          "signer": "tom.test",
+          "terms": "P1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "lena.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [],
+          "settlement": "R1",
+          "for": "P1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "unchecked",
+          "rule": "5.12.2",
+          "qualifiers": []
+        }
+      ],
+      "env": {
+        "cmips_held": [
+          "fp:k1-words-test"
+        ]
+      }
+    },
+    {
+      "id": "s-for-no-power-one-signer",
+      "says": "P1 gives no power of the kind's sort: it signs by every one of its signers; only lena.test's Statement is held, so P1 is not shown as having signed (5.12.2; F2).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            },
+            {
+              "agreement": "P1"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "W3",
+          "type": "Text",
+          "signer": "lena.test"
+        },
+        {
+          "id": "P1",
+          "type": "Terms",
+          "signer": "lena.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "lena.test"
+            },
+            {
+              "signer": "tom.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W3",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A2",
+          "type": "Statement",
+          "signer": "tom.test",
+          "terms": "P1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "lena.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [],
+          "settlement": "R1",
+          "for": "P1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "not shown",
+          "rule": "5.12.2",
+          "qualifiers": [
+            "as shown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-for-no-power-all-signers",
+      "says": "The same, tom.test's Statement held too, the same bytes at fields 1, 2, 3, 9, 10, 11 and 12 and the same for: one signing, P1 has signed (5.12.2).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            },
+            {
+              "agreement": "P1"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "W3",
+          "type": "Text",
+          "signer": "lena.test"
+        },
+        {
+          "id": "P1",
+          "type": "Terms",
+          "signer": "lena.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "lena.test"
+            },
+            {
+              "signer": "tom.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W3",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A2",
+          "type": "Statement",
+          "signer": "tom.test",
+          "terms": "P1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "lena.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [],
+          "settlement": "R1",
+          "for": "P1"
+        },
+        {
+          "id": "S2",
+          "type": "Statement",
+          "signer": "tom.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [],
+          "settlement": "R1",
+          "for": "P1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "5.12.2",
+          "qualifiers": []
+        },
+        {
+          "question": "counts",
+          "act": "S2",
+          "answer": "shown",
+          "rule": "5.12.2",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-for-identity",
+      "says": "for names an identity's genesis, held through its chain: not one that begins an agreement, not valid (the frame, §4); nobody acts in a person's name.",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1",
+          "for": "ana.test"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "not valid",
+          "rule": "the frame, §4",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-for-terms-not-held",
+      "says": "for names Terms the verifier does not hold: unchecked (5.12.2).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1",
+          "for": "P9"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "unchecked",
+          "rule": "5.12.2",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-role-present",
+      "says": "A Statement of this kind carrying role, which only an assent carries: not an Agreements act, the core's word; it gets no answer of the kind.",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1",
+          "role": 1
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "not an Agreements act",
+          "rule": "Agreements, §3",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-previous-wrong",
+      "says": "previous names a held act that is not the signer's: invalid (5.6.1).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "A1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "invalid",
+          "rule": "5.6.1",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-fork",
+      "says": "Two Statements of the service naming the same previous: a fork of its line; neither counts, and nothing chooses between them (5.6.2, 5.7.2).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        },
+        {
+          "id": "S1b",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R2"
+        },
+        {
+          "id": "R2",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-2",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "fork",
+          "rule": "5.6.2",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "id": "s-record-anchored",
+      "says": "The Terms name a record; the Terms, the assent and the Statement are anchored: counts, as anchored (5.9.5); the kind's reading of the act's form carries no qualifier.",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "anchoring": "record:test-chain"
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": []
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "5.5.1",
+          "qualifiers": [
+            "as anchored"
+          ]
+        }
+      ],
+      "env": {
+        "anchor": {
+          "T1": 10,
+          "A1": 15,
+          "S1": 20
+        }
+      }
+    },
+    {
+      "id": "s-record-statement-not-anchored",
+      "says": "The Terms name a record and the Statement is not yet anchored to it: it does not count under them, not shown, as anchored (5.9.5); its form is read all the same.",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "anchoring": "record:test-chain"
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": []
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "not shown",
+          "rule": "5.9.5",
+          "qualifiers": [
+            "as anchored"
+          ]
+        }
+      ],
+      "env": {
+        "anchor": {
+          "T1": 10,
+          "A1": 15
+        }
+      }
+    },
+    {
+      "id": "s-record-terms-not-anchored",
+      "says": "The Terms themselves are not yet anchored: unanchored, nothing counts under them, not shown, as anchored, \"not yet anchored\" (5.9.5).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "anchoring": "record:test-chain"
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": []
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "not shown",
+          "rule": "5.9.5",
+          "qualifiers": [
+            "as anchored"
+          ]
+        }
+      ],
+      "env": {
+        "anchor": {
+          "A1": 15,
+          "S1": 20
+        }
+      }
+    },
+    {
+      "id": "s-keepers-at",
+      "says": "The Terms name two keepers and no record; the Statement is at both: counts, as shown, the answer naming the two keepers it rests on (5.9.3).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "keeper": [
+            "keeper1.test",
+            "keeper2.test"
+          ]
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": []
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "5.5.1",
+          "qualifiers": [
+            "as shown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-keepers-at-none",
+      "says": "The same Terms; the Statement is at none of the keepers: not shown at the keepers (5.9.3); the copy held is evidence a reader may show, counting for nothing under the Terms (5.9.2).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "keeper": [
+            "keeper1.test",
+            "keeper2.test"
+          ]
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": [],
+          "note": "a copy held from elsewhere than the keepers: evidence a reader may show, counting for nothing under the Terms (5.9.2)"
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "not shown",
+          "rule": "5.9.3",
+          "qualifiers": [
+            "as shown"
+          ]
+        }
+      ],
+      "env": {
+        "keepers_holding": {
+          "S1": []
+        }
+      }
+    },
+    {
+      "id": "s-keepers-at-some",
+      "says": "The same Terms, the keepers' socket empty, so every keeper named; the Statement is at one of two: not valid at the keepers, naming the keeper that does not hold it (5.9.3).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "keeper": [
+            "keeper1.test",
+            "keeper2.test"
+          ]
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "not valid",
+          "rule": "5.9.3",
+          "qualifiers": [
+            "as shown"
+          ]
+        }
+      ],
+      "env": {
+        "keepers_holding": {
+          "S1": [
+            "keeper1.test"
+          ]
+        }
+      }
+    },
+    {
+      "id": "s-dissolved-after",
+      "says": "The agreement was dissolved by new Terms carrying a closing pointer and the assent to them; the Statement is anchored after the act at which the dissolution stands: valid as an act, counting for nothing new (5.4.4; SK-4; F6).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "anchoring": "record:test-chain"
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        },
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "closing_pointer": [
+            "T1"
+          ]
+        },
+        {
+          "id": "A9",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": []
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "valid",
+          "rule": "SK-1",
+          "qualifiers": [],
+          "note": "the agreement is dissolved at A9 (5.4.3): S1, anchored after it, counts for nothing new (5.4.4); the tie is answered of the act as held"
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "5.4.4",
+          "qualifiers": [
+            "as anchored"
+          ]
+        }
+      ],
+      "env": {
+        "dissolved": {
+          "by": [
+            "T2",
+            "A9"
+          ],
+          "at": "A9"
+        },
+        "anchor": {
+          "T1": 10,
+          "A1": 15,
+          "T2": 50,
+          "A9": 55,
+          "S1": 60
+        }
+      }
+    },
+    {
+      "id": "s-dissolved-before",
+      "says": "The same agreement; the Statement is anchored before the act at which the dissolution stands: it counts as any act made before (5.4.4, 5.5.3).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "anchoring": "record:test-chain"
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        },
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          },
+          "closing_pointer": [
+            "T1"
+          ]
+        },
+        {
+          "id": "A9",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": []
+        }
+      ],
+      "expect": [
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "shown",
+          "rule": "5.5.1",
+          "qualifiers": [
+            "as anchored"
+          ]
+        }
+      ],
+      "env": {
+        "dissolved": {
+          "by": [
+            "T2",
+            "A9"
+          ],
+          "at": "A9"
+        },
+        "anchor": {
+          "T1": 10,
+          "A1": 15,
+          "S1": 40,
+          "T2": 50,
+          "A9": 55
+        }
+      }
+    },
+    {
+      "id": "s-kind-not-implemented",
+      "says": "The verifier does not implement the kind's cMIP: unchecked for every question it answers (Agreements, §5; the frame, §5).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "unchecked",
+          "rule": "Agreements, §5",
+          "qualifiers": []
+        }
+      ],
+      "env": {
+        "kinds_held": []
+      }
+    },
+    {
+      "id": "s-kind-no-task-23",
+      "says": "The kind's cMIP is held and its specification act declares no task 23: the Statement is invalid, naming the cMIP and the task (Development, rule 8).",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "pointer:ben.test/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "invalid",
+          "rule": "Development, rule 8",
+          "qualifiers": []
+        }
+      ],
+      "env": {
+        "spec": {
+          "kind:test-settlement": {
+            "tasks": [
+              20
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "s-disputed-pointer",
+      "says": "The receipt was paid to a payee pointer its payee's own rotation disowned, and the service's Statement rests on it: disputed, naming both, and everything that rests on it with it (5.7.7; Identity, rule 17); the kind settles nothing.",
+      "acts": [
+        {
+          "id": "W1",
+          "type": "Text",
+          "signer": "svc.test"
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "svc.test",
+          "previous": [],
+          "parties": [
+            {
+              "signer": "svc.test"
+            },
+            {
+              "signer": "ana.test"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "W1",
+            "cmip": "fp:k1-words-test",
+            "params": null
+          }
+        },
+        {
+          "id": "A1",
+          "type": "Statement",
+          "signer": "ana.test",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": []
+        },
+        {
+          "id": "W2",
+          "type": "Text",
+          "signer": "ben.test"
+        },
+        {
+          "id": "I1",
+          "type": "Invoice",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "payer": "svc.test",
+          "text": "W2"
+        },
+        {
+          "id": "R1",
+          "type": "Receipt",
+          "signer": "ben.test",
+          "rail": "fp:rail-test",
+          "proof": "proof:test-1",
+          "amount": {
+            "unit": "fp:unit-test-sat",
+            "value": 1000
+          },
+          "paid": "PP1/rail-0",
+          "answers": "I1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "svc.test",
+          "terms": "T1",
+          "kind": {
+            "cmip": "kind:test-settlement",
+            "params": null
+          },
+          "previous": [
+            "T1"
+          ],
+          "settlement": "R1"
+        },
+        {
+          "id": "PP1",
+          "type": "Payee pointer",
+          "signer": "ben.test",
+          "payee": "ben.test",
+          "previous": []
+        },
+        {
+          "id": "ROT1",
+          "type": "Rotation",
+          "signer": "ben.test",
+          "disowns": [
+            "PP1"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "question": "ties",
+          "act": "S1",
+          "answer": "disputed",
+          "rule": "5.7.7",
+          "qualifiers": [
+            "as shown"
+          ]
+        },
+        {
+          "question": "counts",
+          "act": "S1",
+          "answer": "disputed",
+          "rule": "5.7.7",
+          "qualifiers": [
+            "as shown"
+          ]
+        }
+      ]
+    }
+  ]
+}

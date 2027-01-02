@@ -1,0 +1,81 @@
+# The settlement kind, draft 1: every stand-in, in one file
+
+*DubLaw, wave 1, session S1, 2 January 2027. Author: Nobody, allegedly. CC BY 4.0. One file, one labelled section per stand-in; the text (`settlement-kind-draft-1.md`) points to these sections and folds none of them in. Each section says what it stands in for, which rule it waits for, what the vectors do meanwhile, and what replaces it. Built on the MIR (`docs/mir/next/MIR.md` in MOR's repository at main `dcde58a7`, sha256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, as `PINS.md` pins it, with task 18's row at `21b5e29a`), a draft, not a frozen core. Marks: TRACED, COUNTED, INFERRED, as the text uses them.*
+
+> **This version of agreements is not to be used bare. Big warning needs to be placed on it.** (Nobody, allegedly.) "If agreements it’s always a cMIP"
+
+## The kind's fingerprint
+
+**Label:** stand-in: this cMIP's fingerprint is a test name, `kind:test-settlement`, in place of its act id; waits for this text's specification act (Development, §3) to be published, and so for its act id, which "is its MOR name" (the frame, §6; Development, rule 1: "A specification published on MOR is named by the act id of its specification act").
+
+**What the core fixes** (TRACED): a Statement of this kind writes in `kind` the socket `[cmip, params]` with the cMIP "a hash in the bytes" (Agreements, §3, Kinds of value; 5.1.1: "A kind's socket, in a Statement, names its cMIP as a hash by the bytes, or the Statement is not an Agreements act"); the parameters are `null` (§3: "a cMIP that takes no parameters is given `null`"); a power over Statements of this kind names the same hash as its sort (§3: "a byte string is the act id of a cMIP that defines a kind (task 23)"). Until the act is published, every Statement naming the kind is **unchecked** to every verifier (Development, rule 10), and in real bytes a test name is no hash, so the Statement is **not an Agreements act** (5.1.1).
+
+**What the vectors do meanwhile.** Every Statement of the kind writes `{"cmip": "kind:test-settlement", "params": null}`; a power of the kind's sort writes `{"sort": "kind:test-settlement", "cmip": <the power's cMIP>}`; `env.kinds_held` says whether the verifier implements it (absent: **unchecked**, Agreements, §5). DubPay's conversion vectors run the same kind under the test name `cmip-kind-payment-named-test` (`reports/dubpay/wave-5/D/stand-ins-draft-3/S-C9-the-statement-that-names-a-receipt.md`): two names for one act to come.
+
+**What replaces it.** The specification act's act id, in every socket and every power's sort, once the text is final by `docs/dubs/common.md` and the act is made; the two test names become the one hash (`report.md`, §8).
+
+## The spec hash
+
+**Label:** stand-in: this text's specification act, and what a verifier reads of it; waits for the act to be made (Development, §3: field 0, kind 0; field 2, `[23]`; field 9, the Text act carrying the text; no field 3, 6 or 14) and for the Text act of the words (Text, type 0; the frame, §4), once the text is final.
+
+**What the text says of it:** part 3 writes the fields in plain words. The act carries no name of its creator ("A specification is its creator's by the signature of its specification act, and by nothing inside it", Development, rule 3): "Nobody, allegedly" is in the words, not a field. **The checker** reads the kind's declared tasks by hand, `env.spec[cmip].tasks` (default `[23]`); a kind's cMIP that is held and declares no task 23 makes the Statement **invalid**, naming the cMIP and the task (Development, rule 8: "where the verifier holds the cMIP, the act that so names it is invalid, naming the cMIP and the task"): `s-kind-no-task-23`.
+
+## Money's answers on a receipt, by hand
+
+**Label:** stand-in: what Money answers of the receipt a Statement of this kind names; the kind reads one fact of it, that the act is a receipt (5.10.1), and the rest is shown beside, by hand.
+
+**What the core fixes, and the text cites by rule** (TRACED, no stand-in): the receipt's fields (0 `rail module`, 1 `proof`, 4 `amount`, 10 `paid`, 11 `answers`, 12 `text`, 13 `refund route`; Money, §3) and the invoice's (0 `payee`, 1 `amount`, 2 `payer`, 3 `serves`, 4 `text`); that "A Statement whose `settlement` names a held act that is no receipt is not valid; where the receipt is not held, every answer that rests on it is unchecked" (5.10.1); that the rail Module's word on the proof is the Module's, read into the frame's words by Money's rule 9 ("where it answers invalid, the proof does not hold and the receipt counts for nothing, not valid, shown with the Module's word; where it answers pending or unknown, the receipt is unchecked"); who brings a receipt in and whose receipt decides the purpose (rule 11); the payer, from the invoice's `payer` (§2; rule 12); the knot to the invoice (rule 13).
+
+**What the vectors do meanwhile.** "No receipt" is a held act of another type in `settlement` (`s-settlement-no-receipt`: a Text act); "not held" is an act id absent from the case's acts (`s-receipt-not-held`). `env.money[<receipt id>].proof` gives the rail Module's word on the proof (`valid`, `invalid`, `pending`, `unknown`), by hand, default `valid`; the checker prints it beside the kind's answer and changes the answer by nothing (SK-3, SK-6): `s-receipt-proof-invalid`. Nothing else of Money is modelled: no invoice is read, no payer, no purpose, no entry, no amount; they are the body's to read (part 8a) and no question of this kind's. INFERRED: that Money's word stands beside and does not move the kind's answer (the text's F5).
+
+**What replaces it.** DubPay's payment cMIP draft 1 and the rail Modules under it, whose answers become `env.money`, where a body's cMIP reads the receipt through a Statement of this kind; nothing of this kind's own vectors changes.
+
+## The anchoring
+
+**Label:** stand-in: the anchoring cMIP (task 11), DubPay's draft 1 (`reports/dubpay/wave-1/anchoring/anchoring-cmip-draft-1.md`), a draft, not final; its Modules not in it. Waits for the record's Module.
+
+**What the text needs of it, and no more** (INFERRED, from 5.9.5, 5.4.3, 5.4.5 and task 11's row, TRACED): whether the Terms and the Statement are anchored to the record the Terms name, and at which point ("whether the act is anchored to the record, and the point of the record at which it is, as anchored", task 11); the order of two anchored acts by the record, for where a Statement of this kind stands against the act at which the dissolution stands (5.4.3; SK-4); "Until the Terms themselves are anchored, they are unanchored: a verifier MUST count nothing under them and answer not shown, as anchored, with the reason 'not yet anchored'" (5.9.5); a receipt is never anchored by itself here: "A payment takes its place in the order of the agreement's acts through the Statement that names its receipt, and through nothing the receipt itself carries" (5.10.1).
+
+**What the vectors do meanwhile.** The Terms name a test record, `record:test-chain`, in `anchoring`; the anchoring task's answers are given by hand in `env.anchor`, by act id: a plain number, the point; an act absent from it is not anchored; two numbers compare as numbers. The plain numbers are the points of a Module whose points are whole numbers and that declares no margin, as the anchoring cMIP's draft 1 gives them (its rule 14). No anchoring act is held. COUNTED where a case rests on it: every `as anchored` answer (`s-record-anchored`, `s-record-statement-not-anchored`, `s-record-terms-not-anchored`, `s-dissolved-after`, `s-dissolved-before`).
+
+**What replaces it.** Draft 1 once it is final, with a Module under it: the proof carried by a Statement of its `anchoring` kind; `env.anchor` becomes those Statements held in each case.
+
+## The keepers
+
+**Label:** stand-in: the keepers' socket (task 24) and what the keepers hold, by hand; waits for a relay that is a keeper and for the keepers' cMIP, where Terms name one.
+
+**What the core fixes** (TRACED): where Terms name keepers and no record, an act "counts for the agreement only where it is at the keepers (rule 5.9.3), as the verifier fetched it: a copy the verifier holds from anywhere else only is evidence a reader may show; it counts for nothing under the Terms, makes no fork, and stops nothing" (5.9.2); "Where the socket is empty, the default is every keeper named. An act that is at none of the keepers named is not shown at the keepers; an act that is at some of several but not at enough is not valid at the keepers, and the verifier names the keepers that do not hold it … Every answer under Terms that name keepers and no record names how many keepers it rests on, and which" (5.9.3); where Terms name a record, the keepers condition nothing (5.9.5).
+
+**What the vectors do meanwhile.** The Terms name `keeper1.test` and `keeper2.test` in `keeper`, each the identity of its operator (Agreements, §2), and no keepers' socket: the default, every keeper named. `env.keepers_holding`, by act id, lists the keepers that hold the act, by hand; an act absent from it is at every keeper named. The condition is read for the Statement asked about alone; the Terms and the assents are read as at the keepers. COUNTED: `s-keepers-at`, `s-keepers-at-none`, `s-keepers-at-some`. INFERRED: the simplification to the Statement asked about.
+
+**What replaces it.** Fetching from the keepers named, and the keepers' cMIP's answer where Terms name one.
+
+## A power's answer
+
+**Label:** stand-in: a power's cMIP (task 20) for a party agreement that makes a Statement of this kind through a delegate; its answer by hand. Waits for DubLaw's holders' power cMIP (the lead's brief of 2 January 2027, `reports/lead/briefs/`, on Dubsar main `422e568`).
+
+**What the core fixes** (TRACED): an act carrying `for` "counts in the agreement's name where that agreement's Terms are complete and not dissolved (rule 5.4), and a power of those Terms, of the act's sort, answers valid (rule 5.12.2), who may act under a power being that power's cMIP's answer (task 20): a verifier MUST answer valid, naming the cMIP, or not valid, with the reason" (5.5.1(b)); with no power of the sort, one signing by every signer, "the same bytes at fields 1, 2, 3, 9, 10, 11 and 12 and their `for` is the same" (5.12.2); the Terms not held, or the cMIP not implemented: unchecked (5.12.2).
+
+**What the vectors do meanwhile.** The party agreement's Terms `P1` carry a power `{"sort": "kind:test-settlement", "cmip": "fp:k3-test-power"}`; `env.power["fp:k3-test-power"][<act id>]` gives the cMIP's answer, `valid`, `not valid` or `unchecked`, by hand; `env.cmips_held` says whether the verifier implements it. `P1`'s completion is computed by 5.3.1's default from the acts held; `P1` is read as not dissolved (nothing here computes another agreement's ending). COUNTED: `s-for-power-valid`, `s-for-power-not-valid`, `s-for-power-unchecked`, `s-for-no-power-one-signer`, `s-for-no-power-all-signers`.
+
+**What replaces it.** The holders' power cMIP, its answer computed from its parameters and the acts held.
+
+## The dissolution
+
+**Label:** stand-in: the ending condition's answer (task 21), and the act at which the dissolution stands (5.4.3), by hand; waits for the condition cMIPs (DubLaw's endings) and the body's cMIP whose part about obligations 5.4.3 reads.
+
+**What the core fixes** (TRACED): "Where a dissolution stands: at the later of the acts that meet the ending condition, the latest of them by the order of rule 5.4.5, and the ground the body's cMIP gives for the last obligation met; every act shown after it is after the dissolution" (5.4.3); "Once an agreement is dissolved, no act within it counts for anything new, a contest excepted (rule 5.13.1)" (5.4.4); the order by the record where the Terms name one (5.4.5), by knots otherwise (5.8.4).
+
+**What the vectors do meanwhile.** `env.dissolved` is `{"by": [acts], "at": <act>}`: the acts that met the condition, Terms `T2` carrying `closing_pointer` naming `T1` and the assent to them (5.4.4, the default condition, 5.4.2(e)), and the act at which the dissolution stands; nothing here computes an ending condition or an obligation. A Statement of this kind is after the dissolution where the record orders it after `at` (the Terms of the two cases name a record), or, without a record, where it is shown after every act of `by` by knots (5.8.4). COUNTED: `s-dissolved-after`, `s-dissolved-before`. The word for an act that counts for nothing new, **shown** naming 5.4.4, is the text's lean (its F6), not a stand-in.
+
+**What replaces it.** The condition's cMIP's valid and the body's answers, computed.
+
+## The test identities
+
+**Label:** stand-in: test names in place of identities, act ids, fingerprints, records and other sockets' answers; waits for the encoding (the frame, §3: deterministic CBOR, keys numbered) and for the cMIPs whose answers are given by hand.
+
+- **Identities** are made-up names ending `.test`: `svc.test`, a conversion service that published the Terms; `ana.test`, the payer, a party; `ben.test`, the onward payee, no party; `mallory.test`, a stranger; `lena.test` and `tom.test`, the two signers of a party agreement `P1`; `keeper1.test` and `keeper2.test`, two keepers, each named by the identity of its operator. None is a real person or key. Each stands for an identity hash; the vectors list in `identifiers` every value that is one, so that the checker reads a `for` naming one as naming an identity's genesis, which begins no agreement: **not valid** (the frame, §4), and never by the form of the name (`s-for-identity`).
+- **Act ids** are short test names (`W1`, `T1`, `A1`, `I1`, `R1`, `S1`, `P1`, `PP1`, `ROT1`, …).
+- **Acts** are JSON objects: `id`, `type` and `signer` stand for what the frame gives every act (its act id; its `spec` and `type`; the outside's `signer`); then the payload's fields by the MIR's names. The legend in the file (`fields`) maps them to the MIR's keys: Terms 2 `parties`, 3 `authors`, 4 `body`, 5 `relies_on`, 6 `completion`, 7 `powers`, 8 `keeper`, 9 `anchoring`, 13 `condition`, 19 `previous`, 20 the keepers' socket, 21 `closing_pointer`, 22 `amount`; Statement 1 `terms`, 2 `kind`, 3 `content`, 6 `previous`, 8 `relies_on`, 9 `settlement`, 12 `role`; `for` is the inside's field 11 on both; Money's receipt 0 `rail` (for `rail module`), 1 `proof`, 4 `amount`, 10 `paid`, 11 `answers`; Money's invoice 0 `payee`, 1 `amount`, 2 `payer`, 3 `serves`, 4 `text`. `previous` is `[]` or `[act]` (5.6.1). `kind` is `"assent"` (0) or `{"cmip", "params"}` (a socket). `amount` is `{"unit", "value"}` for Money's `[unit, value]`. `paid` is a string naming a payee pointer's entry, `pointer:<name>/rail-0` where no pointer act is held, or `<pointer act id>/rail-0` where one is (`s-disputed-pointer`), for the first case of Money's `paid`. A `Payee pointer` act with `payee`, and a `Rotation` act with `disowns`, stand for Money's type 0 and for Identity's rotation naming disowned acts at its field 5 (Identity, rule 17); a `Text` act carries nothing more. No bytes anywhere.
+- **cMIPs** are `fp:*` names: `fp:k1-words-test`, a body's cMIP, named in every `body` and read by nothing here; `fp:k3-test-power`, a power's cMIP; a unit `fp:unit-test-sat`; a rail Module `fp:rail-test`; a proof `proof:test-1`; the record `record:test-chain`.
+- **Other sockets' answers, by hand** (`env`, the file's `env_defaults` overridden case by case): `kinds_held` and `cmips_held`, which cMIPs the verifier implements; `spec`, what a held cMIP's specification act declares at field 2; `power`, task 20's answers by cMIP then act id; `anchor`, task 11's answers (the section "The anchoring"); `keepers_holding`, what the keepers hold (the section "The keepers"); `dissolved`, the ending condition's answer (the section "The dissolution"); `money`, the rail Module's word on a proof (the section "Money's answers on a receipt, by hand"). Everything else is computed from the acts: the completion by 5.3.1's default (the signer's Terms act and one assent Statement per other signer party; a party named as an agreement not counted), the one signing (5.12.2), the knots (5.8.1, 5.8.3), the order after the ending (5.8.4, or the record), a disowned pointer (5.7.7), the kind's own checks.
