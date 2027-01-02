@@ -1,0 +1,4915 @@
+{
+ "text": "the-default-ending-condition-read",
+ "title": "The default ending condition, read: vectors (draft 2 of ending-every-known-party)",
+ "built_on": "The MIR's rewrite (MOR main dcde58a7, docs/mir/next/MIR.md, sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d), a draft, not a frozen core. Not pinned. \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" \"If agreements it’s always a cMIP\"",
+ "no_bytes": "No bytes. Acts are written as maps in the rewrite's field names, each name standing for the field number the model lists (Agreements, §3); only the fields the text's rules, or the grammar beneath them, read are written (`body`, `authors` beyond the first and the rest are left out or fixed; a `completion` not written is an empty socket). A party is written {signer}, {role: socket} or {agreement}, for the forms [0, hash], [1, map] and [2, root] of §3. A cMIP is named by a working name, not by its fingerprint (stand-ins.md, \"The spec hash\"). No case depends on an encoding.",
+ "identities": "Every identity is a made-up test name (test-ana, test-ben ...), standing for an identity hash (stand-ins.md, \"The test identities\"); agreement roots and act ids are labels (R, T2, agr-x ...); records are labels (rec-1); keepers are labels (test-keeper-1). No real identity, key, relay or server.",
+ "points": "The numbers in given.anchored are points of the record as a Module whose points are whole numbers gives them, no margin declared (the anchoring cMIP's draft 1, rule 14, Dubsar pull request 103; stand-ins.md, \"The anchoring\"): read here for their order and for sameness, never as a span.",
+ "licence": "CC BY 4.0 (LICENSE-DOCS), as every document of this repository. Author: Nobody, allegedly.",
+ "struck": "EK-15 and EK-16 of draft 1 (a counter signature after the completion; one unordered against it): the counter signature left the core (his word of 28 December: \"Drop it. Signing a contract cannot be back tracked only the contract clauses can free the signer from any pending obligations\"; rule 5.3.2: an assent is never taken back by its signer). EK-13 and EK-14 are re-expressed as boundaries of the default; EK-17 and EK-23 as a mandate, since `for` names an agreement and never a signer.",
+ "model": {
+  "fields": {
+   "Terms": {
+    "parties": 2,
+    "authors": 3,
+    "body": 4,
+    "relies_on": 5,
+    "completion": 6,
+    "powers": 7,
+    "keeper": 8,
+    "anchoring": 9,
+    "bake": 11,
+    "bake_at": 12,
+    "condition": 13,
+    "previous": 19,
+    "keepers_socket": 20,
+    "closing_pointer": 21,
+    "amount": 22
+   },
+   "Statement": {
+    "terms": 1,
+    "kind": 2,
+    "content": 3,
+    "previous": 6,
+    "relies_on": 8,
+    "settlement": 9,
+    "resolves": 10,
+    "continues": 11,
+    "role": 12
+   },
+   "inside": {
+    "for": 11
+   }
+  },
+  "acts": "Terms: id, signer, parties, authors (positions from 0, as the bytes count them; displayed from 1, the frame, Appendix B), previous ([] on Terms), and where present closing_pointer, completion and condition (each a socket {cmip, params}; absent: the socket is empty), keeper, anchoring (the record, by a label), powers ([{sort, cmip}]: sort assent, or a kind's cMIP; sort 1 is not written, and never reused), relies_on. Statement: id, signer, terms, kind (assent | resolve | {cmip, params}: a socket, task 23; kind 1 is not written, and never reused), previous ([] for the signer's first act within the agreement), and where present for (the root of the agreement the act is made for: never a signer, the frame §4), relies_on, content, role, resolves, continues. `under` has left the core and is not written.",
+  "given": "Other sockets' answers, taken as inputs and never computed, but for one default of the core's: completion[Terms id] = task 19's answer for the Terms carrying a pointer (absent: where their completion socket is empty, the default of 5.3.1, read from the assents held; where it names a cMIP, unchecked, and the pointer is not put, 5.4.4); kind[cMIP] = task 23's answer for a Statement kind, 'would dissolve' or 'would not dissolve' (absent: the kind's cMIP is not held, so unchecked); power[act id] = task 20's answer for an act made for an agreement under a power of its sort, 'valid', 'not valid' or 'ended' (absent: unchecked); at_keepers[act id] = the keepers' answer for an act, asked only under Terms that name keepers and no record (5.9.2; task 24), and written under Terms that name both to show that it changes nothing (EK-36, EK-37): 'at every keeper' (absent), 'not shown' (at none, 5.9.3), 'not valid' (at some but not enough, 5.9.3) or 'unchecked' (a keeper could not be reached, 5.9.2); keepers_unreachable = the keepers the verifier could not reach; anchored[act id] = task 11's answer where the Terms name a record: the point of the record, a number, 'not anchored' or 'unchecked' (absent: not anchored); dissolved[root] = that a party agreement is dissolved (5.4), with the acts made for it shown before and after its dissolution (5.5.3); fillings = task 22's answer, the fillings that count; cmip_held = false where the verifier does not implement the condition's cMIP (5.4.2(g)); declaration_held = false where it does not hold the cMIP's declaration (5.9.4); gone = parties gone for good (a fact outside the acts, which no verifier sees: it changes no answer and is written so that the stated cost of 5.4.2 can be read). The Terms asked about, and a party agreement's Terms, are taken as complete (5.3.1) unless a case says otherwise.",
+  "ask": "{of: root}: Do these acts meet the ending condition of the agreement whose root this is (task 21)? The verifier assembles the attempts of 5.4.2(a), says what it left out and why, puts each attempt to the condition alone, and orders the attempts that meet it by 5.4.5. Whether the agreement is dissolved is 5.4.3's and is not asked: the condition met is not yet dissolved.",
+  "expect": "checked_under (the default of 5.4.2(e), \"by default\"); left_out: what the verifier left out under 5.4.2(a), each with its reason and rule; not_put: an attempt not put to the condition, with the rule and, where given, why: a pointer whose Terms are not shown complete (5.4.4), or whose own Terms act is left out, or the Statements where every one is left out (5.4.2(a), with 5.9.2 or 5.9.5); attempts: for each attempt, by the id of the Terms carrying the pointer or 'statements' for the Statements read together, the answer in the frame's words, its qualifier (null, as shown or as anchored), the rule it names, the names whose signatures were counted, and where the answer is an absence what is lacking (the default: the parties lacking; a cMIP: how many short, and rule_ground where the pointer's own Terms rule it out); beneath: the verifier's ordering of the attempts (5.4.5), the grammar's and never the condition's; terms: where the Terms are invalid under 5.9.4; rests_on_keepers: how many keepers the answers under Terms that name keepers and no record rest on, and which (5.9.3); keepers_condition_nothing: the Terms that name keepers and a record, the record governing and the keepers conditioning nothing (5.9.2, 5.9.5); fillings_not_reached: the fillings no answer reaches (5.11.4).",
+  "rules": "Beside each expectation, `rules`: every rule that fires on the path to these answers, no more and no fewer; the checker compares them both ways (a rule tagged and not applied, a rule applied and not tagged)."
+ },
+ "cases": [
+  {
+   "id": "EK-01",
+   "from_draft_1": "EK-01",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.4",
+    "5.3.1",
+    "5.4.5"
+   ],
+   "about": "All three known parties sign the new Terms carrying the pointer: Ana as their signer (5.5.1(c)), Ben and Cy by their assents to those Terms. The assents are counted toward the ending as 5.4.2(e) reads since his word of 29 December, 17:57 (DubLaw's finding F2, settled): 5.4.2(e)'s \"an act of its own that names this agreement\" read with 5.4.4 and 5.5.1(c), an assent to Terms whose closing pointer names it.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "not_put": {},
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "EK-02",
+   "from_draft_1": "EK-02",
+   "suite_step": "v38 1.9b",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Two of three sign new Terms pointing to the deal (the completion of T2 answers valid: a completion cMIP asking two); the third does not. Not shown, by default: Cy may still assent; never not valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "completion": {
+      "cmip": "test-completion",
+      "params": null
+     }
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "completion": {
+     "T2": "valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "not_put": {},
+    "attempts": {
+     "T2": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ],
+      "lacking": [
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-03",
+   "from_draft_1": "EK-03",
+   "suite_step": "v38 1.9b",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "The new Terms name only the two who sign: their bytes show Cy can never assent to them. The default still answers not shown, by default, never not valid (5.4.2(e)): a cMIP named in the socket may say more (ending-k-of-n-named, KN-R10).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ],
+      "lacking": [
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-04",
+   "from_draft_1": "EK-04",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "No new agreement: every known party signs, within the deal, a Statement of a kind whose cMIP declares it would dissolve the agreement (task 23); the Statements are read together as one attempt (5.4.2(a)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "EK-05",
+   "from_draft_1": "EK-05",
+   "companion": "8.11",
+   "rules": [
+    "5.4.2(e)",
+    "5.11.4",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "An offer by Ana alone, with a spot Dana fills: Ana is its only known party and meets the default alone; the answer reaches nothing of Dana's filling (5.11.4), and whether the agreement is dissolved waits on the obligations to and from her filling (5.4.3), which is not asked here.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "fillings": [
+     {
+      "holder": "test-dana",
+      "terms": "R",
+      "role": 1
+     }
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    },
+    "fillings_not_reached": [
+     "test-dana"
+    ]
+   }
+  },
+  {
+   "id": "EK-06",
+   "from_draft_1": "EK-06",
+   "suite_step": "v38 2.6",
+   "rules": [
+    "5.4.2(e)",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Publication A's parties, the ownership agreement agr-x, partner Ben and the split service Cy, sign its ending by Statements; agr-x, whose Terms give no power of the kind's sort, signs by every one of its signers: one act each carrying `for` agr-x, one signing by the same bytes at the fields 5.12.2 names.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "e-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    },
+    {
+     "id": "e-xb",
+     "act": "Statement",
+     "signer": "test-xb",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "agr-x",
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "EK-07",
+   "from_draft_1": "EK-07",
+   "suite_step": "v38 2.6",
+   "rules": [
+    "5.4.2(e)",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Step 2.6, \"by one co-owner\": only Xa signs for agr-x; until every one of its signers is held, agr-x is not shown as having signed (5.12.2). Not shown, by default.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "e-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ben",
+       "test-cy"
+      ],
+      "lacking": [
+       "agr-x"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-08",
+   "from_draft_1": "EK-08",
+   "report_line": 13,
+   "rules": [
+    "5.4.2(e)",
+    "5.5.3",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "The band and the venue under the default: the band agr-x is dissolved; its co-owners' assents made for it after its dissolution are not valid in its name (5.5.3; 5.4.4: no act within a dissolved agreement counts for anything new). The venue can never meet the default: the stated cost of 5.4.2, in another form.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-xa-T2",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "for": "agr-x"
+    },
+    {
+     "id": "a-xb-T2",
+     "act": "Statement",
+     "signer": "test-xb",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "dissolved": {
+     "agr-x": {
+      "after": [
+       "a-xa-T2",
+       "a-xb-T2"
+      ]
+     }
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-venue"
+      ],
+      "lacking": [
+       "agr-x"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-09",
+   "from_draft_1": "EK-09",
+   "suite_step": "v38 3.9am",
+   "rules": [
+    "5.4.2(e)",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Step 3.9am as the rewrite allows it: the \"we use\" agreement names member Eve as its signer-author (5.2.1) beside the \"we are\" agreement agr-x; agr-x assents to the new \"we use\" through a power of sort assent its Terms give, the power's cMIP answering valid (task 20).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-eve",
+     "parties": [
+      {
+       "signer": "test-eve"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-eve",
+     "parties": [
+      {
+       "signer": "test-eve"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-xa-T2",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "power": {
+     "a-xa-T2": "valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "agr-x",
+       "test-eve"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "EK-10",
+   "from_draft_1": "EK-10",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.5",
+    "5.7.2",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.8.3"
+   ],
+   "about": "Two pointers each signed by all three, neither naming the other. The default answers valid, by default, of each attempt alone; which is first is the verifier's (5.4.5): no knot orders them, so they are a fork of the dissolution (5.7.2), and the agreement is not dissolved. Competition is never the condition's.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-cy",
+     "parties": [
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ana-T3",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a-ben-T3",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben",
+       "test-cy"
+      ]
+     },
+     "T3": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "fork",
+     "rule": "5.7.2",
+     "tips": [
+      "T2",
+      "T3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EK-11",
+   "from_draft_1": "EK-11",
+   "rules": [
+    "5.4.2(e)",
+    "5.6.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Ben's line in the agreement forks: two acts of his both carry [] as previous; the fork is not resolved. The verifier leaves his ending Statement out of the attempt (5.4.2(a), 5.6.2) and says so; the note of a kind that would not dissolve is no attempt act.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "e-ben",
+      "why": "a tip of test-ben's forked line, the fork not resolved",
+      "rule": "5.6.2"
+     }
+    ],
+    "attempts": {
+     "statements": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana"
+      ],
+      "lacking": [
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-12",
+   "from_draft_1": "EK-12",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.9.3",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "The Terms name a keeper; Ben's ending Statement is at none of the keepers named (5.9.3): left out (5.4.2(a), 5.9.2). The answer names how many keepers it rests on, and which (5.9.3).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ben": "not shown"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "e-ben",
+      "why": "not shown at the keepers",
+      "rule": "5.9.2"
+     }
+    ],
+    "attempts": {
+     "statements": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana"
+      ],
+      "lacking": [
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "rests_on_keepers": {
+     "count": 1,
+     "which": [
+      "test-keeper-1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EK-13",
+   "from_draft_1": "EK-13 (re-expressed: a boundary of the default)",
+   "rules": [
+    "KN-R2",
+    "KN-R7",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "WHERE THE DEFAULT STOPS (1): the socket is not empty, it names a cMIP with parameters; the default does not answer, the named cMIP does (here ending-k-of-n-named, two of three), and A3 reads \"conditions exist under\" its fingerprint, never \"empty\". Draft 1's EK-13 compared a cMIP that takes no parameters with the default; there is no such cMIP in draft 2.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-k-of-n-named",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "KN-R7",
+      "names": [
+       "test-ana",
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "EK-14",
+   "from_draft_1": "EK-14 (re-expressed: a boundary of the default)",
+   "rules": [
+    "5.4.2(g)"
+   ],
+   "about": "WHERE THE DEFAULT STOPS (2): the socket names a cMIP the verifier does not implement: unchecked (5.4.2(g)); the default does not step in for a named cMIP. The default itself is never lacking: an empty socket is answered by every verifier.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "test-ending-cmip",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "cmip_held": false
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "test-ending-cmip",
+    "left_out": [],
+    "attempts": {},
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.4.2(g)"
+    }
+   }
+  },
+  {
+   "id": "EK-17",
+   "from_draft_1": "EK-17 (re-expressed: the agent is a mandate, an agreement as a party)",
+   "suite_step": "v38 1.10",
+   "rules": [
+    "5.4.2(e)",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Eve signs the new Terms for the mandate agr-p, an agreement between Ben and Eve that is itself the deal's party: `for` names an agreement and never a signer (the frame, §4; 5.5.2: \"No one acts in a person's name\"), and `under` has left the core. agr-p's Terms give a power of sort assent whose cMIP answers valid: the assent counts in agr-p's name (5.12.2). Every known party: Ana, and agr-p by Eve.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-p"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-p",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-eve"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-power"
+      },
+      {
+       "sort": "test-kind-ends",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-p"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-eve-for-p",
+     "act": "Statement",
+     "signer": "test-eve",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "for": "agr-p"
+    }
+   ],
+   "given": {
+    "power": {
+     "a-eve-for-p": "valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "agr-p",
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "EK-18",
+   "from_draft_1": "EK-18",
+   "rules": [
+    "5.4.2(a)",
+    "the frame, §5",
+    "5.5.1",
+    "5.4.2(e)",
+    "5.4.5"
+   ],
+   "about": "Ending Statements of a kind whose cMIP the verifier does not hold: whether they would dissolve the agreement is task 23's, unchecked (5.4.2(a)); the attempt is unchecked, by default as under any cMIP.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "unchecked",
+      "rule": "the frame, §5"
+     }
+    },
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-19",
+   "from_draft_1": "EK-19",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.3.2",
+    "5.4.5"
+   ],
+   "about": "Every known party signs an ending Statement, and one who is no party too: the stranger is no known party and is counted for nothing (5.3.2); the attempt is met all the same.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "e-stranger",
+     "act": "Statement",
+     "signer": "test-stranger",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "EK-20",
+   "from_draft_1": "EK-20",
+   "rules": [
+    "5.4.2(e)",
+    "5.6.2",
+    "5.7.3",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5",
+    "5.8.3"
+   ],
+   "about": "Ben forks his line after the ending: his second act names no previous but relies on both ending Statements, so it is shown after acts enough for the condition; the fork does not reach back (5.7.3), and his ending Statement counts.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": [],
+     "relies_on": [
+      "e-ana",
+      "e-ben"
+     ]
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "EK-21",
+   "from_draft_1": "EK-21",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.5",
+    "5.8.3",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1"
+   ],
+   "about": "Two pointers each met; the order between them runs through an act named and not held (Ana's assent to T3 relies on it): each attempt alone is valid, by default; which is first is unchecked (5.8.3), the verifier's answer, never a yes and never a no.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ana-T3",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": [],
+     "relies_on": [
+      "act-not-held"
+     ]
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     },
+     "T3": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.8.3"
+    }
+   }
+  },
+  {
+   "id": "EK-22",
+   "from_draft_1": "EK-22",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.8.3"
+   ],
+   "about": "Two pointers ordered by knots: T3 and the assent to it rely on T2's acts, so T3 meets the condition only with signatures shown after T2's (5.4.5). Each alone is valid, by default; beneath, T2 dissolves and T3 counts for nothing: the verifier's ordering.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "relies_on": [
+      "T2",
+      "a-ben-T2"
+     ]
+    },
+    {
+     "id": "a-ana-T3",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": [],
+     "relies_on": [
+      "T2",
+      "a-ben-T2"
+     ]
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     },
+     "T3": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "by knots",
+     "rule": "5.4.5",
+     "dissolves": "T2",
+     "set_aside": [
+      "T3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EK-23",
+   "from_draft_1": "EK-23 (re-expressed: the agent is a mandate)",
+   "rules": [
+    "5.4.2(e)",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Eve signs the ending Statement for the mandate agr-p; the power's cMIP answers not valid: the act counts in no name, not even Eve's own (5.5.1(b)). Not shown, by default: agr-p may still sign.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-p"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-p",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-eve"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-power"
+      },
+      {
+       "sort": "test-kind-ends",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-eve-for-p",
+     "act": "Statement",
+     "signer": "test-eve",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-p"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "power": {
+     "e-eve-for-p": "not valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana"
+      ],
+      "lacking": [
+       "agr-p"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-24",
+   "from_draft_1": "EK-24",
+   "suite_step": "v38 1.7",
+   "rules": [
+    "5.4.4",
+    "5.3.1",
+    "5.4.2(a)",
+    "5.4.2(e)",
+    "5.4.5"
+   ],
+   "about": "Step 1.7, \"one party's pointer closes nothing\": Ana alone signs new Terms naming every party; their completion answers not shown. The pointer is not put to the condition until the Terms are complete (5.4.4): the verifier's, before any condition; the pointer is shown, and the agreement stays not dissolved as shown.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "not_put": {
+     "T2": {
+      "rule": "5.4.4"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-25",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "THE STATED COST: Cy, a known party, is gone for good, the signing key lost with no rotation to come (a fact no verifier sees; `given.gone` is a label for the reader). Ana and Ben sign ending Statements. Not shown, by default, never not valid: under the default the agreement can never be dissolved. The core has no act for it; Terms that want another way out name a condition (5.4.2, stated cost).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "gone": [
+     "test-cy"
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ],
+      "lacking": [
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-26",
+   "rules": [
+    "5.4.2(e)",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "agr-x's two signers each make an ending Statement for it, but not one signing: Xb's carries a content Xa's lacks, so their payloads differ at a field 5.12.2 names (3, content). agr-x is not shown as having signed. Not shown, by default.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    },
+    {
+     "id": "e-xb",
+     "act": "Statement",
+     "signer": "test-xb",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x",
+     "content": "a note of Xb's own"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana"
+      ],
+      "lacking": [
+       "agr-x"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-27",
+   "rules": [
+    "5.4.2(e)",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "agr-x signs its ending Statement through a power of the kind's sort (the kind's cMIP as sort), Xa alone, the power's cMIP answering valid: an act counting in agr-x's name (5.12.2, 5.5.1(b)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "powers": [
+      {
+       "sort": "test-kind-ends",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "power": {
+     "e-xa": "valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "agr-x",
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "EK-28",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "The Terms name a record: an act that would dissolve the agreement counts only once anchored to it (5.4.5, 5.9.5). T2 and the assent to it are anchored; T3's acts are not: left out, as unanchored (5.4.2(a)). T2 alone is put, and is valid, by default, as anchored.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ana-T3",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 3,
+     "a-ben-T2": 4
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "T3",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     },
+     {
+      "act": "a-ana-T3",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     }
+    ],
+    "not_put": {
+     "T3": {
+      "rule": "5.4.2(a), 5.9.5",
+      "why": "the Terms act that carries the pointer is left out, not anchored to the record the Terms name: nothing of the attempt is put"
+     }
+    },
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "EK-29",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.9.5",
+    "5.5.1"
+   ],
+   "about": "The Terms name a record; two pointers both anchored and both met: the record orders them (5.4.5), the one anchored first dissolves, the other, shown, counts for nothing. The default answers each alone; the order is the verifier's, by the record, as anchored.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ana-T3",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 3,
+     "a-ben-T2": 4,
+     "T3": 5,
+     "a-ana-T3": 6
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     },
+     "T3": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "by the record",
+     "rule": "5.4.5",
+     "dissolves": "T2",
+     "set_aside": [
+      "T3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EK-30",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.9.3",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Two keepers, the keepers' socket empty: an act must be at every keeper named (5.9.3, by default). Ben's ending Statement is at one of the two: not valid at the keepers, left out (5.9.2). The answer rests on two keepers, and names them.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "keeper": [
+      "test-keeper-1",
+      "test-keeper-2"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ben": "not valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "e-ben",
+      "why": "not valid at the keepers",
+      "rule": "5.9.2"
+     }
+    ],
+    "attempts": {
+     "statements": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana"
+      ],
+      "lacking": [
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "rests_on_keepers": {
+     "count": 2,
+     "which": [
+      "test-keeper-1",
+      "test-keeper-2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EK-31",
+   "rules": [
+    "the frame, §5",
+    "5.4.2(a)",
+    "5.9.2",
+    "5.9.3",
+    "5.5.1",
+    "5.4.2(e)",
+    "5.4.5"
+   ],
+   "about": "Two keepers, one of which could not be reached: every act that would be fetched from it is unchecked (5.9.2), the copies held shown as evidence; the attempt is unchecked. The answer rests on one keeper, and names it.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "keeper": [
+      "test-keeper-1",
+      "test-keeper-2"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "keepers_unreachable": [
+     "test-keeper-2"
+    ],
+    "at_keepers": {
+     "e-ana": "unchecked",
+     "e-ben": "unchecked"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "unchecked",
+      "rule": "the frame, §5"
+     }
+    },
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.4.5"
+    },
+    "rests_on_keepers": {
+     "count": 1,
+     "which": [
+      "test-keeper-1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EK-32",
+   "rules": [
+    "5.4.2(e)",
+    "5.7.4",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Ben's line forks (two acts carrying []), and Ben resolves it: a resolve of his line, carrying [], naming both tips in `resolves` and his ending Statement in `continues` (5.7.4). The continued act counts; the other tip is set aside.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "r-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": "resolve",
+     "previous": [],
+     "resolves": [
+      "e-ben",
+      "n-ben"
+     ],
+     "continues": "e-ben"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "EK-33",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.4",
+    "5.4.2(a)",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "The new Terms carry the pointer and a spot; Cy, a known party of the deal, fills that spot by her assent (`role` names the spot). A filling is no signer of the pointer: the pointer's signers are the parties the new Terms name as signers or agreements, never a filling (5.4.4). Not shown, by default.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "role": 1
+    }
+   ],
+   "given": {
+    "fillings": [
+     {
+      "holder": "test-cy",
+      "terms": "T2",
+      "role": 1
+     }
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana"
+      ],
+      "lacking": [
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-34",
+   "rules": [
+    "5.9.5",
+    "5.4.2(e)"
+   ],
+   "about": "The Terms name a record and are not themselves anchored to it: nothing under them counts; every answer is not shown, as anchored, \"not yet anchored\" (5.9.5). No attempt is put.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "anchored": {
+     "e-ana": 2,
+     "e-ben": 3
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {},
+    "beneath": {
+     "order": "not yet anchored",
+     "rule": "5.9.5"
+    }
+   }
+  },
+  {
+   "id": "EK-35",
+   "rules": [
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.9.5",
+    "5.5.1",
+    "5.4.2(e)",
+    "5.4.5"
+   ],
+   "about": "The Terms name a record. Ana signs new Terms naming her alone, Ben signs others naming him alone, both pointing to R, all anchored. Each closing pointer is \"one attempt, read alone\" (5.4.2(a)): T2 lacks Ben, T3 lacks Ana. Only by adding the two would every known party have signed, and signatures on two attempts never add up. Each is not shown, by default, as anchored.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 3,
+     "T3": 4
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not shown",
+      "qualifier": "as anchored",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana"
+      ],
+      "lacking": [
+       "test-ben"
+      ]
+     },
+     "T3": {
+      "answer": "not shown",
+      "qualifier": "as anchored",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ben"
+      ],
+      "lacking": [
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-36",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.5",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "The Terms name a keeper and a record. Ben's ending Statement is anchored, and at none of the keepers named: it counts, from any copy whose act id the record commits to, the record governing and the keepers conditioning nothing (5.9.5, 5.9.2). Both have signed: valid, by default, as anchored; no count of keepers is named.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "keeper": [
+      "test-keeper-1"
+     ],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ben": "not shown"
+    },
+    "anchored": {
+     "R": 1,
+     "e-ana": 2,
+     "e-ben": 3
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    },
+    "keepers_condition_nothing": [
+     "R"
+    ]
+   }
+  },
+  {
+   "id": "EK-37",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.5",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.4.5"
+   ],
+   "about": "The same Terms, a keeper and a record named. Both ending Statements are at the keeper, and neither is anchored: left out, as unanchored (5.9.5); being at the keeper changes nothing (5.9.2). None of the acts of the attempt remain: it is not put (5.4.2(a)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "keeper": [
+      "test-keeper-1"
+     ],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ana": "at every keeper",
+     "e-ben": "at every keeper"
+    },
+    "anchored": {
+     "R": 1
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "e-ana",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     },
+     {
+      "act": "e-ben",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     }
+    ],
+    "not_put": {
+     "statements": {
+      "rule": "5.4.2(a), 5.9.5",
+      "why": "none of its acts remain: the attempt is not put"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "keepers_condition_nothing": [
+     "R"
+    ]
+   }
+  },
+  {
+   "id": "EK-38",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.3",
+    "5.4.2(a)",
+    "5.9.2",
+    "5.4.5"
+   ],
+   "about": "The Terms name a keeper and no record, and both ending Statements are at none of the keepers named: every Statement is left out (5.9.2). \"an attempt none of whose acts remain is not put\" (5.4.2(a)). The answer rests on one keeper, and names it (5.9.3).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ana": "not shown",
+     "e-ben": "not shown"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "e-ana",
+      "why": "not shown at the keepers",
+      "rule": "5.9.2"
+     },
+     {
+      "act": "e-ben",
+      "why": "not shown at the keepers",
+      "rule": "5.9.2"
+     }
+    ],
+    "not_put": {
+     "statements": {
+      "rule": "5.4.2(a), 5.9.2",
+      "why": "none of its acts remain: the attempt is not put"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "rests_on_keepers": {
+     "count": 1,
+     "which": [
+      "test-keeper-1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EK-39",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.12.1",
+    "5.4.5"
+   ],
+   "about": "New Terms made for an agreement: T2 carries `for` naming agr-x, points to the agreement, and Ana and Ben both assent to it. Its completion socket is empty: \"Terms that carry `for` are not reached by\" the default (5.3.1), and \"where that socket is empty, nothing answers, and the Terms are not shown as that agreement's\" (5.12.1). T2 is not shown complete, and is not put (5.4.4), though every known party of the agreement has signed it.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "for": "agr-x"
+    },
+    {
+     "id": "a-ana-T2",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "not_put": {
+     "T2": {
+      "rule": "5.4.4, 5.12.1",
+      "why": "its Terms carry `for` and their completion socket is empty: the default does not reach them (5.3.1, 5.12.1)"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-40",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.9.2",
+    "5.4.5"
+   ],
+   "about": "The agreement's Terms name a record and no keeper; the new Terms name a keeper and no record. T2, the Terms act that carries the pointer, is anchored to the agreement's record and is at none of the keepers its own Terms name; Ben's assent to it is anchored and at the keeper. Each agreement reads its own sockets, one level (5.12.1): what counts toward the old agreement's ending is read under its record (5.9.5, 5.4.4), the pointer's completion under the new Terms, at the keepers they name (5.9.2). T2 is left out, and nothing of the attempt is put (5.4.2(a)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 3,
+     "a-ben-T2": 4
+    },
+    "at_keepers": {
+     "T2": "not shown",
+     "a-ben-T2": "at every keeper"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "T2",
+      "why": "not shown at the keepers",
+      "rule": "5.9.2"
+     }
+    ],
+    "not_put": {
+     "T2": {
+      "rule": "5.4.2(a), 5.9.2",
+      "why": "the Terms act that carries the pointer is left out, not shown at the keepers: nothing of the attempt is put"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-41",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.6.2",
+    "5.7.1",
+    "5.7.6"
+   ],
+   "about": "The Terms asked about are themselves a tip, and a pointer is put. Ana, who signed the deal's Terms, makes a note within it carrying `[]`: two first acts, a fork with no shared act (5.7.2), the Terms one tip. Whether the agreement is dissolved rests on its Terms (5.7.6): the attempt is not put, and \"the state before them stays\" (5.7.1): fork, naming the tips.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "s-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a2-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "not_put": {
+     "T2": {
+      "rule": "5.7.1",
+      "why": "the Terms asked about are a tip of test-ana's forked line (R, s-ana), the fork not resolved, and every act made within or for the agreement rests on them (5.7.6): the state before them stays (5.7.1)"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "fork",
+     "rule": "5.7.1",
+     "tips": [
+      "R",
+      "s-ana"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EK-42",
+   "rules": [
+    "5.4.2(e)",
+    "5.9.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "An assent the completion needs, not anchored (the third touch's find 8(a)), one attempt. Under a record, T2 names Ana, Ben and Eve, no party of the deal, and no record of its own; Ben's assent is anchored, Eve's, which the default of 5.3.1 needs for T2 to be complete, is not. Every known party has signed, by default; but an attempt stands at the last act it needs (§3, INFERRED), and Eve's assent has no point: \"not yet anchored\" (5.9.5), not dissolved, as anchored.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-eve"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a2-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a2-eve",
+     "act": "Statement",
+     "signer": "test-eve",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 2,
+     "a2-ben": 3
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "a2-eve",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     }
+    ],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "not yet anchored",
+     "rule": "5.9.5"
+    }
+   }
+  },
+  {
+   "id": "EK-43",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.11.3",
+    "5.3.2",
+    "5.4.5"
+   ],
+   "about": "A party who fills a spot and also assents in his own name. T2 names Ana, Ben and a spot; Ben assents twice, once filling the spot (`role`) and once plainly, the second naming the first as its `previous` (two acts carrying `[]` would be a fork of his line, 5.7.2). The filling \"counts in no other party's name\" (5.11.3) and is no signer of the pointer (5.4.4); the plain assent is Ben's own, and a known party is \"counted once as such where it also fills a spot\" (5.3.2). Valid, by default.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a2-ben-fill",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "role": 2
+    },
+    {
+     "id": "a2-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": "a2-ben-fill"
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "EK-44",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.6.2",
+    "5.3.1",
+    "5.4.5"
+   ],
+   "about": "A later fork of a party's own line in the new Terms undoes the completion (the third touch's find 1). T2 names Ana, Ben and Dee; Dee assents and makes a note within T2, each carrying `[]`: a fork of her line (5.7.2), unresolved, its rival shown after nothing. Her assent is left out (5.6.2), the default of 5.3.1 lacks it, and T2 is not shown complete: not put (5.4.4).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-dee"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a2-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a2-dee",
+     "act": "Statement",
+     "signer": "test-dee",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "d2-dee",
+     "act": "Statement",
+     "signer": "test-dee",
+     "terms": "T2",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "a2-dee",
+      "why": "a tip of test-dee's forked line, the fork not resolved",
+      "rule": "5.6.2"
+     }
+    ],
+    "not_put": {
+     "T2": {
+      "rule": "5.4.4",
+      "lacking": [
+       "test-dee"
+      ],
+      "why": "its Terms are not shown complete, by default (5.3.1): lacking the assent of test-dee"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "EK-45",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.6.2",
+    "5.7.3",
+    "5.8.3",
+    "5.3.1",
+    "5.5.1",
+    "5.3.2",
+    "5.4.5"
+   ],
+   "about": "As EK-44, and Dee's rival act relies on Ben's assent and her own: the fork of her line is made after the acts that complete T2 and meet the condition, and does not reach back (5.7.3; 5.6.2, \"Neither a fork of a signer's own line … releases it from Terms that are complete\"). Valid, by default.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-dee"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a2-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a2-dee",
+     "act": "Statement",
+     "signer": "test-dee",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "d2-dee",
+     "act": "Statement",
+     "signer": "test-dee",
+     "terms": "T2",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": [],
+     "relies_on": [
+      "a2-ben",
+      "a2-dee"
+     ]
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "EK-46",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "A stranger's assent to the new Terms. Eve, no party of the deal and none T2 names, assents to T2: \"Their signers, for the named agreement's ending, are the parties the new Terms name as signers or as agreements\" (5.4.4); her act is no signature on the pointer. Every known party has signed: valid, by default.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a2-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a2-eve",
+     "act": "Statement",
+     "signer": "test-eve",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "EK-47",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5",
+    "5.8.3"
+   ],
+   "about": "The order through an act named in `previous` and not held. Two pointers, each met by default; Ana's assent to T3 names as its `previous` an act the verifier does not hold. Which is first runs through the missing act (5.8.3): unchecked, as in EK-21 by the road of `relies_on`.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a2-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a3-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": "act-not-held"
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     },
+     "T3": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.8.3"
+    }
+   }
+  },
+  {
+   "id": "EK-48",
+   "rules": [
+    "5.4.2(e)",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.6.2",
+    "5.7.6",
+    "5.7.3",
+    "5.8.3",
+    "5.3.1",
+    "5.5.1",
+    "5.7.1",
+    "5.4.5"
+   ],
+   "about": "Both attempts rest on the Terms asked about, a tip, and one of them is made after. Ana's second first act within the deal relies on Ben's assent to T2: her root fork is made after the acts that complete T2 and meet the condition by default (T2 hers, Ben's assent), and does not reach back for T2 (5.7.3). The Statements attempt, which the fork reaches, is not put (5.7.1). T2 dissolves, one attempt.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "s-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": [],
+     "relies_on": [
+      "a2-ben"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a2-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "the default of 5.4.2(e), by default",
+    "left_out": [
+     {
+      "act": "e-ana",
+      "why": "built on R, a tip of test-ana's forked line (R, s-ana), the fork not resolved",
+      "rule": "5.7.1"
+     }
+    ],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     },
+     "statements": {
+      "answer": "not shown",
+      "qualifier": "as shown",
+      "rule": "5.4.2(e)",
+      "names": [
+       "test-ben"
+      ],
+      "lacking": [
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  }
+ ]
+}

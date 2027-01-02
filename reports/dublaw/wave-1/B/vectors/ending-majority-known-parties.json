@@ -1,0 +1,4559 @@
+{
+ "text": "ending-majority-known-parties",
+ "title": "Ending by a majority of the known parties, draft 2: vectors",
+ "built_on": "The MIR's rewrite (MOR main dcde58a7, docs/mir/next/MIR.md, sha256 f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d), a draft, not a frozen core. Not pinned. \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" \"If agreements it’s always a cMIP\"",
+ "no_bytes": "No bytes. Acts are written as maps in the rewrite's field names, each name standing for the field number the model lists (Agreements, §3); only the fields the text's rules, or the grammar beneath them, read are written (`body`, `authors` beyond the first and the rest are left out or fixed; a `completion` not written is an empty socket). A party is written {signer}, {role: socket} or {agreement}, for the forms [0, hash], [1, map] and [2, root] of §3. A cMIP is named by a working name, not by its fingerprint (stand-ins.md, \"The spec hash\"). No case depends on an encoding.",
+ "identities": "Every identity is a made-up test name (test-ana, test-ben ...), standing for an identity hash (stand-ins.md, \"The test identities\"); agreement roots and act ids are labels (R, T2, agr-x ...); records are labels (rec-1); keepers are labels (test-keeper-1). No real identity, key, relay or server.",
+ "points": "The numbers in given.anchored are points of the record as a Module whose points are whole numbers gives them, no margin declared (the anchoring cMIP's draft 1, rule 14, Dubsar pull request 103; stand-ins.md, \"The anchoring\"): read here for their order and for sameness, never as a span.",
+ "licence": "CC BY 4.0 (LICENSE-DOCS), as every document of this repository. Author: Nobody, allegedly.",
+ "struck": "MJ-17 of draft 1 (a counter signature unordered against the completion): the counter signature left the core (his word of 28 December; rule 5.3.2). MJ-18 and MJ-19 are re-expressed as a mandate, since `for` names an agreement and never a signer. MJ-15 now expects the Terms invalid (5.9.4; the frame, §6). The competition cases (MJ-10, MJ-11) expect this cMIP's answer for each attempt alone, the verifier's ordering beneath (5.4.5).",
+ "model": {
+  "fields": {
+   "Terms": {
+    "parties": 2,
+    "authors": 3,
+    "body": 4,
+    "relies_on": 5,
+    "completion": 6,
+    "powers": 7,
+    "keeper": 8,
+    "anchoring": 9,
+    "bake": 11,
+    "bake_at": 12,
+    "condition": 13,
+    "previous": 19,
+    "keepers_socket": 20,
+    "closing_pointer": 21,
+    "amount": 22
+   },
+   "Statement": {
+    "terms": 1,
+    "kind": 2,
+    "content": 3,
+    "previous": 6,
+    "relies_on": 8,
+    "settlement": 9,
+    "resolves": 10,
+    "continues": 11,
+    "role": 12
+   },
+   "inside": {
+    "for": 11
+   }
+  },
+  "acts": "Terms: id, signer, parties, authors (positions from 0, as the bytes count them; displayed from 1, the frame, Appendix B), previous ([] on Terms), and where present closing_pointer, completion and condition (each a socket {cmip, params}; absent: the socket is empty), keeper, anchoring (the record, by a label), powers ([{sort, cmip}]: sort assent, or a kind's cMIP; sort 1 is not written, and never reused), relies_on. Statement: id, signer, terms, kind (assent | resolve | {cmip, params}: a socket, task 23; kind 1 is not written, and never reused), previous ([] for the signer's first act within the agreement), and where present for (the root of the agreement the act is made for: never a signer, the frame §4), relies_on, content, role, resolves, continues. `under` has left the core and is not written.",
+  "given": "Other sockets' answers, taken as inputs and never computed, but for one default of the core's: completion[Terms id] = task 19's answer for the Terms carrying a pointer (absent: where their completion socket is empty, the default of 5.3.1, read from the assents held; where it names a cMIP, unchecked, and the pointer is not put, 5.4.4); kind[cMIP] = task 23's answer for a Statement kind, 'would dissolve' or 'would not dissolve' (absent: the kind's cMIP is not held, so unchecked); power[act id] = task 20's answer for an act made for an agreement under a power of its sort, 'valid', 'not valid' or 'ended' (absent: unchecked); at_keepers[act id] = the keepers' answer for an act, asked only under Terms that name keepers and no record (5.9.2; task 24), and written under Terms that name both to show that it changes nothing (MJ-33, MJ-34): 'at every keeper' (absent), 'not shown' (at none, 5.9.3), 'not valid' (at some but not enough, 5.9.3) or 'unchecked' (a keeper could not be reached, 5.9.2); keepers_unreachable = the keepers the verifier could not reach; anchored[act id] = task 11's answer where the Terms name a record: the point of the record, a number, 'not anchored' or 'unchecked' (absent: not anchored); dissolved[root] = that a party agreement is dissolved (5.4), with the acts made for it shown before and after its dissolution (5.5.3); fillings = task 22's answer, the fillings that count; cmip_held = false where the verifier does not implement the condition's cMIP (5.4.2(g)); declaration_held = false where it does not hold the cMIP's declaration (5.9.4; the frame, §5); gone = parties gone for good (a fact outside the acts, which no verifier sees: it changes no answer and is written so that the stated cost of 5.4.2 can be read). The Terms asked about, and a party agreement's Terms, are taken as complete (5.3.1) unless a case says otherwise.",
+  "ask": "{of: root}: Do these acts meet the ending condition of the agreement whose root this is (task 21)? The verifier assembles the attempts of 5.4.2(a), says what it left out and why, puts each attempt to the condition alone, and orders the attempts that meet it by 5.4.5. Whether the agreement is dissolved is 5.4.3's and is not asked: the condition met is not yet dissolved.",
+  "expect": "checked_under (this cMIP, by its working name, or the default where the socket is empty); left_out: what the verifier left out under 5.4.2(a), each with its reason and rule; not_put: an attempt not put to the condition, with the rule and, where given, why: a pointer whose Terms are not shown complete (5.4.4), or whose own Terms act is left out, or the Statements where every one is left out (5.4.2(a), with 5.9.2 or 5.9.5); attempts: for each attempt, by the id of the Terms carrying the pointer or 'statements' for the Statements read together, the answer in the frame's words, its qualifier (null, as shown or as anchored), the rule it names, the names whose signatures were counted, and where the answer is an absence what is lacking (the default: the parties lacking; a cMIP: how many short, and rule_ground where the pointer's own Terms rule it out); beneath: the verifier's ordering of the attempts (5.4.5), the grammar's and never the condition's; terms: where the Terms are invalid under 5.9.4 (the frame, §6); rests_on_keepers: how many keepers the answers under Terms that name keepers and no record rest on, and which (5.9.3); keepers_condition_nothing: the Terms that name keepers and a record, the record governing and the keepers conditioning nothing (5.9.2, 5.9.5); fillings_not_reached: the fillings no answer reaches (5.11.4).",
+  "rules": "Beside each expectation, `rules`: every rule that fires on the path to these answers, no more and no fewer; the checker compares them both ways (a rule tagged and not applied, a rule applied and not tagged)."
+ },
+ "cases": [
+  {
+   "id": "MJ-01",
+   "from_draft_1": "MJ-01",
+   "rules": [
+    "MJ-R2",
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Three known parties; a majority is two. Ana and Ben sign the new Terms.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "MJ-02",
+   "from_draft_1": "MJ-02",
+   "rules": [
+    "MJ-R2",
+    "MJ-R9",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Four known parties; two is a half, a tie, no majority: three are needed. Ana and Ben sign (the completion of T2 answers valid: a completion cMIP asking two); the new Terms name Cy too, who may still assent. Not valid, naming this cMIP: these acts do not meet it; the deal is not dissolved, as shown.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-dee"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "completion": {
+      "cmip": "test-completion",
+      "params": null
+     }
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "completion": {
+     "T2": "valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-03",
+   "from_draft_1": "MJ-03",
+   "rules": [
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Four known parties; Ana, Ben and Cy sign: three of four.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-dee"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "MJ-04",
+   "from_draft_1": "MJ-04",
+   "rules": [
+    "MJ-R9",
+    "MJ-R10",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Four known parties; the new Terms name Ana and Ben alone: they can never gather three. Not valid, with the ground that no later assent to these Terms can meet it (MJ-R10).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-dee"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ],
+      "short": 1,
+      "rule_ground": "MJ-R10"
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-05",
+   "from_draft_1": "MJ-05",
+   "rules": [
+    "MJ-R7",
+    "5.11.4",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "An offer: one known party, the seller Ana, and a spot Dana fills. A majority of one is one. Ana meets it by a Statement of a kind that would dissolve; the answer reaches nothing of Dana's filling (5.11.4).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "fillings": [
+     {
+      "holder": "test-dana",
+      "terms": "R",
+      "role": 1
+     }
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    },
+    "fillings_not_reached": [
+     "test-dana"
+    ]
+   }
+  },
+  {
+   "id": "MJ-06",
+   "from_draft_1": "MJ-06",
+   "rules": [
+    "MJ-R9",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Two known parties; a majority of two is two. Ana alone signs an ending Statement: not valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-07",
+   "from_draft_1": "MJ-07",
+   "rules": [
+    "MJ-R9",
+    "5.11.4",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Three known parties and a spot Dana fills: n stays three; Ana and Dana sign ending Statements; Dana, a filling's holder, is never counted (5.4.4, 5.11.4).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-dana",
+     "act": "Statement",
+     "signer": "test-dana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "fillings": [
+     {
+      "holder": "test-dana",
+      "terms": "R",
+      "role": 3
+     }
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "fillings_not_reached": [
+     "test-dana"
+    ]
+   }
+  },
+  {
+   "id": "MJ-08",
+   "from_draft_1": "MJ-08",
+   "rules": [
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.3.2",
+    "MJ-R1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Ben, a known party, also fills the deal's spot: he stays a known party, counted once (5.3.2). Ana and Ben sign: two of three.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "fillings": [
+     {
+      "holder": "test-ben",
+      "terms": "R",
+      "role": 3
+     }
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-09",
+   "from_draft_1": "MJ-09",
+   "report_line": 13,
+   "rules": [
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "The band and the venue, three parties (the venue, its manager Ben, the band agr-x); the band is dissolved and signs no more; the venue and Ben are two of three. The cost the default states (EK-08), avoided.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "dissolved": {
+     "agr-x": {}
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ben",
+       "test-venue"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "MJ-10",
+   "from_draft_1": "MJ-10",
+   "rules": [
+    "MJ-R7",
+    "5.4.5",
+    "5.7.2",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.8.3"
+   ],
+   "about": "Two pointers by two majorities sharing Ben, T2 (Ana, Ben) and T3 (Cy, Ben), neither naming the other: each alone is valid; a fork of the dissolution (5.7.2), the verifier's, never this cMIP's.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-cy",
+     "parties": [
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T3",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     },
+     "T3": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "fork",
+     "rule": "5.7.2",
+     "tips": [
+      "T2",
+      "T3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "MJ-11",
+   "from_draft_1": "MJ-11",
+   "rules": [
+    "MJ-R7",
+    "5.4.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.8.3"
+   ],
+   "about": "The same two pointers, T3's acts relying on T2's: each alone is valid; beneath, T2 dissolves and T3 counts for nothing (5.4.5).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-cy",
+     "parties": [
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "relies_on": [
+      "T2",
+      "a-ben-T2"
+     ]
+    },
+    {
+     "id": "a-ben-T3",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": [],
+     "relies_on": [
+      "a-ben-T2"
+     ]
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     },
+     "T3": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "by knots",
+     "rule": "5.4.5",
+     "dissolves": "T2",
+     "set_aside": [
+      "T3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "MJ-12",
+   "from_draft_1": "MJ-12",
+   "rules": [
+    "MJ-R9",
+    "5.6.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Ben's line in the agreement forks (two acts carrying []), one his ending Statement; the fork is not resolved: left out by the verifier (5.6.2). Not valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [
+     {
+      "act": "e-ben",
+      "why": "a tip of test-ben's forked line, the fork not resolved",
+      "rule": "5.6.2"
+     }
+    ],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-13",
+   "from_draft_1": "MJ-13",
+   "rules": [
+    "MJ-R9",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.9.3",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Cy's ending Statement is at none of the keepers the agreement names: left out (5.9.2). The answer rests on one keeper, and names it (5.9.3).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     },
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-cy": "not shown"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [
+     {
+      "act": "e-cy",
+      "why": "not shown at the keepers",
+      "rule": "5.9.2"
+     }
+    ],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "rests_on_keepers": {
+     "count": 1,
+     "which": [
+      "test-keeper-1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "MJ-14",
+   "from_draft_1": "MJ-14",
+   "rules": [
+    "MJ-R11",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Ana and Cy sign Statements of a kind whose cMIP the verifier does not hold: unchecked (task 23).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "unchecked",
+      "rule": "MJ-R11"
+     }
+    },
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-15",
+   "from_draft_1": "MJ-15",
+   "rules": [
+    "MJ-R3",
+    "5.9.4",
+    "the frame, §6"
+   ],
+   "about": "Parameters out of form: this cMIP takes none, and the socket holds a k. \"Terms whose socket carries parameters the cMIP named does not take are invalid\" (5.9.4), a socket naming its cMIP \"with the parameters that cMIP takes\" (the frame, §6): the Terms are invalid, naming what is asked, no parameters, and this cMIP. Changed from draft 1 (not valid for every ending).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": {
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "terms": {
+     "answer": "invalid",
+     "rule": "5.9.4"
+    },
+    "left_out": [],
+    "attempts": {}
+   }
+  },
+  {
+   "id": "MJ-16",
+   "from_draft_1": "MJ-16",
+   "rules": [
+    "5.4.2(g)"
+   ],
+   "about": "The verifier does not implement this cMIP: unchecked (5.4.2(g)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "cmip_held": false
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {},
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.4.2(g)"
+    }
+   }
+  },
+  {
+   "id": "MJ-18",
+   "from_draft_1": "MJ-18 (re-expressed: the agent is a mandate, an agreement as a party)",
+   "rules": [
+    "MJ-R7",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Eve assents to the new Terms for the mandate agr-p (Ben and Eve), the deal's party, under a power of sort assent whose cMIP answers valid: it counts in agr-p's name (5.12.2). `for` names an agreement, never a signer.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-p"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "agr-p",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-eve"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-power"
+      },
+      {
+       "sort": "test-kind-ends",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-p"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-eve-for-p",
+     "act": "Statement",
+     "signer": "test-eve",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "for": "agr-p"
+    }
+   ],
+   "given": {
+    "power": {
+     "a-eve-for-p": "valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "agr-p",
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "MJ-19",
+   "from_draft_1": "MJ-19 (re-expressed: a mandate)",
+   "rules": [
+    "MJ-R11",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Eve signs an ending Statement for agr-p; the power's cMIP gives no answer the verifier holds: unchecked.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-p"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "agr-p",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-eve"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-power"
+      },
+      {
+       "sort": "test-kind-ends",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-eve-for-p",
+     "act": "Statement",
+     "signer": "test-eve",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-p"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "unchecked",
+      "rule": "MJ-R11"
+     }
+    },
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-20",
+   "from_draft_1": "MJ-20",
+   "rules": [
+    "MJ-R9",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.3.2",
+    "MJ-R1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "One who is no party signs an ending Statement beside Ana: no known party, counted for nothing (5.3.2). Not valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-stranger",
+     "act": "Statement",
+     "signer": "test-stranger",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-21",
+   "from_draft_1": "MJ-21",
+   "rules": [
+    "MJ-R7",
+    "5.7.3",
+    "5.4.2(a)",
+    "5.6.2",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5",
+    "5.8.3"
+   ],
+   "about": "Ben forks his line after the ending (his second act relies on both ending Statements): the fork does not reach back (5.7.3).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": [],
+     "relies_on": [
+      "e-ana",
+      "e-ben"
+     ]
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-22",
+   "from_draft_1": "MJ-22",
+   "rules": [
+    "MJ-R7",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Two known parties, Ana and the agreement agr-x: both needed; agr-x signs its ending Statement by both its signers, one signing (5.12.2).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    },
+    {
+     "id": "e-xb",
+     "act": "Statement",
+     "signer": "test-xb",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "agr-x",
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-23",
+   "rules": [
+    "MJ-R7",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "THE COST AVOIDED: Cy is gone for good (a fact no verifier sees); a majority of three is two, and Ana and Ben meet it. Under the default the deal could never be dissolved (EK-25).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "gone": [
+     "test-cy"
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-24",
+   "rules": [
+    "MJ-R9",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "WHAT IT CANNOT AVOID: Ben and Cy are both gone for good; fewer than a majority remain, and n is read from the bytes and never shrinks. Ana alone can never meet two of three: not valid for every attempt, for good.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "gone": [
+     "test-ben",
+     "test-cy"
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-25",
+   "rules": [
+    "MJ-R7",
+    "5.9.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "The deal names a record; T2 and the assent to it are anchored, T3's acts are not: left out, as unanchored (5.9.5), the Terms act that carries the pointer among them, so nothing of T3 is put (5.4.2(a); MJ-R6). T2 alone is put, and is valid, as anchored.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     },
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-cy",
+     "parties": [
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T3",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 3,
+     "a-ben-T2": 4
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [
+     {
+      "act": "T3",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     },
+     {
+      "act": "a-ben-T3",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     }
+    ],
+    "not_put": {
+     "T3": {
+      "rule": "5.4.2(a), 5.9.5",
+      "why": "the Terms act that carries the pointer is left out, not anchored to the record the Terms name: nothing of the attempt is put"
+     }
+    },
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "T2"
+    }
+   }
+  },
+  {
+   "id": "MJ-26",
+   "rules": [
+    "MJ-R7",
+    "5.4.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.9.5",
+    "5.5.1",
+    "MJ-R2"
+   ],
+   "about": "The deal names a record; two pointers both anchored and both met: the record orders them, the one anchored first dissolves (5.4.5). Each alone is valid, as anchored.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     },
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-cy",
+     "parties": [
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T3",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 3,
+     "a-ben-T2": 4,
+     "T3": 5,
+     "a-ben-T3": 6
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     },
+     "T3": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "MJ-R7",
+      "names": [
+       "test-ben",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "by the record",
+     "rule": "5.4.5",
+     "dissolves": "T2",
+     "set_aside": [
+      "T3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "MJ-27",
+   "rules": [
+    "MJ-R9",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.9.3",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Two keepers, the keepers' socket empty: every keeper named (5.9.3). Cy's ending Statement is at one of the two: not valid at the keepers, left out (5.9.2). The answer rests on two keepers, and names them.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     },
+     "keeper": [
+      "test-keeper-1",
+      "test-keeper-2"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-cy": "not valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [
+     {
+      "act": "e-cy",
+      "why": "not valid at the keepers",
+      "rule": "5.9.2"
+     }
+    ],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "rests_on_keepers": {
+     "count": 2,
+     "which": [
+      "test-keeper-1",
+      "test-keeper-2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "MJ-28",
+   "rules": [
+    "MJ-R9",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "agr-x's two signers each make an ending Statement for it, but not one signing: Xb's carries a content Xa's lacks (field 3). agr-x is not shown to have signed (5.12.2). Not valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    },
+    {
+     "id": "e-xb",
+     "act": "Statement",
+     "signer": "test-xb",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x",
+     "content": "a note of Xb's own"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-29",
+   "rules": [
+    "MJ-R7",
+    "5.12.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "agr-x signs its ending Statement through a power of the kind's sort, Xa alone, the power's cMIP answering valid (5.12.2).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "powers": [
+      {
+       "sort": "test-kind-ends",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "power": {
+     "e-xa": "valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "agr-x",
+       "test-ana"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-30",
+   "rules": [
+    "MJ-R7",
+    "5.7.4",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Ben's line forks and Ben resolves it by a resolve of his line naming both tips and continuing his ending Statement (5.7.4): the continued act counts.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "r-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": "resolve",
+     "previous": [],
+     "resolves": [
+      "e-ben",
+      "n-ben"
+     ],
+     "continues": "e-ben"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-31",
+   "rules": [
+    "MJ-R9",
+    "MJ-R10",
+    "5.4.4",
+    "5.4.2(a)",
+    "5.3.1",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "Ana's new Terms carry the pointer and a spot; Cy, a known party of the deal, fills that spot by her assent. A filling is no signer of the pointer (5.4.4): the Terms name Ana alone among the known parties, fewer than a majority of three. Not valid, with the ground that no later assent to them can meet it (MJ-R10).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": [],
+     "role": 1
+    }
+   ],
+   "given": {
+    "fillings": [
+     {
+      "holder": "test-cy",
+      "terms": "T2",
+      "role": 1
+     }
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1,
+      "rule_ground": "MJ-R10"
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-32",
+   "rules": [
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.9.5",
+    "5.5.1",
+    "MJ-R2",
+    "MJ-R9",
+    "MJ-R10",
+    "5.4.5"
+   ],
+   "about": "The deal names a record; a majority of three is two. Ana signs new Terms naming her alone, Ben signs others naming him alone, both pointing to the deal, all anchored. A majority is met only by adding the two, and signatures on two attempts never add up: each closing pointer is \"one attempt, read alone\" (5.4.2(a); MJ-R4). Each is not valid, as anchored, naming this cMIP, one short, with the ground that no later assent to its Terms can meet it (MJ-R10). The deal is not dissolved, as anchored.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     },
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ]
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 3,
+     "T3": 4
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "T2": {
+      "answer": "not valid",
+      "qualifier": "as anchored",
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1,
+      "rule_ground": "MJ-R10"
+     },
+     "T3": {
+      "answer": "not valid",
+      "qualifier": "as anchored",
+      "rule": "MJ-R9",
+      "names": [
+       "test-ben"
+      ],
+      "short": 1,
+      "rule_ground": "MJ-R10"
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-33",
+   "rules": [
+    "MJ-R7",
+    "5.9.5",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.5.1",
+    "MJ-R2",
+    "5.4.5"
+   ],
+   "about": "The deal names a keeper and a record. Ben's ending Statement is anchored, and at none of the keepers named: it counts, from any copy whose act id the record commits to, the record governing and the keepers conditioning nothing (5.9.5, 5.9.2). Two of three: valid, as anchored; no count of keepers is named.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     },
+     "keeper": [
+      "test-keeper-1"
+     ],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ben": "not shown"
+    },
+    "anchored": {
+     "R": 1,
+     "e-ana": 2,
+     "e-ben": 3
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": "as anchored",
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    },
+    "keepers_condition_nothing": [
+     "R"
+    ]
+   }
+  },
+  {
+   "id": "MJ-34",
+   "rules": [
+    "5.9.5",
+    "5.9.2",
+    "5.4.2(a)",
+    "5.4.5"
+   ],
+   "about": "The same Terms, a keeper and a record named. Both ending Statements are at the keeper, and neither is anchored: left out, as unanchored (5.9.5); being at the keeper changes nothing (5.9.2). None of the acts of the attempt remain: it is not put (5.4.2(a)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     },
+     "keeper": [
+      "test-keeper-1"
+     ],
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve"
+    },
+    "at_keepers": {
+     "e-ana": "at every keeper",
+     "e-ben": "at every keeper"
+    },
+    "anchored": {
+     "R": 1
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [
+     {
+      "act": "e-ana",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     },
+     {
+      "act": "e-ben",
+      "why": "not anchored to the record the Terms name",
+      "rule": "5.9.5"
+     }
+    ],
+    "not_put": {
+     "statements": {
+      "rule": "5.4.2(a), 5.9.5",
+      "why": "none of its acts remain: the attempt is not put"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    },
+    "keepers_condition_nothing": [
+     "R"
+    ]
+   }
+  },
+  {
+   "id": "MJ-35",
+   "rules": [
+    "5.4.2(a)",
+    "5.4.4",
+    "the frame, §5",
+    "5.4.5"
+   ],
+   "about": "The new Terms' completion socket names a cMIP, `test-completion`, that gives no answer the verifier holds. Whether T2 is complete is unchecked, so the pointer is not put (5.4.4, 5.3.1; the frame, §5), though Ana and Ben have both assented to T2: 5.3.1's default is for an empty socket. The answer is the verifier's, not this cMIP's, and so is the order beneath: unchecked.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "completion": {
+      "cmip": "test-completion",
+      "params": null
+     }
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "not_put": {
+     "T2": {
+      "rule": "5.4.4, the frame, §5",
+      "answer": "unchecked",
+      "why": "whether T2 is complete is unchecked: its completion socket names test-completion, and no answer of it is held (task 19)"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-36",
+   "rules": [
+    "MJ-R11",
+    "MJ-R2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "The kind's cMIP is not held. Both ending Statements are of a kind whose cMIP the verifier does not hold: whether they \"would dissolve it (task 23)\" is unchecked, and so is whether they are an attempt at all, and the answer (MJ-R11).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-unknown",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-unknown",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "unchecked",
+      "rule": "MJ-R11",
+      "names": [],
+      "why": "e-ana: the cMIP of its kind is not held, so whether it would dissolve the agreement is unchecked (task 23); e-ben: the cMIP of its kind is not held, so whether it would dissolve the agreement is unchecked (task 23)"
+     }
+    },
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-37",
+   "rules": [
+    "5.9.5",
+    "5.4.2(a)",
+    "5.4.4",
+    "5.3.1",
+    "5.9.2",
+    "the frame, §5",
+    "5.4.5"
+   ],
+   "about": "A pointer's assent at a keeper of its own Terms that cannot be reached, under a deal that names a record. T2 names two keepers and no record, the socket asking one; Ben's assent would be fetched from the second, out of reach: whether T2 is complete is unchecked (5.9.2; 5.3.1), and T2 is not put, unchecked (5.4.4; the frame, §5).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     },
+     "anchoring": "rec-1"
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "closing_pointer": [
+      "R"
+     ],
+     "keeper": [
+      "test-keeper-1",
+      "test-keeper-2"
+     ],
+     "keepers_socket": {
+      "cmip": "test-keepers",
+      "params": null
+     }
+    },
+    {
+     "id": "a2-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "given": {
+    "anchored": {
+     "R": 1,
+     "T2": 2,
+     "a2-ben": 3
+    },
+    "keepers_unreachable": [
+     "test-keeper-2"
+    ],
+    "at_keepers": {
+     "T2": "at enough",
+     "a2-ben": "unchecked"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "not_put": {
+     "T2": {
+      "rule": "5.4.4, the frame, §5",
+      "answer": "unchecked",
+      "why": "whether T2 is complete is unchecked: an assent the default of 5.3.1 asks is itself unchecked"
+     }
+    },
+    "attempts": {},
+    "beneath": {
+     "order": "unchecked",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-38",
+   "rules": [
+    "MJ-R7",
+    "MJ-R1",
+    "MJ-R2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.3.2",
+    "5.4.5"
+   ],
+   "about": "A known party who also fills a spot, counted once. The deal names Ana, Ben, Cy and a spot; Ben holds the spot (task 22). \"A known party … is counted once as such where it also fills a spot\" (5.3.2): n is 3, a majority 2. Ana and Ben sign: valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    },
+    "fillings": [
+     {
+      "holder": "test-ben",
+      "terms": "R",
+      "role": 3
+     }
+    ]
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-39",
+   "rules": [
+    "MJ-R7",
+    "MJ-R2",
+    "5.4.2(a)",
+    "5.6.2",
+    "5.7.3",
+    "5.8.3",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Two lines forking after the ending (the third touch's find 2). Ana's and Ben's lines each fork, and each rival act relies on both ending Statements: asked of the lines together, each fork is made after acts enough for the condition, the acts the forks let stand among them (5.7.3). Valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "n-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": "R",
+     "relies_on": [
+      "e-ana",
+      "e-ben"
+     ]
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": [],
+     "relies_on": [
+      "e-ana",
+      "e-ben"
+     ]
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-40",
+   "rules": [
+    "MJ-R7",
+    "MJ-R2",
+    "5.4.2(a)",
+    "5.6.2",
+    "5.7.3",
+    "5.8.3",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "Two lines forking, one of them after the ending. Ana's rival act relies on all three ending Statements; Ben's relies on nothing. Ben's fork reaches back and his ending Statement is left out (5.6.2); Ana's is made after acts enough without him, hers and Cy's, and does not (5.7.3). Ana and Cy: valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "n-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": "R",
+     "relies_on": [
+      "e-ana",
+      "e-ben",
+      "e-cy"
+     ]
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [
+     {
+      "act": "e-ben",
+      "why": "a tip of test-ben's forked line, the fork not resolved",
+      "rule": "5.6.2"
+     }
+    ],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-cy"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-41",
+   "rules": [
+    "MJ-R9",
+    "MJ-R2",
+    "5.4.2(a)",
+    "5.7.4",
+    "5.5.1",
+    "5.12.2",
+    "5.4.5"
+   ],
+   "about": "A party agreement's signer whose act is set aside. agr-x signs by every one of its signers (no power); Xa's line within the deal forks, an ending Statement and a note, and Xa resolves it continuing the note: his ending Statement for agr-x is set aside (5.7.4), and with Xb's alone agr-x \"is not shown as having signed\" (5.12.2). Ana alone of three: not valid.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": []
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    },
+    {
+     "id": "n-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    },
+    {
+     "id": "r-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": "resolve",
+     "previous": [],
+     "resolves": [
+      "e-xa",
+      "n-xa"
+     ],
+     "continues": "n-xa"
+    },
+    {
+     "id": "e-xb",
+     "act": "Statement",
+     "signer": "test-xb",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [
+     {
+      "act": "e-xa",
+      "why": "a tip set aside by test-xa's resolve",
+      "rule": "5.7.4"
+     }
+    ],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  },
+  {
+   "id": "MJ-42",
+   "rules": [
+    "MJ-R7",
+    "MJ-R2",
+    "5.4.2(a)",
+    "5.6.2",
+    "5.5.1",
+    "5.4.5"
+   ],
+   "about": "A surplus act of a name already counted, stopped by a fork: nothing moves. Ana signs the ending twice, her second ending Statement and a note naming the first as `previous`, a fork of her line after her first (5.6.2); Ben signs once. The condition is met by her first act and Ben's, which the fork is after (5.7.3 asked of the stopped act: its rival relies on nothing, so it does not stand); the stopped second act is surplus, and the answer is valid without it.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e2-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "e-ana"
+    },
+    {
+     "id": "n-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": "e-ana"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [
+     {
+      "act": "e2-ana",
+      "why": "a tip of test-ana's forked line, the fork not resolved",
+      "rule": "5.6.2"
+     }
+    ],
+    "attempts": {
+     "statements": {
+      "answer": "valid",
+      "qualifier": null,
+      "rule": "MJ-R7",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ]
+     }
+    },
+    "beneath": {
+     "order": "one attempt",
+     "rule": "5.4.5",
+     "dissolves": "statements"
+    }
+   }
+  },
+  {
+   "id": "MJ-43",
+   "rules": [
+    "MJ-R9",
+    "MJ-R2",
+    "5.4.2(a)",
+    "5.5.1",
+    "5.12.2",
+    "5.4.5"
+   ],
+   "about": "A majority where an agreement party signs through a power that answers not valid. agr-x's Terms give a power of the ending Statement's kind; Xa's act under it answers not valid (task 20): it counts in no name (5.5.1(b)). Ana and Ben of four known parties (Ana, Ben, Cy, agr-x): a half is no majority (MJ-R2). Not valid, 1 more needed.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "condition": {
+      "cmip": "ending-majority-known-parties",
+      "params": null
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": [],
+     "powers": [
+      {
+       "sort": "test-kind-ends",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": []
+    },
+    {
+     "id": "e-xa",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": [],
+     "for": "agr-x"
+    }
+   ],
+   "given": {
+    "kind": {
+     "test-kind-ends": "would dissolve",
+     "test-kind-note": "would not dissolve"
+    },
+    "power": {
+     "e-xa": "not valid"
+    }
+   },
+   "ask": {
+    "of": "R"
+   },
+   "expect": {
+    "checked_under": "ending-majority-known-parties",
+    "left_out": [],
+    "attempts": {
+     "statements": {
+      "answer": "not valid",
+      "qualifier": null,
+      "rule": "MJ-R9",
+      "names": [
+       "test-ana",
+       "test-ben"
+      ],
+      "short": 1
+     }
+    },
+    "beneath": {
+     "order": "none met",
+     "rule": "5.4.5"
+    }
+   }
+  }
+ ]
+}
