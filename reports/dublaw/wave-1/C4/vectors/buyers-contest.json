@@ -52,6 +52,7 @@
  "last_touch": "30 December 2026: DubLaw's answers to the scoping pass's questions placed (answers-to-the-read.md; report.md, \"The last touch\"). Five cases added: b-never-invoiced, b-invoice-rule-4, b-released-outside-window, b-decided-assent-not-anchored, b-decided-assent-not-anchored-no-window. No other expectation changed.",
  "second_touch": "31 December 2026: DubLaw's answers to the last touch's questions placed (answers-to-the-read.md; report.md, \"The second touch\"). Three cases added: b-released-not-anchored, b-no-price, b-record-no-window. Two questions, paid and counts, added to each of b-invoice-rule-7, b-decided-assent-not-anchored and b-decided-assent-not-anchored-no-window. No expectation that stood changed.",
  "third_touch": "31 December 2026: DubLaw's answers to the second touch's questions placed (answers-to-the-read.md; report.md, \"The third touch\"). Three cases added: b-two-receipts, b-two-releases, b-two-decisions-against. No expectation that stood changed.",
+ "fourth_touch": "2 January 2027: DubLaw's answers to the third touch's questions placed (answers-to-the-read.md; report.md, \"The fourth touch\"). Four cases added: b-judge-declines, b-two-assents, b-two-powers, b-released-decision-unchecked. No expectation that stood changed.",
  "env_defaults": {
   "kinds_held": [
    "kind:test-buyers-contest",
@@ -14467,6 +14468,763 @@
      "A1": 20,
      "C1": 60,
      "D2": 67
+    }
+   }
+  },
+  {
+   "id": "b-judge-declines",
+   "says": "As b-decided-against, but the Terms name a second judge, g.test, behind the first, and the first declines: D1 names the contest and carries no `favours`, and the power's cMIP answers valid on it (by hand, task 20). A decision that favours no one decides nothing: it is no decision against the contest, which stays undecided, inside the window: not met, as anchored (BC-9).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": [],
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         },
+         {
+          "judge": "g.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "anchoring": "record:test-chain"
+    },
+    {
+     "id": "A0",
+     "type": "Statement",
+     "signer": "tom.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": "assent",
+     "role": 2,
+     "previous": []
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-buyers-contest",
+      "params": null
+     },
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     },
+     "previous": [
+      "A1"
+     ],
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1"
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-decision",
+      "params": null
+     },
+     "for": "T1",
+     "previous": [],
+     "relies_on": [
+      "C1"
+     ],
+     "content": {
+      "outcome": "declined",
+      "grounds": "words"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "question": "obligation",
+     "act": "C1",
+     "answer": "not met",
+     "rule": "BC-9",
+     "qualifiers": [
+      "as anchored"
+     ],
+     "note": "a decision D1 is held and decides nothing: it counts under its power and favours no one"
+    }
+   ],
+   "env": {
+    "power": {
+     "fp:judge-draft-1": {
+      "D1": "valid"
+     }
+    },
+    "anchor": {
+     "T1": 10,
+     "A0": 15,
+     "A1": 20,
+     "C1": 60,
+     "D1": 65
+    }
+   }
+  },
+  {
+   "id": "b-two-assents",
+   "says": "Two assents of one buyer, one filling. Nothing is paid for the first, A1; the second, A2, is paid: Lena's invoice I1 serves it, and R1 answers I1 and meets its amount. The contest names A2 in `relies_on` and R1 in `settlement` (BC-3). Her price is owed under the assent her contest names, not the first held: met, as anchored (BC-11), and so the contest counts, as anchored (BC-2). The order the two assents are held in decides nothing: \"A verifier MUST answer alike for the same acts held, whoever runs it\" (the frame, §5).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": [],
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      }
+     ],
+     "anchoring": "record:test-chain"
+    },
+    {
+     "id": "A0",
+     "type": "Statement",
+     "signer": "tom.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": "assent",
+     "role": 2,
+     "previous": []
+    },
+    {
+     "id": "A2",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": "assent",
+     "role": 2,
+     "previous": [
+      "A1"
+     ]
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A2"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-buyers-contest",
+      "params": null
+     },
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     },
+     "previous": [
+      "A2"
+     ],
+     "relies_on": [
+      "A2"
+     ],
+     "settlement": "R1"
+    }
+   ],
+   "expect": [
+    {
+     "question": "paid",
+     "act": "C1",
+     "answer": "met",
+     "rule": "BC-11",
+     "qualifiers": [
+      "as anchored"
+     ]
+    },
+    {
+     "question": "counts",
+     "act": "C1",
+     "answer": "shown",
+     "rule": "BC-2",
+     "qualifiers": [
+      "as anchored"
+     ],
+     "filling": {
+      "proof": [
+       "A2"
+      ],
+      "terms": "T1"
+     }
+    }
+   ],
+   "env": {
+    "spot": {
+     "fp:buyer-spot-draft-1": {
+      "buyer.test": {
+       "answer": "valid",
+       "proof": [
+        "A2"
+       ],
+       "terms": "T1"
+      }
+     }
+    },
+    "anchor": {
+     "T1": 10,
+     "A0": 15,
+     "A1": 20,
+     "A2": 25,
+     "C1": 60
+    }
+   }
+  },
+  {
+   "id": "b-two-powers",
+   "says": "As b-decided-against, but the Terms give two powers of the decision kind's sort, the first naming g.test, the second judge1.test, who signed D1: the first's cMIP answers not valid on D1, the second's valid (both by hand, task 20). Every power of the sort is asked: \"an act counts where the cMIP of any one of them answers valid\" (Agreements, §3, `powers`; 5.12.2). D1 counts, and it favours party 1, Lena: decided against the contest: met, as anchored, ground the decision (BC-9).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": [],
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "g.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      },
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:k3-test-power",
+       "params": {
+        "holder": "judge1.test"
+       }
+      }
+     ],
+     "anchoring": "record:test-chain"
+    },
+    {
+     "id": "A0",
+     "type": "Statement",
+     "signer": "tom.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": "assent",
+     "role": 2,
+     "previous": []
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-buyers-contest",
+      "params": null
+     },
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     },
+     "previous": [
+      "A1"
+     ],
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1"
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-decision",
+      "params": null
+     },
+     "for": "T1",
+     "previous": [],
+     "relies_on": [
+      "C1"
+     ],
+     "content": {
+      "outcome": "dismissed",
+      "favours": 0,
+      "grounds": "words"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "question": "obligation",
+     "act": "C1",
+     "answer": "met",
+     "rule": "BC-9",
+     "qualifiers": [
+      "as anchored"
+     ]
+    }
+   ],
+   "env": {
+    "cmips_held": [
+     "fp:buyer-spot-draft-1",
+     "fp:k1-words-test",
+     "fp:judge-draft-1",
+     "fp:k3-test-power"
+    ],
+    "power": {
+     "fp:judge-draft-1": {
+      "D1": "not valid"
+     },
+     "fp:k3-test-power": {
+      "D1": "valid"
+     }
+    },
+    "anchor": {
+     "T1": 10,
+     "A0": 15,
+     "A1": 20,
+     "C1": 60,
+     "D1": 65
+    }
+   }
+  },
+  {
+   "id": "b-released-decision-unchecked",
+   "says": "As b-decided-power-unchecked, the power's cMIP answering unchecked on D1, but the one owed has signed a release, L1, anchored, and its own power's cMIP answers valid on it (both by hand, task 20). Whatever D1 would say, it cannot take back the release, so the answer does not depend on the unchecked one (the frame, §5): met, as anchored, ground the release (BC-9).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "lena.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "lena.test",
+     "previous": [],
+     "parties": [
+      {
+       "signer": "lena.test"
+      },
+      {
+       "signer": "tom.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "contest_window": 50
+      }
+     },
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "powers": [
+      {
+       "sort": "kind:test-decision",
+       "cmip": "fp:judge-draft-1",
+       "params": {
+        "chain": [
+         {
+          "judge": "judge1.test",
+          "within": 30
+         }
+        ],
+        "outcomes": [
+         "upheld",
+         "dismissed"
+        ]
+       }
+      },
+      {
+       "sort": "kind:test-release",
+       "cmip": "fp:release-test-power",
+       "params": {
+        "who": "the one owed"
+       }
+      }
+     ],
+     "anchoring": "record:test-chain"
+    },
+    {
+     "id": "A0",
+     "type": "Statement",
+     "signer": "tom.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": "assent",
+     "role": 2,
+     "previous": []
+    },
+    {
+     "id": "I1",
+     "type": "Invoice",
+     "signer": "lena.test",
+     "payee": "lena.test",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "serves": "A1"
+    },
+    {
+     "id": "R1",
+     "type": "Receipt",
+     "signer": "buyer.test",
+     "rail": "fp:rail-test",
+     "proof": "proof:test-1",
+     "amount": {
+      "unit": "fp:unit-test-sat",
+      "value": 1000
+     },
+     "paid": "pointer:lena.test/rail-0",
+     "answers": "I1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-buyers-contest",
+      "params": null
+     },
+     "content": {
+      "ground": "not_delivered",
+      "asks": "refund"
+     },
+     "previous": [
+      "A1"
+     ],
+     "relies_on": [
+      "A1"
+     ],
+     "settlement": "R1"
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "judge1.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-decision",
+      "params": null
+     },
+     "for": "T1",
+     "previous": [],
+     "relies_on": [
+      "C1"
+     ],
+     "content": {
+      "outcome": "dismissed",
+      "favours": 0,
+      "grounds": "words"
+     }
+    },
+    {
+     "id": "L1",
+     "type": "Statement",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "kind:test-release",
+      "params": null
+     },
+     "previous": [
+      "C1"
+     ],
+     "relies_on": [
+      "C1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "question": "obligation",
+     "act": "C1",
+     "answer": "met",
+     "rule": "BC-9",
+     "qualifiers": [
+      "as anchored"
+     ]
+    }
+   ],
+   "env": {
+    "cmips_held": [
+     "fp:buyer-spot-draft-1",
+     "fp:k1-words-test",
+     "fp:judge-draft-1",
+     "fp:release-test-power"
+    ],
+    "power": {
+     "fp:judge-draft-1": {
+      "D1": "unchecked"
+     },
+     "fp:release-test-power": {
+      "L1": "valid"
+     }
+    },
+    "anchor": {
+     "T1": 10,
+     "A0": 15,
+     "A1": 20,
+     "C1": 60,
+     "D1": 65,
+     "L1": 62
     }
    }
   },

@@ -21,7 +21,8 @@
 // questions, answered"; report.md, "The last touch"). Then the second touch, 31 December 2026: the last touch's questions
 // placed (answers-to-the-read.md, "The last touch's questions, answered"; report.md, "The second touch"). Then the third touch,
 // the same day: the second touch's questions placed (answers-to-the-read.md, "The second touch's questions, answered";
-// report.md, "The third touch").
+// report.md, "The third touch"). Then the fourth touch, 2 January 2027: the third touch's questions placed
+// (answers-to-the-read.md, "The third touch's questions, answered"; report.md, "The fourth touch").
 // Usage, from the repository root: node tools/dublaw/wave-1/contests/check.mjs [vector files...]; exit 0 only where all pass.
 // No dependency. Author: Nobody, allegedly. This script: MIT or Apache 2.0, at your choice (README.md, tools); the texts: CC BY 4.0.
 import { readFileSync } from 'node:fs';
@@ -169,8 +170,16 @@ function bodyEntry(T, holder, ctx) {
   return b[holder] || b['*'] || {};
 }
 const money = (ctx, id) => ({ proof: 'valid', rule5: 'counts', purpose: 'shown', ...((ctx.env.money && (ctx.env.money[id] || ctx.env.money['*'])) || {}) });
-// the assent in whose name a holder fills: the holder's own assent to T, or the assent made for the agreement the holder is
-const assentOf = (holder, T, ctx) => Object.values(ctx.acts).find((a) => a.type === 'Statement' && kindWord(a.kind) === 'assent' && a.terms === T.id && (a.for ? a.for === holder : (a.signer === holder && a.for == null)));
+// the assent in whose name a holder fills: the holder's own assent to T, or the assent made for the agreement the holder is. Of
+// several, the one the contest names in `relies_on`, under which her price is owed (BC-3, BC-11), never the first found; the one
+// named may be the Terms themselves, their signer's assent (BC-3; no case asks). A contest that names none of them is not valid
+// (BC-3), and the texts do not say which is then read; no case asks: the first by act id
+const assentOf = (holder, T, ctx, C) => {
+  const hers = (a) => (a.for ? a.for === holder : (a.signer === holder && a.for == null));
+  const named = (a) => !!C && Array.isArray(C.relies_on) && C.relies_on.includes(a.id);
+  const own = heldActs(ctx, (a) => a.type === 'Statement' && kindWord(a.kind) === 'assent' && a.terms === T.id && hers(a));
+  return own.find(named) || (named(T) && hers(T) ? T : own[0]);
+};
 // Money rule 4: "one that carries `for` and whose `payee` is not the root `for` names is invalid"; read before rule 7, which
 // passes an invoice signed by its payee whatever its `for` names
 const rule4 = (I) => I.for == null || I.for === I.payee;
@@ -182,16 +191,16 @@ const disownedBy = (R, I, ctx) => Object.values(ctx.acts).find((a) => a.type ===
 // like met, is as anchored where the Terms name a record (task 18's row), as shown where they name none. What she owes is the
 // price the Terms state in `amount` (5.10.2): where they carry none, none is read, save what the words give, by hand. "none" is
 // an answer of task 18's part and no word of the frame's list: paid(), below, never gives it. Any receipt that counts, not the
-// first found: each is read alone, by oneReceipt(), and met from one is met. Where none of several meets, the texts do not say
-// which answer stands, and no case asks; INFERRED: unchecked, as what depends on an unchecked answer is (the frame, §5), then
-// disputed (5.7.7), then not shown (BC-11: "never not met"), as anchored before as shown (the frame, §5), then not met ----
+// first found: each is read alone, by oneReceipt(), and met from one is met. Where none of several meets, BC-11 says which answer
+// stands, and no case asks: unchecked, as what depends on an unchecked answer is (the frame, §5), then disputed (5.7.7), then
+// not shown ("never not met"), as anchored before as shown (the frame, §5), then not met ----
 const WEIGHT = ['met', 'unchecked', 'disputed', 'not shown', 'not met'];
 const weigh = (x) => 2 * WEIGHT.indexOf(x.answer) - (x.qualifiers.includes('as anchored') ? 1 : 0);
 function ownObligation(holder, T, ctx, C) {
   const b = bodyEntry(T, holder, ctx);
   if (b.own) return ans(b.own, 'BC-11', [], `the holder's own obligation, given by hand: ${b.own}`);
   if (T.amount == null) return ans('none', 'BC-11', [], `the Terms ${T.id} carry no price (5.10.2), and the words give the holder no obligation by hand`);
-  const A = assentOf(holder, T, ctx);
+  const A = assentOf(holder, T, ctx, C);
   if (!A) return ans('not met', 'BC-11', qualOf(T), 'no assent of the holder within these Terms is held');
   if (recordOf(T) && point(ctx, A.id) == null) return ans('not shown', '5.9.5', ['as anchored'], `the assent ${A.id}, on which the payer's obligation rests, is not yet anchored to the record the Terms name: nothing counts under them before it is`);
   const invoices = Object.values(ctx.acts).filter((a) => a.type === 'Invoice' && a.serves === A.id);
@@ -365,16 +374,34 @@ const READERS = {
 };
 const readers = (KIND) => ans('shown', KIND.readers, [], KIND.name === 'baker' ? 'each reads the matter, never words; no release kind: the baker\'s contest names no receipt (spec C3, item 23)' : 'each reads the matter, never words', { readers: READERS[KIND.name] });
 
+// ---- every power of the act's sort is asked, for a decision and for a release, as signedByAgreement() asks them for an agreement's
+// own signature: "an act counts where the cMIP of any one of them answers valid" (Agreements, §3, `powers`; 5.12.2). Valid, naming
+// the one that says so; else unchecked, where one's cMIP is not held, or its answer is unchecked or not given; else not valid ----
+function askPowers(act, T, ctx) {
+  const powers = (T.powers || []).filter((e) => e.sort === kindCmip(act.kind)).map(({ cmip }) => {
+    const isHeld = held(ctx, cmip);
+    return { cmip, isHeld, a: (isHeld && ctx.env.power && ctx.env.power[cmip] && ctx.env.power[cmip][act.id]) || null };
+  });
+  const yes = powers.find((p) => p.a === 'valid');
+  const naming = yes ? [yes] : powers;
+  return {
+    given: powers.length > 0, // whether the Terms give any power of the sort
+    held: powers.some((p) => p.isHeld), // whether the cMIP of any of them is held
+    answer: yes ? 'valid' : powers.every((p) => p.a === 'not valid') ? 'not valid' : 'unchecked',
+    names: naming.map((p) => p.cmip).join(', '),
+    said: naming.map((p) => `${p.cmip} ${p.isHeld ? `answers ${p.a || 'nothing'}` : 'is not implemented'}`).join('; '),
+  };
+}
+
 // ---- a decision under a power of the Terms: the power's answer (by hand in env.power; none given reads as unchecked), "who may
 // act under a power being that power's cMIP's answer (task 20)" (5.5.1(b)), and its order against the dissolution (5.5.3) ----
 function decision(D, ctx) {
   const { acts, env } = ctx;
   const T = acts[D.terms];
-  const power = (T.powers || []).find((e) => e.sort === kindCmip(D.kind));
-  if (!power || !held(ctx, power.cmip)) return ans('unchecked', 'Agreements, §5', [], 'the decision power\'s cMIP (task 20) is not implemented: whether the decision counts is unchecked');
+  const power = askPowers(D, T, ctx);
+  if (!power.held) return ans('unchecked', 'Agreements, §5', [], 'the decision power\'s cMIP (task 20) is not implemented: whether the decision counts is unchecked');
   if (recordOf(T) && point(ctx, D.id) == null) return ans('not shown', '5.9.5', ['as anchored'], 'the decision is not anchored to the record the Terms name: not shown, as anchored (5.5.3)');
-  const a = env.power && env.power[power.cmip] && env.power[power.cmip][D.id];
-  const given = a === 'valid' || a === 'not valid' ? a : null;
+  const given = power.answer === 'unchecked' ? null : power.answer;
   const d = env.dissolved;
   if (d && d.by && d.by.length) {
     const at = d.at || d.by[d.by.length - 1];
@@ -383,11 +410,11 @@ function decision(D, ctx) {
     else o = d.by.every((e) => shownAfter(D.id, e, acts)) ? 'after' : shownAfter(at, D.id, acts) ? 'before' : 'not shown';
     if (o === 'not anchored') return ans('not shown', '5.9.5', ['as anchored'], 'the decision is not anchored to the record the Terms name: not shown, as anchored (5.5.3)');
     if (o === 'after') return ans('not valid', '5.5.3', qualOf(T), `shown after the act at which the dissolution stands (${at}, 5.4.3): an act made through the power of a dissolved agreement after the dissolution is not valid, with that reason`);
-    if (o === 'before' && given) return ans(given, '5.5.3', qualOf(T), `shown before the act at which the dissolution stands (${at}), and the power's cMIP ${power.cmip} answers ${given} on it (task 20)`);
+    if (o === 'before' && given) return ans(given, '5.5.3', qualOf(T), `shown before the act at which the dissolution stands (${at}), and the power's cMIP ${power.names} answers ${given} on it (task 20)`);
     if (o === 'before') return ans('unchecked', '5.5.3', qualOf(T), `shown before the act at which the dissolution stands (${at}): it counts where the power's cMIP answers valid; that answer is the judge's cMIP's (task 20), not written here`);
     return ans('not shown', '5.5.3', ['as shown'], 'nothing shows its order against the dissolution: not shown as counting through those Terms, and nothing more');
   }
-  if (given) return ans(given, '5.5.3', recordOf(T) ? ['as anchored'] : [], `not dissolved, and the power's cMIP ${power.cmip} answers ${given} on it (task 20)`);
+  if (given) return ans(given, '5.5.3', recordOf(T) ? ['as anchored'] : [], `not dissolved, and the power's cMIP ${power.names} answers ${given} on it (task 20)`);
   return ans('unchecked', '5.5.3', [], 'not dissolved: whether it counts under its power is the judge\'s cMIP\'s (task 20), not written here');
 }
 
@@ -398,21 +425,19 @@ function positionOf(C, T, ctx) {
   if (i >= 0) return i;
   return T.parties.findIndex((p) => p.role && ctx.env.spot && ctx.env.spot[p.role.cmip] && ctx.env.spot[p.role.cmip][who] && ctx.env.spot[p.role.cmip][who].answer === 'valid');
 }
-// a release by the one owed (spec C3, item 24): counts only under a power of its sort, only on a contest with standing, and,
-// where the Terms name a record, only once anchored to it, as a decision does (5.9.5; BC-9); each one held is read alone
+// a release by the one owed (spec C3, item 24): counts only under a power of its sort, any one of them, only on a contest with
+// standing, and, where the Terms name a record, only once anchored to it, as a decision does (5.9.5; BC-9); each is read alone
 function releases(C, T, ctx, standAns) {
   const who = C.for || C.signer;
   return heldActs(ctx, (a) => a.type === 'Statement' && kindCmip(a.kind) === 'kind:test-release' && (a.for ? a.for === who : a.signer === who) && (a.relies_on || []).includes(C.id)).map((L) => oneRelease(L, T, ctx, standAns));
 }
 function oneRelease(L, T, ctx, standAns) {
   if (standAns.answer !== 'shown') return { L, word: 'shown', why: 'the contest has no standing' };
-  const power = (T.powers || []).find((e) => e.sort === 'kind:test-release');
-  if (!power) return { L, word: 'shown', why: 'the Terms give no power of its sort' };
-  if (!held(ctx, power.cmip)) return { L, word: 'unchecked', why: `the power's cMIP ${power.cmip} is not implemented` };
+  const power = askPowers(L, T, ctx);
+  if (!power.given) return { L, word: 'shown', why: 'the Terms give no power of its sort' };
+  if (!power.held) return { L, word: 'unchecked', why: `the power's cMIP ${power.said}` };
   if (recordOf(T) && point(ctx, L.id) == null) return { L, word: 'not shown', why: 'it is not yet anchored to the record the Terms name' };
-  const a = ctx.env.power && ctx.env.power[power.cmip] && ctx.env.power[power.cmip][L.id];
-  if (a === 'valid') return { L, word: 'valid', why: `the power's cMIP ${power.cmip} answers valid` };
-  return { L, word: a === 'unchecked' || a == null ? 'unchecked' : 'shown', why: `the power's cMIP ${power.cmip} answers ${a || 'nothing'}` };
+  return { L, word: power.answer === 'not valid' ? 'shown' : power.answer, why: `the power's cMIP ${power.said}` };
 }
 
 // ---- BC-9, the body part: the contest as an obligation (the buyer's text, part 8a, which governs) ----
@@ -452,24 +477,27 @@ function obligation(C, T, ctx, KIND, matterAns, standAns) {
   if (win != null) {
     if (a1 < a0 || a1 > a0 + win) return ans('not shown', 'BC-9', ['as anchored'], `anchored outside contest_window of the assent's anchoring (${assent}, ${a0} to ${a0 + win}, both included): no obligation is read from it`, Ds.length ? { note: Ds.map((D) => `a decision ${D.id} is held and decides nothing: the contest is anchored outside contest_window and is no obligation`).join('; ') } : {});
   }
-  // decided? `favours` is read only where a decision counts under its power. Any decision and any release that counts is taken, not
-  // the first found; those that count for nothing are named beside the answer where none does
+  // decided? `favours` is read only where a decision counts under its power, and one that favours no one, a judge declining, decides
+  // nothing: it is no decision against the contest, which stays undecided (BC-9). Any decision that decides and any release that
+  // counts is taken, not the first found; those that decide or count for nothing are named beside the answer where none does
   const rels = releases(C, T, ctx, standAns); const rel = rels.find((r) => r.word === 'valid');
   const decs = Ds.map((D) => ({ D, dec: decision(D, ctx) })); const counting = decs.filter((x) => x.dec.answer === 'valid').map((x) => x.D);
+  const deciding = counting.filter((D) => D.content && D.content.favours != null);
   const q = qualOf(T);
   const notes = [];
-  if (counting.length) {
+  if (deciding.length) {
     const pos = positionOf(C, T, ctx);
-    // where two count and disagree, the one for the contest is read and it stays open (INFERRED; no case holds two that count)
-    const won = counting.find((D) => D.content && D.content.favours === pos);
-    if (!won) { const D = counting[0]; return ans('met', 'BC-9', q, `decided against the contest by ${D.id} (favours party ${(D.content && D.content.favours) + 1}, not party ${pos + 1}): met, ground the decision`); }
+    // where two that count disagree, the one for the contest is read and it stays open (BC-9; no case holds two that count)
+    const won = deciding.find((D) => D.content.favours === pos);
+    if (!won) { const D = deciding[0]; return ans('met', 'BC-9', q, `decided against the contest by ${D.id} (favours party ${D.content.favours + 1}, not party ${pos + 1}): met, ground the decision`); }
     if (rel) return ans('met', 'BC-9', q, `decided for the contest by ${won.id}, then released by the one owed (${rel.L.id}) under the Terms' power: met, ground the release`);
     return ans('not met', 'BC-9', q, `decided for the contest by ${won.id} (favours party ${pos + 1}): not met until a receipt the refund's cMIP reads shows the amount paid, or the release of the one owed; ground the decision`);
   }
+  // a release that counts gives met whichever way a decision not yet checked falls: nothing here depends on the unchecked answer
   const unread = decs.find((x) => x.dec.answer === 'unchecked');
+  if (rel) return ans('met', 'BC-9', q, `released by the one owed (${rel.L.id}) under the Terms' power (${rel.why}): met, ground the release${unread ? `; a decision ${unread.D.id} is held and not yet checked, and what it would say cannot take back a release` : ''}`);
   if (unread) return ans('unchecked', 'BC-9', [], `a decision ${unread.D.id} is held, and whether it counts under its power is unchecked (${unread.dec.ground}): an answer that depends on an unchecked answer is unchecked (the frame, §5)`);
-  for (const { D, dec } of decs) notes.push(`a decision ${D.id} is held and decides nothing: its counting under its power is ${dec.answer}`);
-  if (rel) return ans('met', 'BC-9', q, `released by the one owed (${rel.L.id}) under the Terms' power (${rel.why}): met, ground the release`);
+  for (const { D, dec } of decs) notes.push(`a decision ${D.id} is held and decides nothing: ${dec.answer === 'valid' ? 'it counts under its power and favours no one' : `its counting under its power is ${dec.answer}`}`);
   const open = rels.find((r) => r.word === 'unchecked');
   if (open) return ans('unchecked', 'BC-9', [], `a release ${open.L.id} is held and ${open.why}`);
   for (const r of rels) notes.push(`a release ${r.L.id} is held and counts for nothing: ${r.why}`);
