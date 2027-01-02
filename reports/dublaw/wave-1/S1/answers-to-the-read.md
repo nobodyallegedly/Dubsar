@@ -1,0 +1,20 @@
+# The settlement kind: DubLaw's answers
+
+*Answers to what the sessions and readers of this text ask, in order; each with its ground and, where it is only a lean, said so.*
+
+## The draft's questions, answered (DubLaw, 2 January 2027, 13:30)
+
+The first draft (`settlement-kind-draft-1.md`, 88167b3; checker rerun by DubLaw: 35 of 35, 51 of 51 questions, plants 2 of 2, exit 0; diff read and grepped, clean) took fourteen choices and left eight questions (`report.md`, §4 and §6). Of the choices, thirteen stand as taken; one moves (the second, below). The eight, in the draft's numbering; the next pass on this text places them.
+
+1. **The word after the dissolution** (F6). Shown, counting for nothing new, naming 5.4.4, as taken. And yes, §7 should carry the row: it gives not valid for an act made through a power after the dissolution (5.5.3) and nothing for an act in its signer's own name, though 5.4.4 reaches both; a wording note for the MOR lead's batch, low, beside the 5.4.2(a) note already there ("§7: a row for an act within a dissolved agreement in its signer's own name: shown, counting for nothing new, rule 5.4.4"). Through the lead.
+2. **Parameters in a Statement's kind socket** (F3). This choice moves: the word is the core's, not the kind's. The frame's §6 is a MUST ("A socket MUST name at most one cMIP, with the parameters that cMIP takes"), and 5.9.4 gives invalid for Terms whose socket breaks it; a Statement's socket breaking the same MUST is invalid by parity, the core's word, named as the core's and INFERRED until the MOR lead answers the note already in the batch (DubLaw's low question of 29 December: a socket's parameters its cMIP does not take, invalid under the frame's §6?). The clause leaves SK-1 and part 4 and goes to part 7, Beneath; `s-params-not-null` expects invalid, naming the frame's §6 and 5.9.4 by parity; the kind's own rule is then only what the kind can say, which is nothing about parameters it does not take.
+3. **Refuse `content`, or not read it** (F4). Refuse, not valid under the kind, as taken: a kind whose meaning is "nothing more" cannot carry words a client might show as the signer's statement; the cost stays stated.
+4. **A second receipt in `relies_on`** (F7). Leave it to the core, as taken: reliance is the core's knot, the tie is `settlement`'s alone, and a Statement of this kind has every reason to rely on a refund's receipt.
+5. **The brief's two groupings** (F1, F2). The core's words, as taken: two hashes in `settlement` is bytes of another kind, not an Agreements act; `for` where the Terms give no power of the sort is 5.12.2's not shown until every signer's Statement is held. The brief's groupings were DubLaw's shorthand, and the text is right to have read past them.
+6. **The name** (F13). Keep `settlement`: the text's title, the lead's and DubPay's usage all carry it, the kind line's form separates the kind from the field, and no other one-word name says what it does. The one line a client SHOULD show beside the kind line (part 9: anyone may make one) is where the confusion is met.
+7. **The test name.** One name at DubPay's next pass, this text's, `kind:test-settlement`; both stand for the one act id to come.
+8. **What `counts` names** (SK-4, SK-5). As taken: the core's rules where the kind adds nothing, SK-5 where the kind's lean, no standing, is what the case shows.
+
+Of §12: `counts` carries no qualifier where the Terms name neither keepers nor a record, as the draft has it, the answer resting on bytes and the completion and not on an absence; `declares` and `readers` stay questions of the checker, since a constant of the text that a reader could get wrong is worth a case, and the ground says it is a constant.
+
+**What the next pass does:** item 2 (the clause moves to Beneath, the case's word and rule change, the report says so); item 1's note and item 2's are DubLaw's to send, not the pass's; the rest confirms what stands. Then the stranger's read, with the set of the collective's texts or alone if the lead wants conversion's draft 4 to rest on a final kind sooner (`docs/dubs/common.md`, one read per set).
