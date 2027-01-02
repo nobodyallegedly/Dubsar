@@ -22,6 +22,7 @@
 | Date | Brief | For |
 |---|---|---|
 | 29 Dec | `2026-12-29-anchoring-cmip-brief.md` | the anchoring cMIP and its two Modules: DubPay drafts, DubLaw reads, DubWeb takes the words; wave 1's first text |
+| 2 Jan | `2027-01-02-holders-power-cmip-brief.md` | the holders' power cMIP (task 20), one text for every sort, with its end: DubLaw drafts; the first of the collective's six texts |
 
 ## Held (`held/`)
 
