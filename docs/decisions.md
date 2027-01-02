@@ -403,3 +403,11 @@ His words to the Dubs, relayed by each Dub in its report to the lead; the lead d
 To DubWeb (31 December, as DubWeb relayed it at 17:27): "You can work on what does not need results from elsewhere". DubWeb read it as leave to write, in its window, the standard's draft 7 with its data file, the specification card's count and the runner cMIP's draft 7, all on the pinned text; Build 3, a session, stays on the lead's word, and the lead holds it with the code half (his words of 29 December, 17:27: "Once it lands. I will update you").
 
 - *Arrived at (to check):* DubWeb's window work that rests on the pin alone goes on without waiting; sessions and anything that needs another window's text wait as the plan has them.
+
+## 2 January 2027, 11:54–11:55: a power's holder may be an agreement
+
+On the holders' power cMIP's brief (`reports/lead/briefs/2027-01-02-holders-power-cmip-brief.md`, §4, question 1), he (11:54): "A holder?" The lead: whoever the power is given to (the band's manager holds the power to sign invoices in the band's name); "a holder that is an agreement" means the Terms give the power to another agreement, say an agency that is itself an agreement, and the question was whether the cMIP may look one level down to check the signer acts for it.
+
+He (11:55): "Yes, an agreement can act as a party in all scenarios, it is expected to have various scenarios where this would be the case"
+
+- *Arrived at (to check):* a power's holder may be an agreement, named by its root; the brief's question 1 is answered and does not go to the gate. *The lead's reading:* the cMIP reads the holder agreement's own powers of the same sort, level by level, until an identity's signature is reached, naming each level in its answer; a cycle among holder agreements is not valid, with that reason; "one level only" was the lead's cut and falls.
