@@ -1,0 +1,1023 @@
+{
+ "about": "The vectors of \"The composition cMIP, draft 1\" and \"The chapter-forking Module, draft 1\" (reports/dubweb/composition/). Each case is a Text act, or several, as the app would hand them to the Module once verified: act id, signer, canonical text; the Module checks no signature and no sequence. Identities and acts are made-up test names, derived as \"derivation\" says, so that the file can be regenerated and checked; no real person, no real act. The pinned text is never in this file: the cases that need it (\"needsPinnedText\") read it from the path given to the checker, and the acts marked \"constructed\" are built from a chapter’s text at run time with the forker’s own lines in place of a rule’s. In texts and expected values, \"<act key>\" stands for that act’s mact, \"<identity key>\" for that identity’s mid, and \"<name of X>\" for chapter X’s mspec name. Task 4, Text format, asked through field 1 of a Text act’s payload; the format and the Module answer in their own words and give no answer of the frame’s section 5. No bytes of any act: the encoding of an act is the frame’s and is not exercised here. Author: Nobody, allegedly. Built on a pinned draft of the core, not a frozen one.",
+ "ground": {
+  "commit": "dcde58a7150de1757c5a1a4db41133a91279ad3e",
+  "path": "docs/mir/next/MIR.md",
+  "sha256": "f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d",
+  "lines": 1946
+ },
+ "derivation": "dubsar composition test, draft 1:",
+ "derivationNote": "mid or mact = bech32m(label, SHA-256 of \"<derivation> <derivedFrom>\" as UTF-8); a stand-in for real ids, which are hashes of an act’s outside (the frame, section 3): S-C5",
+ "markers": {
+  "parentLine": "¶ forks <name>[ [<start>..<end>]]",
+  "sectionLine": "§ <name>[ [<start>..<end>]][ : <title>]",
+  "hidden": "the marker and the one space after it, nothing else"
+ },
+ "rules": {
+  "R1": {
+   "of": "the cMIP",
+   "about": "one task, one socket: task 4 through field 1 of a Text act’s payload; the text at field 0 read, nothing else of the act; every canonical text accepted",
+   "cases": "none: the checker models no act’s bytes and no socket; the socket’s shape is Text’s (section 3, type 0) and no verifier checks what a format reads"
+  },
+  "R2": {
+   "of": "the cMIP",
+   "about": "the line grammar: the parent line, the section line, the names (mspec a chapter, mact a Text act, read as Appendix A says), every other line words"
+  },
+  "R3": {
+   "of": "the cMIP",
+   "about": "the parent line first or none; an ill-formed marker line makes the text display as plain text, with the error"
+  },
+  "R4": {
+   "of": "the cMIP",
+   "about": "the cut: code points, counted from 0, start inclusive, end exclusive, over the named text whole"
+  },
+  "R5": {
+   "of": "the cMIP",
+   "about": "a composition: its sections in the order of the lines, the composer’s words between, a named composition followed, a cycle refused, a gap a gap, a cut following nothing"
+  },
+  "R6": {
+   "of": "the cMIP",
+   "about": "a fork: the words after the parent line are the forker’s, the parent named, the difference the Module’s to report"
+  },
+  "R7": {
+   "of": "the cMIP",
+   "about": "what the format hides: the marker and the space after it, nothing else; the floor"
+  },
+  "R8": {
+   "of": "the cMIP",
+   "about": "what a client displays at a section line: the named act as the act it is, credited to its signer (client conformance)",
+   "cases": "none: client conformance; no verifier and no checker can check what a client displays"
+  },
+  "R9": {
+   "of": "the cMIP",
+   "about": "the Module under the cMIP: what it is handed and what it gives, in its own words",
+   "cases": "every credit case runs the Module’s table, which is the checker’s"
+  },
+  "M1": {
+   "of": "the Module",
+   "about": "the root and the seven names, by rule 21’s recipe"
+  },
+  "M2": {
+   "of": "the Module",
+   "about": "the byte-exact cut of the chapters, the reverse (a chapter’s text from its name), and the two cuts (bytes for rule 21, code points for the format)"
+  },
+  "M3": {
+   "of": "the Module",
+   "about": "the credit table"
+  },
+  "M4": {
+   "of": "the Module",
+   "about": "the difference between a fork and its parent, a plain line diff"
+  },
+  "M5": {
+   "of": "the Module",
+   "about": "the errors it reports"
+  },
+  "M6": {
+   "of": "the Module",
+   "about": "what it never does",
+   "cases": "none: a negative; the checker displays, fetches and ranks nothing, and no case asks it to"
+  }
+ },
+ "identities": {
+  "alder": {
+   "name": "Alder (a made-up test identity; no real person)",
+   "derivedFrom": "identity alder",
+   "mid": "mid1ljfmk4sq8g4e952v6e9ft5lwlw8950smqtl524ju6e2dhpqqgnfskr4nsy"
+  },
+  "birch": {
+   "name": "Birch (a made-up test identity; no real person)",
+   "derivedFrom": "identity birch",
+   "mid": "mid19pgmdyrdk83fuplf4jsuk80qc8xrqdvmlyc8maumj5eytfn38hus369fq6"
+  },
+  "cedar": {
+   "name": "Cedar (a made-up test identity; no real person)",
+   "derivedFrom": "identity cedar",
+   "mid": "mid1za9fe5eyxychrrtnaxjzma0uy7hnwxdcq4weys4ten4flak4dhcqftuxer"
+  },
+  "dahlia": {
+   "name": "Dahlia, who composes (a made-up test identity; no real person)",
+   "derivedFrom": "identity dahlia",
+   "mid": "mid1z67phs9cnz7j30797yz4a56gzd4tns7a834xt7shwlvkg0lpfuxs4axpa7"
+  },
+  "elm": {
+   "name": "Elm, who forks (a made-up test identity; no real person)",
+   "derivedFrom": "identity elm",
+   "mid": "mid1djd9glv94958s6yglq4kmuaxeh44txt8kkckgr52katql7pve3zq8p7tk2"
+  },
+  "fir": {
+   "name": "Fir, who forks a fork (a made-up test identity; no real person)",
+   "derivedFrom": "identity fir",
+   "mid": "mid1y08ymtau3zx2ldeasd3znwc3r3radz6geklt8cdhqyqf4ee6hs5s8h42dr"
+  },
+  "gentian": {
+   "name": "Gentian, who proposes a MIP (a made-up test identity; no real person)",
+   "derivedFrom": "identity gentian",
+   "mid": "mid16cfvq949hk2307egjdh6amm0g4jydvy00yxcy4x9cvdqlfenfn8qn80jyu"
+  },
+  "hazel": {
+   "name": "Hazel, who forks Money (a made-up test identity; no real person)",
+   "derivedFrom": "identity hazel",
+   "mid": "mid1saauwja57j6drpxzry22vg4pvvpseetgultr66zt7zr7kvnfcleqxpum42"
+  }
+ },
+ "acts": {
+  "alder-post": {
+   "signer": "alder",
+   "text": "On homes\nA home holds what an identity signs and serves it to whoever asks.\nIt vouches for nothing: its word counts only as the signed act it is.",
+   "about": "a plain post: no parent line, no section line",
+   "derivedFrom": "act alder-post",
+   "mact": "mact1a8shafava62tywlk62q2cl0cg2m5yaxkl6cpwsx836ltxksuwc2scnfddw"
+  },
+  "birch-post": {
+   "signer": "birch",
+   "text": "On keepers\nA keeper is a relay in the role Terms give it.\nWhere the acts of an agreement are fetched from is written in the Terms, and nowhere else.",
+   "about": "a plain post",
+   "derivedFrom": "act birch-post",
+   "mact": "mact1lh6gaj3j03l82dllwteh43q04ft638fzxy8pztrzd2cphm9f795sslwk3f"
+  },
+  "cedar-post": {
+   "signer": "cedar",
+   "text": "On the way out\nLeaving a home needs no one’s permission.\nThe owner rehearses it from day one.",
+   "about": "a plain post",
+   "derivedFrom": "act cedar-post",
+   "mact": "mact1csw2mdjg4uawjqwa62e99rwycppng5esyuyusnls9mn6hv9g7c9szgwhrl"
+  },
+  "ghost-post": {
+   "signer": "birch",
+   "text": "A post the app never fetched.",
+   "about": "listed so that it has an id; no case holds it",
+   "derivedFrom": "act ghost-post",
+   "mact": "mact1uuz7nvmrthv66a2fy5khw8h0zslaaxcpp3ylc0hkmttqg0ear3nsld0jk0"
+  },
+  "money-act": {
+   "signer": "alder",
+   "layer": "Money",
+   "text": "(the bytes of a Money act: no text field of this format)",
+   "about": "an act held that is no Text act, so that a section line naming it is an error",
+   "derivedFrom": "act money-act",
+   "mact": "mact1u854au5207ek6n2sm474l8f5x2n2ku07pmewnjurxea0ex5pm9ls0zkfye"
+  },
+  "dahlia-comp": {
+   "signer": "dahlia",
+   "text": "§ <act alder-post> : On homes\nDahlia’s word between the first and the second.\n§ <act birch-post> : On keepers\n§ <act cedar-post> [0..14] : The way out\nDahlia’s closing word.",
+   "about": "a composition of three sections by three signers, the composer’s words between and after, one section cut to its heading",
+   "derivedFrom": "act dahlia-comp",
+   "mact": "mact1vl3lhtkyxws9gjn3gxw0ry273sme57lmureh59y0ufg95dwhxa6s3tqxnp"
+  },
+  "elm-fork-1": {
+   "signer": "elm",
+   "text": "¶ forks <act alder-post>\nOn homes\nA home holds what an identity signs, serves it to whoever asks, and keeps nothing back.\nIt vouches for nothing: its word counts only as the signed act it is.",
+   "about": "a fork of alder-post with its second line changed",
+   "derivedFrom": "act elm-fork-1",
+   "mact": "mact18hhknetkkuqr3t88lh9z7wkha8thekdrlrxk6u6waq3ww47nxseqtp4vwe"
+  },
+  "fir-fork-2": {
+   "signer": "fir",
+   "text": "¶ forks <act elm-fork-1>\nOn homes\nA home holds what an identity signs, serves it to whoever asks, and keeps nothing back.\nIt vouches for nothing: its word counts only as the signed act it is.\nA home that closes says so.",
+   "about": "a fork of elm-fork-1 with a line added: the parent chain two deep",
+   "derivedFrom": "act fir-fork-2",
+   "mact": "mact1vaalexqwh4xhhslgt76kymf5q7rdvxp26ynenwzfnejn20mns6fqqr5gud"
+  },
+  "dahlia-comp-gap": {
+   "signer": "dahlia",
+   "text": "§ <act alder-post> : On homes\n§ <act ghost-post> : A section nobody holds\n§ <act cedar-post> : On the way out\nDahlia’s word.",
+   "about": "a composition naming a section the app does not hold",
+   "derivedFrom": "act dahlia-comp-gap",
+   "mact": "mact1f35s5y2fafqlesegn69p63hx6ysd7f4sjjq8fnphpjzmdzlsf0vs05f0kq"
+  },
+  "dahlia-comp-cut-past": {
+   "signer": "dahlia",
+   "text": "§ <act alder-post> [0..9999] : Too long a cut\n§ <act birch-post> : On keepers",
+   "about": "a composition whose first cut runs past the end of the named text",
+   "derivedFrom": "act dahlia-comp-cut-past",
+   "mact": "mact1anwstfuyegjgtgu3j3jfvcdxq86xw44x4a9d58nf04fc0sfe6qrs5aa3u5"
+  },
+  "comp-a": {
+   "signer": "alder",
+   "text": "§ <act comp-b> : B’s assembly\nAlder’s word.",
+   "about": "a composition naming comp-b, which names it back: a cycle",
+   "derivedFrom": "act comp-a",
+   "mact": "mact156w27mmt9yqeelrddgl3685tlnahd9azaztyn46n793q0cw74rlsmvgwvs"
+  },
+  "comp-b": {
+   "signer": "birch",
+   "text": "§ <act comp-a> : A’s assembly\nBirch’s word.",
+   "about": "the other half of the cycle",
+   "derivedFrom": "act comp-b",
+   "mact": "mact1ly9nm9xj57g6t674yc3ekmlg0wh3xpwhcghvcwsp33wrj0nwnceshh6ewq"
+  },
+  "comp-self": {
+   "signer": "cedar",
+   "text": "§ <act comp-self> : Itself\nCedar’s word.",
+   "about": "a composition naming itself",
+   "derivedFrom": "act comp-self",
+   "mact": "mact157z622kyecqffhvp7q37h7zhplhs0zra6y0qpe2f38wu79lwxcaqpuapyt"
+  },
+  "not-first": {
+   "signer": "elm",
+   "text": "Some words first.\n¶ forks <act alder-post>\nMore words after.",
+   "about": "a parent line that is not the first line: ill-formed under the format",
+   "derivedFrom": "act not-first",
+   "mact": "mact1ahs5vypn0s6prrnyq4nahyygndgflfp6486vw2uuqjj68lg27ygq5gwdl3"
+  },
+  "comp-names": {
+   "signer": "dahlia",
+   "text": "§ <identity alder> : A name that is an identity\n§ <act money-act> : An act of Money\n§ <act dahlia-comp> [0..5] : A composition, cut",
+   "about": "names that are neither a chapter’s nor a Text act’s, and a cut on a composition",
+   "derivedFrom": "act comp-names",
+   "mact": "mact1tl7kctrja2v5t9dzu9fvvcsjal3laupkfrumhsx5uwrj2lgz9arqatw5n3"
+  },
+  "comp-root": {
+   "signer": "dahlia",
+   "text": "§ mspec1pfk6gwd66hpcl3g7fkw6ad98dagknxv6zrl6h4t3slk2mt2qq9hsxks8rv : The whole MIR, by its root\nDahlia’s word.",
+   "about": "a section naming the document’s root, which is none of the seven chapter names",
+   "derivedFrom": "act comp-root",
+   "mact": "mact13pfy390ddhvy38dkssurxtln0taz9k4engea0lgum3ruk5kg8tcq4p6xhr"
+  },
+  "identity-fork": {
+   "signer": "elm",
+   "constructed": {
+    "chapter": "Identity",
+    "parentLine": "<chapter>",
+    "edits": [
+     {
+      "replaceLineStartingWith": "Rule 7.",
+      "with": "Rule 7. A chain key signs only rotations. (Elm’s fork, for the test: this line stands in place of the rule’s line; it is not the MIR’s.)"
+     }
+    ]
+   },
+   "about": "constructed when the pinned text is given: a parent line naming Identity’s chapter, then the chapter’s text with rule 7’s line replaced by the forker’s; the pinned text is not in this file",
+   "derivedFrom": "act identity-fork",
+   "mact": "mact1e9d75vt0kh2tmkx28khdj4udv6qzf0yew0hdqalzqcq7vnz67qhqgtl5dg"
+  },
+  "money-fork": {
+   "signer": "hazel",
+   "constructed": {
+    "chapter": "Money",
+    "parentLine": "<chapter>",
+    "edits": [
+     {
+      "replaceLineStartingWith": "Rule 8.",
+      "with": "Rule 8. An invoice binds nobody. (Hazel’s fork, for the test: this line stands in place of the rule’s line; it is not the MIR’s.)"
+     },
+     {
+      "replaceLineStartingWith": "Rule 13.",
+      "with": "Rule 13. A payment names what it answers. (Hazel’s fork, for the test: this line stands in place of the rule’s line; it is not the MIR’s.)"
+     }
+    ]
+   },
+   "about": "constructed when the pinned text is given: a fork of Money’s chapter with the lines of rules 8 and 13 replaced by the forker’s",
+   "derivedFrom": "act money-fork",
+   "mact": "mact15cm89ma79en8fqxx5ytjqns5du5czpqjxxedvjpdss0jq73rvypsc5py63"
+  },
+  "mip": {
+   "signer": "gentian",
+   "text": "A proposal for MOR 2: Money’s rules 8 and 13, reworded.\n§ <name of Money> : Money, as it stands\n§ <act money-fork> : Money, as proposed\nNothing else is claimed: the difference is the Module’s to show.",
+   "about": "the shape of a MIP for MOR 2: the chapter by its name, a fork of it, the proposer’s words around",
+   "derivedFrom": "act mip",
+   "mact": "mact1qypkst603x8l5lv6kuu0zdxmc86dmdqdh0daanv8sf9fng2f0j5s4naj82"
+  },
+  "text-heading-fork": {
+   "signer": "elm",
+   "text": "¶ forks <name of Text> [0..6]\n# Text (a fork of the heading alone, for the test)",
+   "about": "a fork of a cut of Text’s chapter: the six characters of its heading line",
+   "derivedFrom": "act text-heading-fork",
+   "mact": "mact1sgw3ce9tkggmtlhyp92lk089vam6c82v2cu0se9m7kwgwkshnqyqy2cwwc"
+  }
+ },
+ "cases": [
+  {
+   "id": "C-a",
+   "rules": [
+    "M1",
+    "M2"
+   ],
+   "kind": "names",
+   "needsPinnedText": true,
+   "about": "the root and the seven names of the pinned text, by rule 21’s recipe and byte-exact cut, and the round trip: the seven cuts rejoined with two line breaks equal the document’s text",
+   "mark": "COUNTED: the values below were computed by the checker on 2 January 2027 and recomputed by an independent Python run of the same recipe; the checker compares what it computes now with them",
+   "expected": {
+    "root": "mspec1pfk6gwd66hpcl3g7fkw6ad98dagknxv6zrl6h4t3slk2mt2qq9hsxks8rv",
+    "roundTrip": true,
+    "lines": 1946,
+    "bytes": 357410,
+    "chapters": [
+     {
+      "chapter": "the frame",
+      "name": "mspec1dyrdr8r8v5pmktkmnvzd9xx2zdhk4dp2jtqhhzm4zc8qu674smrqtrz3vq",
+      "start": 0,
+      "end": 55322,
+      "lines": 315
+     },
+     {
+      "chapter": "Identity",
+      "name": "mspec1qsx0arac52vxsw4l4qrlerzgf9l9zhvtgux4mpr06u2erup6q9ysdqlc3v",
+      "start": 55324,
+      "end": 118930,
+      "lines": 386
+     },
+     {
+      "chapter": "Text",
+      "name": "mspec1kccls6pu4n508ak6anaw3yqj92jhxz3k49hdaarzsyq42mrl8utsvtz33c",
+      "start": 118932,
+      "end": 133754,
+      "lines": 107
+     },
+     {
+      "chapter": "Envelopes",
+      "name": "mspec19nrzsx2wwfr97rmv36h75fm8xl8w90s9n4t2wjvzylr35g6tm2dstzmp4x",
+      "start": 133756,
+      "end": 166645,
+      "lines": 189
+     },
+     {
+      "chapter": "Money",
+      "name": "mspec185y66uxh3wya4zsfvmymn6xa70vu85lewa9lfzf37009t29reqvq208pen",
+      "start": 166647,
+      "end": 213485,
+      "lines": 259
+     },
+     {
+      "chapter": "Agreements",
+      "name": "mspec13k7h0lz6x5u9v3zncx4c4yqtgx9xhf3nshezflfuvs80lugfw8ls4h0cfj",
+      "start": 213487,
+      "end": 308443,
+      "lines": 433
+     },
+     {
+      "chapter": "Development",
+      "name": "mspec1fzc9z3gvp8nhjrpgtwld2ttss2xjw2d7nxhfwvg69xy6wzx5n6aq9gzqcu",
+      "start": 308445,
+      "end": 357410,
+      "lines": 251
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-b",
+   "rules": [
+    "R2",
+    "R6",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "kind": "credit",
+   "needsPinnedText": true,
+   "about": "a fork of Identity’s chapter with one rule’s line changed: parent IDENTITY’s name, the MIR no creator, a difference of one line changed, the words credited to the forker",
+   "act": "identity-fork",
+   "held": [],
+   "expected": {
+    "act": "<act identity-fork>",
+    "signer": "<identity elm>",
+    "displayed": "under the format",
+    "errors": [],
+    "parent": {
+     "name": "<name of Identity>",
+     "kind": "a chapter",
+     "chapter": "Identity",
+     "signer": "the MIR: no creator",
+     "difference": {
+      "added": 0,
+      "removed": 0,
+      "changed": 1
+     }
+    },
+    "rows": [
+     {
+      "line": 2,
+      "kind": "own words",
+      "signer": "<identity elm>",
+      "lines": 386
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-c",
+   "rules": [
+    "R2",
+    "R4",
+    "R5",
+    "M3"
+   ],
+   "kind": "credit",
+   "about": "a composition of three sections by three made-up signers: the credit table names the three in order, the composer’s own words between and after credited to the composer; the third section cut to its heading, 14 characters",
+   "act": "dahlia-comp",
+   "held": [
+    "alder-post",
+    "birch-post",
+    "cedar-post"
+   ],
+   "expected": {
+    "act": "<act dahlia-comp>",
+    "signer": "<identity dahlia>",
+    "displayed": "under the format",
+    "errors": [],
+    "parent": null,
+    "rows": [
+     {
+      "line": 1,
+      "kind": "a section",
+      "name": "<act alder-post>",
+      "title": "On homes",
+      "signer": "<identity alder>"
+     },
+     {
+      "line": 2,
+      "kind": "own words",
+      "signer": "<identity dahlia>",
+      "lines": 1
+     },
+     {
+      "line": 3,
+      "kind": "a section",
+      "name": "<act birch-post>",
+      "title": "On keepers",
+      "signer": "<identity birch>"
+     },
+     {
+      "line": 4,
+      "kind": "a section",
+      "name": "<act cedar-post>",
+      "title": "The way out",
+      "signer": "<identity cedar>",
+      "cut": {
+       "start": 0,
+       "end": 14,
+       "characters": 14,
+       "bytes": 14
+      }
+     },
+     {
+      "line": 5,
+      "kind": "own words",
+      "signer": "<identity dahlia>",
+      "lines": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-d",
+   "rules": [
+    "R6",
+    "M3",
+    "M4"
+   ],
+   "kind": "credit",
+   "about": "a fork of a fork: the parent chain two deep, each step with its signer and its difference",
+   "act": "fir-fork-2",
+   "held": [
+    "elm-fork-1",
+    "alder-post"
+   ],
+   "expected": {
+    "act": "<act fir-fork-2>",
+    "signer": "<identity fir>",
+    "displayed": "under the format",
+    "errors": [],
+    "parent": {
+     "name": "<act elm-fork-1>",
+     "kind": "a fork",
+     "signer": "<identity elm>",
+     "difference": {
+      "added": 1,
+      "removed": 0,
+      "changed": 0
+     },
+     "parent": {
+      "name": "<act alder-post>",
+      "kind": "a section",
+      "signer": "<identity alder>",
+      "difference": {
+       "added": 0,
+       "removed": 0,
+       "changed": 1
+      }
+     }
+    },
+    "rows": [
+     {
+      "line": 2,
+      "kind": "own words",
+      "signer": "<identity fir>",
+      "lines": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-e",
+   "rules": [
+    "R5",
+    "M3"
+   ],
+   "kind": "credit",
+   "about": "a composition naming a section the app does not hold: a gap, \"not held\", and the rest checked; no error",
+   "act": "dahlia-comp-gap",
+   "held": [
+    "alder-post",
+    "cedar-post"
+   ],
+   "expected": {
+    "act": "<act dahlia-comp-gap>",
+    "signer": "<identity dahlia>",
+    "displayed": "under the format",
+    "errors": [],
+    "parent": null,
+    "rows": [
+     {
+      "line": 1,
+      "kind": "a section",
+      "name": "<act alder-post>",
+      "title": "On homes",
+      "signer": "<identity alder>"
+     },
+     {
+      "line": 2,
+      "kind": "not held",
+      "name": "<act ghost-post>",
+      "title": "A section nobody holds"
+     },
+     {
+      "line": 3,
+      "kind": "a section",
+      "name": "<act cedar-post>",
+      "title": "On the way out",
+      "signer": "<identity cedar>"
+     },
+     {
+      "line": 4,
+      "kind": "own words",
+      "signer": "<identity dahlia>",
+      "lines": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-f",
+   "rules": [
+    "R4",
+    "M5"
+   ],
+   "kind": "credit",
+   "about": "a cut past the end: an error on that section, the other section checked",
+   "act": "dahlia-comp-cut-past",
+   "held": [
+    "alder-post",
+    "birch-post"
+   ],
+   "expected": {
+    "act": "<act dahlia-comp-cut-past>",
+    "signer": "<identity dahlia>",
+    "displayed": "under the format",
+    "parent": null,
+    "errors": [
+     "line 1: a cut past the end: end 9999, the text has 145 characters"
+    ],
+    "rows": [
+     {
+      "line": 1,
+      "kind": "an error",
+      "name": "<act alder-post>",
+      "title": "Too long a cut",
+      "signer": "<identity alder>",
+      "error": "a cut past the end: end 9999, the text has 145 characters"
+     },
+     {
+      "line": 2,
+      "kind": "a section",
+      "name": "<act birch-post>",
+      "title": "On keepers",
+      "signer": "<identity birch>"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-g",
+   "rules": [
+    "R4",
+    "M2"
+   ],
+   "kind": "cut",
+   "about": "a cut by character count on a text holding two-byte characters: code points, not bytes; the same numbers read as bytes give another text, and a byte cut inside a character is not at a character boundary",
+   "text": "Über die Brücke\nzwei Zeilen",
+   "cut": {
+    "start": 0,
+    "end": 4
+   },
+   "byteCuts": [
+    {
+     "start": 0,
+     "end": 1
+    },
+    {
+     "start": 0,
+     "end": 5
+    }
+   ],
+   "expected": {
+    "characters": 27,
+    "bytes": 29,
+    "codePointCut": {
+     "text": "Über",
+     "characters": 4,
+     "bytes": 5
+    },
+    "byteCut": {
+     "text": "Übe"
+    },
+    "byteCuts": [
+     {
+      "error": "a cut not at a character boundary: bytes 0..1"
+     },
+     {
+      "text": "Über"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-h1",
+   "rules": [
+    "R5",
+    "M5"
+   ],
+   "kind": "credit",
+   "about": "a cycle: comp-a names comp-b, which names comp-a; the second naming is refused, the rest checked, nothing displayed as endless",
+   "act": "comp-a",
+   "held": [
+    "comp-b"
+   ],
+   "expected": {
+    "act": "<act comp-a>",
+    "signer": "<identity alder>",
+    "displayed": "under the format",
+    "parent": null,
+    "errors": [
+     "in <act comp-b>, line 1: a cycle: <act comp-a> is already being followed"
+    ],
+    "rows": [
+     {
+      "line": 1,
+      "kind": "a composition followed",
+      "name": "<act comp-b>",
+      "title": "B’s assembly",
+      "signer": "<identity birch>",
+      "errors": [
+       "line 1: a cycle: <act comp-a> is already being followed"
+      ],
+      "rows": [
+       {
+        "line": 1,
+        "kind": "an error",
+        "name": "<act comp-a>",
+        "title": "A’s assembly",
+        "error": "a cycle: <act comp-a> is already being followed"
+       },
+       {
+        "line": 2,
+        "kind": "own words",
+        "signer": "<identity birch>",
+        "lines": 1
+       }
+      ]
+     },
+     {
+      "line": 2,
+      "kind": "own words",
+      "signer": "<identity alder>",
+      "lines": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-h2",
+   "rules": [
+    "R5",
+    "M5"
+   ],
+   "kind": "credit",
+   "about": "a composition naming itself: refused on that line",
+   "act": "comp-self",
+   "held": [],
+   "expected": {
+    "act": "<act comp-self>",
+    "signer": "<identity cedar>",
+    "displayed": "under the format",
+    "parent": null,
+    "errors": [
+     "line 1: a composition naming itself"
+    ],
+    "rows": [
+     {
+      "line": 1,
+      "kind": "an error",
+      "name": "<act comp-self>",
+      "title": "Itself",
+      "error": "a composition naming itself"
+     },
+     {
+      "line": 2,
+      "kind": "own words",
+      "signer": "<identity cedar>",
+      "lines": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-i",
+   "rules": [
+    "R5",
+    "R6",
+    "M3",
+    "M4"
+   ],
+   "kind": "credit",
+   "needsPinnedText": true,
+   "about": "the shape of a MIP for MOR 2: a composition naming the chapter Money by its name and a fork of it with two lines changed; the difference shown, nothing else claimed",
+   "act": "mip",
+   "held": [
+    "money-fork"
+   ],
+   "expected": {
+    "act": "<act mip>",
+    "signer": "<identity gentian>",
+    "displayed": "under the format",
+    "errors": [],
+    "parent": null,
+    "rows": [
+     {
+      "line": 1,
+      "kind": "own words",
+      "signer": "<identity gentian>",
+      "lines": 1
+     },
+     {
+      "line": 2,
+      "kind": "a chapter",
+      "name": "<name of Money>",
+      "title": "Money, as it stands",
+      "chapter": "Money",
+      "signer": "the MIR: no creator"
+     },
+     {
+      "line": 3,
+      "kind": "a fork",
+      "name": "<act money-fork>",
+      "title": "Money, as proposed",
+      "signer": "<identity hazel>",
+      "parent": {
+       "name": "<name of Money>",
+       "kind": "a chapter",
+       "chapter": "Money",
+       "signer": "the MIR: no creator",
+       "difference": {
+        "added": 0,
+        "removed": 0,
+        "changed": 2
+       }
+      }
+     },
+     {
+      "line": 4,
+      "kind": "own words",
+      "signer": "<identity gentian>",
+      "lines": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-j",
+   "rules": [
+    "R2",
+    "R5"
+   ],
+   "kind": "credit",
+   "about": "a Text act with neither a parent line nor a section line: the signer’s own words, nothing else",
+   "act": "alder-post",
+   "held": [],
+   "expected": {
+    "act": "<act alder-post>",
+    "signer": "<identity alder>",
+    "displayed": "under the format",
+    "errors": [],
+    "parent": null,
+    "rows": [
+     {
+      "line": 1,
+      "kind": "own words",
+      "signer": "<identity alder>",
+      "lines": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-k",
+   "rules": [
+    "R3",
+    "M5"
+   ],
+   "kind": "credit",
+   "about": "a parent line not first: an error; the text is displayed as plain text; no table",
+   "act": "not-first",
+   "held": [
+    "alder-post"
+   ],
+   "expected": {
+    "act": "<act not-first>",
+    "signer": "<identity elm>",
+    "displayed": "as plain text",
+    "errors": [
+     "line 2: a parent line not first"
+    ],
+    "parent": null,
+    "rows": []
+   }
+  },
+  {
+   "id": "C-l",
+   "rules": [
+    "R7"
+   ],
+   "kind": "floor",
+   "about": "the floor: over the grammar, the characters the format hides are only the two markers and the space after each, never a letter, a digit, a name, a title or a cut; a line that opens with a marker and is not well formed hides nothing",
+   "texts": [
+    "alder-post",
+    "birch-post",
+    "cedar-post",
+    "dahlia-comp",
+    "elm-fork-1",
+    "fir-fork-2",
+    "dahlia-comp-gap",
+    "dahlia-comp-cut-past",
+    "comp-a",
+    "comp-b",
+    "comp-self",
+    "not-first",
+    "comp-names",
+    "comp-root"
+   ],
+   "extraTexts": [
+    "§ 5 of the frame says: 1 + 1 = 2\nplain words, displayed as plain text",
+    "§ <act alder-post> [2..8] : 5 € for 2 ?\na pilcrow ¶ inside a sentence is a character like any other"
+   ],
+   "expected": {
+    "texts": 16,
+    "lines": 47,
+    "markerLines": 18,
+    "hidden": [
+     "U+0020",
+     "U+00A7",
+     "U+00B6"
+    ],
+    "faults": []
+   }
+  },
+  {
+   "id": "C-m",
+   "rules": [
+    "R2",
+    "R5",
+    "M5"
+   ],
+   "kind": "credit",
+   "about": "names that are neither a chapter’s nor a Text act’s (an identity’s mid; a held act of Money), each an error; and a cut on a composition, which shows characters and follows nothing",
+   "act": "comp-names",
+   "held": [
+    "money-act",
+    "dahlia-comp"
+   ],
+   "expected": {
+    "act": "<act comp-names>",
+    "signer": "<identity dahlia>",
+    "displayed": "under the format",
+    "parent": null,
+    "errors": [
+     "line 1: a name that is neither a chapter's nor a Text act's: the label mid",
+     "line 2: a name that is neither a chapter's nor a Text act's: the act held is of Money"
+    ],
+    "rows": [
+     {
+      "line": 1,
+      "kind": "an error",
+      "name": "<identity alder>",
+      "title": "A name that is an identity",
+      "error": "a name that is neither a chapter's nor a Text act's: the label mid"
+     },
+     {
+      "line": 2,
+      "kind": "an error",
+      "name": "<act money-act>",
+      "title": "An act of Money",
+      "error": "a name that is neither a chapter's nor a Text act's: the act held is of Money"
+     },
+     {
+      "line": 3,
+      "kind": "a composition, cut",
+      "name": "<act dahlia-comp>",
+      "title": "A composition, cut",
+      "signer": "<identity dahlia>",
+      "cut": {
+       "start": 0,
+       "end": 5,
+       "characters": 5,
+       "bytes": 6
+      },
+      "note": "a cut shows characters and follows nothing"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-o",
+   "rules": [
+    "R2",
+    "M5"
+   ],
+   "kind": "credit",
+   "needsPinnedText": true,
+   "about": "a section naming the document’s root: an mspec that is none of the seven chapter names, an error",
+   "act": "comp-root",
+   "held": [],
+   "expected": {
+    "act": "<act comp-root>",
+    "signer": "<identity dahlia>",
+    "displayed": "under the format",
+    "parent": null,
+    "errors": [
+     "line 1: a name that is neither a chapter's nor a Text act's: an mspec that is none of the seven"
+    ],
+    "rows": [
+     {
+      "line": 1,
+      "kind": "an error",
+      "name": "mspec1pfk6gwd66hpcl3g7fkw6ad98dagknxv6zrl6h4t3slk2mt2qq9hsxks8rv",
+      "title": "The whole MIR, by its root",
+      "error": "a name that is neither a chapter's nor a Text act's: an mspec that is none of the seven"
+     },
+     {
+      "line": 2,
+      "kind": "own words",
+      "signer": "<identity dahlia>",
+      "lines": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-p",
+   "rules": [
+    "R4",
+    "R6",
+    "M2",
+    "M4"
+   ],
+   "kind": "credit",
+   "needsPinnedText": true,
+   "about": "a fork of a cut of Text’s chapter, its heading line of six characters: the cut applied to the parent, the difference one line changed",
+   "act": "text-heading-fork",
+   "held": [],
+   "expected": {
+    "act": "<act text-heading-fork>",
+    "signer": "<identity elm>",
+    "displayed": "under the format",
+    "errors": [],
+    "parent": {
+     "name": "<name of Text>",
+     "kind": "a chapter",
+     "chapter": "Text",
+     "signer": "the MIR: no creator",
+     "cut": {
+      "start": 0,
+      "end": 6,
+      "characters": 6,
+      "bytes": 6
+     },
+     "difference": {
+      "added": 0,
+      "removed": 0,
+      "changed": 1
+     }
+    },
+    "rows": [
+     {
+      "line": 2,
+      "kind": "own words",
+      "signer": "<identity elm>",
+      "lines": 1
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+# S-C1. stand-in: the act ids of the composition cMIP and of the chapter-forking Module, wait for their specification acts
+
+*Stand-in of "The composition cMIP, draft 1" (`../cmip-composition-draft-1.md`, parts 1, 3 and 6, rule 9) and of "The chapter-forking Module, draft 1" (`../module-chapter-forking-draft-1.md`, §1), DubWeb, 2 January 2027. Built on the MIR as pinned at MOR main `dcde58a7` (`f2360d96…`), a draft, not a frozen core. In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." DubWeb's; nothing here is decided.*
+
+**Label:** stand-in: the act ids of this cMIP and of its Module, wait for their specification acts to be signed by a test identity (Development, rule 1, "Named by its act"; the anchoring cMIP's S-A4 and the payment cMIP's S-P3, which this file follows).
+
+**What the core fixes (TRACED):** "A specification published on MOR is named by the act id of its specification act, and by nothing else: not by the hash of its words, not by a word in them, not by where it is found" (Development, rule 1). A Text act names its format by that act id at field 1 of its payload: "the fingerprint of the text format; the socket of task 4" (Text, §3, type 0). A Module names the cMIP it works under in field 5, "by act id" (Development, §3, field 5), and "A verifier MUST read which cMIP a Module works under from field 5 and from nothing else" (Development, rule 9). A new draft of either text is a new specification act with a new name (Development, rule 4).
+
+**What waits:** two specification acts, neither of which exists: the cMIP's (kind 0, field 2 `[4]`, field 9 its Text act, no field 3, 6, 14 or 15, field 4 optional) and the Module's (kind 1, field 5 the cMIP's act id, field 9 its Text act, field 4 optional, no field 6, 11 or 13), each signed by a test identity on signet or regtest once the texts are final and the pin is the one the code builds on. Until then the cMIP has no MOR name. The vectors name neither: no case needs them, since the checker models the text and the Module's table and no act's field 1 or field 5. Every place in the two texts that says "this cMIP's act id" or "the Module's specification act" means the future act id.
+
+**Readings this session sees (INFERRED):** the frame calls a specification's name "its fingerprint, which is its MOR name" (the frame, §6) and Development "the act id of its specification act"; read as one value, as the anchoring cMIP's S-A4 and the concordance of 28 December read them. The Text act that carries the cMIP's own words MAY name no format (plain text) or a long-form format; it MUST NOT name this cMIP, since a text under a format cannot be read before the format exists, and the format's words are not a composition.
+
+**Rests on:** Development, rules 1, 4, 9, 10 and 11; Text, §3 and §5; the frame, §6.
+
+**On the swap:** when the two acts are signed, their act ids are written where the texts say "this cMIP's act id" and "the Module's", and into any vector that comes to carry a field 1 or a field 5; no rule of either text changes.
